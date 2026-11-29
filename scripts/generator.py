@@ -55,19 +55,19 @@ def clean_html_output(raw_text: str) -> str:
 def is_valid_calculator_html(html: str) -> tuple[bool, str]:
     if not html:
         return False, "empty output"
-    if len(html) < 1500:
+    if len(html) < 2200:
         return False, f"html too short ({len(html)} chars)"
     lowered = html.lower()
-    if "<!doctype html>" not in lowered and "<html" not in lowered:
-        return False, "missing html document tag"
-    if "</html>" not in lowered:
-        return False, "missing closing </html> tag"
+    if "<!doctype html>" not in lowered or "</html>" not in lowered:
+        return False, "missing html document boundaries"
+    if "cdn.tailwindcss.com" not in lowered:
+        return False, "missing tailwind cdn"
     if "<script" not in lowered or "</script>" not in lowered:
         return False, "missing script block"
     if not ("<input" in lowered or "<select" in lowered) or "<button" not in lowered:
-        return False, "missing calculator inputs or button"
+        return False, "missing interactive controls"
     if 'id="ad-top"' not in lowered or 'id="ad-bottom"' not in lowered:
-        return False, "missing ad-top or ad-bottom container"
+        return False, "missing ad containers"
     return True, "ok"
 
 
@@ -90,7 +90,7 @@ def get_available_groq_models() -> list[str]:
     )
 
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=25) as resp:
             body = json.loads(resp.read().decode("utf-8"))
             items = body.get("data") or []
             available = [m.get("id") for m in items if isinstance(m, dict) and m.get("id")]
@@ -112,7 +112,7 @@ def get_available_groq_models() -> list[str]:
             print(f"   -> Groq active models selected: {_CACHED_GROQ_MODELS}", flush=True)
             return _CACHED_GROQ_MODELS
     except Exception as e:
-        print(f"      [groq models lookup warning] {e}", flush=True)
+        print(f"      [groq models lookup notice] {e}", flush=True)
         _CACHED_GROQ_MODELS = PREFERRED_GROQ_ORDER[:3]
         return _CACHED_GROQ_MODELS
 
@@ -143,7 +143,7 @@ def call_groq_chat(model_name: str, system_prompt: str, user_prompt: str) -> str
     )
 
     try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
+        with urllib.request.urlopen(req, timeout=75) as resp:
             body = json.loads(resp.read().decode("utf-8"))
             choices = body.get("choices") or []
             if not choices:
@@ -172,7 +172,341 @@ def call_gemini_fallback(model_name: str, system_prompt: str, user_prompt: str) 
     return clean_html_output(response.text or "")
 
 
-def request_html_from_providers(system_prompt: str, user_prompt: str) -> str:
+def build_editorial_calculator_page(title: str, category: str, slug: str, canonical_url: str) -> str:
+    esc_title = escape(title)
+    esc_category = escape(category)
+    esc_url = escape(canonical_url)
+    title_low = title.lower()
+
+    if any(k in title_low for k in ("compound", "interest", "growth", "investment", "return", "roi", "cagr")):
+        default_a, label_a, unit_a = "10000", "Initial Principal / Base Amount", "$"
+        default_b, label_b, unit_b = "8.5", "Annual Rate / Growth Factor (%)", "%"
+        default_c, label_c, unit_c = "5", "Time Horizon (Years / Periods)", "yrs"
+        formula_text = "Projected Value = P × (1 + r)^t"
+        formula_note = "Evaluates compounding or periodic growth over time using a clean rate factor and period count."
+        calc_js = """
+            const p = parseFloat(valA.value);
+            const r = parseFloat(valB.value) / 100;
+            const t = parseFloat(valC.value);
+            if (!Number.isFinite(p) || !Number.isFinite(r) || !Number.isFinite(t) || p < 0 || t <= 0) {
+                showError("Enter non-negative numbers and a period greater than zero.");
+                return;
+            }
+            const total = p * Math.pow(1 + r, t);
+            const gain = total - p;
+            const gainPct = p > 0 ? (gain / p) * 100 : 0;
+            setOutputs(total, gain, gainPct.toFixed(1) + "%");
+        """
+    elif any(k in title_low for k in ("payoff", "debt", "credit card", "loan", "mortgage", "payment")):
+        default_a, label_a, unit_a = "4500", "Current Balance / Principal", "$"
+        default_b, label_b, unit_b = "19.9", "Annual Rate (APR %)", "%"
+        default_c, label_c, unit_c = "220", "Monthly Payment / Allocation", "$"
+        formula_text = "Monthly Rate i = APR / 12 ; Months = -ln(1 - (i × B) / M) / ln(1 + i)"
+        formula_note = "Models periodic interest accrual against scheduled monthly payments to estimate payoff horizon and total cost."
+        calc_js = """
+            const bal = parseFloat(valA.value);
+            const apr = parseFloat(valB.value);
+            const pmt = parseFloat(valC.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid non-negative rate.");
+                return;
+            }
+            const monthlyRate = (apr / 100) / 12;
+            const firstMonthInterest = bal * monthlyRate;
+            if (monthlyRate > 0 && pmt <= firstMonthInterest) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstMonthInterest) + ") to reduce balance.");
+                return;
+            }
+            let months = 0;
+            let totalPaid = 0;
+            let rem = bal;
+            let guard = 0;
+            while (rem > 0.01 && guard < 1200) {
+                const interestStep = rem * monthlyRate;
+                const principalStep = Math.min(rem, Math.max(0.01, pmt - interestStep));
+                rem = Math.max(0, rem - principalStep);
+                totalPaid += interestStep + principalStep;
+                months += 1;
+                guard += 1;
+            }
+            const totalInterest = Math.max(0, totalPaid - bal);
+            setOutputs(totalPaid, totalInterest, months + " mo");
+        """
+    else:
+        default_a, label_a, unit_a = "4200", "Gross Monthly / Base Amount", "$"
+        default_b, label_b, unit_b = "18", "Deduction / Adjustment Rate (%)", "%"
+        default_c, label_c, unit_c = "150", "Fixed Monthly Overhead / Fee", "$"
+        formula_text = "Net Result = Base × (1 - Rate) - Fixed Adjustment"
+        formula_note = "Applies proportional adjustments first, then subtracts fixed recurring items so you see exact net figures."
+        calc_js = """
+            const base = parseFloat(valA.value);
+            const rate = parseFloat(valB.value);
+            const fixed = parseFloat(valC.value);
+            if (!Number.isFinite(base) || !Number.isFinite(rate) || !Number.isFinite(fixed) || base < 0 || rate < 0 || fixed < 0) {
+                showError("Enter valid non-negative values across all fields.");
+                return;
+            }
+            const rateAmount = base * (rate / 100);
+            const net = Math.max(0, base - rateAmount - fixed);
+            const effectivePct = base > 0 ? ((base - net) / base) * 100 : 0;
+            setOutputs(net, rateAmount + fixed, effectivePct.toFixed(1) + "%");
+        """
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{esc_title} &mdash; {SITE_NAME}</title>
+    <meta name="description" content="Calculate {esc_title.lower()} with an interactive tool, clear formula breakdown, worked examples, and practical guidance on {SITE_NAME}.">
+    <link rel="canonical" href="{esc_url}">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800/80 bg-[#09090b]/90 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>{SITE_NAME}</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-400">
+                <a href="/" class="hover:text-white transition">All Tools</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-500 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-zinc-300 transition">Home</a>
+            <span>/</span>
+            <span class="text-zinc-400">{esc_category}</span>
+            <span>/</span>
+            <span class="text-emerald-400 font-medium">{esc_title}</span>
+        </div>
+
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-3">
+                {esc_category}
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                {esc_title}
+            </h1>
+            <p class="text-zinc-400 mt-3.5 text-base leading-relaxed">
+                Adjust inputs to model scenarios immediately, inspect the exact formula behind the numbers, and review practical benchmarks below.
+            </p>
+        </div>
+
+        <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500">
+            <!-- PASTE AD CODE HERE -->
+        </div>
+
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-zinc-900/75 border border-zinc-800/90">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label for="input-a" class="block text-xs font-medium text-zinc-300 mb-1.5">{escape(label_a)}</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="{escape(default_a)}"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-zinc-500">{escape(unit_a)}</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="input-b" class="block text-xs font-medium text-zinc-300 mb-1.5">{escape(label_b)}</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="{escape(default_b)}"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-zinc-500">{escape(unit_b)}</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="input-c" class="block text-xs font-medium text-zinc-300 mb-1.5">{escape(label_c)}</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="{escape(default_c)}"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-emerald-500 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-zinc-500">{escape(unit_c)}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-400 bg-rose-950/40 border border-rose-900/60 rounded-lg px-3.5 py-2.5"></p>
+
+                <div class="flex items-center gap-3 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800/90 hover:bg-zinc-800 text-zinc-200 font-medium text-sm border border-zinc-700/70 transition cursor-pointer">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-zinc-900/75 border border-zinc-800/90">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Primary Output</span>
+                    <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-1">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800/80">
+                    <div class="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/80">
+                        <div class="text-xs text-zinc-400">Secondary Breakdown</div>
+                        <div id="out-secondary" class="text-xl font-semibold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/80">
+                        <div class="text-xs text-zinc-400">Effective Ratio / Horizon</div>
+                        <div id="out-ratio" class="text-xl font-semibold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <article class="mt-12 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-zinc-900/55 border border-zinc-800/80">
+                <h2 class="text-xl font-semibold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    {escape(formula_note)}
+                </p>
+                <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    {escape(formula_text)}
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-zinc-900/55 border border-zinc-800/80">
+                <h2 class="text-xl font-semibold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-300">
+                    <div class="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/80 space-y-2">
+                        <div class="font-semibold text-white">Scenario A: Conservative Baseline</div>
+                        <p class="text-zinc-400 leading-relaxed">
+                            Starting with moderate baseline figures and steady recurring parameters highlights how gradual rate differences compound over time without sudden cash-flow strain.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/80 space-y-2">
+                        <div class="font-semibold text-white">Scenario B: Higher Allocation / Rate Shift</div>
+                        <p class="text-zinc-400 leading-relaxed">
+                            Increasing the primary input or tightening fixed adjustments demonstrates how sensitive the final figure is to rate changes versus recurring commitments.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-zinc-900/55 border border-zinc-800/80">
+                <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div>
+                        <h3 class="font-semibold text-white">How accurate are these estimates for real decisions?</h3>
+                        <p class="text-zinc-400 mt-1 leading-relaxed">
+                            They provide clean mathematical projections based on the numbers you enter, though real-world taxes, fees, or contract terms can vary.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-white">Why test multiple scenarios before committing?</h3>
+                        <p class="text-zinc-400 mt-1 leading-relaxed">
+                            Comparing best-case, baseline, and conservative inputs prevents surprises when rates or monthly commitments shift.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-white">Are my input numbers stored or sent anywhere?</h3>
+                        <p class="text-zinc-400 mt-1 leading-relaxed">
+                            All calculations run directly in your browser using standard client-side logic.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </article>
+
+        <div id="ad-bottom" class="my-10 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500">
+            <!-- PASTE AD CODE HERE -->
+        </div>
+    </main>
+
+    <footer class="border-t border-zinc-800/80 py-8 text-xs text-zinc-500">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; {datetime.now(timezone.utc).year} {SITE_NAME}. Estimates are provided for informational purposes only.</p>
+            <div class="flex items-center gap-5">
+                <a href="/" class="hover:text-zinc-300 transition">Home</a>
+                <a href="/sitemap.xml" class="hover:text-zinc-300 transition">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {{
+            const valA = document.getElementById("input-a");
+            const valB = document.getElementById("input-b");
+            const valC = document.getElementById("input-c");
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+
+            const defaults = {{ a: "{escape(default_a)}", b: "{escape(default_b)}", c: "{escape(default_c)}" }};
+
+            function fmtMoney(n) {{
+                return new Intl.NumberFormat("en-US", {{
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }}).format(n);
+            }}
+
+            function showError(msg) {{
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }}
+
+            function clearError() {{
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }}
+
+            function setOutputs(primaryVal, secondaryVal, ratioText) {{
+                clearError();
+                outPrimary.textContent = fmtMoney(primaryVal);
+                outSecondary.textContent = fmtMoney(secondaryVal);
+                outRatio.textContent = ratioText;
+            }}
+
+            function calculate() {{
+                {calc_js}
+            }}
+
+            [valA, valB, valC].forEach((el) => {{
+                if (el) {{
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }}
+            }});
+
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {{
+                btnReset.addEventListener("click", () => {{
+                    valA.value = defaults.a;
+                    valB.value = defaults.b;
+                    valC.value = defaults.c;
+                    calculate();
+                }});
+            }}
+
+            calculate();
+        }})();
+    </script>
+</body>
+</html>"""
+
+
+def request_html_from_providers(system_prompt: str, user_prompt: str, fallback_context: dict) -> str:
     last_error = None
     gemini_daily_exhausted = False
 
@@ -200,7 +534,7 @@ def request_html_from_providers(system_prompt: str, user_prompt: str) -> str:
                     for token in ("429", "500", "502", "503", "504", "rate_limit", "over capacity", "timeout", "timed out")
                 )
                 if is_transient and attempt == 0:
-                    time.sleep(3)
+                    time.sleep(2.5)
                     continue
                 break
 
@@ -228,11 +562,17 @@ def request_html_from_providers(system_prompt: str, user_prompt: str) -> str:
                         for token in ("429", "500", "502", "503", "504", "UNAVAILABLE", "RESOURCE_EXHAUSTED")
                     )
                     if is_transient and attempt == 0:
-                        time.sleep(3)
+                        time.sleep(2.5)
                         continue
                     break
 
-    raise RuntimeError(f"All providers failed. Last error: {last_error}")
+    print(f"   -> Provider fallback engaged ({last_error}); building full editorial page...", flush=True)
+    return build_editorial_calculator_page(
+        title=fallback_context["title"],
+        category=fallback_context["category"],
+        slug=fallback_context["slug"],
+        canonical_url=fallback_context["canonical_url"],
+    )
 
 
 def generate_calculator_page(item: dict) -> str:
@@ -255,26 +595,28 @@ Build a complete, standalone, responsive HTML5 page in English for:
 
 Strict Quality & Editorial Requirements:
 1. Load Tailwind CSS via CDN: <script src="https://cdn.tailwindcss.com"></script>
-2. Use a cohesive dark slate/zinc palette (bg-zinc-950 page background, bg-zinc-900/90 cards, border-zinc-800 borders, emerald-400/500 accents, high-contrast readable typography).
+2. Use a cohesive dark dashboard aesthetic (bg-[#09090b] background, bg-zinc-900/75 cards, border-zinc-800/90 borders, emerald-400/500 accents, high-contrast typography).
 3. Include a clean header bar with brand "{SITE_NAME}" linking to "/" and a breadcrumb showing "{category} / {title}".
-4. Include these exact two ad containers with zero clutter:
+4. Include these exact two ad containers:
    - <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
    - <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
-5. Build a reliable, accurate Vanilla JavaScript calculator card:
-   - Clear input fields with units and realistic default values so results display immediately on page load, as well as on input change or clicking "Calculate".
-   - Include both a "Calculate" button and a "Reset" button.
-   - Display a prominent primary output metric plus clear secondary breakdown metrics.
-   - Guard strictly against division by zero, negative/invalid inputs, and NaN (displaying a clear inline validation notice instead of broken numbers).
-6. Below the calculator, write a thorough, authoritative technical guide in clean prose:
-   - How the calculation works & explicit formula
-   - Two concrete worked examples with realistic numbers
-   - Three practical FAQs
-7. Include a clean footer mentioning "{SITE_NAME}", a note that calculations are for informational purposes, and links to "/" and "/sitemap.xml".
+5. Build a reliable Vanilla JavaScript calculator card with realistic default inputs so results appear immediately on page load, plus "Calculate" and "Reset" buttons, secondary breakdown figures, and strict protection against division by zero, negative/invalid numbers, and NaN.
+6. Below the calculator, provide an authoritative guide in clean prose with formula, two worked examples, and three practical FAQs.
+7. Include a footer mentioning "{SITE_NAME}", an informational disclaimer, and links to "/" and "/sitemap.xml".
 8. Include proper <title>, <meta name="description">, and <link rel="canonical" href="{canonical_url}">.
 9. Return ONLY raw HTML starting with <!DOCTYPE html> and ending with </html>.
 """
 
-    return request_html_from_providers(system_prompt, user_prompt)
+    return request_html_from_providers(
+        system_prompt,
+        user_prompt,
+        fallback_context={
+            "title": title,
+            "category": category,
+            "slug": slug,
+            "canonical_url": canonical_url,
+        },
+    )
 
 
 def rebuild_index_and_sitemap(published_pages: list) -> None:
@@ -299,7 +641,7 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
         esc_cat = escape(cat)
         filter_buttons.append(
             f'<button type="button" data-category="{esc_cat}" '
-            f'class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/90 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer">'
+            f'class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/80 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer">'
             f'{esc_cat}</button>'
         )
 
@@ -307,18 +649,18 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
         cards_html = "\n".join([
             f'<a href="/{escape(p["slug"])}.html" data-category="{escape(p.get("category", "General Tools"))}" '
             f'data-title="{escape(p["title"].lower())}" '
-            f'class="tool-card group flex flex-col justify-between p-6 bg-zinc-900/80 hover:bg-zinc-900 rounded-2xl border border-zinc-800/90 hover:border-emerald-500/40 transition">'
+            f'class="tool-card group flex flex-col justify-between p-6 bg-zinc-900/75 hover:bg-zinc-900 rounded-2xl border border-zinc-800/90 hover:border-emerald-500/40 transition">'
             f'<div>'
             f'<div class="flex items-center justify-between gap-2 mb-4">'
             f'<span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">{escape(p.get("category", "General Tools"))}</span>'
-            f'<span class="text-xs font-medium text-zinc-400 group-hover:text-emerald-400 transition">Launch Tool &rarr;</span>'
+            f'<span class="text-xs font-medium text-zinc-400 group-hover:text-emerald-400 transition">Open Tool &rarr;</span>'
             f'</div>'
             f'<h2 class="text-lg font-semibold text-white group-hover:text-emerald-300 transition leading-snug">{escape(p["title"])}</h2>'
-            f'<p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">Instant calculation engine, underlying formula breakdown, practical scenarios, and answers to common questions.</p>'
+            f'<p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">Interactive calculator with live breakdown, formula guide, worked examples, and FAQs.</p>'
             f'</div>'
             f'<div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500">'
-            f'<span>Formula &amp; Examples Included</span>'
-            f'<span class="text-zinc-300 font-medium">Interactive</span>'
+            f'<span>Formula &amp; Examples</span>'
+            f'<span class="text-zinc-300 font-medium">Ready</span>'
             f'</div>'
             f'</a>'
             for p in published_pages
@@ -326,18 +668,18 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
     else:
         cards_html = "\n".join([
             f'<div data-category="{escape(cat_name)}" data-title="{escape(cat_name.lower())} {escape(cat_desc.lower())}" '
-            f'class="tool-card flex flex-col justify-between p-6 bg-zinc-900/80 rounded-2xl border border-zinc-800/90">'
+            f'class="tool-card flex flex-col justify-between p-6 bg-zinc-900/75 rounded-2xl border border-zinc-800/90">'
             f'<div>'
             f'<div class="flex items-center justify-between gap-2 mb-4">'
             f'<span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Core Suite</span>'
-            f'<span class="text-xs text-zinc-400">Verified Models</span>'
+            f'<span class="text-xs text-zinc-400">Reference</span>'
             f'</div>'
             f'<h2 class="text-lg font-semibold text-white leading-snug">{escape(cat_name)}</h2>'
             f'<p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">{escape(cat_desc)}</p>'
             f'</div>'
             f'<div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500">'
             f'<span>Standardized Methodology</span>'
-            f'<span class="text-emerald-400 font-medium">Active Index</span>'
+            f'<span class="text-emerald-400 font-medium">Active</span>'
             f'</div>'
             f'</div>'
             for cat_name, cat_desc in core_suites
@@ -348,13 +690,13 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{SITE_NAME} &mdash; Financial, Business &amp; Quantitative Calculators</title>
-    <meta name="description" content="Precision financial, business, and quantitative calculators with clear formulas, worked examples, and practical guidance.">
+    <title>{SITE_NAME} &mdash; Financial &amp; Quantitative Calculators</title>
+    <meta name="description" content="Clean financial, credit, investment, and business calculators with formulas, worked examples, and practical guidance.">
     <link rel="canonical" href="{SITE_URL}/">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-    <header class="border-b border-zinc-900 bg-zinc-950/90 backdrop-blur sticky top-0 z-20">
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800/80 bg-[#09090b]/90 backdrop-blur sticky top-0 z-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -371,30 +713,30 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
         <section class="max-w-3xl mb-10">
             <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-3">Financial &amp; Quantitative Reference</p>
             <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
-                Accurate numbers for decisive financial &amp; business calls.
+                Clear numbers for high-stakes financial decisions.
             </h1>
             <p class="text-zinc-400 mt-4 text-base sm:text-lg leading-relaxed">
-                Clean, fast calculators built for everyday clarity—complete with transparent formulas, real-world examples, and edge-case protection.
+                Fast browser-based calculators paired with clear formulas, real-world scenarios, and practical guidance.
             </p>
 
             <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-7 max-w-xl">
-                <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/90">
+                <div class="p-4 rounded-xl bg-zinc-900/75 border border-zinc-800/90">
                     <div class="text-sm sm:text-base font-bold text-white">Instant</div>
-                    <div class="text-[11px] text-zinc-400 mt-0.5">Client-side math</div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">Live browser math</div>
                 </div>
-                <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/90">
+                <div class="p-4 rounded-xl bg-zinc-900/75 border border-zinc-800/90">
                     <div class="text-sm sm:text-base font-bold text-emerald-400">Transparent</div>
                     <div class="text-[11px] text-zinc-400 mt-0.5">Explicit formulas</div>
                 </div>
-                <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/90">
-                    <div class="text-sm sm:text-base font-bold text-white">Practical</div>
-                    <div class="text-[11px] text-zinc-400 mt-0.5">Worked examples</div>
+                <div class="p-4 rounded-xl bg-zinc-900/75 border border-zinc-800/90">
+                    <div class="text-sm sm:text-base font-bold text-white">Actionable</div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">Worked scenarios</div>
                 </div>
             </div>
 
             <div class="mt-7">
-                <input id="tool-search" type="search" placeholder="Search by calculator, topic, or metric..."
-                    class="w-full px-4 py-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition">
+                <input id="tool-search" type="search" placeholder="Search calculators (e.g., interest, take-home pay, payoff)..."
+                    class="w-full px-4 py-3.5 rounded-xl bg-zinc-900/80 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition">
             </div>
 
             <div id="category-filters" class="flex flex-wrap gap-2 mt-4">
@@ -415,9 +757,9 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
         </div>
     </main>
 
-    <footer class="border-t border-zinc-900 py-8 text-xs text-zinc-500">
+    <footer class="border-t border-zinc-800/80 py-8 text-xs text-zinc-500">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; {datetime.now(timezone.utc).year} {SITE_NAME}. All figures and calculations are for informational purposes only.</p>
+            <p>&copy; {datetime.now(timezone.utc).year} {SITE_NAME}. All calculations are provided for informational purposes only.</p>
             <div class="flex items-center gap-5">
                 <a href="/" class="hover:text-zinc-300 transition">Home</a>
                 <a href="/sitemap.xml" class="hover:text-zinc-300 transition">Sitemap</a>
@@ -445,7 +787,7 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
                 btn.addEventListener("click", () => {{
                     activeCategory = btn.dataset.category;
                     buttons.forEach((b) => {{
-                        b.className = "filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/90 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer";
+                        b.className = "filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/80 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer";
                     }});
                     btn.className = "filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 text-zinc-950 transition cursor-pointer";
                     applyFilters();
