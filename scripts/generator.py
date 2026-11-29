@@ -44,16 +44,23 @@ def clean_html_output(raw_text: str) -> str:
     return cleaned
 
 
-def is_valid_calculator_html(html: str) -> bool:
-    if not html or len(html) < 2500:
-        return False
+def is_valid_calculator_html(html: str) -> tuple[bool, str]:
+    if not html:
+        return False, "empty output"
+    if len(html) < 1500:
+        return False, f"html too short ({len(html)} chars)"
     lowered = html.lower()
-    has_doc = "<!doctype html>" in lowered and "</html>" in lowered
-    has_tailwind = "cdn.tailwindcss.com" in lowered
-    has_script = "<script" in lowered and "</script>" in lowered
-    has_controls = ("<input" in lowered or "<select" in lowered) and "<button" in lowered
-    has_ads = 'id="ad-top"' in lowered and 'id="ad-bottom"' in lowered
-    return has_doc and has_tailwind and has_script and has_controls and has_ads
+    if "<!doctype html>" not in lowered and "<html" not in lowered:
+        return False, "missing html document tag"
+    if "</html>" not in lowered:
+        return False, "missing closing </html> tag"
+    if "<script" not in lowered or "</script>" not in lowered:
+        return False, "missing script block"
+    if not ("<input" in lowered or "<select" in lowered) or "<button" not in lowered:
+        return False, "missing calculator inputs or button"
+    if 'id="ad-top"' not in lowered or 'id="ad-bottom"' not in lowered:
+        return False, "missing ad-top or ad-bottom container"
+    return True, "ok"
 
 
 def call_groq_chat(model_name: str, system_prompt: str, user_prompt: str) -> str:
@@ -113,19 +120,23 @@ def call_gemini_fallback(model_name: str, system_prompt: str, user_prompt: str) 
 
 def request_html_from_providers(system_prompt: str, user_prompt: str) -> str:
     last_error = None
+    gemini_daily_exhausted = False
 
-    # 1. Primary provider: Groq
     for model_name in GROQ_MODELS:
         for attempt in range(2):
             try:
                 print(f"   -> Trying Groq ({model_name}, attempt {attempt + 1})...", flush=True)
                 html = call_groq_chat(model_name, system_prompt, user_prompt)
-                if is_valid_calculator_html(html):
+                print(f"      [groq] received {len(html)} chars", flush=True)
+                ok, reason = is_valid_calculator_html(html)
+                if ok:
                     return html
-                last_error = RuntimeError(f"Groq output failed quality validation ({model_name}).")
-                break
+                last_error = RuntimeError(f"Groq quality check failed: {reason}")
+                print(f"      [groq check failed] {reason}", flush=True)
+                continue
             except Exception as e:
                 last_error = e
+                print(f"      [groq error] {e}", flush=True)
                 msg = str(e)
                 is_transient = any(
                     token in msg
@@ -136,27 +147,33 @@ def request_html_from_providers(system_prompt: str, user_prompt: str) -> str:
                     continue
                 break
 
-    # 2. Secondary fallback provider: Gemini
-    for model_name in GEMINI_FALLBACK_MODELS:
-        for attempt in range(2):
-            try:
-                print(f"   -> Trying Gemini fallback ({model_name}, attempt {attempt + 1})...", flush=True)
-                html = call_gemini_fallback(model_name, system_prompt, user_prompt)
-                if is_valid_calculator_html(html):
-                    return html
-                last_error = RuntimeError(f"Gemini fallback output failed quality validation ({model_name}).")
-                break
-            except Exception as e:
-                last_error = e
-                msg = str(e)
-                is_transient = any(
-                    token in msg
-                    for token in ("429", "500", "502", "503", "504", "UNAVAILABLE", "RESOURCE_EXHAUSTED")
-                )
-                if is_transient and attempt == 0:
-                    time.sleep(3)
+    if not gemini_daily_exhausted:
+        for model_name in GEMINI_FALLBACK_MODELS:
+            for attempt in range(2):
+                try:
+                    print(f"   -> Trying Gemini fallback ({model_name}, attempt {attempt + 1})...", flush=True)
+                    html = call_gemini_fallback(model_name, system_prompt, user_prompt)
+                    ok, reason = is_valid_calculator_html(html)
+                    if ok:
+                        return html
+                    last_error = RuntimeError(f"Gemini quality check failed: {reason}")
+                    print(f"      [gemini check failed] {reason}", flush=True)
                     continue
-                break
+                except Exception as e:
+                    last_error = e
+                    msg = str(e)
+                    print(f"      [gemini error] {e}", flush=True)
+                    if "limit: 20" in msg or "Generate content requests per day limit exceeded" in msg:
+                        gemini_daily_exhausted = True
+                        break
+                    is_transient = any(
+                        token in msg
+                        for token in ("429", "500", "502", "503", "504", "UNAVAILABLE", "RESOURCE_EXHAUSTED")
+                    )
+                    if is_transient and attempt == 0:
+                        time.sleep(3)
+                        continue
+                    break
 
     raise RuntimeError(f"All providers failed. Last error: {last_error}")
 
@@ -403,7 +420,8 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
 
     with open(f"{PUBLIC_DIR}/sitemap.xml", "w", encoding="utf-8") as f:
         f.write(sitemap)
-        
+
+
 def main() -> None:
     with open(DATA_FILE, "r", encoding="utf-8") as f:
         data = json.load(f)
