@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 30,
-      "category": "Personal Finance & Credit",
-      "title": "Personal Cash Flow Calculator"
-    },
-    {
-      "id": 31,
-      "category": "Personal Finance & Credit",
-      "title": "Monthly Budget Allocation Calculator"
-    },
-    {
-      "id": 32,
-      "category": "Personal Finance & Credit",
-      "title": "50/30/20 Budget Calculator"
-    },
-    {
-      "id": 33,
-      "category": "Personal Finance & Credit",
-      "title": "Zero-Based Budget Planner Calculator"
-    },
-    {
-      "id": 34,
-      "category": "Personal Finance & Credit",
-      "title": "Discretionary Spending Calculator"
-    },
-    {
-      "id": 35,
-      "category": "Personal Finance & Credit",
-      "title": "Cost of Living Comparison Calculator"
-    },
-    {
-      "id": 36,
-      "category": "Personal Finance & Credit",
-      "title": "Salary Purchasing Power Calculator"
-    },
-    {
-      "id": 37,
-      "category": "Personal Finance & Credit",
-      "title": "Paycheck Budgeting Calculator"
-    },
-    {
       "id": 38,
       "category": "Personal Finance & Credit",
       "title": "Biweekly Paycheck Annual Income Calculator"
@@ -5030,6 +4990,54 @@
       "category": "Personal Finance & Credit",
       "title": "Net Worth Calculator",
       "slug": "net-worth-calculator"
+    },
+    {
+      "id": 30,
+      "category": "Personal Finance & Credit",
+      "title": "Personal Cash Flow Calculator",
+      "slug": "personal-cash-flow-calculator"
+    },
+    {
+      "id": 31,
+      "category": "Personal Finance & Credit",
+      "title": "Monthly Budget Allocation Calculator",
+      "slug": "monthly-budget-allocation-calculator"
+    },
+    {
+      "id": 32,
+      "category": "Personal Finance & Credit",
+      "title": "50/30/20 Budget Calculator",
+      "slug": "50-30-20-budget-calculator"
+    },
+    {
+      "id": 33,
+      "category": "Personal Finance & Credit",
+      "title": "Zero-Based Budget Planner Calculator",
+      "slug": "zero-based-budget-planner-calculator"
+    },
+    {
+      "id": 34,
+      "category": "Personal Finance & Credit",
+      "title": "Discretionary Spending Calculator",
+      "slug": "discretionary-spending-calculator"
+    },
+    {
+      "id": 35,
+      "category": "Personal Finance & Credit",
+      "title": "Cost of Living Comparison Calculator",
+      "slug": "cost-of-living-comparison-calculator"
+    },
+    {
+      "id": 36,
+      "category": "Personal Finance & Credit",
+      "title": "Salary Purchasing Power Calculator",
+      "slug": "salary-purchasing-power-calculator"
+    },
+    {
+      "id": 37,
+      "category": "Personal Finance & Credit",
+      "title": "Paycheck Budgeting Calculator",
+      "slug": "paycheck-budgeting-calculator"
     }
   ]
 }
