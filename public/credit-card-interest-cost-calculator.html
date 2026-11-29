@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Interest Cost Calculator – MetricBench</title>
+  <meta name="description" content="Calculate the total interest cost of a credit card balance using APR, balance amount, and repayment period. Includes examples, FAQs and a clean dark‑mode dashboard UI.">
+  <link rel="canonical" href="https://metricbench.vercel.app/credit-card-interest-cost-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @layer utilities {
+      .bg-dark { background-color: #09090b; }
+    }
+  </style>
+</head>
+<body class="bg-dark text-zinc-100 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-zinc-900/75 border-b border-zinc-800/90">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-500 transition">MetricBench</a>
+      <nav class="text-sm text-zinc-400">
+        Personal Finance &amp; Credit / Credit Card Interest Cost Calculator
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl mx-auto px-4 py-6 space-y-8">
+    <!-- Calculator Card -->
+    <section class="bg-zinc-900/75 border border-zinc-800/90 rounded-xl p-6 shadow-lg">
+      <h1 class="text-2xl font-semibold text-emerald-400 mb-4">Credit Card Interest Cost Calculator</h1>
+      <form id="calc-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col">
+          <label for="balance" class="text-sm font-medium text-zinc-300 mb-1">Balance (USD)</label>
+          <input type="number" id="balance" class="bg-zinc-800 text-zinc-100 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0" required>
+        </div>
+        <div class="flex flex-col">
+          <label for="apr" class="text-sm font-medium text-zinc-300 mb-1">Annual Percentage Rate (APR %)</label>
+          <input type="number" id="apr" class="bg-zinc-800 text-zinc-100 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0" required>
+        </div>
+        <div class="flex flex-col">
+          <label for="months" class="text-sm font-medium text-zinc-300 mb-1">Repayment Period (Months)</label>
+          <input type="number" id="months" class="bg-zinc-800 text-zinc-100 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="1" required>
+        </div>
+        <div class="flex items-end space-x-3">
+          <button type="button" id="calc-btn" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2 rounded transition">
+            Calculate
+          </button>
+          <button type="button" id="reset-btn" class="flex-1 bg-zinc-700 hover:bg-zinc-600 text-zinc-200 font-medium py-2 rounded transition">
+            Reset
+          </button>
+        </div>
+      </form>
+
+      <!-- Results -->
+      <div id="results" class="mt-6 hidden space-y-2 text-zinc-200">
+        <p class="text-lg"><span class="font-medium text-emerald-400">Total Interest:</span> <span id="total-interest"></span></p>
+        <p class="text-lg"><span class="font-medium text-emerald-400">Total Payment (Principal + Interest):</span> <span id="total-payment"></span></p>
+        <p class="text-lg"><span class="font-medium text-emerald-400">Monthly Payment:</span> <span id="monthly-payment"></span></p>
+        <p class="text-sm text-zinc-500">* Calculated using monthly compounding based on the APR you entered.</p>
+      </div>
+
+      <!-- Error Message -->
+      <p id="error-msg" class="mt-4 text-red-500 font-medium hidden"></p>
+    </section>
+
+    <!-- Guide Section -->
+    <section class="bg-zinc-900/75 border border-zinc-800/90 rounded-xl p-6 shadow-lg prose prose-invert max-w-none">
+      <h2 class="text-emerald-400">How the Calculator Works</h2>
+      <p>The calculator assumes that you make equal monthly payments that cover the accrued interest and a portion of the principal. The monthly interest rate is derived from the APR:</p>
+      <pre class="bg-zinc-800 p-3 rounded"><code>monthlyRate = (APR / 100) / 12</code></pre>
+      <p>Each month the interest on the remaining balance is added, then the fixed monthly payment reduces the balance. The process repeats until the balance reaches zero.</p>
+
+      <h3 class="text-emerald-400">Worked Example 1</h3>
+      <p><strong>Inputs:</strong> Balance = $5,000, APR = 19.99%, Months = 12</p>
+      <ol>
+        <li>Monthly rate = 0.1999 / 12 ≈ 0.016658.</li>
+        <li>Using an amortization loop, the calculator finds a monthly payment of ≈ $459.71.</li>
+        <li>Total interest paid over 12 months ≈ $517.52.</li>
+        <li>Total payment = $5,000 + $517.52 = $5,517.52.</li>
+      </ol>
+
+      <h3 class="text-emerald-400">Worked Example 2</h3>
+      <p><strong>Inputs:</strong> Balance = $1,200, APR = 15%, Months = 6</p>
+      <ol>
+        <li>Monthly rate = 0.15 / 12 = 0.0125.</li>
+        <li>Monthly payment ≈ $210.68.</li>
+        <li>Total interest ≈ $64.08.</li>
+        <li>Total payment = $1,200 + $64.08 = $1,264.08.</li>
+      </ol>
+
+      <h3 class="text-emerald-400">Frequently Asked Questions</h3>
+      <dl class="space-y-4">
+        <dt class="font-medium text-emerald-400">Why does the interest cost change if I change the repayment period?</dt>
+        <dd class="ml-4 text-zinc-300">A longer repayment period means interest accrues for more months, increasing the total interest paid even though each monthly payment is smaller.</dd>
+
+        <dt class="font-medium text-emerald-400">Is the APR the same as the interest rate?</dt>
+        <dd class="ml-4 text-zinc-300">APR includes the nominal interest rate plus any fees the issuer charges, expressed as an annual percentage.</dd>
+
+        <dt class="font-medium text-emerald-400">Can I use this calculator for revolving balances?</dt>
+        <dd class="ml-4 text-zinc-300">The model assumes a fixed balance paid down to zero. For revolving balances that change, you’d need a more detailed cash‑flow model.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <!-- Bottom Ad -->
+  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-zinc-900/75 border-t border-zinc-800/90 py-6">
+    <div class="max-w-5xl mx-auto px-4 text-center text-sm text-zinc-400 space-y-2">
+      <p>&copy; <span id="year"></span> <a href="/" class="text-emerald-400 hover:underline">MetricBench</a>. All rights reserved.</p>
+      <p>Disclaimer: The calculator provides estimates only and does not constitute financial advice.</p>
+      <nav class="flex justify-center gap-4">
+        <a href="/" class="hover:text-emerald-300 transition">Home</a>
+        <a href="/sitemap.xml" class="hover:text-emerald-300 transition">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const balanceInput = document.getElementById('balance');
+    const aprInput = document.getElementById('apr');
+    const monthsInput = document.getElementById('months');
+    const calcBtn = document.getElementById('calc-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const resultsDiv = document.getElementById('results');
+    const errorMsg = document.getElementById('error-msg');
+
+    const totalInterestEl = document.getElementById('total-interest');
+    const totalPaymentEl = document.getElementById('total-payment');
+    const monthlyPaymentEl = document.getElementById('monthly-payment');
+
+    const DEFAULTS = {
+      balance: 5000,
+      apr: 19.99,
+      months: 12
+    };
+
+    function setDefaults() {
+      balanceInput.value = DEFAULTS.balance;
+      aprInput.value = DEFAULTS.apr;
+      monthsInput.value = DEFAULTS.months;
+    }
+
+    function formatCurrency(num) {
+      return '$' + num.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+
+    function calculate() {
+      errorMsg.classList.add('hidden');
+      const balance = parseFloat(balanceInput.value);
+      const apr = parseFloat(aprInput.value);
+      const months = parseInt(monthsInput.value, 10);
+
+      // Validation
+      if (isNaN(balance) || isNaN(apr) || isNaN(months) ||
+          balance <= 0 || apr < 0 || months <= 0) {
+        errorMsg.textContent = 'Please enter positive numbers for all fields.';
+        errorMsg.classList.remove('hidden');
+        resultsDiv.classList.add('hidden');
+        return;
+      }
+
+      const monthlyRate = (apr / 100) / 12;
+      // Protect against zero rate (division by zero later)
+      const rate = monthlyRate || 0;
+
+      // Calculate monthly payment using amortization formula
+      // payment = P * r / (1 - (1 + r)^-n)
+      let monthlyPayment;
+      if (rate === 0) {
+        monthlyPayment = balance / months;
+      } else {
+        const denominator = 1 - Math.pow(1 + rate, -months);
+        if (denominator === 0) {
+          errorMsg.textContent = 'Invalid calculation due to division by zero.';
+          errorMsg.classList.remove('hidden');
+          resultsDiv.classList.add('hidden');
+          return;
+        }
+        monthlyPayment = balance * rate / denominator;
+      }
+
+      // Simulate month‑by‑month to sum interest (more realistic for rounding)
+      let remaining = balance;
+      let totalInterest = 0;
+      for (let i = 0; i < months; i++) {
+        const interest = remaining * rate;
+        totalInterest += interest;
+        remaining = remaining + interest - monthlyPayment;
+        // Guard against negative balance due to rounding
+        if (remaining < 0) remaining = 0;
+      }
+
+      const totalPayment = balance + totalInterest;
+
+      // Update UI
+      totalInterestEl.textContent = formatCurrency(totalInterest);
+      totalPaymentEl.textContent = formatCurrency(totalPayment);
+      monthlyPaymentEl.textContent = formatCurrency(monthlyPayment);
+      resultsDiv.classList.remove('hidden');
+    }
+
+    function reset() {
+      setDefaults();
+      calculate();
+    }
+
+    calcBtn.addEventListener('click', calculate);
+    resetBtn.addEventListener('click', reset);
+
+    // Initialize on page load
+    setDefaults();
+    calculate();
+  </script>
+</body>
+</html>

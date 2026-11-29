@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Compound Interest Growth Calculator – MetricBench</title>
+<meta name="description" content="Calculate compound interest growth with our free, instant calculator. Get future value, total interest, and detailed breakdowns.">
+<link rel="canonical" href="https://metricbench.vercel.app/compound-interest-growth-calculator.html">
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#09090b] text-white font-sans min-h-screen flex flex-col">
+
+<!-- Header -->
+<header class="bg-zinc-900/75 py-4 px-6 border-b border-zinc-800/90">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center">
+    <a href="/" class="text-emerald-400 font-bold text-xl">MetricBench</a>
+    <nav class="mt-2 sm:mt-0 text-sm text-zinc-400">
+      <span>Personal Finance & Credit</span> / <span class="text-white">Compound Interest Growth Calculator</span>
+    </nav>
+  </div>
+</header>
+
+<main class="flex-1 max-w-4xl mx-auto py-8 px-4">
+  <!-- Ad Top -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
+
+  <!-- Calculator Card -->
+  <div class="bg-zinc-900/75 rounded-xl shadow-lg p-6 border border-zinc-800/90">
+    <h2 class="text-2xl font-semibold text-emerald-400 mb-4">Compound Interest Growth Calculator</h2>
+    <form id="calcForm" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <label for="principal" class="block text-sm font-medium text-zinc-300 mb-1">Principal (P)</label>
+        <input type="number" id="principal" name="principal" min="0" step="0.01" class="w-full px-3 py-2 bg-zinc-800 text-white rounded border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-400" value="10000">
+      </div>
+      <div>
+        <label for="rate" class="block text-sm font-medium text-zinc-300 mb-1">Annual Interest Rate (%)</label>
+        <input type="number" id="rate" name="rate" min="0" step="0.01" class="w-full px-3 py-2 bg-zinc-800 text-white rounded border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-400" value="5">
+      </div>
+      <div>
+        <label for="years" class="block text-sm font-medium text-zinc-300 mb-1">Years (t)</label>
+        <input type="number" id="years" name="years" min="0" step="0.01" class="w-full px-3 py-2 bg-zinc-800 text-white rounded border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-400" value="10">
+      </div>
+      <div>
+        <label for="frequency" class="block text-sm font-medium text-zinc-300 mb-1">Compounding Frequency (n)</label>
+        <select id="frequency" name="frequency" class="w-full px-3 py-2 bg-zinc-800 text-white rounded border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+          <option value="1">Annually</option>
+          <option value="2">Semi‑Annually</option>
+          <option value="4">Quarterly</option>
+          <option value="12" selected>Monthly</option>
+          <option value="365">Daily</option>
+        </select>
+      </div>
+    </form>
+
+    <div class="mt-6 flex flex-col sm:flex-row sm:justify-between gap-4">
+      <button id="calculateBtn" class="px-4 py-2 bg-emerald-400 text-white rounded hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-400">Calculate</button>
+      <button id="resetBtn" class="px-4 py-2 bg-zinc-700 text-white rounded hover:bg-zinc-600 focus:outline-none focus:ring-2 focus:ring-zinc-500">Reset</button>
+    </div>
+
+    <div id="results" class="mt-6 space-y-2 text-sm text-zinc-300">
+      <p><span class="font-medium text-white">Future Value (A):</span> <span id="futureValue">-</span></p>
+      <p><span class="font-medium text-white">Total Interest Earned:</span> <span id="totalInterest">-</span></p>
+      <p><span class="font-medium text-white">Average Annual Growth:</span> <span id="avgGrowth">-</span></p>
+    </div>
+  </div>
+
+  <!-- Ad Bottom -->
+  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
+
+  <!-- Guide Section -->
+  <section class="mt-12 bg-zinc-900/75 rounded-xl p-6 border border-zinc-800/90">
+    <h3 class="text-xl font-semibold text-emerald-400 mb-4">How It Works</h3>
+    <p class="mb-4 text-zinc-300">
+      The future value of an investment with compound interest is calculated using the formula:
+    </p>
+    <pre class="bg-zinc-800 p-4 rounded text-sm text-emerald-400 mb-4 overflow-auto">
+A = P × (1 + r/n)^(n×t)
+    </pre>
+    <p class="mb-4 text-zinc-300">
+      Where:
+      <ul class="list-disc list-inside text-zinc-300">
+        <li><strong>P</strong> – Principal amount</li>
+        <li><strong>r</strong> – Annual interest rate (decimal)</li>
+        <li><strong>n</strong> – Number of compounding periods per year</li>
+        <li><strong>t</strong> – Time in years</li>
+      </ul>
+    </p>
+
+    <h4 class="text-lg font-semibold text-emerald-400 mb-2">Worked Example 1</h4>
+    <p class="mb-2 text-zinc-300">
+      <strong>Scenario:</strong> $10,000 invested at 5% annual interest, compounded monthly for 10 years.
+    </p>
+    <p class="mb-4 text-zinc-300">
+      <code>A = 10,000 × (1 + 0.05/12)^(12×10) ≈ $16,386.95</code>
+    </p>
+
+    <h4 class="text-lg font-semibold text-emerald-400 mb-2">Worked Example 2</h4>
+    <p class="mb-2 text-zinc-300">
+      <strong>Scenario:</strong> $5,000 invested at 3% annual interest, compounded quarterly for 5 years.
+    </p>
+    <p class="mb-4 text-zinc-300">
+      <code>A = 5,000 × (1 + 0.03/4)^(4×5) ≈ $5,662.61</code>
+    </p>
+
+    <h4 class="text-lg font-semibold text-emerald-400 mb-2">FAQs</h4>
+    <dl class="space-y-4 text-zinc-300">
+      <dt class="font-medium text-white">1. What happens if I enter a negative interest rate?</dt>
+      <dd>Negative rates are treated as a reduction in principal. The calculator will still compute a result, but the future value will be lower than the initial principal.</dd>
+
+      <dt class="font-medium text-white">2. Can I use this calculator for non‑annual compounding periods?</dt>
+      <dd>Yes. Select the appropriate frequency (e.g., daily, monthly) from the dropdown. The formula automatically adjusts.</dd>
+
+      <dt class="font-medium text-white">3. Why does the calculator show “-” before I click Calculate?</dt>
+      <dd>Default values are pre‑filled, but the calculation runs only after the first click or on page load to display immediate results.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer class="bg-zinc-900/75 py-4 px-6 border-t border-zinc-800/90 text-sm text-zinc-400">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center">
+    <p>© 2026 MetricBench. All rights reserved.</p>
+    <p>Disclaimer: This calculator is for educational purposes only. Results may vary based on actual financial conditions.</p>
+    <nav class="mt-2 sm:mt-0">
+      <a href="/" class="text-emerald-400 hover:underline mr-4">Home</a>
+      <a href="/sitemap.xml" class="text-emerald-400 hover:underline">Sitemap</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const principalInput = document.getElementById('principal');
+  const rateInput = document.getElementById('rate');
+  const yearsInput = document.getElementById('years');
+  const frequencySelect = document.getElementById('frequency');
+  const futureValueEl = document.getElementById('futureValue');
+  const totalInterestEl = document.getElementById('totalInterest');
+  const avgGrowthEl = document.getElementById('avgGrowth');
+  const calculateBtn = document.getElementById('calculateBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  const calculate = () => {
+    const P = parseFloat(principalInput.value);
+    const r = parseFloat(rateInput.value) / 100;
+    const t = parseFloat(yearsInput.value);
+    const n = parseInt(frequencySelect.value, 10);
+
+    if (isNaN(P) || isNaN(r) || isNaN(t) || isNaN(n) || P < 0 || r < 0 || t < 0 || n <= 0) {
+      futureValueEl.textContent = 'Invalid input';
+      totalInterestEl.textContent = 'Invalid input';
+      avgGrowthEl.textContent = 'Invalid input';
+      return;
+    }
+
+    const A = P * Math.pow(1 + r / n, n * t);
+    const totalInterest = A - P;
+    const avgGrowth = (A / P) ** (1 / t) - 1;
+
+    futureValueEl.textContent = `$${A.toFixed(2)}`;
+    totalInterestEl.textContent = `$${totalInterest.toFixed(2)}`;
+    avgGrowthEl.textContent = `${(avgGrowth * 100).toFixed(2)}%`;
+  };
+
+  const reset = () => {
+    principalInput.value = 10000;
+    rateInput.value = 5;
+    yearsInput.value = 10;
+    frequencySelect.value = 12;
+    calculate();
+  };
+
+  calculateBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    calculate();
+  });
+
+  resetBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    reset();
+  });
+
+  // Initial calculation on load
+  calculate();
+});
+</script>
+</body>
+</html>

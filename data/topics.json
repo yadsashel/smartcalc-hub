@@ -1,31 +1,6 @@
 {
   "pending": [
     {
-      "id": 5,
-      "category": "Personal Finance & Credit",
-      "title": "Credit Card Minimum Payment Payoff Calculator"
-    },
-    {
-      "id": 4,
-      "category": "Personal Finance & Credit",
-      "title": "Credit Card Interest Cost Calculator"
-    },
-    {
-      "id": 3,
-      "category": "Personal Finance & Credit",
-      "title": "Simple Interest Calculator"
-    },
-    {
-      "id": 2,
-      "category": "Personal Finance & Credit",
-      "title": "Compound Interest Growth Calculator"
-    },
-    {
-      "id": 1,
-      "category": "Personal Finance & Credit",
-      "title": "Monthly Take-Home Pay Calculator"
-    },
-    {
       "id": 6,
       "category": "Personal Finance & Credit",
       "title": "Debt Snowball Repayment Calculator"
@@ -5001,5 +4976,36 @@
       "title": "Pet Medication Supply Duration Calculator"
     }
   ],
-  "published": []
+  "published": [
+    {
+      "id": 5,
+      "category": "Personal Finance & Credit",
+      "title": "Credit Card Minimum Payment Payoff Calculator",
+      "slug": "credit-card-minimum-payment-payoff-calculator"
+    },
+    {
+      "id": 4,
+      "category": "Personal Finance & Credit",
+      "title": "Credit Card Interest Cost Calculator",
+      "slug": "credit-card-interest-cost-calculator"
+    },
+    {
+      "id": 3,
+      "category": "Personal Finance & Credit",
+      "title": "Simple Interest Calculator",
+      "slug": "simple-interest-calculator"
+    },
+    {
+      "id": 2,
+      "category": "Personal Finance & Credit",
+      "title": "Compound Interest Growth Calculator",
+      "slug": "compound-interest-growth-calculator"
+    },
+    {
+      "id": 1,
+      "category": "Personal Finance & Credit",
+      "title": "Monthly Take-Home Pay Calculator",
+      "slug": "monthly-take-home-pay-calculator"
+    }
+  ]
 }

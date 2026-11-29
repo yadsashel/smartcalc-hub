@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MetricBench &mdash; Financial, Business &amp; Quantitative Calculators</title>
-    <meta name="description" content="Precision financial, business, and quantitative calculators with clear formulas, worked examples, and practical guidance.">
+    <title>MetricBench &mdash; Financial &amp; Quantitative Calculators</title>
+    <meta name="description" content="Clean financial, credit, investment, and business calculators with formulas, worked examples, and practical guidance.">
     <link rel="canonical" href="https://metricbench.vercel.app/">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-    <header class="border-b border-zinc-900 bg-zinc-950/90 backdrop-blur sticky top-0 z-20">
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800/80 bg-[#09090b]/90 backdrop-blur sticky top-0 z-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -26,34 +26,34 @@
         <section class="max-w-3xl mb-10">
             <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-3">Financial &amp; Quantitative Reference</p>
             <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
-                Accurate numbers for decisive financial &amp; business calls.
+                Clear numbers for high-stakes financial decisions.
             </h1>
             <p class="text-zinc-400 mt-4 text-base sm:text-lg leading-relaxed">
-                Clean, fast calculators built for everyday clarity—complete with transparent formulas, real-world examples, and edge-case protection.
+                Fast browser-based calculators paired with clear formulas, real-world scenarios, and practical guidance.
             </p>
 
             <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-7 max-w-xl">
-                <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/90">
+                <div class="p-4 rounded-xl bg-zinc-900/75 border border-zinc-800/90">
                     <div class="text-sm sm:text-base font-bold text-white">Instant</div>
-                    <div class="text-[11px] text-zinc-400 mt-0.5">Client-side math</div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">Live browser math</div>
                 </div>
-                <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/90">
+                <div class="p-4 rounded-xl bg-zinc-900/75 border border-zinc-800/90">
                     <div class="text-sm sm:text-base font-bold text-emerald-400">Transparent</div>
                     <div class="text-[11px] text-zinc-400 mt-0.5">Explicit formulas</div>
                 </div>
-                <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/90">
-                    <div class="text-sm sm:text-base font-bold text-white">Practical</div>
-                    <div class="text-[11px] text-zinc-400 mt-0.5">Worked examples</div>
+                <div class="p-4 rounded-xl bg-zinc-900/75 border border-zinc-800/90">
+                    <div class="text-sm sm:text-base font-bold text-white">Actionable</div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">Worked scenarios</div>
                 </div>
             </div>
 
             <div class="mt-7">
-                <input id="tool-search" type="search" placeholder="Search by calculator, topic, or metric..."
-                    class="w-full px-4 py-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition">
+                <input id="tool-search" type="search" placeholder="Search calculators (e.g., interest, take-home pay, payoff)..."
+                    class="w-full px-4 py-3.5 rounded-xl bg-zinc-900/80 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition">
             </div>
 
             <div id="category-filters" class="flex flex-wrap gap-2 mt-4">
-                <button type="button" data-category="ALL" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 text-zinc-950 transition cursor-pointer">All Calculators</button><button type="button" data-category="Personal Finance &amp; Credit" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/90 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer">Personal Finance &amp; Credit</button><button type="button" data-category="Loans, Mortgages &amp; Real Estate" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/90 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer">Loans, Mortgages &amp; Real Estate</button><button type="button" data-category="Investing, Trading &amp; Valuation" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/90 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer">Investing, Trading &amp; Valuation</button><button type="button" data-category="Business, SaaS &amp; Pricing" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/90 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer">Business, SaaS &amp; Pricing</button><button type="button" data-category="Statistics, Math &amp; Conversion" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/90 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer">Statistics, Math &amp; Conversion</button>
+                <button type="button" data-category="ALL" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 text-zinc-950 transition cursor-pointer">All Calculators</button><button type="button" data-category="Personal Finance &amp; Credit" class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/80 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer">Personal Finance &amp; Credit</button>
             </div>
         </section>
 
@@ -62,11 +62,11 @@
         </div>
 
         <section id="tools-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div data-category="Personal Finance &amp; Credit" data-title="personal finance &amp; credit take-home pay, compound growth, debt payoff, and interest cost modeling." class="tool-card flex flex-col justify-between p-6 bg-zinc-900/80 rounded-2xl border border-zinc-800/90"><div><div class="flex items-center justify-between gap-2 mb-4"><span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Core Suite</span><span class="text-xs text-zinc-400">Verified Models</span></div><h2 class="text-lg font-semibold text-white leading-snug">Personal Finance &amp; Credit</h2><p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">Take-home pay, compound growth, debt payoff, and interest cost modeling.</p></div><div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500"><span>Standardized Methodology</span><span class="text-emerald-400 font-medium">Active Index</span></div></div>
-<div data-category="Loans, Mortgages &amp; Real Estate" data-title="loans, mortgages &amp; real estate amortization schedules, monthly payments, down payment impact, and refinancing." class="tool-card flex flex-col justify-between p-6 bg-zinc-900/80 rounded-2xl border border-zinc-800/90"><div><div class="flex items-center justify-between gap-2 mb-4"><span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Core Suite</span><span class="text-xs text-zinc-400">Verified Models</span></div><h2 class="text-lg font-semibold text-white leading-snug">Loans, Mortgages &amp; Real Estate</h2><p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">Amortization schedules, monthly payments, down payment impact, and refinancing.</p></div><div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500"><span>Standardized Methodology</span><span class="text-emerald-400 font-medium">Active Index</span></div></div>
-<div data-category="Investing, Trading &amp; Valuation" data-title="investing, trading &amp; valuation return on investment, cagr, portfolio yield, and risk-adjusted metrics." class="tool-card flex flex-col justify-between p-6 bg-zinc-900/80 rounded-2xl border border-zinc-800/90"><div><div class="flex items-center justify-between gap-2 mb-4"><span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Core Suite</span><span class="text-xs text-zinc-400">Verified Models</span></div><h2 class="text-lg font-semibold text-white leading-snug">Investing, Trading &amp; Valuation</h2><p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">Return on investment, CAGR, portfolio yield, and risk-adjusted metrics.</p></div><div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500"><span>Standardized Methodology</span><span class="text-emerald-400 font-medium">Active Index</span></div></div>
-<div data-category="Business, SaaS &amp; Pricing" data-title="business, saas &amp; pricing unit economics, gross margin, break-even thresholds, and revenue run-rate." class="tool-card flex flex-col justify-between p-6 bg-zinc-900/80 rounded-2xl border border-zinc-800/90"><div><div class="flex items-center justify-between gap-2 mb-4"><span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Core Suite</span><span class="text-xs text-zinc-400">Verified Models</span></div><h2 class="text-lg font-semibold text-white leading-snug">Business, SaaS &amp; Pricing</h2><p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">Unit economics, gross margin, break-even thresholds, and revenue run-rate.</p></div><div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500"><span>Standardized Methodology</span><span class="text-emerald-400 font-medium">Active Index</span></div></div>
-<div data-category="Statistics, Math &amp; Conversion" data-title="statistics, math &amp; conversion percentage shifts, weighted averages, ratios, and quantitative conversions." class="tool-card flex flex-col justify-between p-6 bg-zinc-900/80 rounded-2xl border border-zinc-800/90"><div><div class="flex items-center justify-between gap-2 mb-4"><span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Core Suite</span><span class="text-xs text-zinc-400">Verified Models</span></div><h2 class="text-lg font-semibold text-white leading-snug">Statistics, Math &amp; Conversion</h2><p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">Percentage shifts, weighted averages, ratios, and quantitative conversions.</p></div><div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500"><span>Standardized Methodology</span><span class="text-emerald-400 font-medium">Active Index</span></div></div>
+            <a href="/credit-card-minimum-payment-payoff-calculator.html" data-category="Personal Finance &amp; Credit" data-title="credit card minimum payment payoff calculator" class="tool-card group flex flex-col justify-between p-6 bg-zinc-900/75 hover:bg-zinc-900 rounded-2xl border border-zinc-800/90 hover:border-emerald-500/40 transition"><div><div class="flex items-center justify-between gap-2 mb-4"><span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Personal Finance &amp; Credit</span><span class="text-xs font-medium text-zinc-400 group-hover:text-emerald-400 transition">Open Tool &rarr;</span></div><h2 class="text-lg font-semibold text-white group-hover:text-emerald-300 transition leading-snug">Credit Card Minimum Payment Payoff Calculator</h2><p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">Interactive calculator with live breakdown, formula guide, worked examples, and FAQs.</p></div><div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500"><span>Formula &amp; Examples</span><span class="text-zinc-300 font-medium">Ready</span></div></a>
+<a href="/credit-card-interest-cost-calculator.html" data-category="Personal Finance &amp; Credit" data-title="credit card interest cost calculator" class="tool-card group flex flex-col justify-between p-6 bg-zinc-900/75 hover:bg-zinc-900 rounded-2xl border border-zinc-800/90 hover:border-emerald-500/40 transition"><div><div class="flex items-center justify-between gap-2 mb-4"><span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Personal Finance &amp; Credit</span><span class="text-xs font-medium text-zinc-400 group-hover:text-emerald-400 transition">Open Tool &rarr;</span></div><h2 class="text-lg font-semibold text-white group-hover:text-emerald-300 transition leading-snug">Credit Card Interest Cost Calculator</h2><p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">Interactive calculator with live breakdown, formula guide, worked examples, and FAQs.</p></div><div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500"><span>Formula &amp; Examples</span><span class="text-zinc-300 font-medium">Ready</span></div></a>
+<a href="/simple-interest-calculator.html" data-category="Personal Finance &amp; Credit" data-title="simple interest calculator" class="tool-card group flex flex-col justify-between p-6 bg-zinc-900/75 hover:bg-zinc-900 rounded-2xl border border-zinc-800/90 hover:border-emerald-500/40 transition"><div><div class="flex items-center justify-between gap-2 mb-4"><span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Personal Finance &amp; Credit</span><span class="text-xs font-medium text-zinc-400 group-hover:text-emerald-400 transition">Open Tool &rarr;</span></div><h2 class="text-lg font-semibold text-white group-hover:text-emerald-300 transition leading-snug">Simple Interest Calculator</h2><p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">Interactive calculator with live breakdown, formula guide, worked examples, and FAQs.</p></div><div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500"><span>Formula &amp; Examples</span><span class="text-zinc-300 font-medium">Ready</span></div></a>
+<a href="/compound-interest-growth-calculator.html" data-category="Personal Finance &amp; Credit" data-title="compound interest growth calculator" class="tool-card group flex flex-col justify-between p-6 bg-zinc-900/75 hover:bg-zinc-900 rounded-2xl border border-zinc-800/90 hover:border-emerald-500/40 transition"><div><div class="flex items-center justify-between gap-2 mb-4"><span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Personal Finance &amp; Credit</span><span class="text-xs font-medium text-zinc-400 group-hover:text-emerald-400 transition">Open Tool &rarr;</span></div><h2 class="text-lg font-semibold text-white group-hover:text-emerald-300 transition leading-snug">Compound Interest Growth Calculator</h2><p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">Interactive calculator with live breakdown, formula guide, worked examples, and FAQs.</p></div><div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500"><span>Formula &amp; Examples</span><span class="text-zinc-300 font-medium">Ready</span></div></a>
+<a href="/monthly-take-home-pay-calculator.html" data-category="Personal Finance &amp; Credit" data-title="monthly take-home pay calculator" class="tool-card group flex flex-col justify-between p-6 bg-zinc-900/75 hover:bg-zinc-900 rounded-2xl border border-zinc-800/90 hover:border-emerald-500/40 transition"><div><div class="flex items-center justify-between gap-2 mb-4"><span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Personal Finance &amp; Credit</span><span class="text-xs font-medium text-zinc-400 group-hover:text-emerald-400 transition">Open Tool &rarr;</span></div><h2 class="text-lg font-semibold text-white group-hover:text-emerald-300 transition leading-snug">Monthly Take-Home Pay Calculator</h2><p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">Interactive calculator with live breakdown, formula guide, worked examples, and FAQs.</p></div><div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500"><span>Formula &amp; Examples</span><span class="text-zinc-300 font-medium">Ready</span></div></a>
         </section>
 
         <div id="ad-bottom" class="my-10 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500">
@@ -74,9 +74,9 @@
         </div>
     </main>
 
-    <footer class="border-t border-zinc-900 py-8 text-xs text-zinc-500">
+    <footer class="border-t border-zinc-800/80 py-8 text-xs text-zinc-500">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; 2026 MetricBench. All figures and calculations are for informational purposes only.</p>
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
             <div class="flex items-center gap-5">
                 <a href="/" class="hover:text-zinc-300 transition">Home</a>
                 <a href="/sitemap.xml" class="hover:text-zinc-300 transition">Sitemap</a>
@@ -104,7 +104,7 @@
                 btn.addEventListener("click", () => {
                     activeCategory = btn.dataset.category;
                     buttons.forEach((b) => {
-                        b.className = "filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/90 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer";
+                        b.className = "filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/80 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer";
                     });
                     btn.className = "filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 text-zinc-950 transition cursor-pointer";
                     applyFilters();

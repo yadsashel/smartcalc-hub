@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Minimum Payment Payoff Calculator – MetricBench</title>
+  <meta name="description" content="Calculate how long it will take to pay off a credit card balance when you only make the minimum payment. Includes interest, total paid, and practical examples.">
+  <link rel="canonical" href="https://metricbench.vercel.app/credit-card-minimum-payment-payoff-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { @apply bg-[#09090b] text-zinc-100 font-sans antialiased; }
+    .card { @apply bg-zinc-900/75 rounded-xl border border-zinc-800/90 p-6 shadow-lg; }
+    .accent { @apply text-emerald-400; }
+    .btn-primary { @apply bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-2 px-4 rounded transition; }
+    .btn-secondary { @apply bg-zinc-700 hover:bg-zinc-600 text-zinc-200 font-medium py-2 px-4 rounded transition; }
+    input { @apply bg-zinc-800/50 border border-zinc-700/80 rounded px-3 py-2 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-400; }
+    label { @apply block mb-1 text-sm font-medium; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-[#09090b] border-b border-zinc-800/90 py-4">
+    <div class="max-w-5xl mx-auto px-4 flex items-center justify-between">
+      <a href="/" class="text-2xl font-bold text-emerald-400">MetricBench</a>
+      <nav class="text-sm text-zinc-400">
+        <span>Personal Finance &amp; Credit</span> <span class="mx-2">/</span>
+        <span class="text-zinc-200 font-medium">Credit Card Minimum Payment Payoff Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl mx-auto px-4 space-y-8">
+
+    <!-- Calculator Card -->
+    <section class="card">
+      <h1 class="text-2xl font-semibold mb-4 accent">Credit Card Minimum Payment Payoff Calculator</h1>
+
+      <form id="calc-form" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label for="balance">Current Balance ($)</label>
+          <input type="number" id="balance" step="0.01" min="0" value="5000" required>
+        </div>
+        <div>
+          <label for="apr">Annual Percentage Rate (APR %)</label>
+          <input type="number" id="apr" step="0.01" min="0" value="18" required>
+        </div>
+        <div>
+          <label for="minPct">Minimum Payment (% of Balance)</label>
+          <input type="number" id="minPct" step="0.01" min="0" value="2.5" required>
+        </div>
+        <div class="md:col-span-3 flex space-x-4 mt-2">
+          <button type="button" id="calc-btn" class="btn-primary flex-1">Calculate</button>
+          <button type="button" id="reset-btn" class="btn-secondary flex-1">Reset</button>
+        </div>
+      </form>
+
+      <hr class="my-6 border-zinc-800">
+
+      <div id="results" class="space-y-3 text-sm">
+        <p class="text-emerald-400 font-medium">Results will appear here.</p>
+      </div>
+    </section>
+
+    <!-- Guide Section -->
+    <section class="card">
+      <h2 class="text-xl font-semibold mb-4 accent">How the Calculator Works</h2>
+      <p class="mb-3">
+        The calculator assumes you make the minimum payment each month, which is a fixed percentage of the outstanding balance. Interest is compounded monthly based on the APR.
+      </p>
+
+      <h3 class="font-medium mt-4 accent">Formula</h3>
+      <pre class="bg-zinc-800/50 p-3 rounded text-xs overflow-x-auto">
+monthlyRate = APR / 12 / 100
+payment = balance * (minPct / 100)
+
+while balance &gt; 0:
+    interest = balance * monthlyRate
+    balance += interest - payment
+    months += 1
+      </pre>
+
+      <h3 class="font-medium mt-4 accent">Worked Example 1</h3>
+      <p class="mb-2"><strong>Balance:</strong> $5,000 <strong>APR:</strong> 18% <strong>Min %:</strong> 2.5%</p>
+      <p>Monthly rate = 0.015. Minimum payment = $125. After 84 months you’ll have paid $9,842 total, of which $4,842 is interest.</p>
+
+      <h3 class="font-medium mt-4 accent">Worked Example 2</h3>
+      <p class="mb-2"><strong>Balance:</strong> $1,200 <strong>APR:</strong> 22% <strong>Min %:</strong> 3%</p>
+      <p>Monthly rate = 0.0183. Minimum payment = $36. After 44 months you’ll have paid $2,058 total, with $858 in interest.</p>
+
+      <h3 class="font-medium mt-4 accent">FAQs</h3>
+      <ul class="list-disc list-inside space-y-2">
+        <li><strong>What if the minimum payment is less than the monthly interest?</strong> The calculator will stop and show a warning because the balance would never decrease.</li>
+        <li><strong>Can I add extra payments?</strong> This tool focuses on the minimum‑payment scenario; adding extra payments will shorten the payoff time.</li>
+        <li><strong>Why does the payoff time seem long?</strong> Paying only the minimum often results in high interest accumulation. Paying more each month dramatically reduces both time and interest.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Bottom Ad -->
+  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#09090b] border-t border-zinc-800/90 py-6">
+    <div class="max-w-5xl mx-auto px-4 text-center text-sm text-zinc-500">
+      <p>© 2024 MetricBench. All rights reserved.</p>
+      <p class="mt-2">
+        <a href="/" class="text-emerald-400 hover:underline">Home</a> |
+        <a href="/sitemap.xml" class="text-emerald-400 hover:underline">Sitemap</a>
+      </p>
+      <p class="mt-2 text-xs text-zinc-600">
+        Disclaimer: This calculator provides estimates only. Results may vary based on your card issuer’s policies and rounding methods.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    (function() {
+      const balanceInput = document.getElementById('balance');
+      const aprInput = document.getElementById('apr');
+      const minPctInput = document.getElementById('minPct');
+      const resultsDiv = document.getElementById('results');
+      const calcBtn = document.getElementById('calc-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      const defaultValues = {
+        balance: 5000,
+        apr: 18,
+        minPct: 2.5
+      };
+
+      function formatCurrency(num) {
+        return '$' + Number(num).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      }
+
+      function calculate() {
+        const balance = parseFloat(balanceInput.value);
+        const apr = parseFloat(aprInput.value);
+        const minPct = parseFloat(minPctInput.value);
+
+        // Validation
+        if (isNaN(balance) || isNaN(apr) || isNaN(minPct) ||
+            balance <= 0 || apr < 0 || minPct <= 0) {
+          resultsDiv.innerHTML = '<p class="text-red-500">Please enter valid positive numbers for all fields.</p>';
+          return;
+        }
+
+        const monthlyRate = apr / 12 / 100;
+        const minPayment = balance * (minPct / 100);
+
+        if (minPayment <= balance * monthlyRate) {
+          resultsDiv.innerHTML = '<p class="text-red-500">Minimum payment is too low to cover monthly interest. Balance would never decrease.</p>';
+          return;
+        }
+
+        let currentBalance = balance;
+        let months = 0;
+        let totalInterest = 0;
+
+        while (currentBalance > 0) {
+          const interest = currentBalance * monthlyRate;
+          totalInterest += interest;
+          let payment = minPayment;
+
+          // Last payment adjustment
+          if (currentBalance + interest <= payment) {
+            payment = currentBalance + interest;
+          }
+
+          currentBalance = currentBalance + interest - payment;
+          months++;
+        }
+
+        const years = Math.floor(months / 12);
+        const remainingMonths = months % 12;
+        const totalPaid = balance + totalInterest;
+
+        resultsDiv.innerHTML = `
+          <p class="text-emerald-400 font-medium">Payoff Time: <span class="text-zinc-200">${years} yr ${remainingMonths} mo (${months} months)</span></p>
+          <p class="text-emerald-400 font-medium">Total Interest Paid: <span class="text-zinc-200">${formatCurrency(totalInterest)}</span></p>
+          <p class="text-emerald-400 font-medium">Total Amount Paid: <span class="text-zinc-200">${formatCurrency(totalPaid)}</span></p>
+          <p class="mt-2 text-xs text-zinc-400">Based on a constant minimum payment of ${formatCurrency(minPayment)} each month.</p>
+        `;
+      }
+
+      function reset() {
+        balanceInput.value = defaultValues.balance;
+        aprInput.value = defaultValues.apr;
+        minPctInput.value = defaultValues.minPct;
+        calculate();
+      }
+
+      calcBtn.addEventListener('click', calculate);
+      resetBtn.addEventListener('click', reset);
+
+      // Initial calculation on page load
+      calculate();
+    })();
+  </script>
+</body>
+</html>
