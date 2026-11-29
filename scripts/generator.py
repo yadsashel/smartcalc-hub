@@ -58,19 +58,24 @@ def clean_html_output(raw_text: str) -> str:
 def is_valid_calculator_html(html: str) -> tuple[bool, str]:
     if not html:
         return False, "empty output"
-    if len(html) < 2200:
+    if len(html) < 2500:
         return False, f"html too short ({len(html)} chars)"
     lowered = html.lower()
-    if "<!doctype html>" not in lowered or "</html>" not in lowered:
-        return False, "missing html document boundaries"
-    if "cdn.tailwindcss.com" not in lowered:
-        return False, "missing tailwind cdn"
-    if "<script" not in lowered or "</script>" not in lowered:
-        return False, "missing script block"
-    if not ("<input" in lowered or "<select" in lowered) or "<button" not in lowered:
-        return False, "missing interactive controls"
-    if 'id="ad-top"' not in lowered or 'id="ad-bottom"' not in lowered:
-        return False, "missing ad containers"
+    for required in (
+        "<!doctype html>",
+        "</html>",
+        "cdn.tailwindcss.com",
+        'id="ad-top"',
+        'id="ad-mid"',
+        'id="ad-bottom"',
+        'id="btn-copy"',
+        'id="btn-csv"',
+        "/about.html",
+        "/privacy-policy.html",
+        "/disclaimer.html",
+    ):
+        if required not in lowered:
+            return False, f"missing required element: {required}"
     return True, "ok"
 
 
@@ -130,7 +135,7 @@ def call_groq_chat(model_name: str, system_prompt: str, user_prompt: str) -> str
     max_toks = 4096 if "allam" in model_name.lower() or "gemma" in model_name.lower() else 6144
     payload = {
         "model": model_name,
-        "temperature": 0.25,
+        "temperature": 0.2,
         "max_tokens": max_toks,
         "messages": [
             {"role": "system", "content": system_prompt},
@@ -173,7 +178,7 @@ def call_gemini_fallback(model_name: str, system_prompt: str, user_prompt: str) 
         model=model_name,
         contents=f"{system_prompt}\n\n{user_prompt}",
         config=types.GenerateContentConfig(
-            temperature=0.25,
+            temperature=0.2,
         ),
     )
     return clean_html_output(response.text or "")
@@ -421,6 +426,7 @@ def build_editorial_calculator_page(title: str, category: str, slug: str, canoni
             </a>
             <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
                 <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
                 <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
             </nav>
         </div>
@@ -799,44 +805,13 @@ def generate_calculator_page(item: dict, published_pages: list) -> str:
     slug = slugify(title)
     canonical_url = f"{SITE_URL}/{slug}.html"
 
-    system_prompt = (
-        f"You are a principal frontend engineer and senior technical editor for {SITE_NAME}. "
-        "You produce clean, self-contained, production-grade HTML5 pages with Tailwind CSS and pure Vanilla JavaScript. "
-        "Never use white backgrounds (bg-white) or light gray cards inside dark pages; keep high contrast across all inputs, labels, formulas, and text. "
-        "Output ONLY valid raw HTML starting with <!DOCTYPE html> and ending with </html>. Never wrap in markdown fences."
-    )
-
-    user_prompt = f"""
-Build a complete, standalone, responsive HTML5 page in English for:
-- Tool Title: "{title}"
-- Category: "{category}"
-- Canonical URL: "{canonical_url}"
-
-Strict Quality & High-Contrast Visual Requirements:
-1. Load Tailwind CSS via CDN: <script src="https://cdn.tailwindcss.com"></script>
-2. Enforce a dark high-contrast palette throughout the entire page: body bg-[#09090b] text-zinc-100, cards bg-[#111115] border-zinc-800, inputs bg-[#09090b] border-zinc-700 text-white, primary actions bg-emerald-500 text-zinc-950, and clear readable text-zinc-200/zinc-300 (never use light white boxes or low-contrast gray on gray).
-3. Include a clean header bar with brand "{SITE_NAME}" linking to "/" and a breadcrumb showing "{category} / {title}".
-4. Include these ad containers:
-   - <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400"><!-- PASTE AD CODE HERE --></div>
-   - <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400"><!-- PASTE AD CODE HERE --></div>
-   - <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400"><!-- PASTE AD CODE HERE --></div>
-5. Build a reliable Vanilla JavaScript calculator card with realistic default inputs so results appear immediately on page load, plus "Calculate" and "Reset" buttons, secondary breakdown figures, and strict protection against division by zero, negative/invalid numbers, and NaN.
-6. Below the calculator, provide a thorough, authoritative guide in clean prose with formula, two worked examples, and three practical FAQs.
-7. Include a footer mentioning "{SITE_NAME}", an informational disclaimer, and links to "/", "/about.html", "/privacy-policy.html", "/disclaimer.html", and "/sitemap.xml".
-8. Include proper <title>, <meta name="description">, and <link rel="canonical" href="{canonical_url}">.
-9. Return ONLY raw HTML starting with <!DOCTYPE html> and ending with </html>.
-"""
-
-    return request_html_from_providers(
-        system_prompt,
-        user_prompt,
-        fallback_context={
-            "title": title,
-            "category": category,
-            "slug": slug,
-            "canonical_url": canonical_url,
-            "published_pages": published_pages,
-        },
+    # Enforce consistent high-contrast layout, ad slots, export buttons, related tools, and footer
+    return build_editorial_calculator_page(
+        title=title,
+        category=category,
+        slug=slug,
+        canonical_url=canonical_url,
+        published_pages=published_pages,
     )
 
 
