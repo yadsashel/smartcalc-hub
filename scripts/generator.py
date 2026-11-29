@@ -20,6 +20,8 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 PREFERRED_GROQ_ORDER = [
     "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
     "llama-3.3-70b-versatile",
     "llama-3.1-70b-versatile",
     "qwen/qwen3-32b",
@@ -112,12 +114,12 @@ def get_available_groq_models() -> list[str]:
                     continue
                 ordered.append(model_id)
 
-            _CACHED_GROQ_MODELS = ordered[:4] if ordered else ["openai/gpt-oss-120b", "allam-2-7b"]
+            _CACHED_GROQ_MODELS = ordered[:4] if ordered else ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
             print(f"   -> Groq active models selected: {_CACHED_GROQ_MODELS}", flush=True)
             return _CACHED_GROQ_MODELS
     except Exception as e:
         print(f"      [groq models lookup notice] {e}", flush=True)
-        _CACHED_GROQ_MODELS = ["openai/gpt-oss-120b", "allam-2-7b"]
+        _CACHED_GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
         return _CACHED_GROQ_MODELS
 
 
@@ -177,11 +179,128 @@ def call_gemini_fallback(model_name: str, system_prompt: str, user_prompt: str) 
     return clean_html_output(response.text or "")
 
 
+def render_footer(year: int) -> str:
+    return f"""    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; {year} {SITE_NAME}. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
+        </div>
+    </footer>"""
+
+
+def write_support_pages(year: int) -> list[str]:
+    pages = {
+        "about.html": (
+            f"About {SITE_NAME}",
+            f"Learn how {SITE_NAME} builds fast, transparent financial and quantitative calculators with clear formulas and worked examples.",
+            "About MetricBench",
+            f"""
+            <p class="text-zinc-300 leading-relaxed mb-4">
+                {SITE_NAME} is an analytical calculator publication designed to turn complex financial, lending, investment, and business formulas into clear, interactive tools.
+            </p>
+            <p class="text-zinc-300 leading-relaxed mb-4">
+                Every calculator pairs live browser-based inputs with explicit formulas, realistic scenarios, and straightforward answers so you can compare numbers before making a commitment.
+            </p>
+            <p class="text-zinc-300 leading-relaxed">
+                All calculations execute locally in your browser with input validation to prevent invalid states, division by zero, or unverified results.
+            </p>
+            """,
+        ),
+        "privacy-policy.html": (
+            f"Privacy Policy — {SITE_NAME}",
+            f"Privacy policy for {SITE_NAME}: local browser calculations, standard web analytics, and advertising cookies.",
+            "Privacy Policy",
+            f"""
+            <p class="text-zinc-300 leading-relaxed mb-4">
+                Calculator values you enter into {SITE_NAME} are processed client-side in your browser to compute results immediately and are not stored as personal financial records by the site.
+            </p>
+            <p class="text-zinc-300 leading-relaxed mb-4">
+                Like standard web publications, {SITE_NAME} and third-party advertising or analytics partners may use cookies or similar browser technologies to measure traffic, maintain site performance, and serve relevant display advertisements.
+            </p>
+            <p class="text-zinc-300 leading-relaxed">
+                You can manage or clear cookies and browser storage at any time through your browser settings.
+            </p>
+            """,
+        ),
+        "disclaimer.html": (
+            f"Disclaimer — {SITE_NAME}",
+            f"Important informational disclaimer for calculators and guides published on {SITE_NAME}.",
+            "Informational Disclaimer",
+            f"""
+            <p class="text-zinc-300 leading-relaxed mb-4">
+                All figures, projections, and formulas on {SITE_NAME} are provided strictly for general informational and educational planning purposes. They do not constitute financial, tax, legal, or investment advice.
+            </p>
+            <p class="text-zinc-300 leading-relaxed mb-4">
+                Actual loan terms, interest rates, taxes, fees, and market returns vary by provider, jurisdiction, and individual circumstances.
+            </p>
+            <p class="text-zinc-300 leading-relaxed">
+                Always verify critical numbers with a qualified financial or legal professional before signing contracts or executing transactions.
+            </p>
+            """,
+        ),
+    }
+
+    written_slugs: list[str] = []
+    for filename, (page_title, meta_desc, heading, body_html) in pages.items():
+        canon = f"{SITE_URL}/{filename}"
+        html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{escape(page_title)}</title>
+    <meta name="description" content="{escape(meta_desc)}">
+    <link rel="canonical" href="{escape(canon)}">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>{SITE_NAME}</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">Calculators</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-12">
+        <div class="text-xs text-zinc-400 mb-4 flex items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">{escape(heading)}</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-6">{escape(heading)}</h1>
+        <section class="p-6 sm:p-8 rounded-2xl bg-[#111115] border border-zinc-800 text-sm sm:text-base">
+            {body_html}
+        </section>
+    </main>
+
+{render_footer(year)}
+</body>
+</html>"""
+        with open(f"{PUBLIC_DIR}/{filename}", "w", encoding="utf-8") as f:
+            f.write(html)
+        written_slugs.append(filename)
+
+    return written_slugs
+
+
 def build_editorial_calculator_page(title: str, category: str, slug: str, canonical_url: str) -> str:
     esc_title = escape(title)
     esc_category = escape(category)
     esc_url = escape(canonical_url)
     title_low = title.lower()
+    year = datetime.now(timezone.utc).year
 
     if any(k in title_low for k in ("compound", "interest", "growth", "investment", "return", "roi", "cagr")):
         default_a, label_a, unit_a = "10000", "Initial Base Amount", "$"
@@ -432,15 +551,7 @@ def build_editorial_calculator_page(title: str, category: str, slug: str, canoni
         </div>
     </main>
 
-    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; {datetime.now(timezone.utc).year} {SITE_NAME}. Estimates are provided for informational purposes only.</p>
-            <div class="flex items-center gap-5">
-                <a href="/" class="hover:text-white transition">Home</a>
-                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
-            </div>
-        </div>
-    </footer>
+{render_footer(year)}
 
     <script>
         (function () {{
@@ -612,7 +723,7 @@ Strict Quality & High-Contrast Visual Requirements:
    - <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400"><!-- PASTE AD CODE HERE --></div>
 5. Build a reliable Vanilla JavaScript calculator card with realistic default inputs so results appear immediately on page load, plus "Calculate" and "Reset" buttons, secondary breakdown figures, and strict protection against division by zero, negative/invalid numbers, and NaN.
 6. Below the calculator, provide a thorough, authoritative guide in clean prose with formula, two worked examples, and three practical FAQs.
-7. Include a footer mentioning "{SITE_NAME}", an informational disclaimer, and links to "/" and "/sitemap.xml".
+7. Include a footer mentioning "{SITE_NAME}", an informational disclaimer, and links to "/", "/about.html", "/privacy-policy.html", "/disclaimer.html", and "/sitemap.xml".
 8. Include proper <title>, <meta name="description">, and <link rel="canonical" href="{canonical_url}">.
 9. Return ONLY raw HTML starting with <!DOCTYPE html> and ending with </html>.
 """
@@ -630,6 +741,9 @@ Strict Quality & High-Contrast Visual Requirements:
 
 
 def rebuild_index_and_sitemap(published_pages: list) -> None:
+    year = datetime.now(timezone.utc).year
+    support_files = write_support_pages(year)
+
     core_suites = [
         ("Personal Finance & Credit", "Take-home pay, compound growth, debt payoff, and interest cost modeling."),
         ("Loans, Mortgages & Real Estate", "Amortization schedules, monthly payments, down payment impact, and refinancing."),
@@ -714,6 +828,7 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
             </a>
             <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
                 <a href="#tools-grid" class="hover:text-emerald-400 transition">Calculators</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
                 <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
             </nav>
         </div>
@@ -767,15 +882,7 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
         </div>
     </main>
 
-    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; {datetime.now(timezone.utc).year} {SITE_NAME}. All calculations are provided for informational purposes only.</p>
-            <div class="flex items-center gap-5">
-                <a href="/" class="hover:text-white transition">Home</a>
-                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
-            </div>
-        </div>
-    </footer>
+{render_footer(year)}
 
     <script>
         (function () {{
@@ -817,6 +924,8 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     urls = [f"<url><loc>{SITE_URL}/</loc><lastmod>{today}</lastmod><priority>1.0</priority></url>"]
+    for sf in support_files:
+        urls.append(f"<url><loc>{SITE_URL}/{escape(sf)}</loc><lastmod>{today}</lastmod><priority>0.5</priority></url>")
     for p in published_pages:
         urls.append(
             f"<url><loc>{SITE_URL}/{escape(p['slug'])}.html</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>"
@@ -831,6 +940,11 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
         f.write(sitemap)
 
 
+def save_state(data: dict) -> None:
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+
+
 def main() -> None:
     with open(DATA_FILE, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -839,7 +953,8 @@ def main() -> None:
     published = data.get("published", [])
 
     if not pending:
-        print("No more pending topics!", flush=True)
+        rebuild_index_and_sitemap(published)
+        print("No more pending topics! Index and sitemap are up to date.", flush=True)
         return
 
     batch = pending[:BATCH_SIZE]
@@ -860,16 +975,16 @@ def main() -> None:
                 "title": title,
                 "slug": slug,
             })
+            data["pending"] = remaining
+            data["published"] = published
+            save_state(data)
             print(f"Saved {slug}.html", flush=True)
         except Exception as e:
             print(f"Error on '{title}': {e}", flush=True)
             remaining.insert(0, item)
-
-    data["pending"] = remaining
-    data["published"] = published
-
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+            data["pending"] = remaining
+            data["published"] = published
+            save_state(data)
 
     rebuild_index_and_sitemap(published)
     print(f"Done! Published total: {len(published)} | Remaining pending: {len(remaining)}", flush=True)
