@@ -204,69 +204,123 @@ Strict Quality & Editorial Requirements:
 
 
 def rebuild_index_and_sitemap(published_pages: list) -> None:
+    core_suites = [
+        ("Personal Finance & Credit", "Take-home pay, compound growth, debt payoff, and interest cost modeling."),
+        ("Loans, Mortgages & Real Estate", "Amortization schedules, monthly payments, down payment impact, and refinancing."),
+        ("Investing, Trading & Valuation", "Return on investment, CAGR, portfolio yield, and risk-adjusted metrics."),
+        ("Business, SaaS & Pricing", "Unit economics, gross margin, break-even thresholds, and revenue run-rate."),
+        ("Statistics, Math & Conversion", "Percentage shifts, weighted averages, ratios, and quantitative conversions."),
+    ]
+
     categories = sorted({p.get("category", "General Tools") for p in published_pages})
+    if not categories:
+        categories = [name for name, _ in core_suites]
 
     filter_buttons = [
         '<button type="button" data-category="ALL" '
-        'class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-500 text-zinc-950 transition cursor-pointer">'
-        'All Tools</button>'
+        'class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 text-zinc-950 transition cursor-pointer">'
+        'All Calculators</button>'
     ]
     for cat in categories:
         esc_cat = escape(cat)
         filter_buttons.append(
             f'<button type="button" data-category="{esc_cat}" '
-            f'class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition cursor-pointer">'
+            f'class="filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/90 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer">'
             f'{esc_cat}</button>'
         )
 
-    cards_html = "\n".join([
-        f'<a href="/{escape(p["slug"])}.html" data-category="{escape(p.get("category", "General Tools"))}" '
-        f'data-title="{escape(p["title"].lower())}" '
-        f'class="tool-card group block p-5 bg-zinc-900/80 hover:bg-zinc-900 rounded-2xl border border-zinc-800/90 hover:border-emerald-500/40 transition">'
-        f'<div class="flex items-center justify-between gap-2 mb-3">'
-        f'<span class="text-[11px] font-medium uppercase tracking-wider px-2.5 py-1 rounded-md bg-zinc-800/90 text-emerald-400">{escape(p.get("category", "General Tools"))}</span>'
-        f'<span class="text-xs text-zinc-500 group-hover:text-emerald-400 transition">Open &rarr;</span>'
-        f'</div>'
-        f'<h2 class="text-base font-semibold text-zinc-100 group-hover:text-white leading-snug">{escape(p["title"])}</h2>'
-        f'<p class="text-xs text-zinc-400 mt-2 leading-relaxed">Interactive calculator, step-by-step formula, examples &amp; FAQs.</p>'
-        f'</a>'
-        for p in published_pages
-    ])
+    if published_pages:
+        cards_html = "\n".join([
+            f'<a href="/{escape(p["slug"])}.html" data-category="{escape(p.get("category", "General Tools"))}" '
+            f'data-title="{escape(p["title"].lower())}" '
+            f'class="tool-card group flex flex-col justify-between p-6 bg-zinc-900/80 hover:bg-zinc-900 rounded-2xl border border-zinc-800/90 hover:border-emerald-500/40 transition">'
+            f'<div>'
+            f'<div class="flex items-center justify-between gap-2 mb-4">'
+            f'<span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">{escape(p.get("category", "General Tools"))}</span>'
+            f'<span class="text-xs font-medium text-zinc-400 group-hover:text-emerald-400 transition">Launch Tool &rarr;</span>'
+            f'</div>'
+            f'<h2 class="text-lg font-semibold text-white group-hover:text-emerald-300 transition leading-snug">{escape(p["title"])}</h2>'
+            f'<p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">Instant calculation engine, underlying formula breakdown, practical scenarios, and answers to common questions.</p>'
+            f'</div>'
+            f'<div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500">'
+            f'<span>Formula &amp; Examples Included</span>'
+            f'<span class="text-zinc-300 font-medium">Interactive</span>'
+            f'</div>'
+            f'</a>'
+            for p in published_pages
+        ])
+    else:
+        cards_html = "\n".join([
+            f'<div data-category="{escape(cat_name)}" data-title="{escape(cat_name.lower())} {escape(cat_desc.lower())}" '
+            f'class="tool-card flex flex-col justify-between p-6 bg-zinc-900/80 rounded-2xl border border-zinc-800/90">'
+            f'<div>'
+            f'<div class="flex items-center justify-between gap-2 mb-4">'
+            f'<span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Core Suite</span>'
+            f'<span class="text-xs text-zinc-400">Verified Models</span>'
+            f'</div>'
+            f'<h2 class="text-lg font-semibold text-white leading-snug">{escape(cat_name)}</h2>'
+            f'<p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">{escape(cat_desc)}</p>'
+            f'</div>'
+            f'<div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-500">'
+            f'<span>Standardized Methodology</span>'
+            f'<span class="text-emerald-400 font-medium">Active Index</span>'
+            f'</div>'
+            f'</div>'
+            for cat_name, cat_desc in core_suites
+        ])
 
     index_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{SITE_NAME} &mdash; Precision Calculators &amp; Analytical Tools</title>
-    <meta name="description" content="Fast, transparent, and accurate online calculators with formulas, practical examples, and clear answers.">
+    <title>{SITE_NAME} &mdash; Financial, Business &amp; Quantitative Calculators</title>
+    <meta name="description" content="Precision financial, business, and quantitative calculators with clear formulas, worked examples, and practical guidance.">
     <link rel="canonical" href="{SITE_URL}/">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
-    <header class="border-b border-zinc-900 bg-zinc-950/80 backdrop-blur sticky top-0 z-20">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight text-lg text-white">
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-900 bg-zinc-950/90 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                 <span>{SITE_NAME}</span>
             </a>
-            <span class="text-xs text-zinc-400">{len(published_pages)} Published Tools</span>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-400">
+                <a href="#tools-grid" class="hover:text-white transition">Calculators</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </nav>
         </div>
     </header>
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-12">
         <section class="max-w-3xl mb-10">
-            <p class="text-xs font-medium uppercase tracking-widest text-emerald-400 mb-2">Quantitative Utility Index</p>
-            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-                Clear numbers for high-stakes decisions.
+            <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-3">Financial &amp; Quantitative Reference</p>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Accurate numbers for decisive financial &amp; business calls.
             </h1>
-            <p class="text-zinc-400 mt-3 text-base leading-relaxed">
-                Instant browser-based calculators paired with clear formulas, real-world examples, and practical guidance.
+            <p class="text-zinc-400 mt-4 text-base sm:text-lg leading-relaxed">
+                Clean, fast calculators built for everyday clarity—complete with transparent formulas, real-world examples, and edge-case protection.
             </p>
 
-            <div class="mt-6">
-                <input id="tool-search" type="search" placeholder="Search calculators (e.g., interest, take-home pay, percentage)..."
-                    class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500">
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-7 max-w-xl">
+                <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/90">
+                    <div class="text-sm sm:text-base font-bold text-white">Instant</div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">Client-side math</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/90">
+                    <div class="text-sm sm:text-base font-bold text-emerald-400">Transparent</div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">Explicit formulas</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800/90">
+                    <div class="text-sm sm:text-base font-bold text-white">Practical</div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">Worked examples</div>
+                </div>
+            </div>
+
+            <div class="mt-7">
+                <input id="tool-search" type="search" placeholder="Search by calculator, topic, or metric..."
+                    class="w-full px-4 py-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition">
             </div>
 
             <div id="category-filters" class="flex flex-wrap gap-2 mt-4">
@@ -274,12 +328,12 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
             </div>
         </section>
 
-        <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500">
+        <div id="ad-top" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500">
             <!-- PASTE AD CODE HERE -->
         </div>
 
-        <section id="tools-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {cards_html if cards_html else '<p class="text-zinc-400 col-span-full">Tools are being generated. Check back shortly.</p>'}
+        <section id="tools-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {cards_html}
         </section>
 
         <div id="ad-bottom" class="my-10 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500">
@@ -289,10 +343,10 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
 
     <footer class="border-t border-zinc-900 py-8 text-xs text-zinc-500">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; {datetime.now(timezone.utc).year} {SITE_NAME}. Calculations are provided for informational purposes.</p>
+            <p>&copy; {datetime.now(timezone.utc).year} {SITE_NAME}. All figures and calculations are for informational purposes only.</p>
             <div class="flex items-center gap-5">
-                <a href="/" class="hover:text-zinc-300">Home</a>
-                <a href="/sitemap.xml" class="hover:text-zinc-300">Sitemap</a>
+                <a href="/" class="hover:text-zinc-300 transition">Home</a>
+                <a href="/sitemap.xml" class="hover:text-zinc-300 transition">Sitemap</a>
             </div>
         </div>
     </footer>
@@ -317,9 +371,9 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
                 btn.addEventListener("click", () => {{
                     activeCategory = btn.dataset.category;
                     buttons.forEach((b) => {{
-                        b.className = "filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-700 transition cursor-pointer";
+                        b.className = "filter-btn px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900/90 text-zinc-300 border border-zinc-800 hover:border-emerald-500/50 hover:text-white transition cursor-pointer";
                     }});
-                    btn.className = "filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-emerald-500 text-zinc-950 transition cursor-pointer";
+                    btn.className = "filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-500 text-zinc-950 transition cursor-pointer";
                     applyFilters();
                 }});
             }});
@@ -349,8 +403,7 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
 
     with open(f"{PUBLIC_DIR}/sitemap.xml", "w", encoding="utf-8") as f:
         f.write(sitemap)
-
-
+        
 def main() -> None:
     with open(DATA_FILE, "r", encoding="utf-8") as f:
         data = json.load(f)
