@@ -18,14 +18,14 @@ GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 PREFERRED_GROQ_ORDER = [
+    "openai/gpt-oss-120b",
     "llama-3.3-70b-versatile",
     "llama-3.1-70b-versatile",
-    "llama3-70b-8192",
     "qwen/qwen3-32b",
     "deepseek-r1-distill-llama-70b",
+    "allam-2-7b",
     "gemma2-9b-it",
     "llama-3.1-8b-instant",
-    "llama3-8b-8192",
 ]
 
 GEMINI_FALLBACK_MODELS = [
@@ -104,16 +104,19 @@ def get_available_groq_models() -> list[str]:
                 mid_low = model_id.lower()
                 if model_id in ordered:
                     continue
-                if any(skip in mid_low for skip in ("whisper", "guard", "tts", "audio", "embedding", "vision-safeguard")):
+                if any(
+                    skip in mid_low
+                    for skip in ("orpheus", "whisper", "guard", "tts", "audio", "embedding", "safeguard", "prompt-guard")
+                ):
                     continue
                 ordered.append(model_id)
 
-            _CACHED_GROQ_MODELS = ordered[:4] if ordered else PREFERRED_GROQ_ORDER[:3]
+            _CACHED_GROQ_MODELS = ordered[:4] if ordered else ["openai/gpt-oss-120b", "allam-2-7b"]
             print(f"   -> Groq active models selected: {_CACHED_GROQ_MODELS}", flush=True)
             return _CACHED_GROQ_MODELS
     except Exception as e:
         print(f"      [groq models lookup notice] {e}", flush=True)
-        _CACHED_GROQ_MODELS = PREFERRED_GROQ_ORDER[:3]
+        _CACHED_GROQ_MODELS = ["openai/gpt-oss-120b", "allam-2-7b"]
         return _CACHED_GROQ_MODELS
 
 
@@ -121,10 +124,11 @@ def call_groq_chat(model_name: str, system_prompt: str, user_prompt: str) -> str
     if not GROQ_API_KEY:
         raise RuntimeError("GROQ_API_KEY is not set.")
 
+    max_toks = 4096 if "allam" in model_name.lower() or "gemma" in model_name.lower() else 6144
     payload = {
         "model": model_name,
         "temperature": 0.25,
-        "max_tokens": 8192,
+        "max_tokens": max_toks,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
@@ -527,14 +531,18 @@ def request_html_from_providers(system_prompt: str, user_prompt: str, fallback_c
                 last_error = e
                 print(f"      [groq error] {e}", flush=True)
                 msg = str(e)
-                if "model_not_found" in msg or "does not exist" in msg:
+                if "model_not_found" in msg or "does not exist" in msg or "model_terms_required" in msg:
                     break
+                if "rate_limit_exceeded" in msg and "tokens per minute" in msg and attempt == 0:
+                    print("      [groq tpm wait] sleeping 26s for rate-limit window...", flush=True)
+                    time.sleep(26)
+                    continue
                 is_transient = any(
                     token in msg
                     for token in ("429", "500", "502", "503", "504", "rate_limit", "over capacity", "timeout", "timed out")
                 )
                 if is_transient and attempt == 0:
-                    time.sleep(2.5)
+                    time.sleep(3)
                     continue
                 break
 
