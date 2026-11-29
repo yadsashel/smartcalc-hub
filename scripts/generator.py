@@ -12,7 +12,7 @@ DATA_FILE = "data/topics.json"
 PUBLIC_DIR = "public"
 SITE_NAME = "MetricBench"
 SITE_URL = "https://metricbench.vercel.app"
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.8-flash"
 
 os.makedirs(PUBLIC_DIR, exist_ok=True)
 
