@@ -17,8 +17,15 @@ SITE_URL = "https://metricbench.vercel.app"
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
-GROQ_MODELS = [
+PREFERRED_GROQ_ORDER = [
     "llama-3.3-70b-versatile",
+    "llama-3.1-70b-versatile",
+    "llama3-70b-8192",
+    "qwen/qwen3-32b",
+    "deepseek-r1-distill-llama-70b",
+    "gemma2-9b-it",
+    "llama-3.1-8b-instant",
+    "llama3-8b-8192",
 ]
 
 GEMINI_FALLBACK_MODELS = [
@@ -26,6 +33,7 @@ GEMINI_FALLBACK_MODELS = [
 ]
 
 os.makedirs(PUBLIC_DIR, exist_ok=True)
+_CACHED_GROQ_MODELS: list[str] | None = None
 
 
 def slugify(text: str) -> str:
@@ -61,6 +69,52 @@ def is_valid_calculator_html(html: str) -> tuple[bool, str]:
     if 'id="ad-top"' not in lowered or 'id="ad-bottom"' not in lowered:
         return False, "missing ad-top or ad-bottom container"
     return True, "ok"
+
+
+def get_available_groq_models() -> list[str]:
+    global _CACHED_GROQ_MODELS
+    if _CACHED_GROQ_MODELS is not None:
+        return _CACHED_GROQ_MODELS
+
+    if not GROQ_API_KEY:
+        _CACHED_GROQ_MODELS = []
+        return _CACHED_GROQ_MODELS
+
+    req = urllib.request.Request(
+        "https://api.groq.com/openai/v1/models",
+        headers={
+            "Authorization": f"Bearer {GROQ_API_KEY}",
+            "User-Agent": f"{SITE_NAME}/1.0",
+        },
+        method="GET",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+            items = body.get("data") or []
+            available = [m.get("id") for m in items if isinstance(m, dict) and m.get("id")]
+
+            ordered: list[str] = []
+            for pref in PREFERRED_GROQ_ORDER:
+                if pref in available and pref not in ordered:
+                    ordered.append(pref)
+
+            for model_id in available:
+                mid_low = model_id.lower()
+                if model_id in ordered:
+                    continue
+                if any(skip in mid_low for skip in ("whisper", "guard", "tts", "audio", "embedding", "vision-safeguard")):
+                    continue
+                ordered.append(model_id)
+
+            _CACHED_GROQ_MODELS = ordered[:4] if ordered else PREFERRED_GROQ_ORDER[:3]
+            print(f"   -> Groq active models selected: {_CACHED_GROQ_MODELS}", flush=True)
+            return _CACHED_GROQ_MODELS
+    except Exception as e:
+        print(f"      [groq models lookup warning] {e}", flush=True)
+        _CACHED_GROQ_MODELS = PREFERRED_GROQ_ORDER[:3]
+        return _CACHED_GROQ_MODELS
 
 
 def call_groq_chat(model_name: str, system_prompt: str, user_prompt: str) -> str:
@@ -122,7 +176,8 @@ def request_html_from_providers(system_prompt: str, user_prompt: str) -> str:
     last_error = None
     gemini_daily_exhausted = False
 
-    for model_name in GROQ_MODELS:
+    groq_models = get_available_groq_models()
+    for model_name in groq_models:
         for attempt in range(2):
             try:
                 print(f"   -> Trying Groq ({model_name}, attempt {attempt + 1})...", flush=True)
@@ -138,6 +193,8 @@ def request_html_from_providers(system_prompt: str, user_prompt: str) -> str:
                 last_error = e
                 print(f"      [groq error] {e}", flush=True)
                 msg = str(e)
+                if "model_not_found" in msg or "does not exist" in msg:
+                    break
                 is_transient = any(
                     token in msg
                     for token in ("429", "500", "502", "503", "504", "rate_limit", "over capacity", "timeout", "timed out")
@@ -147,7 +204,7 @@ def request_html_from_providers(system_prompt: str, user_prompt: str) -> str:
                     continue
                 break
 
-    if not gemini_daily_exhausted:
+    if not gemini_daily_exhausted and GEMINI_API_KEY:
         for model_name in GEMINI_FALLBACK_MODELS:
             for attempt in range(2):
                 try:
