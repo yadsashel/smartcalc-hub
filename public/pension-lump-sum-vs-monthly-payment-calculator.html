@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pension Lump Sum vs Monthly Payment Calculator – MetricBench</title>
+  <meta name="description" content="Calculate the monthly payment equivalent of a pension lump sum using realistic interest rates and periods. Includes guide, examples, and FAQs.">
+  <link rel="canonical" href="https://metricbench.vercel.app/pension-lump-sum-vs-monthly-payment-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Ensure Tailwind respects our custom dark palette */
+    .bg-dark { background-color: #09090b; }
+    .card-bg { background-color: #111115; }
+    .input-bg { background-color: #09090b; }
+  </style>
+</head>
+<body class="bg-dark text-zinc-100 font-sans antialiased">
+
+  <!-- Header -->
+  <header class="border-b border-zinc-800 py-4">
+    <div class="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between text-zinc-200">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300 transition-colors">MetricBench</a>
+      <nav class="mt-2 sm:mt-0 text-sm">
+        <span class="text-zinc-500">Personal Finance &amp; Credit</span>
+        <span class="mx-2 text-zinc-600">/</span>
+        <span class="font-medium text-zinc-200">Pension Lump Sum vs Monthly Payment Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Calculator Card -->
+  <section class="container mx-auto px-4">
+    <div class="card-bg border border-zinc-800 rounded-xl p-6 max-w-2xl mx-auto">
+      <h1 class="text-2xl font-semibold mb-4 text-emerald-400">Pension Lump Sum vs Monthly Payment</h1>
+
+      <form id="calc-form" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="block">
+            <span class="text-sm font-medium text-zinc-300">Lump Sum Amount ($)</span>
+            <input type="number" id="lump-sum" class="mt-1 w-full rounded-md border border-zinc-700 input-bg text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 px-3 py-2" step="0.01" min="0">
+          </label>
+
+          <label class="block">
+            <span class="text-sm font-medium text-zinc-300">Annual Interest Rate (%)</span>
+            <input type="number" id="annual-rate" class="mt-1 w-full rounded-md border border-zinc-700 input-bg text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 px-3 py-2" step="0.01" min="0">
+          </label>
+
+          <label class="block">
+            <span class="text-sm font-medium text-zinc-300">Payment Period (years)</span>
+            <input type="number" id="years" class="mt-1 w-full rounded-md border border-zinc-700 input-bg text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 px-3 py-2" step="1" min="1">
+          </label>
+        </div>
+
+        <div class="flex space-x-4">
+          <button type="button" id="calc-btn" class="flex-1 bg-emerald-500 text-zinc-950 font-semibold py-2 rounded-md hover:bg-emerald-600 transition-colors">Calculate</button>
+          <button type="button" id="reset-btn" class="flex-1 bg-zinc-700 text-zinc-200 font-semibold py-2 rounded-md hover:bg-zinc-600 transition-colors">Reset</button>
+        </div>
+
+        <div id="error-msg" class="text-red-500 text-sm hidden"></div>
+
+        <div class="mt-6 p-4 bg-[#111115] border border-zinc-700 rounded-md">
+          <h2 class="text-lg font-medium text-emerald-400 mb-2">Results</h2>
+          <p class="text-zinc-300"><strong>Monthly Payment:</strong> $<span id="monthly-payment">-</span></p>
+          <p class="text-zinc-300"><strong>Total Paid Over Period:</strong> $<span id="total-paid">-</span></p>
+          <p class="text-zinc-300"><strong>Total Interest Earned:</strong> $<span id="total-interest">-</span></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Mid Ad -->
+  <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Guide Section -->
+  <section class="container mx-auto px-4 mb-12">
+    <article class="prose prose-invert max-w-3xl mx-auto text-zinc-200">
+      <h2 class="text-emerald-400">How the Calculator Works</h2>
+      <p>The calculator converts a one‑time pension lump sum into an equivalent fixed monthly payment over a chosen number of years, assuming a constant annual interest rate. The underlying formula is the standard annuity‑payment formula:</p>
+
+      <pre class="bg-[#111115] p-4 rounded-md overflow-x-auto text-zinc-300">
+PMT = P × r / (1 – (1 + r)^‑n)
+
+where:
+P   = Lump‑sum principal
+r   = Monthly interest rate (annual rate ÷ 12 ÷ 100)
+n   = Total number of payments (years × 12)
+PMT = Monthly payment
+      </pre>
+
+      <h3 class="text-emerald-300">Worked Example 1</h3>
+      <p><strong>Inputs</strong>: Lump sum $150,000, annual rate 5 %, period 20 years.</p>
+      <ol class="list-decimal list-inside">
+        <li>Monthly rate r = 5 % ÷ 12 ÷ 100 = 0.0041667</li>
+        <li>Total months n = 20 × 12 = 240</li>
+        <li>PMT = 150,000 × 0.0041667 / (1 – (1 + 0.0041667)^‑240) ≈ $987.45</li>
+        <li>Total paid = 987.45 × 240 ≈ $237,000</li>
+        <li>Interest earned = $237,000 – $150,000 ≈ $87,000</li>
+      </ol>
+
+      <h3 class="text-emerald-300">Worked Example 2</h3>
+      <p><strong>Inputs</strong>: Lump sum $80,000, annual rate 3 %, period 10 years.</p>
+      <ol class="list-decimal list-inside">
+        <li>r = 0.03 ÷ 12 ÷ 100 = 0.0025</li>
+        <li>n = 10 × 12 = 120</li>
+        <li>PMT = 80,000 × 0.0025 / (1 – (1 + 0.0025)^‑120) ≈ $770.23</li>
+        <li>Total paid = 770.23 × 120 ≈ $92,428</li>
+        <li>Interest earned = $92,428 – $80,000 ≈ $12,428</li>
+      </ol>
+
+      <h2 class="text-emerald-400">Frequently Asked Questions</h2>
+      <dl class="space-y-4">
+        <dt class="font-medium text-emerald-300">What if the interest rate is zero?</dt>
+        <dd class="text-zinc-300">The monthly payment becomes a simple division of the lump sum by the total number of months (P ÷ n). The calculator handles this case automatically.</dd>
+
+        <dt class="font-medium text-emerald-300">Can I use a negative interest rate?</dt>
+        <dd class="text-zinc-300">Negative rates are not supported because they produce non‑standard financial outcomes. The tool will display an error if a negative rate is entered.</dd>
+
+        <dt class="font-medium text-emerald-300">Is tax considered in the calculation?</dt>
+        <dd class="text-zinc-300">No. The calculator assumes pre‑tax amounts. Adjust the inputs manually if you need to account for tax implications.</dd>
+      </dl>
+    </article>
+  </section>
+
+  <!-- Bottom Ad -->
+  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 py-8">
+    <div class="container mx-auto px-4 text-center text-zinc-400 text-sm space-y-2">
+      <p>&copy; <span id="year"></span> MetricBench. All rights reserved.</p>
+      <nav class="flex flex-wrap justify-center gap-4">
+        <a href="/" class="hover:text-emerald-400 transition-colors">Home</a>
+        <a href="/about.html" class="hover:text-emerald-400 transition-colors">About</a>
+        <a href="/privacy-policy.html" class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
+        <a href="/disclaimer.html" class="hover:text-emerald-400 transition-colors">Disclaimer</a>
+        <a href="/sitemap.xml" class="hover:text-emerald-400 transition-colors">Sitemap</a>
+      </nav>
+      <p class="max-w-2xl mx-auto">
+        The information provided on this page is for general informational purposes only and does not constitute financial advice. Users should consult a qualified financial professional before making any decisions.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Calculator logic
+    const lumpSumEl = document.getElementById('lump-sum');
+    const rateEl = document.getElementById('annual-rate');
+    const yearsEl = document.getElementById('years');
+    const monthlyEl = document.getElementById('monthly-payment');
+    const totalPaidEl = document.getElementById('total-paid');
+    const totalInterestEl = document.getElementById('total-interest');
+    const errorMsg = document.getElementById('error-msg');
+
+    function format(num) {
+      return Number(num).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+
+    function calculate() {
+      const P = parseFloat(lumpSumEl.value);
+      const annualRate = parseFloat(rateEl.value);
+      const years = parseInt(yearsEl.value, 10);
+
+      // Validation
+      if (isNaN(P) || isNaN(annualRate) || isNaN(years) ||
+          P <= 0 || annualRate < 0 || years <= 0) {
+        errorMsg.textContent = 'Please enter positive numbers for all fields (interest rate can be zero).';
+        errorMsg.classList.remove('hidden');
+        monthlyEl.textContent = '-';
+        totalPaidEl.textContent = '-';
+        totalInterestEl.textContent = '-';
+        return;
+      }
+      errorMsg.classList.add('hidden');
+
+      const r = annualRate / 12 / 100; // monthly rate
+      const n = years * 12; // total months
+
+      let monthlyPayment;
+      if (r === 0) {
+        monthlyPayment = P / n;
+      } else {
+        const denominator = 1 - Math.pow(1 + r, -n);
+        if (denominator === 0) {
+          errorMsg.textContent = 'Calculation error: denominator became zero.';
+          errorMsg.classList.remove('hidden');
+          return;
+        }
+        monthlyPayment = P * r / denominator;
+      }
+
+      const totalPaid = monthlyPayment * n;
+      const totalInterest = totalPaid - P;
+
+      // Guard against NaN or infinite results
+      if (!isFinite(monthlyPayment) || isNaN(monthlyPayment)) {
+        errorMsg.textContent = 'Unexpected calculation result. Please check your inputs.';
+        errorMsg.classList.remove('hidden');
+        return;
+      }
+
+      monthlyEl.textContent = format(monthlyPayment);
+      totalPaidEl.textContent = format(totalPaid);
+      totalInterestEl.textContent = format(totalInterest);
+    }
+
+    function resetForm() {
+      lumpSumEl.value = '150000';
+      rateEl.value = '5';
+      yearsEl.value = '20';
+      errorMsg.classList.add('hidden');
+      calculate();
+    }
+
+    document.getElementById('calc-btn').addEventListener('click', calculate);
+    document.getElementById('reset-btn').addEventListener('click', resetForm);
+
+    // Initialize with defaults on page load
+    document.addEventListener('DOMContentLoaded', resetForm);
+  </script>
+</body>
+</html>

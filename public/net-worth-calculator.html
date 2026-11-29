@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Net Worth Calculator - MetricBench</title>
+<meta name="description" content="Calculate your net worth with our free online calculator. Understand your assets, liabilities, and overall financial health.">
+<link rel="canonical" href="https://metricbench.vercel.app/net-worth-calculator.html">
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
+
+<header class="p-4 border-b border-zinc-800">
+  <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center">
+    <a href="/" class="text-2xl font-bold text-emerald-500">MetricBench</a>
+    <nav class="mt-2 sm:mt-0 text-sm text-zinc-400">
+      <a href="/personal-finance-credit.html" class="hover:text-emerald-500">Personal Finance & Credit</a> /
+      <span class="text-emerald-500">Net Worth Calculator</span>
+    </nav>
+  </div>
+</header>
+
+<main class="flex-1 max-w-4xl mx-auto p-4 space-y-6">
+
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 space-y-4">
+    <h2 class="text-xl font-semibold text-emerald-500">Net Worth Calculator</h2>
+    <form id="networth-form" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="assets" class="block text-zinc-200 mb-1">Total Assets ($)</label>
+          <input type="number" id="assets" name="assets" value="100000" min="0" step="0.01"
+                 class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label for="liabilities" class="block text-zinc-200 mb-1">Total Liabilities ($)</label>
+          <input type="number" id="liabilities" name="liabilities" value="40000" min="0" step="0.01"
+                 class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+      </div>
+      <div class="flex space-x-4">
+        <button type="button" id="calculate-btn" class="flex-1 bg-emerald-500 text-zinc-950 font-medium py-2 rounded hover:bg-emerald-600 transition-colors">
+          Calculate
+        </button>
+        <button type="button" id="reset-btn" class="flex-1 bg-zinc-700 text-zinc-200 font-medium py-2 rounded hover:bg-zinc-600 transition-colors">
+          Reset
+        </button>
+      </div>
+    </form>
+    <div id="results" class="mt-4 space-y-2 text-zinc-200">
+      <p><strong>Net Worth:</strong> <span id="networth-value">$0.00</span></p>
+      <p><strong>Assets:</strong> <span id="assets-value">$0.00</span></p>
+      <p><strong>Liabilities:</strong> <span id="liabilities-value">$0.00</span></p>
+    </div>
+  </section>
+
+  <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 space-y-4">
+    <h3 class="text-lg font-semibold text-emerald-500">How to Use the Net Worth Calculator</h3>
+    <p class="text-zinc-300">
+      Your net worth is a snapshot of your financial health. It is calculated by subtracting your total liabilities from your total assets.
+    </p>
+    <h4 class="text-md font-medium text-emerald-500 mt-4">Formula</h4>
+    <pre class="bg-[#111115] border border-zinc-700 rounded p-3 text-sm text-zinc-200">
+Net Worth = Total Assets – Total Liabilities
+    </pre>
+    <h4 class="text-md font-medium text-emerald-500 mt-4">Worked Example 1</h4>
+    <p class="text-zinc-300">
+      <strong>Assets:</strong> $120,000 (home, savings, investments)<br>
+      <strong>Liabilities:</strong> $80,000 (mortgage, car loan, credit cards)<br>
+      <strong>Net Worth:</strong> $120,000 – $80,000 = $40,000
+    </p>
+    <h4 class="text-md font-medium text-emerald-500 mt-4">Worked Example 2</h4>
+    <p class="text-zinc-300">
+      <strong>Assets:</strong> $250,000 (business equity, real estate)<br>
+      <strong>Liabilities:</strong> $300,000 (business debt, personal loans)<br>
+      <strong>Net Worth:</strong> $250,000 – $300,000 = –$50,000 (negative net worth)
+    </p>
+    <h4 class="text-md font-medium text-emerald-500 mt-4">FAQs</h4>
+    <dl class="space-y-2">
+      <dt class="font-medium text-emerald-500">1. What counts as an asset?</dt>
+      <dd class="text-zinc-300">Assets include cash, savings, investments, real estate, vehicles, and any other property with monetary value.</dd>
+      <dt class="font-medium text-emerald-500">2. What counts as a liability?</dt>
+      <dd class="text-zinc-300">Liabilities are debts or obligations such as mortgages, loans, credit card balances, and other payable amounts.</dd>
+      <dt class="font-medium text-emerald-500">3. Why might my net worth be negative?</dt>
+      <dd class="text-zinc-300">A negative net worth occurs when liabilities exceed assets, indicating more debt than owned value.</dd>
+    </dl>
+  </section>
+
+  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+</main>
+
+<footer class="bg-[#111115] border-t border-zinc-800 p-4 text-sm text-zinc-400">
+  <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center">
+    <p>&copy; 2026 MetricBench. All rights reserved.</p>
+    <nav class="flex space-x-4 mt-2 sm:mt-0">
+      <a href="/" class="hover:text-emerald-500">Home</a>
+      <a href="/about.html" class="hover:text-emerald-500">About</a>
+      <a href="/privacy-policy.html" class="hover:text-emerald-500">Privacy Policy</a>
+      <a href="/disclaimer.html" class="hover:text-emerald-500">Disclaimer</a>
+      <a href="/sitemap.xml" class="hover:text-emerald-500">Sitemap</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const assetsInput = document.getElementById('assets');
+  const liabilitiesInput = document.getElementById('liabilities');
+  const networthValue = document.getElementById('networth-value');
+  const assetsValue = document.getElementById('assets-value');
+  const liabilitiesValue = document.getElementById('liabilities-value');
+  const calculateBtn = document.getElementById('calculate-btn');
+  const resetBtn = document.getElementById('reset-btn');
+
+  const formatCurrency = (num) => {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(num);
+  };
+
+  const updateResults = () => {
+    const assets = parseFloat(assetsInput.value) || 0;
+    const liabilities = parseFloat(liabilitiesInput.value) || 0;
+    const netWorth = assets - liabilities;
+
+    assetsValue.textContent = formatCurrency(assets);
+    liabilitiesValue.textContent = formatCurrency(liabilities);
+    networthValue.textContent = formatCurrency(netWorth);
+  };
+
+  calculateBtn.addEventListener('click', () => {
+    const assets = parseFloat(assetsInput.value);
+    const liabilities = parseFloat(liabilitiesInput.value);
+
+    if (isNaN(assets) || isNaN(liabilities) || assets < 0 || liabilities < 0) {
+      alert('Please enter valid non‑negative numbers for assets and liabilities.');
+      return;
+    }
+
+    updateResults();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    assetsInput.value = '100000';
+    liabilitiesInput.value = '40000';
+    updateResults();
+  });
+
+  // Initial calculation on page load
+  updateResults();
+});
+</script>
+
+</body>
+</html>

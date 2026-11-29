@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employer 401(k) Match Calculator – MetricBench</title>
+  <meta name="description" content="Calculate your employer's 401(k) match instantly. Enter salary, contribution rate, and match formula to see annual and monthly employer contributions.">
+  <link rel="canonical" href="https://metricbench.vercel.app/employer-401-k-match-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {}
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #09090b; color: #e4e4e7; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <!-- Header -->
+  <header class="bg-[#111115] border-b border-zinc-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between py-4 px-4 md:px-8">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300">MetricBench</a>
+      <nav class="text-sm text-zinc-400">
+        Personal Finance &amp; Credit / <span class="text-zinc-200">Employer 401(k) Match Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <main class="max-w-4xl mx-auto px-4 md:px-8">
+    <!-- Calculator Card -->
+    <section class="bg-[#111115] border border-zinc-800 rounded-lg p-6">
+      <h1 class="text-2xl font-semibold mb-4 text-zinc-100">Employer 401(k) Match Calculator</h1>
+      <form id="calc-form" class="grid gap-4 md:grid-cols-2">
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-200" for="salary">Annual Salary ($)</label>
+          <input id="salary" type="number" step="any" min="0" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-200" for="employeePct">Employee Contribution % of Salary</label>
+          <input id="employeePct" type="number" step="0.01" min="0" max="100" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-200" for="matchPct">Employer Match % of Salary (up to)</label>
+          <input id="matchPct" type="number" step="0.01" min="0" max="100" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-200" for="maxMatch">Maximum Employer Match ($ per year)</label>
+          <input id="maxMatch" type="number" step="any" min="0" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Leave blank for no cap">
+        </div>
+        <div class="md:col-span-2 flex space-x-4 pt-2">
+          <button type="button" id="calc-btn" class="flex-1 bg-emerald-500 text-zinc-950 font-semibold py-2 rounded hover:bg-emerald-400 transition">Calculate</button>
+          <button type="reset" id="reset-btn" class="flex-1 bg-zinc-700 text-zinc-200 font-medium py-2 rounded hover:bg-zinc-600 transition">Reset</button>
+        </div>
+      </form>
+
+      <!-- Results -->
+      <div id="results" class="mt-6 hidden border-t border-zinc-700 pt-4">
+        <h2 class="text-xl font-medium text-zinc-100 mb-2">Results</h2>
+        <p class="text-zinc-200"><strong>Annual Employer Match:</strong> $<span id="annual-match">0.00</span></p>
+        <p class="text-zinc-200"><strong>Monthly Employer Match:</strong> $<span id="monthly-match">0.00</span></p>
+        <p class="text-zinc-200"><strong>Total Annual Contribution (Employee + Employer):</strong> $<span id="total-annual">0.00</span></p>
+        <p class="text-zinc-200"><strong>Total Monthly Contribution:</strong> $<span id="total-monthly">0.00</span></p>
+      </div>
+    </section>
+
+    <!-- Mid Ad -->
+    <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+
+    <!-- Guide Section -->
+    <section class="mt-8 text-zinc-200">
+      <h2 class="text-2xl font-semibold mb-4 text-zinc-100">How the Employer 401(k) Match Works</h2>
+      <p class="mb-4">
+        Most employers offer a matching contribution to encourage retirement savings. The typical formula is:
+      </p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded p-4 mb-4 overflow-x-auto text-sm text-zinc-300">
+Employer Match = min( Salary × (Match % ÷ 100) , Max Match )
+      </pre>
+      <p class="mb-4">
+        Where <em>Match %</em> is the percentage the employer will match of the employee’s contribution, and <em>Max Match</em> is an optional annual cap.
+      </p>
+
+      <h3 class="text-xl font-medium mt-6 mb-2 text-zinc-100">Worked Example 1</h3>
+      <p class="mb-2"><strong>Assumptions</strong>:</p>
+      <ul class="list-disc list-inside mb-2">
+        <li>Salary: $80,000</li>
+        <li>Employee contributes 5% of salary → $4,000</li>
+        <li>Employer matches 100% of employee contribution up to 4% of salary</li>
+        <li>No annual cap</li>
+      </ul>
+      <p class="mb-2"><strong>Calculation</strong>:</p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded p-4 mb-4 overflow-x-auto text-sm text-zinc-300">
+Match % of salary = 4% × $80,000 = $3,200
+Employee contribution = $4,000
+Employer match = min($3,200, $4,000) = $3,200
+Total annual contribution = $4,000 + $3,200 = $7,200
+      </pre>
+
+      <h3 class="text-xl font-medium mt-6 mb-2 text-zinc-100">Worked Example 2</h3>
+      <p class="mb-2"><strong>Assumptions</strong>:</p>
+      <ul class="list-disc list-inside mb-2">
+        <li>Salary: $120,000</li>
+        <li>Employee contributes 10% → $12,000</li>
+        <li>Employer matches 50% of employee contribution up to a maximum of $5,000 per year</li>
+      </ul>
+      <p class="mb-2"><strong>Calculation</strong>:</p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded p-4 mb-4 overflow-x-auto text-sm text-zinc-300">
+Potential match = 50% × $12,000 = $6,000
+Maximum allowed = $5,000
+Employer match = min($6,000, $5,000) = $5,000
+Total annual contribution = $12,000 + $5,000 = $17,000
+      </pre>
+
+      <h3 class="text-xl font-medium mt-6 mb-2 text-zinc-100">Frequently Asked Questions</h3>
+      <dl class="space-y-4">
+        <dt class="font-semibold text-zinc-100">What if I contribute more than the match limit?</dt>
+        <dd class="ml-4 text-zinc-300">Your employer will only match up to the defined percentage or cap. Contributions above that still grow tax‑deferred in your 401(k) but receive no additional match.</dd>
+
+        <dt class="font-semibold text-zinc-100">Can the employer match be a dollar‑for‑dollar match?</dt>
+        <dd class="ml-4 text-zinc-300">Yes. Some plans match 100% of your contribution up to a certain percentage of your salary (e.g., 4%). The calculator handles any percentage you enter.</dd>
+
+        <dt class="font-semibold text-zinc-100">Do I need to consider vesting?</dt>
+        <dd class="ml-4 text-zinc-300">Vesting determines when you own the employer’s contributions. This tool calculates the match amount only; vesting schedules are plan‑specific and should be reviewed separately.</dd>
+      </dl>
+    </section>
+
+    <!-- Bottom Ad -->
+    <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#111115] border-t border-zinc-800 py-6 mt-12">
+    <div class="max-w-5xl mx-auto px-4 md:px-8 text-center text-zinc-400 text-sm">
+      <p class="mb-2"><a href="/" class="text-emerald-400 hover:underline">MetricBench</a> – Your source for reliable financial calculators.</p>
+      <p class="mb-2">
+        <a href="/" class="hover:underline">Home</a> |
+        <a href="/about.html" class="hover:underline">About</a> |
+        <a href="/privacy-policy.html" class="hover:underline">Privacy Policy</a> |
+        <a href="/disclaimer.html" class="hover:underline">Disclaimer</a> |
+        <a href="/sitemap.xml" class="hover:underline">Sitemap</a>
+      </p>
+      <p class="max-w-2xl mx-auto">
+        <strong>Disclaimer:</strong> This calculator provides estimates only and does not constitute financial advice. Results may vary based on your specific 401(k) plan terms and tax regulations.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Calculator Script -->
+  <script>
+    (function() {
+      const salaryEl = document.getElementById('salary');
+      const employeePctEl = document.getElementById('employeePct');
+      const matchPctEl = document.getElementById('matchPct');
+      const maxMatchEl = document.getElementById('maxMatch');
+      const resultsDiv = document.getElementById('results');
+      const annualMatchEl = document.getElementById('annual-match');
+      const monthlyMatchEl = document.getElementById('monthly-match');
+      const totalAnnualEl = document.getElementById('total-annual');
+      const totalMonthlyEl = document.getElementById('total-monthly');
+      const calcBtn = document.getElementById('calc-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      // Set realistic defaults
+      function setDefaults() {
+        salaryEl.value = 85000;
+        employeePctEl.value = 5;
+        matchPctEl.value = 100;
+        maxMatchEl.value = '';
+      }
+
+      function format(num) {
+        return Number(num).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      }
+
+      function calculate() {
+        const salary = parseFloat(salaryEl.value);
+        const empPct = parseFloat(employeePctEl.value);
+        const matchPct = parseFloat(matchPctEl.value);
+        const maxMatchRaw = maxMatchEl.value.trim();
+        const maxMatch = maxMatchRaw === '' ? Infinity : parseFloat(maxMatchRaw);
+
+        // Validation
+        if (isNaN(salary) || salary <= 0 ||
+            isNaN(empPct) || empPct < 0 ||
+            isNaN(matchPct) || matchPct < 0 ||
+            isNaN(maxMatch) || maxMatch < 0) {
+          alert('Please enter valid, non‑negative numbers for all fields.');
+          return;
+        }
+
+        // Employee contribution
+        const employeeContribution = salary * (empPct / 100);
+
+        // Potential employer match based on match percentage of salary
+        const potentialMatch = salary * (matchPct / 100);
+
+        // Actual employer match limited by employee contribution and optional cap
+        const employerMatch = Math.min(potentialMatch, employeeContribution, maxMatch);
+
+        // Guard against NaN or infinite results
+        if (!isFinite(employerMatch) || isNaN(employerMatch)) {
+          alert('Calculation resulted in an invalid number. Please check your inputs.');
+          return;
+        }
+
+        const totalAnnual = employeeContribution + employerMatch;
+        const monthlyEmployer = employerMatch / 12;
+        const totalMonthly = totalAnnual / 12;
+
+        // Update UI
+        annualMatchEl.textContent = format(employerMatch);
+        monthlyMatchEl.textContent = format(monthlyEmployer);
+        totalAnnualEl.textContent = format(totalAnnual);
+        totalMonthlyEl.textContent = format(totalMonthly);
+        resultsDiv.classList.remove('hidden');
+      }
+
+      calcBtn.addEventListener('click', calculate);
+      resetBtn.addEventListener('click', () => {
+        setDefaults();
+        resultsDiv.classList.add('hidden');
+      });
+
+      // Initialize on load
+      document.addEventListener('DOMContentLoaded', () => {
+        setDefaults();
+        calculate();
+      });
+    })();
+  </script>
+</body>
+</html>

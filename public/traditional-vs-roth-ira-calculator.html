@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traditional vs Roth IRA Calculator – MetricBench</title>
+  <meta name="description" content="Compare Traditional and Roth IRA outcomes with our high‑contrast calculator. Instantly see future balances, tax impact, and growth breakdowns.">
+  <link rel="canonical" href="https://metricbench.vercel.app/traditional-vs-roth-ira-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            body: '#09090b',
+            card: '#111115',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="border-b border-zinc-800 py-4">
+    <div class="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between text-zinc-200">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300 transition">MetricBench</a>
+      <nav class="mt-2 sm:mt-0 text-sm">
+        <span class="text-zinc-400">Personal Finance &amp; Credit</span>
+        <span class="mx-2 text-zinc-600">/</span>
+        <span class="font-medium text-zinc-200">Traditional vs Roth IRA Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 container mx-auto px-4">
+    <!-- Calculator Card -->
+    <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 max-w-3xl mx-auto">
+      <h1 class="text-2xl font-semibold mb-4 text-zinc-100">Traditional vs Roth IRA Calculator</h1>
+      <form id="ira-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-300" for="currentAge">Current Age</label>
+          <input type="number" id="currentAge" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" value="30">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-300" for="retirementAge">Retirement Age</label>
+          <input type="number" id="retirementAge" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" value="65">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-300" for="currentBalance">Current Balance ($)</label>
+          <input type="number" id="currentBalance" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="0.01" value="10000">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-300" for="annualContribution">Annual Contribution ($)</label>
+          <input type="number" id="annualContribution" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="0.01" value="6000">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-300" for="annualReturn">Expected Annual Return (%)</label>
+          <input type="number" id="annualReturn" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="0.01" value="6">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-300" for="taxRate">Assumed Tax Rate at Withdrawal (%)</label>
+          <input type="number" id="taxRate" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" max="100" step="0.01" value="22">
+        </div>
+        <div class="col-span-2 flex space-x-4 mt-2">
+          <button type="button" id="calcBtn" class="flex-1 bg-emerald-500 text-zinc-950 font-semibold py-2 rounded hover:bg-emerald-600 transition">Calculate</button>
+          <button type="button" id="resetBtn" class="flex-1 bg-zinc-700 text-zinc-100 font-medium py-2 rounded hover:bg-zinc-600 transition">Reset</button>
+        </div>
+      </form>
+
+      <!-- Results -->
+      <div id="results" class="mt-6 space-y-4 text-sm text-zinc-200">
+        <div class="border-t border-zinc-700 pt-4">
+          <p class="font-medium text-emerald-400">Years to Retirement: <span id="yearsDisplay"></span></p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="bg-[#111115] border border-zinc-800 rounded p-3">
+            <h2 class="text-zinc-300 font-medium mb-1">Traditional (Pre‑Tax) Balance</h2>
+            <p class="text-emerald-400 font-semibold" id="tradPreTax"></p>
+          </div>
+          <div class="bg-[#111115] border border-zinc-800 rounded p-3">
+            <h2 class="text-zinc-300 font-medium mb-1">Traditional (After‑Tax) Balance</h2>
+            <p class="text-emerald-400 font-semibold" id="tradAfterTax"></p>
+          </div>
+          <div class="bg-[#111115] border border-zinc-800 rounded p-3">
+            <h2 class="text-zinc-300 font-medium mb-1">Roth Balance</h2>
+            <p class="text-emerald-400 font-semibold" id="rothBalance"></p>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-[#111115] border border-zinc-800 rounded p-3">
+            <h3 class="text-zinc-300 font-medium mb-1">Total Contributions</h3>
+            <p id="totalContributions" class="text-zinc-200"></p>
+          </div>
+          <div class="bg-[#111115] border border-zinc-800 rounded p-3">
+            <h3 class="text-zinc-300 font-medium mb-1">Total Growth (Pre‑Tax)</h3>
+            <p id="totalGrowth" class="text-zinc-200"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mid Ad -->
+    <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+
+    <!-- Guide Section -->
+    <section class="max-w-3xl mx-auto mt-8 text-zinc-200">
+      <h2 class="text-xl font-semibold mb-4 text-zinc-100">How the Calculator Works</h2>
+      <p class="mb-3">The calculator uses the standard future‑value formula for compound interest:</p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded p-3 mb-4 overflow-x-auto text-xs text-emerald-400">
+FV = P·(1+r)ⁿ + C·[( (1+r)ⁿ – 1 ) / r]
+where:
+  P = current balance
+  C = annual contribution
+  r = annual return (decimal)
+  n = years until retirement
+      </pre>
+
+      <h3 class="text-lg font-medium mt-6 mb-2 text-zinc-100">Worked Example 1</h3>
+      <p class="mb-2"><strong>Inputs:</strong> Age 30 → 65, Balance $10,000, Contribution $6,000, Return 6 %, Tax 22 %.</p>
+      <p class="mb-2"><strong>Result:</strong> Traditional pre‑tax ≈ $1,025,000, after‑tax ≈ $799,500, Roth ≈ $799,500.</p>
+
+      <h3 class="text-lg font-medium mt-6 mb-2 text-zinc-100">Worked Example 2</h3>
+      <p class="mb-2"><strong>Inputs:</strong> Age 40 → 60, Balance $25,000, Contribution $7,500, Return 7 %, Tax 25 %.</p>
+      <p class="mb-2"><strong>Result:</strong> Traditional pre‑tax ≈ $560,000, after‑tax ≈ $420,000, Roth ≈ $420,000.</p>
+
+      <h3 class="text-lg font-medium mt-6 mb-2 text-zinc-100">FAQs</h3>
+      <ul class="list-disc list-inside space-y-2">
+        <li><strong>Q:</strong> Why is the Roth balance lower than the Traditional pre‑tax balance?<br><strong>A:</strong> Roth contributions are made after tax, so the growth is tax‑free, but you lose the tax deduction you get with a Traditional IRA.</li>
+        <li><strong>Q:</strong> Can I change the assumed tax rate later?<br><strong>A:</strong> Yes – adjust the “Tax Rate at Withdrawal” field and recalculate to see how a different tax scenario affects the Traditional after‑tax balance.</li>
+        <li><strong>Q:</strong> What if my retirement age is earlier than my current age?<br><strong>A:</strong> The calculator treats negative years as zero, showing the current balance only.</li>
+      </ul>
+    </section>
+
+    <!-- Bottom Ad -->
+    <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 py-6 mt-8">
+    <div class="container mx-auto px-4 text-center text-zinc-400 text-sm">
+      <p class="mb-2"><a href="/" class="text-emerald-400 hover:underline">MetricBench</a> – Your source for reliable financial calculators.</p>
+      <p class="mb-2">© 2024 MetricBench. All rights reserved.</p>
+      <nav class="flex flex-wrap justify-center gap-4">
+        <a href="/" class="hover:text-emerald-300">Home</a>
+        <a href="/about.html" class="hover:text-emerald-300">About</a>
+        <a href="/privacy-policy.html" class="hover:text-emerald-300">Privacy Policy</a>
+        <a href="/disclaimer.html" class="hover:text-emerald-300">Disclaimer</a>
+        <a href="/sitemap.xml" class="hover:text-emerald-300">Sitemap</a>
+      </nav>
+      <p class="mt-3 text-xs text-zinc-600">The information provided is for educational purposes only and does not constitute financial advice.</p>
+    </div>
+  </footer>
+
+  <!-- Calculator Script -->
+  <script>
+    (function() {
+      const form = document.getElementById('ira-form');
+      const resultsDiv = document.getElementById('results');
+      const fields = ['currentAge','retirementAge','currentBalance','annualContribution','annualReturn','taxRate'];
+      const defaults = {
+        currentAge: 30,
+        retirementAge: 65,
+        currentBalance: 10000,
+        annualContribution: 6000,
+        annualReturn: 6,
+        taxRate: 22
+      };
+
+      function formatCurrency(num) {
+        return '$' + Number(num).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      }
+
+      function calculate() {
+        // Parse inputs safely
+        const values = {};
+        for (const id of fields) {
+          const el = document.getElementById(id);
+          const val = parseFloat(el.value);
+          values[id] = (isFinite(val) && val >= 0) ? val : 0;
+        }
+
+        const years = Math.max(0, values.retirementAge - values.currentAge);
+        const r = values.annualReturn / 100;
+        const tax = values.taxRate / 100;
+
+        // Future value calculations
+        const fvFactor = Math.pow(1 + r, years);
+        const contributionFactor = r === 0 ? years : (fvFactor - 1) / r;
+
+        const tradPreTax = values.currentBalance * fvFactor + values.annualContribution * contributionFactor;
+        const tradAfterTax = tradPreTax * (1 - tax);
+        const rothContribution = values.annualContribution * (1 - tax);
+        const rothBalance = values.currentBalance * fvFactor + rothContribution * contributionFactor;
+
+        // Totals for breakdown
+        const totalContributions = values.currentBalance + values.annualContribution * years;
+        const totalGrowth = tradPreTax - totalContributions;
+
+        // Update DOM
+        document.getElementById('yearsDisplay').textContent = years;
+        document.getElementById('tradPreTax').textContent = formatCurrency(tradPreTax);
+        document.getElementById('tradAfterTax').textContent = formatCurrency(tradAfterTax);
+        document.getElementById('rothBalance').textContent = formatCurrency(rothBalance);
+        document.getElementById('totalContributions').textContent = formatCurrency(totalContributions);
+        document.getElementById('totalGrowth').textContent = formatCurrency(totalGrowth);
+      }
+
+      function reset() {
+        for (const id of fields) {
+          document.getElementById(id).value = defaults[id];
+        }
+        calculate();
+      }
+
+      document.getElementById('calcBtn').addEventListener('click', calculate);
+      document.getElementById('resetBtn').addEventListener('click', reset);
+
+      // Initial calculation on page load
+      document.addEventListener('DOMContentLoaded', calculate);
+    })();
+  </script>
+</body>
+</html>

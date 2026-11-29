@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 22,
-      "category": "Personal Finance & Credit",
-      "title": "Retirement Withdrawal Rate Calculator"
-    },
-    {
-      "id": 23,
-      "category": "Personal Finance & Credit",
-      "title": "401(k) Contribution Growth Calculator"
-    },
-    {
-      "id": 24,
-      "category": "Personal Finance & Credit",
-      "title": "Employer 401(k) Match Calculator"
-    },
-    {
-      "id": 25,
-      "category": "Personal Finance & Credit",
-      "title": "Traditional vs Roth IRA Calculator"
-    },
-    {
-      "id": 26,
-      "category": "Personal Finance & Credit",
-      "title": "Roth IRA Contribution Growth Calculator"
-    },
-    {
-      "id": 27,
-      "category": "Personal Finance & Credit",
-      "title": "Pension Lump Sum vs Monthly Payment Calculator"
-    },
-    {
-      "id": 28,
-      "category": "Personal Finance & Credit",
-      "title": "Retirement Income Gap Calculator"
-    },
-    {
-      "id": 29,
-      "category": "Personal Finance & Credit",
-      "title": "Net Worth Calculator"
-    },
-    {
       "id": 30,
       "category": "Personal Finance & Credit",
       "title": "Personal Cash Flow Calculator"
@@ -5022,6 +4982,54 @@
       "category": "Personal Finance & Credit",
       "title": "Retirement Savings Target Calculator",
       "slug": "retirement-savings-target-calculator"
+    },
+    {
+      "id": 22,
+      "category": "Personal Finance & Credit",
+      "title": "Retirement Withdrawal Rate Calculator",
+      "slug": "retirement-withdrawal-rate-calculator"
+    },
+    {
+      "id": 23,
+      "category": "Personal Finance & Credit",
+      "title": "401(k) Contribution Growth Calculator",
+      "slug": "401-k-contribution-growth-calculator"
+    },
+    {
+      "id": 24,
+      "category": "Personal Finance & Credit",
+      "title": "Employer 401(k) Match Calculator",
+      "slug": "employer-401-k-match-calculator"
+    },
+    {
+      "id": 25,
+      "category": "Personal Finance & Credit",
+      "title": "Traditional vs Roth IRA Calculator",
+      "slug": "traditional-vs-roth-ira-calculator"
+    },
+    {
+      "id": 26,
+      "category": "Personal Finance & Credit",
+      "title": "Roth IRA Contribution Growth Calculator",
+      "slug": "roth-ira-contribution-growth-calculator"
+    },
+    {
+      "id": 27,
+      "category": "Personal Finance & Credit",
+      "title": "Pension Lump Sum vs Monthly Payment Calculator",
+      "slug": "pension-lump-sum-vs-monthly-payment-calculator"
+    },
+    {
+      "id": 28,
+      "category": "Personal Finance & Credit",
+      "title": "Retirement Income Gap Calculator",
+      "slug": "retirement-income-gap-calculator"
+    },
+    {
+      "id": 29,
+      "category": "Personal Finance & Credit",
+      "title": "Net Worth Calculator",
+      "slug": "net-worth-calculator"
     }
   ]
 }

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retirement Withdrawal Rate Calculator – MetricBench</title>
+  <meta name="description" content="Calculate your retirement withdrawal rate instantly. Enter your total savings and desired annual income to see the safe withdrawal percentage, years of sustainability, and monthly cash flow.">
+  <link rel="canonical" href="https://metricbench.vercel.app/retirement-withdrawal-rate-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {}
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="border-b border-zinc-800">
+    <div class="container mx-auto flex items-center justify-between py-4 px-2">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300">MetricBench</a>
+      <nav class="text-sm text-zinc-400">
+        Personal Finance &amp; Credit / <span class="text-zinc-200">Retirement Withdrawal Rate Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <main class="container mx-auto flex-1 px-4">
+    <!-- Calculator Card -->
+    <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 max-w-2xl mx-auto">
+      <h1 class="text-2xl font-semibold mb-4 text-zinc-200">Retirement Withdrawal Rate Calculator</h1>
+      <form id="calc-form" class="grid gap-4">
+        <div class="grid md:grid-cols-2 gap-4">
+          <label class="flex flex-col">
+            <span class="mb-1 text-sm text-zinc-300">Total Savings (USD)</span>
+            <input type="number" id="savings" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="any" required>
+          </label>
+          <label class="flex flex-col">
+            <span class="mb-1 text-sm text-zinc-300">Desired Annual Withdrawal (USD)</span>
+            <input type="number" id="withdrawal" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="any" required>
+          </label>
+        </div>
+
+        <div class="flex gap-4">
+          <button type="button" id="calc-btn" class="bg-emerald-500 text-zinc-950 font-medium py-2 px-4 rounded hover:bg-emerald-600 transition">
+            Calculate
+          </button>
+          <button type="button" id="reset-btn" class="bg-zinc-700 text-zinc-200 font-medium py-2 px-4 rounded hover:bg-zinc-600 transition">
+            Reset
+          </button>
+        </div>
+
+        <div id="error-msg" class="text-rose-400 text-sm hidden"></div>
+
+        <div class="mt-4 pt-4 border-t border-zinc-700">
+          <p class="text-lg font-medium text-zinc-200">Withdrawal Rate: <span id="result-rate" class="text-emerald-400">–</span>%</p>
+          <p class="text-sm text-zinc-300">Years Savings Can Sustain Withdrawal: <span id="result-years" class="text-emerald-400">–</span></p>
+          <p class="text-sm text-zinc-300">Monthly Withdrawal Amount: $<span id="result-monthly" class="text-emerald-400">–</span></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- Mid Ad -->
+    <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+
+    <!-- Guide Section -->
+    <section class="max-w-3xl mx-auto mt-8 text-zinc-200">
+      <h2 class="text-xl font-semibold mb-3 text-zinc-100">How the Withdrawal Rate Is Calculated</h2>
+      <p class="mb-4">
+        The retirement withdrawal rate tells you what percentage of your total retirement savings you plan to withdraw each year. The basic formula is:
+      </p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded p-3 mb-4 overflow-x-auto text-emerald-400">
+Withdrawal Rate (%) = (Annual Withdrawal ÷ Total Savings) × 100
+      </pre>
+      <h3 class="text-lg font-medium mt-6 mb-2 text-zinc-100">Worked Example 1</h3>
+      <p class="mb-2"><strong>Scenario:</strong> You have $500,000 saved and want $25,000 per year.</p>
+      <p class="mb-2"><strong>Calculation:</strong></p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded p-3 mb-4 overflow-x-auto text-emerald-400">
+Withdrawal Rate = (25,000 ÷ 500,000) × 100 = 5%
+Years Sustainable = 500,000 ÷ 25,000 = 20 years
+Monthly Withdrawal = 25,000 ÷ 12 ≈ $2,083
+      </pre>
+
+      <h3 class="text-lg font-medium mt-6 mb-2 text-zinc-100">Worked Example 2</h3>
+      <p class="mb-2"><strong>Scenario:</strong> You have $1,200,000 saved and desire $48,000 per year.</p>
+      <p class="mb-2"><strong>Calculation:</strong></p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded p-3 mb-4 overflow-x-auto text-emerald-400">
+Withdrawal Rate = (48,000 ÷ 1,200,000) × 100 = 4%
+Years Sustainable = 1,200,000 ÷ 48,000 = 25 years
+Monthly Withdrawal = 48,000 ÷ 12 = $4,000
+      </pre>
+
+      <h2 class="text-xl font-semibold mt-8 mb-3 text-zinc-100">Frequently Asked Questions</h2>
+      <dl class="space-y-4">
+        <div>
+          <dt class="font-medium text-emerald-400">What is a “safe” withdrawal rate?</dt>
+          <dd class="mt-1 text-zinc-300">Financial planners often cite the 4% rule, meaning you can withdraw 4% of your portfolio in the first year of retirement and adjust for inflation thereafter, historically providing a high probability of the portfolio lasting 30 years.</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-emerald-400">How does investment return affect the rate?</dt>
+          <dd class="mt-1 text-zinc-300">If your portfolio continues to earn returns, you can generally withdraw a higher percentage. This calculator assumes a static portfolio; for dynamic planning, incorporate expected annual returns and inflation.</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-emerald-400">Can I use this calculator for early retirement?</dt>
+          <dd class="mt-1 text-zinc-300">Yes, but remember the longer the horizon, the more conservative your withdrawal rate should be. Adjust the “Years Sustainable” figure to see how long your savings will last at the chosen rate.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Bottom Ad -->
+    <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 mt-8">
+    <div class="container mx-auto py-6 px-2 text-sm text-zinc-400 flex flex-col md:flex-row justify-between items-center">
+      <p>&copy; 2024 MetricBench. All rights reserved.</p>
+      <nav class="flex gap-4 mt-2 md:mt-0">
+        <a href="/" class="hover:text-zinc-200">Home</a>
+        <a href="/about.html" class="hover:text-zinc-200">About</a>
+        <a href="/privacy-policy.html" class="hover:text-zinc-200">Privacy Policy</a>
+        <a href="/disclaimer.html" class="hover:text-zinc-200">Disclaimer</a>
+        <a href="/sitemap.xml" class="hover:text-zinc-200">Sitemap</a>
+      </nav>
+    </div>
+    <div class="bg-[#111115] border-t border-zinc-800 py-3 text-center text-xs text-zinc-600">
+      The information provided on this site is for educational purposes only and does not constitute financial advice. Consult a qualified professional before making any financial decisions.
+    </div>
+  </footer>
+
+  <!-- Calculator Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const savingsInput = document.getElementById('savings');
+      const withdrawalInput = document.getElementById('withdrawal');
+      const resultRate = document.getElementById('result-rate');
+      const resultYears = document.getElementById('result-years');
+      const resultMonthly = document.getElementById('result-monthly');
+      const errorMsg = document.getElementById('error-msg');
+      const defaultSavings = 500000;
+      const defaultWithdrawal = 25000;
+
+      function formatNumber(num) {
+        return Number(num).toLocaleString(undefined, {maximumFractionDigits: 2});
+      }
+
+      function calculate() {
+        const savings = parseFloat(savingsInput.value);
+        const withdrawal = parseFloat(withdrawalInput.value);
+        errorMsg.classList.add('hidden');
+        if (isNaN(savings) || savings <= 0) {
+          errorMsg.textContent = 'Please enter a positive total savings amount.';
+          errorMsg.classList.remove('hidden');
+          return;
+        }
+        if (isNaN(withdrawal) || withdrawal <= 0) {
+          errorMsg.textContent = 'Please enter a positive annual withdrawal amount.';
+          errorMsg.classList.remove('hidden');
+          return;
+        }
+        // Prevent division by zero (already handled by checks)
+        const rate = (withdrawal / savings) * 100;
+        const years = savings / withdrawal;
+        const monthly = withdrawal / 12;
+
+        resultRate.textContent = formatNumber(rate);
+        resultYears.textContent = formatNumber(years);
+        resultMonthly.textContent = formatNumber(monthly);
+      }
+
+      function reset() {
+        savingsInput.value = defaultSavings;
+        withdrawalInput.value = defaultWithdrawal;
+        calculate();
+      }
+
+      document.getElementById('calc-btn').addEventListener('click', calculate);
+      document.getElementById('reset-btn').addEventListener('click', reset);
+
+      // Initialize with defaults
+      reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>401(k) Contribution Growth Calculator – MetricBench</title>
+  <meta name="description" content="Calculate how much your 401(k) will grow by retirement using contributions, employer match and expected return. Fast, dark‑mode, high‑contrast calculator.">
+  <link rel="canonical" href="https://metricbench.vercel.app/401-k-contribution-growth-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            body: '#09090b',
+            card: '#111115',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-[#111115] border-b border-zinc-800">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300">MetricBench</a>
+      <nav class="text-sm text-zinc-300">
+        Personal Finance &amp; Credit / <span class="text-emerald-400">401(k) Contribution Growth Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <main class="flex-1 max-w-5xl mx-auto px-4">
+    <!-- Calculator Card -->
+    <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6">
+      <h1 class="text-2xl font-semibold mb-4 text-emerald-400">401(k) Contribution Growth Calculator</h1>
+      <form id="calc-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-300" for="current-age">Current Age</label>
+          <input type="number" id="current-age" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" value="30" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-300" for="retirement-age">Retirement Age</label>
+          <input type="number" id="retirement-age" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" value="65" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-300" for="current-balance">Current Balance ($)</label>
+          <input type="number" id="current-balance" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="0.01" value="25000" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-300" for="annual-contribution">Annual Contribution ($)</label>
+          <input type="number" id="annual-contribution" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="0.01" value="6000" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-300" for="employer-match">Employer Match (%)</label>
+          <input type="number" id="employer-match" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" max="100" step="0.1" value="50" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1 text-zinc-300" for="annual-return">Expected Annual Return (%)</label>
+          <input type="number" id="annual-return" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="0.1" value="7" required>
+        </div>
+        <div class="md:col-span-2 flex space-x-4 pt-2">
+          <button type="button" id="calc-btn" class="flex-1 bg-emerald-500 text-zinc-950 font-semibold py-2 rounded hover:bg-emerald-600 transition">Calculate</button>
+          <button type="reset" id="reset-btn" class="flex-1 bg-zinc-700 text-zinc-200 font-semibold py-2 rounded hover:bg-zinc-600 transition">Reset</button>
+        </div>
+      </form>
+
+      <!-- Results -->
+      <div id="results" class="mt-6 hidden">
+        <h2 class="text-xl font-semibold text-emerald-400 mb-3">Results</h2>
+        <p class="text-zinc-200"><strong>Future Balance at Retirement:</strong> $<span id="future-balance"></span></p>
+        <p class="text-zinc-200"><strong>Total Contributions (you):</strong> $<span id="total-contrib"></span></p>
+        <p class="text-zinc-200"><strong>Total Employer Match:</strong> $<span id="total-match"></span></p>
+        <p class="text-zinc-200"><strong>Total Interest Earned:</strong> $<span id="total-interest"></span></p>
+      </div>
+    </section>
+
+    <!-- Mid Ad -->
+    <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+
+    <!-- Guide Section -->
+    <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 mt-6 text-zinc-200">
+      <h2 class="text-2xl font-semibold mb-4 text-emerald-400">How the Calculator Works</h2>
+      <p class="mb-4">
+        The calculator projects the growth of a 401(k) account using the standard future‑value formula for a lump‑sum investment plus a series of equal annual contributions.
+      </p>
+      <h3 class="text-xl font-medium mt-4 mb-2 text-emerald-300">Formula</h3>
+      <pre class="bg-[#09090b] p-4 rounded overflow-x-auto text-sm text-zinc-300">
+FV = P·(1+r)ⁿ + PMT·[( (1+r)ⁿ – 1 ) / r]
+
+where:
+  FV   = future balance at retirement
+  P    = current balance
+  r    = annual return (decimal)
+  n    = years until retirement
+  PMT  = total annual contribution (your contribution + employer match)
+      = C × (1 + M/100)
+      C = your annual contribution
+      M = employer match %</pre>
+
+      <h3 class="text-xl font-medium mt-4 mb-2 text-emerald-300">Worked Example 1</h3>
+      <p class="mb-2"><strong>Assumptions</strong></p>
+      <ul class="list-disc list-inside mb-2">
+        <li>Current age: 30</li>
+        <li>Retirement age: 65 (35 years)</li>
+        <li>Current balance: $25,000</li>
+        <li>Annual contribution: $6,000</li>
+        <li>Employer match: 50 % → total annual contribution = $6,000 × 1.5 = $9,000</li>
+        <li>Expected return: 7 % (r = 0.07)</li>
+      </ul>
+      <p class="mb-2">Calculation:</p>
+      <pre class="bg-[#09090b] p-4 rounded overflow-x-auto text-sm text-zinc-300">
+n = 35
+FV = 25,000·(1.07)³⁵ + 9,000·[( (1.07)³⁵ – 1 ) / 0.07]
+FV ≈ $1,254,000</pre>
+
+      <h3 class="text-xl font-medium mt-4 mb-2 text-emerald-300">Worked Example 2</h3>
+      <p class="mb-2"><strong>Assumptions</strong></p>
+      <ul class="list-disc list-inside mb-2">
+        <li>Current age: 45</li>
+        <li>Retirement age: 60 (15 years)</li>
+        <li>Current balance: $80,000</li>
+        <li>Annual contribution: $4,500</li>
+        <li>Employer match: 100 % → total annual contribution = $4,500 × 2 = $9,000</li>
+        <li>Expected return: 5 % (r = 0.05)</li>
+      </ul>
+      <pre class="bg-[#09090b] p-4 rounded overflow-x-auto text-sm text-zinc-300">
+n = 15
+FV = 80,000·(1.05)¹⁵ + 9,000·[( (1.05)¹⁵ – 1 ) / 0.05]
+FV ≈ $332,000</pre>
+
+      <h3 class="text-xl font-medium mt-4 mb-2 text-emerald-300">FAQs</h3>
+      <dl class="space-y-3">
+        <dt class="font-semibold text-emerald-300">What if my expected return is 0 %?</dt>
+        <dd class="text-zinc-300">The calculator switches to a simple linear growth: FV = P + PMT·n.</dd>
+
+        <dt class="font-semibold text-emerald-300">Can I use monthly contributions?</dt>
+        <dd class="text-zinc-300">Yes—multiply your monthly amount by 12 and enter it as the annual contribution.</dd>
+
+        <dt class="font-semibold text-emerald-300">Does the calculator consider taxes?</dt>
+        <dd class="text-zinc-300">No. It shows pre‑tax growth. For a more precise estimate, factor in your marginal tax rate after the calculation.</dd>
+      </dl>
+    </section>
+
+    <!-- Bottom Ad -->
+    <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#111115] border-t border-zinc-800 py-6 mt-6">
+    <div class="max-w-5xl mx-auto px-4 text-sm text-zinc-400 flex flex-col md:flex-row justify-between items-center">
+      <div class="mb-2 md:mb-0">
+        © <span id="year"></span> MetricBench. All rights reserved.
+      </div>
+      <nav class="flex space-x-4">
+        <a href="/" class="hover:text-emerald-400">Home</a>
+        <a href="/about.html" class="hover:text-emerald-400">About</a>
+        <a href="/privacy-policy.html" class="hover:text-emerald-400">Privacy</a>
+        <a href="/disclaimer.html" class="hover:text-emerald-400">Disclaimer</a>
+        <a href="/sitemap.xml" class="hover:text-emerald-400">Sitemap</a>
+      </nav>
+    </div>
+    <p class="max-w-5xl mx-auto px-4 mt-2 text-xs text-zinc-600">
+      The figures provided are estimates only and do not constitute financial advice. Consult a qualified professional before making investment decisions.
+    </p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('calc-form');
+    const resultsDiv = document.getElementById('results');
+    const futureEl = document.getElementById('future-balance');
+    const contribEl = document.getElementById('total-contrib');
+    const matchEl = document.getElementById('total-match');
+    const interestEl = document.getElementById('total-interest');
+
+    function sanitizeNumber(value) {
+      const num = parseFloat(value);
+      return (isNaN(num) || num < 0) ? null : num;
+    }
+
+    function calculate() {
+      // Grab and validate inputs
+      const age = sanitizeNumber(document.getElementById('current-age').value);
+      const retire = sanitizeNumber(document.getElementById('retirement-age').value);
+      const balance = sanitizeNumber(document.getElementById('current-balance').value);
+      const contrib = sanitizeNumber(document.getElementById('annual-contribution').value);
+      const matchPct = sanitizeNumber(document.getElementById('employer-match').value);
+      const returnPct = sanitizeNumber(document.getElementById('annual-return').value);
+
+      if ([age, retire, balance, contrib, matchPct, returnPct].includes(null) || retire <= age) {
+        alert('Please enter valid, non‑negative numbers and ensure retirement age is greater than current age.');
+        return;
+      }
+
+      const years = retire - age;
+      const r = returnPct / 100;
+      const totalAnnualContrib = contrib * (1 + matchPct / 100);
+
+      let futureBalance, totalInterest;
+      if (r === 0) {
+        futureBalance = balance + totalAnnualContrib * years;
+        totalInterest = 0;
+      } else {
+        const growthFactor = Math.pow(1 + r, years);
+        futureBalance = balance * growthFactor + totalAnnualContrib * ( (growthFactor - 1) / r );
+        totalInterest = futureBalance - balance - totalAnnualContrib * years;
+      }
+
+      // Breakdown
+      const totalContrib = contrib * years;
+      const totalMatch = (totalAnnualContrib - contrib) * years;
+
+      // Populate UI
+      futureEl.textContent = futureBalance.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      contribEl.textContent = totalContrib.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      matchEl.textContent = totalMatch.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      interestEl.textContent = totalInterest.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+      resultsDiv.classList.remove('hidden');
+    }
+
+    document.getElementById('calc-btn').addEventListener('click', calculate);
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      resultsDiv.classList.add('hidden');
+    });
+
+    // Run calculation on page load with default values
+    window.addEventListener('load', calculate);
+  </script>
+</body>
+</html>
