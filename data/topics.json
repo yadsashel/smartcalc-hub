@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 14,
-      "category": "Personal Finance & Credit",
-      "title": "Emergency Fund Target Calculator"
-    },
-    {
-      "id": 15,
-      "category": "Personal Finance & Credit",
-      "title": "Monthly Savings Goal Calculator"
-    },
-    {
-      "id": 16,
-      "category": "Personal Finance & Credit",
-      "title": "Savings Rate Percentage Calculator"
-    },
-    {
-      "id": 17,
-      "category": "Personal Finance & Credit",
-      "title": "Recurring Deposit Maturity Calculator"
-    },
-    {
-      "id": 18,
-      "category": "Personal Finance & Credit",
-      "title": "Fixed Deposit Interest Calculator"
-    },
-    {
-      "id": 19,
-      "category": "Personal Finance & Credit",
-      "title": "Inflation-Adjusted Savings Calculator"
-    },
-    {
-      "id": 20,
-      "category": "Personal Finance & Credit",
-      "title": "Purchasing Power Inflation Calculator"
-    },
-    {
-      "id": 21,
-      "category": "Personal Finance & Credit",
-      "title": "Retirement Savings Target Calculator"
-    },
-    {
       "id": 22,
       "category": "Personal Finance & Credit",
       "title": "Retirement Withdrawal Rate Calculator"
@@ -5014,6 +4974,54 @@
       "category": "Personal Finance & Credit",
       "title": "Savings Account Growth Calculator",
       "slug": "savings-account-growth-calculator"
+    },
+    {
+      "id": 14,
+      "category": "Personal Finance & Credit",
+      "title": "Emergency Fund Target Calculator",
+      "slug": "emergency-fund-target-calculator"
+    },
+    {
+      "id": 15,
+      "category": "Personal Finance & Credit",
+      "title": "Monthly Savings Goal Calculator",
+      "slug": "monthly-savings-goal-calculator"
+    },
+    {
+      "id": 16,
+      "category": "Personal Finance & Credit",
+      "title": "Savings Rate Percentage Calculator",
+      "slug": "savings-rate-percentage-calculator"
+    },
+    {
+      "id": 17,
+      "category": "Personal Finance & Credit",
+      "title": "Recurring Deposit Maturity Calculator",
+      "slug": "recurring-deposit-maturity-calculator"
+    },
+    {
+      "id": 18,
+      "category": "Personal Finance & Credit",
+      "title": "Fixed Deposit Interest Calculator",
+      "slug": "fixed-deposit-interest-calculator"
+    },
+    {
+      "id": 19,
+      "category": "Personal Finance & Credit",
+      "title": "Inflation-Adjusted Savings Calculator",
+      "slug": "inflation-adjusted-savings-calculator"
+    },
+    {
+      "id": 20,
+      "category": "Personal Finance & Credit",
+      "title": "Purchasing Power Inflation Calculator",
+      "slug": "purchasing-power-inflation-calculator"
+    },
+    {
+      "id": 21,
+      "category": "Personal Finance & Credit",
+      "title": "Retirement Savings Target Calculator",
+      "slug": "retirement-savings-target-calculator"
     }
   ]
 }

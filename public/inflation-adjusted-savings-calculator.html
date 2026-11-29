@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inflation-Adjusted Savings Calculator – MetricBench</title>
+  <meta name="description" content="Calculate the future value of your savings adjusted for inflation. A high‑contrast, dark‑mode personal finance tool by MetricBench.">
+  <link rel="canonical" href="https://metricbench.vercel.app/inflation-adjusted-savings-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #09090b; }
+  </style>
+</head>
+<body class="text-zinc-100 font-sans antialiased">
+
+  <!-- Header -->
+  <header class="border-b border-zinc-800 py-4">
+    <div class="container mx-auto flex flex-col sm:flex-row items-center justify-between px-4">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300 transition-colors">MetricBench</a>
+      <nav class="mt-2 sm:mt-0 text-sm text-zinc-400">
+        Personal Finance &amp; Credit / Inflation-Adjusted Savings Calculator
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Calculator Card -->
+  <main class="container mx-auto px-4">
+    <section class="max-w-2xl mx-auto bg-[#111115] border border-zinc-800 rounded-xl p-6 shadow-lg">
+      <h1 class="text-2xl font-semibold text-zinc-200 mb-4">Inflation‑Adjusted Savings Calculator</h1>
+
+      <form id="calc-form" class="grid gap-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="flex flex-col">
+            <span class="text-sm text-zinc-300 mb-1">Current Savings (PV)</span>
+            <input type="number" id="present-value" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0" required>
+          </label>
+
+          <label class="flex flex-col">
+            <span class="text-sm text-zinc-300 mb-1">Annual Contribution</span>
+            <input type="number" id="annual-contrib" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0" required>
+          </label>
+
+          <label class="flex flex-col">
+            <span class="text-sm text-zinc-300 mb-1">Years (n)</span>
+            <input type="number" id="years" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="1" min="0" required>
+          </label>
+
+          <label class="flex flex-col">
+            <span class="text-sm text-zinc-300 mb-1">Expected Annual Return (%) (r)</span>
+            <input type="number" id="return-rate" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0" required>
+          </label>
+
+          <label class="flex flex-col">
+            <span class="text-sm text-zinc-300 mb-1">Expected Annual Inflation (%) (i)</span>
+            <input type="number" id="inflation-rate" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0" required>
+          </label>
+        </div>
+
+        <div class="flex space-x-4 mt-2">
+          <button type="button" id="calc-btn" class="flex-1 bg-emerald-500 text-zinc-950 font-medium py-2 rounded hover:bg-emerald-600 transition-colors">
+            Calculate
+          </button>
+          <button type="button" id="reset-btn" class="flex-1 bg-zinc-700 text-zinc-100 font-medium py-2 rounded hover:bg-zinc-600 transition-colors">
+            Reset
+          </button>
+        </div>
+      </form>
+
+      <div id="result" class="mt-6 text-zinc-200 space-y-2">
+        <!-- Results will be injected here -->
+      </div>
+    </section>
+
+    <!-- Mid Ad -->
+    <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+
+    <!-- Guide Section -->
+    <section class="max-w-3xl mx-auto text-zinc-200">
+      <h2 class="text-xl font-semibold text-zinc-200 mb-4">How It Works</h2>
+      <p class="mb-3">
+        The calculator first determines the <strong>nominal future value</strong> of your savings using the standard compound‑interest formula with regular contributions:
+      </p>
+      <pre class="bg-[#111115] border border-zinc-800 p-3 rounded overflow-x-auto text-sm text-zinc-300">
+FV_nominal = PV·(1+r)ⁿ + C·[( (1+r)ⁿ – 1 ) / r]   (if r ≠ 0)
+FV_nominal = PV + C·n                              (if r = 0)
+      </pre>
+      <p class="mt-3 mb-3">
+        Then it removes the effect of inflation to give the <strong>real future value</strong>:
+      </p>
+      <pre class="bg-[#111115] border border-zinc-800 p-3 rounded overflow-x-auto text-sm text-zinc-300">
+FV_real = FV_nominal / (1+i)ⁿ
+      </pre>
+
+      <h3 class="text-lg font-medium text-zinc-200 mt-6 mb-2">Worked Example 1</h3>
+      <ul class="list-disc list-inside mb-3 text-zinc-300">
+        <li>Current Savings (PV): $10,000</li>
+        <li>Annual Contribution (C): $5,000</li>
+        <li>Years (n): 20</li>
+        <li>Return Rate (r): 6 % → 0.06</li>
+        <li>Inflation Rate (i): 3 % → 0.03</li>
+      </ul>
+      <p class="mb-2">Nominal FV ≈ $10,000·(1.06)²⁰ + 5,000·[(1.06²⁰ – 1)/0.06] ≈ $254,000</p>
+      <p class="mb-2">Inflation factor = (1.03)²⁰ ≈ 1.81</p>
+      <p class="mb-2"><strong>Real FV ≈ $254,000 / 1.81 ≈ $140,300</strong></p>
+
+      <h3 class="text-lg font-medium text-zinc-200 mt-6 mb-2">Worked Example 2</h3>
+      <ul class="list-disc list-inside mb-3 text-zinc-300">
+        <li>Current Savings (PV): $25,000</li>
+        <li>Annual Contribution (C): $2,000</li>
+        <li>Years (n): 15</li>
+        <li>Return Rate (r): 4 % → 0.04</li>
+        <li>Inflation Rate (i): 2.5 % → 0.025</li>
+      </ul>
+      <p class="mb-2">Nominal FV ≈ $25,000·(1.04)¹⁵ + 2,000·[(1.04¹⁵ – 1)/0.04] ≈ $71,800</p>
+      <p class="mb-2">Inflation factor = (1.025)¹⁵ ≈ 1.44</p>
+      <p class="mb-2"><strong>Real FV ≈ $71,800 / 1.44 ≈ $49,900</strong></p>
+
+      <h2 class="text-xl font-semibold text-zinc-200 mt-8 mb-4">Frequently Asked Questions</h2>
+      <dl class="space-y-4">
+        <div>
+          <dt class="font-medium text-zinc-300">Why adjust for inflation?</dt>
+          <dd class="ml-4 text-zinc-400">Inflation erodes purchasing power. Adjusting shows how much your future savings will actually be worth in today’s dollars.</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-zinc-300">What if the return rate is zero?</dt>
+          <dd class="ml-4 text-zinc-400">The calculator falls back to a simple linear growth: FV = PV + C·n, then applies the inflation divisor.</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-zinc-300">Can I use negative contributions?</dt>
+          <dd class="ml-4 text-zinc-400">No. Negative numbers are rejected because they would represent withdrawals, which this tool does not model.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Bottom Ad -->
+    <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 py-6 mt-12">
+    <div class="container mx-auto px-4 text-center text-zinc-400 text-sm">
+      <p class="mb-2">
+        © <span id="year"></span> MetricBench. All rights reserved.
+      </p>
+      <nav class="flex flex-wrap justify-center gap-4">
+        <a href="/" class="hover:text-emerald-400 transition-colors">Home</a>
+        <a href="/about.html" class="hover:text-emerald-400 transition-colors">About</a>
+        <a href="/privacy-policy.html" class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
+        <a href="/disclaimer.html" class="hover:text-emerald-400 transition-colors">Disclaimer</a>
+        <a href="/sitemap.xml" class="hover:text-emerald-400 transition-colors">Sitemap</a>
+      </nav>
+      <p class="mt-3 max-w-2xl mx-auto">
+        The information provided on this page is for educational purposes only and does not constitute financial advice. Users should consult a qualified professional before making any investment decisions.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Set default year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const defaults = {
+      presentValue: 10000,
+      annualContrib: 5000,
+      years: 20,
+      returnRate: 6,
+      inflationRate: 3
+    };
+
+    const inputs = {
+      presentValue: document.getElementById('present-value'),
+      annualContrib: document.getElementById('annual-contrib'),
+      years: document.getElementById('years'),
+      returnRate: document.getElementById('return-rate'),
+      inflationRate: document.getElementById('inflation-rate')
+    };
+
+    function setDefaults() {
+      inputs.presentValue.value = defaults.presentValue;
+      inputs.annualContrib.value = defaults.annualContrib;
+      inputs.years.value = defaults.years;
+      inputs.returnRate.value = defaults.returnRate;
+      inputs.inflationRate.value = defaults.inflationRate;
+    }
+
+    function formatCurrency(num) {
+      return num.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+    }
+
+    function calculate() {
+      const PV = parseFloat(inputs.presentValue.value);
+      const C = parseFloat(inputs.annualContrib.value);
+      const n = parseInt(inputs.years.value, 10);
+      const r = parseFloat(inputs.returnRate.value) / 100;
+      const i = parseFloat(inputs.inflationRate.value) / 100;
+
+      // Validation
+      if ([PV, C, n, r, i].some(v => isNaN(v) || v < 0)) {
+        displayError('Please enter non‑negative numeric values for all fields.');
+        return;
+      }
+
+      // Nominal future value
+      let FV_nominal;
+      if (r === 0) {
+        FV_nominal = PV + C * n;
+      } else {
+        FV_nominal = PV * Math.pow(1 + r, n) + C * ((Math.pow(1 + r, n) - 1) / r);
+      }
+
+      // Inflation adjustment
+      const inflationFactor = Math.pow(1 + i, n);
+      const FV_real = FV_nominal / inflationFactor;
+
+      // Guard against absurd results
+      if (!isFinite(FV_nominal) || !isFinite(FV_real)) {
+        displayError('Calculation resulted in an infinite value. Check your inputs.');
+        return;
+      }
+
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = `
+        <div class="text-lg font-medium text-emerald-400">Real Future Value (today’s dollars): ${formatCurrency(FV_real)}</div>
+        <div class="mt-2 text-zinc-300">
+          <p>Nominal Future Value (before inflation): ${formatCurrency(FV_nominal)}</p>
+          <p>Inflation Factor over ${n} years: ${inflationFactor.toFixed(4)}</p>
+        </div>
+      `;
+    }
+
+    function displayError(msg) {
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = `<p class="text-red-500 font-medium">${msg}</p>`;
+    }
+
+    document.getElementById('calc-btn').addEventListener('click', calculate);
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      setDefaults();
+      calculate();
+    });
+
+    // Initialize page
+    setDefaults();
+    calculate();
+  </script>
+</body>
+</html>

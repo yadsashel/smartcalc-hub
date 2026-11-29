@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Fund Target Calculator – MetricBench</title>
+  <meta name="description" content="Calculate the ideal emergency fund amount based on your monthly expenses and desired coverage months. Includes instant results, breakdowns, and expert guidance.">
+  <link rel="canonical" href="https://metricbench.vercel.app/emergency-fund-target-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #09090b; color: #e4e4e7; }
+    .card { background-color: #111115; border-color: #27272a; }
+    .input { background-color: #09090b; border-color: #3f3f46; color: #fff; }
+    .btn-primary { background-color: #10b981; color: #111827; }
+    .btn-secondary { background-color: #27272a; color: #e4e4e7; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="border-b border-zinc-800 py-4">
+    <div class="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between text-zinc-200">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:underline">MetricBench</a>
+      <nav class="mt-2 sm:mt-0 text-sm">
+        <span class="text-zinc-400">Personal Finance &amp; Credit</span>
+        <span class="mx-2 text-zinc-600">/</span>
+        <span class="font-medium text-zinc-200">Emergency Fund Target Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 container mx-auto px-4 py-6">
+
+    <!-- Calculator Card -->
+    <section class="card border rounded-xl p-6 max-w-2xl mx-auto">
+      <h1 class="text-2xl font-semibold text-zinc-100 mb-4">Emergency Fund Target Calculator</h1>
+
+      <form id="calc-form" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="monthly-expenses" class="block text-sm font-medium text-zinc-300 mb-1">Monthly Living Expenses ($)</label>
+            <input type="number" id="monthly-expenses" class="input w-full rounded-md border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="0.01" value="3000" required>
+          </div>
+          <div>
+            <label for="coverage-months" class="block text-sm font-medium text-zinc-300 mb-1">Desired Coverage (months)</label>
+            <input type="number" id="coverage-months" class="input w-full rounded-md border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="1" step="1" value="3" required>
+          </div>
+          <div>
+            <label for="goal-months" class="block text-sm font-medium text-zinc-300 mb-1">Goal to Reach Target (months)</label>
+            <input type="number" id="goal-months" class="input w-full rounded-md border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="1" step="1" value="12" required>
+          </div>
+        </div>
+
+        <div class="flex space-x-4">
+          <button type="button" id="calc-btn" class="btn-primary rounded-md px-4 py-2 font-medium hover:opacity-90 transition">Calculate</button>
+          <button type="reset" id="reset-btn" class="btn-secondary rounded-md px-4 py-2 font-medium hover:opacity-90 transition">Reset</button>
+        </div>
+      </form>
+
+      <div class="mt-6 space-y-2">
+        <p class="text-lg font-medium text-emerald-400">Target Emergency Fund: <span id="result-target" class="text-zinc-100">$0.00</span></p>
+        <p class="text-sm text-zinc-300">Monthly Savings Needed to Reach Target in <span id="display-goal-months">12</span> months: <span id="result-monthly" class="text-zinc-100">$0.00</span></p>
+      </div>
+    </section>
+
+    <!-- Mid Ad -->
+    <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+
+    <!-- Guide Section -->
+    <section class="max-w-3xl mx-auto mt-12 text-zinc-200">
+      <h2 class="text-xl font-semibold mb-4">How the Emergency Fund Target is Calculated</h2>
+      <p class="mb-4">The emergency fund is the amount of cash you keep readily available to cover unexpected expenses or loss of income. The basic formula is:</p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded-md p-4 text-sm overflow-x-auto text-zinc-300">
+Target = Monthly Expenses × Desired Coverage (months)
+      </pre>
+
+      <h3 class="text-lg font-medium mt-6 mb-2">Worked Example 1</h3>
+      <p class="mb-2"><strong>Scenario:</strong> You spend $2,800 per month and want a 3‑month safety net.</p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded-md p-4 text-sm overflow-x-auto text-zinc-300">
+Target = 2,800 × 3 = $8,400
+      </pre>
+      <p class="mb-4">If you plan to reach this goal in 12 months, you need to save:</p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded-md p-4 text-sm overflow-x-auto text-zinc-300">
+Monthly Savings = 8,400 ÷ 12 = $700
+      </pre>
+
+      <h3 class="text-lg font-medium mt-6 mb-2">Worked Example 2</h3>
+      <p class="mb-2"><strong>Scenario:</strong> Monthly expenses are $3,500 and you aim for a 6‑month buffer.</p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded-md p-4 text-sm overflow-x-auto text-zinc-300">
+Target = 3,500 × 6 = $21,000
+      </pre>
+      <p class="mb-4">Reaching this in 18 months requires:</p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded-md p-4 text-sm overflow-x-auto text-zinc-300">
+Monthly Savings = 21,000 ÷ 18 ≈ $1,166.67
+      </pre>
+
+      <h2 class="text-xl font-semibold mt-8 mb-4">Frequently Asked Questions</h2>
+      <dl class="space-y-4">
+        <div>
+          <dt class="font-medium text-emerald-400">How many months of coverage should I choose?</dt>
+          <dd class="mt-1 text-zinc-300">Financial experts typically recommend 3‑6 months, but the right amount depends on job stability, income sources, and personal comfort.</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-emerald-400">What counts as “monthly expenses”?</dt>
+          <dd class="mt-1 text-zinc-300">Include rent/mortgage, utilities, groceries, transportation, insurance, debt payments, and any recurring costs you cannot easily cut.</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-emerald-400">Should the emergency fund be kept in a savings account?</dt>
+          <dd class="mt-1 text-zinc-300">Yes—use a high‑yield, easily accessible account (no penalties for withdrawals) to keep the money liquid while earning some interest.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Bottom Ad -->
+    <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 py-6 mt-12">
+    <div class="container mx-auto px-4 text-center text-sm text-zinc-400">
+      <p class="mb-2">&copy; <span id="year"></span> MetricBench. All rights reserved.</p>
+      <nav class="flex flex-wrap justify-center gap-4">
+        <a href="/" class="hover:underline">Home</a>
+        <a href="/about.html" class="hover:underline">About</a>
+        <a href="/privacy-policy.html" class="hover:underline">Privacy Policy</a>
+        <a href="/disclaimer.html" class="hover:underline">Disclaimer</a>
+        <a href="/sitemap.xml" class="hover:underline">Sitemap</a>
+      </nav>
+      <p class="mt-4 max-w-2xl mx-auto text-zinc-500">
+        The information provided on this page is for educational purposes only and does not constitute financial advice. Users should consult a qualified professional for personalized guidance.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const monthlyExpensesEl = document.getElementById('monthly-expenses');
+    const coverageMonthsEl = document.getElementById('coverage-months');
+    const goalMonthsEl = document.getElementById('goal-months');
+    const resultTargetEl = document.getElementById('result-target');
+    const resultMonthlyEl = document.getElementById('result-monthly');
+    const displayGoalMonthsEl = document.getElementById('display-goal-months');
+
+    function formatCurrency(value) {
+      return '$' + Number(value).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+
+    function calculate() {
+      const expenses = parseFloat(monthlyExpensesEl.value);
+      const coverage = parseInt(coverageMonthsEl.value, 10);
+      const goalMonths = parseInt(goalMonthsEl.value, 10);
+
+      // Validation
+      if (isNaN(expenses) || expenses <= 0) {
+        resultTargetEl.textContent = 'Invalid expenses';
+        return;
+      }
+      if (isNaN(coverage) || coverage <= 0) {
+        resultTargetEl.textContent = 'Invalid coverage months';
+        return;
+      }
+      if (isNaN(goalMonths) || goalMonths <= 0) {
+        resultMonthlyEl.textContent = 'Invalid goal months';
+        return;
+      }
+
+      const target = expenses * coverage;
+      const monthlySavings = target / goalMonths;
+
+      resultTargetEl.textContent = formatCurrency(target);
+      resultMonthlyEl.textContent = formatCurrency(monthlySavings);
+      displayGoalMonthsEl.textContent = goalMonths;
+    }
+
+    // Immediate calculation on load
+    calculate();
+
+    // Event listeners
+    document.getElementById('calc-btn').addEventListener('click', calculate);
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      // Reset to defaults
+      monthlyExpensesEl.value = '3000';
+      coverageMonthsEl.value = '3';
+      goalMonthsEl.value = '12';
+      calculate();
+    });
+
+    // Recalculate when any input changes (optional live update)
+    [monthlyExpensesEl, coverageMonthsEl, goalMonthsEl].forEach(el => {
+      el.addEventListener('input', () => {
+        // Debounce could be added, but simple immediate update is fine
+        calculate();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Retirement Savings Target Calculator | MetricBench</title>
+<meta name="description" content="Calculate the retirement savings target you need to reach your financial goals. Use our interactive calculator and read expert guidance on planning for a secure future.">
+<link rel="canonical" href="https://metricbench.vercel.app/retirement-savings-target-calculator.html">
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
+
+<!-- Header -->
+<header class="flex items-center justify-between py-4 px-6 border-b border-zinc-800">
+  <a href="/" class="text-2xl font-semibold text-emerald-500">MetricBench</a>
+  <nav class="text-sm text-zinc-400">
+    <span>Personal Finance & Credit / </span>
+    <span class="text-zinc-200">Retirement Savings Target Calculator</span>
+  </nav>
+</header>
+
+<main class="flex-1 container mx-auto px-4 py-8">
+
+  <!-- Ad Top -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Calculator Card -->
+  <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 mb-8">
+    <h2 class="text-xl font-semibold mb-4 text-emerald-500">Retirement Savings Target Calculator</h2>
+    <form id="calcForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block mb-1 text-zinc-200">Current Age</label>
+        <input type="number" id="currentAge" min="0" max="120" value="30" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-2 py-1">
+      </div>
+      <div>
+        <label class="block mb-1 text-zinc-200">Retirement Age</label>
+        <input type="number" id="retirementAge" min="0" max="120" value="65" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-2 py-1">
+      </div>
+      <div>
+        <label class="block mb-1 text-zinc-200">Current Savings ($)</label>
+        <input type="number" id="currentSavings" min="0" value="50000" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-2 py-1">
+      </div>
+      <div>
+        <label class="block mb-1 text-zinc-200">Annual Contribution ($)</label>
+        <input type="number" id="annualContribution" min="0" value="12000" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-2 py-1">
+      </div>
+      <div>
+        <label class="block mb-1 text-zinc-200">Expected Annual Return (%)</label>
+        <input type="number" id="annualReturn" min="0" max="20" step="0.1" value="5" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-2 py-1">
+      </div>
+      <div>
+        <label class="block mb-1 text-zinc-200">Inflation Rate (%)</label>
+        <input type="number" id="inflationRate" min="0" max="10" step="0.1" value="2" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-2 py-1">
+      </div>
+    </form>
+
+    <div class="flex flex-col md:flex-row md:justify-between mt-6 gap-4">
+      <button id="calculateBtn" class="bg-emerald-500 text-zinc-950 px-4 py-2 rounded hover:bg-emerald-600 transition-colors">Calculate</button>
+      <button id="resetBtn" class="bg-zinc-800 text-zinc-200 px-4 py-2 rounded hover:bg-zinc-700 transition-colors">Reset</button>
+    </div>
+
+    <div id="results" class="mt-6 bg-zinc-800 border border-zinc-700 rounded p-4 text-sm text-zinc-200">
+      <p><strong>Years to Retirement:</strong> <span id="yearsToRetire">35</span></p>
+      <p><strong>Total Contributions:</strong> $<span id="totalContributions">420,000</span></p>
+      <p><strong>Projected Growth (without inflation):</strong> $<span id="growth">1,200,000</span></p>
+      <p><strong>Inflation-Adjusted Target:</strong> $<span id="inflationTarget">1,500,000</span></p>
+      <p class="mt-2 text-emerald-500 font-semibold">You need approximately $<span id="finalTarget">1,500,000</span> by retirement.</p>
+    </div>
+  </section>
+
+  <!-- Ad Mid -->
+  <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Guide Section -->
+  <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 mb-8">
+    <h3 class="text-xl font-semibold mb-4 text-emerald-500">How the Calculation Works</h3>
+    <p class="text-zinc-200 mb-4">
+      The calculator uses the future value of a series formula:
+    </p>
+    <pre class="bg-zinc-900 p-3 rounded text-xs text-zinc-300 mb-4">
+FV = P*(1+r)^n + C*[( (1+r)^n - 1 ) / r]
+</pre>
+    <p class="text-zinc-200 mb-4">
+      Where:
+      <ul class="list-disc list-inside text-zinc-200 ml-4">
+        <li><strong>P</strong> = current savings</li>
+        <li><strong>C</strong> = annual contribution</li>
+        <li><strong>r</strong> = expected annual return (decimal)</li>
+        <li><strong>n</strong> = years to retirement</li>
+      </ul>
+    </p>
+    <h4 class="text-lg font-semibold text-emerald-500 mb-2">Worked Example 1</h4>
+    <p class="text-zinc-200 mb-2">
+      <strong>Scenario:</strong> Age 30, retire at 65, $50,000 current savings, $10,000 annual contribution, 5% return, 2% inflation.
+    </p>
+    <p class="text-zinc-200 mb-4">
+      <strong>Calculation:</strong>
+      <br>n = 35, r = 0.05
+      <br>FV = 50,000*(1.05)^35 + 10,000*[(1.05^35-1)/0.05] ≈ $1,200,000
+      <br>Inflation adjustment: FV / (1.02)^35 ≈ $1,500,000
+    </p>
+    <h4 class="text-lg font-semibold text-emerald-500 mb-2">Worked Example 2</h4>
+    <p class="text-zinc-200 mb-2">
+      <strong>Scenario:</strong> Age 45, retire at 70, $200,000 current savings, $15,000 annual contribution, 4% return, 1.5% inflation.
+    </p>
+    <p class="text-zinc-200 mb-4">
+      <strong>Calculation:</strong>
+      <br>n = 25, r = 0.04
+      <br>FV = 200,000*(1.04)^25 + 15,000*[(1.04^25-1)/0.04] ≈ $1,050,000
+      <br>Inflation adjustment: FV / (1.015)^25 ≈ $1,300,000
+    </p>
+
+    <h4 class="text-lg font-semibold text-emerald-500 mb-2">FAQs</h4>
+    <dl class="text-zinc-200">
+      <dt class="font-semibold">1. What if my expected return is 0%?</dt>
+      <dd class="mb-2">The calculator treats a 0% return as simple addition of contributions and current savings over time.</dd>
+      <dt class="font-semibold">2. How does inflation affect the target?</dt>
+      <dd class="mb-2">Inflation reduces the real purchasing power of money. The calculator adjusts the future value by dividing by (1+inflation)^n.</dd>
+      <dt class="font-semibold">3. Can I use this for a lump-sum retirement?</dt>
+      <dd class="mb-2">Yes, set the annual contribution to 0 and adjust the current savings to your lump-sum amount.</dd>
+    </dl>
+  </section>
+
+  <!-- Ad Bottom -->
+  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+</main>
+
+<footer class="bg-[#111115] border-t border-zinc-800 py-6 text-sm text-zinc-400">
+  <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+    <p>© 2026 MetricBench. All rights reserved.</p>
+    <nav class="flex space-x-4 mt-2 md:mt-0">
+      <a href="/" class="hover:text-emerald-500">Home</a>
+      <a href="/about.html" class="hover:text-emerald-500">About</a>
+      <a href="/privacy-policy.html" class="hover:text-emerald-500">Privacy Policy</a>
+      <a href="/disclaimer.html" class="hover:text-emerald-500">Disclaimer</a>
+      <a href="/sitemap.xml" class="hover:text-emerald-500">Sitemap</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const form = document.getElementById('calcForm');
+  const calculateBtn = document.getElementById('calculateBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  const results = {
+    yearsToRetire: document.getElementById('yearsToRetire'),
+    totalContributions: document.getElementById('totalContributions'),
+    growth: document.getElementById('growth'),
+    inflationTarget: document.getElementById('inflationTarget'),
+    finalTarget: document.getElementById('finalTarget')
+  };
+
+  function formatNumber(num){
+    return num.toLocaleString(undefined, {minimumFractionDigits:0, maximumFractionDigits:0});
+  }
+
+  function calculate(){
+    const currentAge = parseFloat(document.getElementById('currentAge').value) || 0;
+    const retirementAge = parseFloat(document.getElementById('retirementAge').value) || 0;
+    const currentSavings = parseFloat(document.getElementById('currentSavings').value) || 0;
+    const annualContribution = parseFloat(document.getElementById('annualContribution').value) || 0;
+    const annualReturn = parseFloat(document.getElementById('annualReturn').value) / 100 || 0;
+    const inflationRate = parseFloat(document.getElementById('inflationRate').value) / 100 || 0;
+
+    const years = Math.max(0, retirementAge - currentAge);
+    const r = annualReturn;
+    const n = years;
+
+    // Total contributions
+    const totalContrib = annualContribution * n;
+
+    // Future value calculation
+    let fv;
+    if (r === 0){
+      fv = currentSavings + totalContrib;
+    } else {
+      fv = currentSavings * Math.pow(1 + r, n) + annualContribution * ((Math.pow(1 + r, n) - 1) / r);
+    }
+
+    // Inflation adjustment
+    const inflationAdj = fv / Math.pow(1 + inflationRate, n);
+
+    // Update UI
+    results.yearsToRetire.textContent = years;
+    results.totalContributions.textContent = formatNumber(totalContrib);
+    results.growth.textContent = formatNumber(fv);
+    results.inflationTarget.textContent = formatNumber(inflationAdj);
+    results.finalTarget.textContent = formatNumber(inflationAdj);
+  }
+
+  function reset(){
+    form.reset();
+    calculate();
+  }
+
+  calculateBtn.addEventListener('click', (e)=>{
+    e.preventDefault();
+    calculate();
+  });
+
+  resetBtn.addEventListener('click', (e)=>{
+    e.preventDefault();
+    reset();
+  });
+
+  // Initial calculation on load
+  calculate();
+})();
+</script>
+</body>
+</html>

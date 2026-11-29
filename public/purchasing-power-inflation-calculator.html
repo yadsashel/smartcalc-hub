@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchasing Power Inflation Calculator – MetricBench</title>
+  <meta name="description" content="Calculate how inflation erodes purchasing power over time. Instant results, clear breakdown, and practical examples for personal finance decisions.">
+  <link rel="canonical" href="https://metricbench.vercel.app/purchasing-power-inflation-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            body: '#09090b',
+            card: '#111115',
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-[#111115] border-b border-zinc-800">
+    <div class="max-w-5xl mx-auto flex items-center justify-between py-4 px-6">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300">MetricBench</a>
+      <nav class="text-sm text-zinc-400">
+        <span class="text-zinc-300">Personal Finance &amp; Credit</span> /
+        <span class="text-zinc-200 font-medium">Purchasing Power Inflation Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Calculator Card -->
+  <section class="max-w-2xl mx-auto bg-[#111115] border border-zinc-800 rounded-xl p-6">
+    <h1 class="text-2xl font-semibold mb-4 text-emerald-400">Purchasing Power Inflation Calculator</h1>
+    <form id="pp-form" class="grid gap-4">
+      <div class="grid gap-1">
+        <label for="amount" class="text-sm font-medium text-zinc-200">Current Amount (USD)</label>
+        <input id="amount" type="number" step="any" min="0" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" required>
+      </div>
+      <div class="grid gap-1">
+        <label for="inflation" class="text-sm font-medium text-zinc-200">Annual Inflation Rate (%)</label>
+        <input id="inflation" type="number" step="any" min="0" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" required>
+      </div>
+      <div class="grid gap-1">
+        <label for="years" class="text-sm font-medium text-zinc-200">Number of Years</label>
+        <input id="years" type="number" step="1" min="0" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" required>
+      </div>
+
+      <div class="flex gap-4 mt-2">
+        <button type="button" id="calc-btn" class="flex-1 bg-emerald-500 text-zinc-950 font-semibold py-2 rounded hover:bg-emerald-400 transition">Calculate</button>
+        <button type="reset" id="reset-btn" class="flex-1 bg-zinc-700 text-zinc-200 font-semibold py-2 rounded hover:bg-zinc-600 transition">Reset</button>
+      </div>
+
+      <div id="error-msg" class="text-red-500 text-sm hidden"></div>
+
+      <div class="mt-4 p-4 bg-[#09090b] border border-zinc-700 rounded">
+        <p class="text-zinc-300 font-medium">Future Purchasing Power:</p>
+        <p id="result" class="text-emerald-400 text-2xl font-bold mt-1">$0.00</p>
+        <div class="mt-3 text-sm text-zinc-400">
+          <p>Inflation Factor (1 + r)^n: <span id="factor">1.00</span></p>
+          <p>Adjusted Amount per Year (approx.): <span id="annual">—</span></p>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- Mid Ad -->
+  <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Guide Section -->
+  <article class="max-w-3xl mx-auto px-4 py-6 text-zinc-200">
+    <h2 class="text-xl font-semibold mb-3 text-emerald-400">How It Works</h2>
+    <p class="mb-4">
+      Inflation reduces the amount of goods and services you can buy with a fixed sum of money. The calculator uses the standard formula:
+    </p>
+    <pre class="bg-[#111115] border border-zinc-800 rounded p-3 mb-4 overflow-x-auto text-zinc-300">
+Future Purchasing Power = Present Amount ÷ (1 + r)<sup>n</sup>
+where:
+  r = annual inflation rate (as a decimal)
+  n = number of years
+    </pre>
+
+    <h3 class="text-lg font-medium mb-2 text-emerald-300">Worked Example 1</h3>
+    <p class="mb-2"><strong>Scenario:</strong> $1,000 today, 3% inflation, 5 years.</p>
+    <p class="mb-2"><strong>Calculation:</strong></p>
+    <pre class="bg-[#111115] border border-zinc-800 rounded p-3 mb-4 overflow-x-auto text-zinc-300">
+Factor = (1 + 0.03)^5 ≈ 1.159274
+Future Purchasing Power = 1000 ÷ 1.159274 ≈ $862.61
+    </pre>
+
+    <h3 class="text-lg font-medium mb-2 text-emerald-300">Worked Example 2</h3>
+    <p class="mb-2"><strong>Scenario:</strong> $5,000 today, 5% inflation, 10 years.</p>
+    <p class="mb-2"><strong>Calculation:</strong></p>
+    <pre class="bg-[#111115] border border-zinc-800 rounded p-3 mb-4 overflow-x-auto text-zinc-300">
+Factor = (1 + 0.05)^10 ≈ 1.628895
+Future Purchasing Power = 5000 ÷ 1.628895 ≈ $3,069.23
+    </pre>
+
+    <h2 class="text-xl font-semibold mt-6 mb-3 text-emerald-400">Frequently Asked Questions</h2>
+    <dl class="space-y-4">
+      <div>
+        <dt class="font-medium text-zinc-300">Q: What if the inflation rate is 0%?</dt>
+        <dd class="ml-4 text-zinc-400">A: The factor becomes 1, so the future purchasing power equals the present amount. The calculator will display the same value.</dd>
+      </div>
+      <div>
+        <dt class="font-medium text-zinc-300">Q: Can I use a negative inflation rate (deflation)?</dt>
+        <dd class="ml-4 text-zinc-400">A: Yes, but the calculator validates that the rate is not less than -100%. A modest deflation (e.g., -1%) will increase purchasing power.</dd>
+      </div>
+      <div>
+        <dt class="font-medium text-zinc-300">Q: How accurate is the result?</dt>
+        <dd class="ml-4 text-zinc-400">A: The calculation uses the exact mathematical formula with JavaScript’s floating‑point arithmetic, which is sufficient for personal‑finance planning.</dd>
+      </div>
+    </dl>
+  </article>
+
+  <!-- Bottom Ad -->
+  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#111115] border-t border-zinc-800 mt-auto">
+    <div class="max-w-5xl mx-auto py-6 px-4 flex flex-col md:flex-row justify-between items-center text-sm text-zinc-400">
+      <p>&copy; 2024 MetricBench. All rights reserved.</p>
+      <nav class="flex gap-4 mt-2 md:mt-0">
+        <a href="/" class="hover:text-emerald-300">Home</a>
+        <a href="/about.html" class="hover:text-emerald-300">About</a>
+        <a href="/privacy-policy.html" class="hover:text-emerald-300">Privacy Policy</a>
+        <a href="/disclaimer.html" class="hover:text-emerald-300">Disclaimer</a>
+        <a href="/sitemap.xml" class="hover:text-emerald-300">Sitemap</a>
+      </nav>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-4 text-xs text-zinc-600">
+      <p>The information provided on this site is for educational purposes only and does not constitute financial advice. Users should consult a qualified professional before making any financial decisions.</p>
+    </div>
+  </footer>
+
+  <!-- Calculator Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const amountEl = document.getElementById('amount');
+      const inflationEl = document.getElementById('inflation');
+      const yearsEl = document.getElementById('years');
+      const resultEl = document.getElementById('result');
+      const factorEl = document.getElementById('factor');
+      const annualEl = document.getElementById('annual');
+      const errorEl = document.getElementById('error-msg');
+      const calcBtn = document.getElementById('calc-btn');
+      const resetBtn = document.getElementById('reset-btn');
+
+      // Set realistic defaults
+      amountEl.value = 1000;
+      inflationEl.value = 3;
+      yearsEl.value = 5;
+
+      const formatCurrency = (num) => {
+        return '$' + Number(num).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      };
+
+      const calculate = () => {
+        errorEl.classList.add('hidden');
+        const amount = parseFloat(amountEl.value);
+        const inflationRate = parseFloat(inflationEl.value) / 100;
+        const years = parseInt(yearsEl.value, 10);
+
+        // Validation
+        if (isNaN(amount) || amount < 0) {
+          errorEl.textContent = 'Please enter a valid, non‑negative amount.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+        if (isNaN(inflationRate) || inflationRate < -0.99) {
+          errorEl.textContent = 'Inflation rate must be greater than -100%.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+        if (isNaN(years) || years < 0) {
+          errorEl.textContent = 'Please enter a valid, non‑negative number of years.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        // Prevent division by zero (inflation factor could be zero only if (1+r)^n == 0, impossible for real rates)
+        const factor = Math.pow(1 + inflationRate, years);
+        const futurePower = amount / factor;
+
+        resultEl.textContent = formatCurrency(futurePower);
+        factorEl.textContent = factor.toFixed(4);
+        if (years > 0) {
+          const perYear = (amount - futurePower) / years;
+          annualEl.textContent = formatCurrency(perYear);
+        } else {
+          annualEl.textContent = '—';
+        }
+      };
+
+      const reset = () => {
+        amountEl.value = 1000;
+        inflationEl.value = 3;
+        yearsEl.value = 5;
+        errorEl.classList.add('hidden');
+        calculate();
+      };
+
+      calcBtn.addEventListener('click', calculate);
+      resetBtn.addEventListener('click', reset);
+
+      // Initial calculation on load
+      calculate();
+    });
+  </script>
+</body>
+</html>

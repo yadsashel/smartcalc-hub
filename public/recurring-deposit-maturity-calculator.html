@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recurring Deposit Maturity Calculator – MetricBench</title>
+  <meta name="description" content="Calculate the maturity amount of a recurring deposit instantly. Includes interest, total investment, and detailed examples.">
+  <link rel="canonical" href="https://metricbench.vercel.app/recurring-deposit-maturity-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {}
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="border-b border-zinc-800 py-4">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between px-4">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300 transition-colors">MetricBench</a>
+      <nav class="mt-2 sm:mt-0 text-sm text-zinc-400">
+        Personal Finance &amp; Credit / Recurring Deposit Maturity Calculator
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <main class="flex-1 max-w-5xl mx-auto px-4">
+    <!-- Calculator Card -->
+    <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6">
+      <h1 class="text-2xl font-semibold mb-4 text-emerald-400">Recurring Deposit Maturity Calculator</h1>
+      <form id="rd-form" class="grid gap-4 md:grid-cols-2">
+        <div class="flex flex-col">
+          <label for="monthly-amount" class="mb-1 text-sm text-zinc-300">Monthly Installment (₹)</label>
+          <input type="number" id="monthly-amount" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="any" required>
+        </div>
+        <div class="flex flex-col">
+          <label for="tenure-months" class="mb-1 text-sm text-zinc-300">Tenure (Months)</label>
+          <input type="number" id="tenure-months" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="1" step="1" required>
+        </div>
+        <div class="flex flex-col">
+          <label for="annual-rate" class="mb-1 text-sm text-zinc-300">Annual Interest Rate (%)</label>
+          <input type="number" id="annual-rate" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="any" required>
+        </div>
+        <div class="flex items-end space-x-3">
+          <button type="button" id="calc-btn" class="bg-emerald-500 text-zinc-950 font-medium py-2 px-4 rounded hover:bg-emerald-600 transition-colors">Calculate</button>
+          <button type="reset" id="reset-btn" class="bg-zinc-700 text-zinc-200 font-medium py-2 px-4 rounded hover:bg-zinc-600 transition-colors">Reset</button>
+        </div>
+      </form>
+
+      <div id="result" class="mt-6 p-4 bg-[#09090b] border border-zinc-700 rounded">
+        <p class="text-zinc-300">Maturity Amount: <span id="maturity" class="font-medium text-emerald-400">-</span></p>
+        <p class="text-zinc-300">Total Investment: <span id="investment" class="font-medium text-emerald-400">-</span></p>
+        <p class="text-zinc-300">Total Interest Earned: <span id="interest" class="font-medium text-emerald-400">-</span></p>
+        <p id="error-msg" class="mt-2 text-red-500 text-sm hidden"></p>
+      </div>
+    </section>
+
+    <!-- Mid Ad -->
+    <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+
+    <!-- Guide Section -->
+    <article class="prose prose-invert max-w-none text-zinc-200">
+      <h2 class="text-emerald-400">How the Recurring Deposit Calculator Works</h2>
+      <p>The calculator uses the standard simple‑interest formula for recurring deposits, assuming interest is calculated on a monthly basis and added to the balance at the end of the tenure.</p>
+
+      <h3 class="text-emerald-300">Formula</h3>
+      <p><code class="bg-[#111115] text-emerald-400 rounded px-1 py-0.5">M = P × n + P × n × (n + 1) / 2 × (r / 12 / 100)</code></p>
+      <ul class="list-disc list-inside">
+        <li><strong>P</strong> – Monthly installment amount.</li>
+        <li><strong>n</strong> – Total number of months.</li>
+        <li><strong>r</strong> – Annual interest rate (in %).</li>
+        <li><strong>M</strong> – Maturity amount at the end of the tenure.</li>
+      </ul>
+
+      <h3 class="text-emerald-300">Worked Example 1</h3>
+      <p>Monthly installment: ₹5,000<br>
+      Tenure: 24 months (2 years)<br>
+      Annual interest rate: 6.5 %</p>
+      <p>Using the formula:</p>
+      <pre class="bg-[#111115] p-3 rounded"><code>M = 5000×24 + 5000×24×25/2 × (6.5/12/100)
+= 120,000 + 5000×300 × 0.0054167
+= 120,000 + 8,125 ≈ ₹128,125</code></pre>
+      <p>Thus, total investment = ₹120,000 and interest earned ≈ ₹8,125.</p>
+
+      <h3 class="text-emerald-300">Worked Example 2</h3>
+      <p>Monthly installment: ₹2,500<br>
+      Tenure: 36 months (3 years)<br>
+      Annual interest rate: 7 %</p>
+      <pre class="bg-[#111115] p-3 rounded"><code>M = 2500×36 + 2500×36×37/2 × (7/12/100)
+= 90,000 + 2500×666 × 0.0058333
+= 90,000 + 9,708 ≈ ₹99,708</code></pre>
+      <p>Total investment = ₹90,000, interest earned ≈ ₹9,708.</p>
+
+      <h3 class="text-emerald-300">Frequently Asked Questions</h3>
+      <dl class="space-y-4">
+        <dt class="font-medium text-emerald-300">Can I withdraw before maturity?</dt>
+        <dd class="ml-4 text-zinc-300">Early withdrawal is usually allowed but may attract a penalty and reduced interest. Check your bank’s policy.</dd>
+
+        <dt class="font-medium text-emerald-300">Is the interest compounded?</dt>
+        <dd class="ml-4 text-zinc-300">Most banks calculate interest on a monthly basis and credit it at the end of the term. The calculator assumes simple interest on the accumulated balance.</dd>
+
+        <dt class="font-medium text-emerald-300">What if the interest rate changes during the tenure?</dt>
+        <dd class="ml-4 text-zinc-300">The calculator assumes a fixed rate for the whole period. For variable rates, recalculate whenever the rate changes.</dd>
+      </dl>
+    </article>
+
+    <!-- Bottom Ad -->
+    <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 py-6 mt-12">
+    <div class="max-w-5xl mx-auto px-4 text-sm text-zinc-400 flex flex-col md:flex-row justify-between items-center">
+      <p>&copy; 2024 MetricBench. All rights reserved.</p>
+      <nav class="flex space-x-4 mt-2 md:mt-0">
+        <a href="/" class="hover:text-emerald-400 transition-colors">Home</a>
+        <a href="/about.html" class="hover:text-emerald-400 transition-colors">About</a>
+        <a href="/privacy-policy.html" class="hover:text-emerald-400 transition-colors">Privacy</a>
+        <a href="/disclaimer.html" class="hover:text-emerald-400 transition-colors">Disclaimer</a>
+        <a href="/sitemap.xml" class="hover:text-emerald-400 transition-colors">Sitemap</a>
+      </nav>
+    </div>
+    <p class="max-w-5xl mx-auto px-4 mt-4 text-xs text-zinc-600">
+      The calculations provided are for informational purposes only and do not constitute financial advice. Actual returns may vary based on bank policies and market conditions.
+    </p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    (function () {
+      const form = document.getElementById('rd-form');
+      const monthlyInput = document.getElementById('monthly-amount');
+      const tenureInput = document.getElementById('tenure-months');
+      const rateInput = document.getElementById('annual-rate');
+      const maturityEl = document.getElementById('maturity');
+      const investmentEl = document.getElementById('investment');
+      const interestEl = document.getElementById('interest');
+      const errorMsg = document.getElementById('error-msg');
+
+      // Set realistic defaults
+      monthlyInput.value = 5000;
+      tenureInput.value = 24;
+      rateInput.value = 6.5;
+
+      function formatNumber(num) {
+        return '₹' + Number(num).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      }
+
+      function calculate() {
+        const P = parseFloat(monthlyInput.value);
+        const n = parseInt(tenureInput.value, 10);
+        const r = parseFloat(rateInput.value);
+
+        // Validation
+        if (isNaN(P) || isNaN(n) || isNaN(r) || P <= 0 || n <= 0 || r < 0) {
+          errorMsg.textContent = 'Please enter valid positive numbers for all fields.';
+          errorMsg.classList.remove('hidden');
+          maturityEl.textContent = '-';
+          investmentEl.textContent = '-';
+          interestEl.textContent = '-';
+          return;
+        }
+
+        errorMsg.classList.add('hidden');
+
+        // Simple interest calculation for RD
+        const totalInvestment = P * n;
+        const interest = P * n * (n + 1) / 2 * (r / 12 / 100);
+        const maturity = totalInvestment + interest;
+
+        // Guard against unexpected NaN
+        if (!isFinite(maturity)) {
+          errorMsg.textContent = 'Calculation error. Please check your inputs.';
+          errorMsg.classList.remove('hidden');
+          return;
+        }
+
+        maturityEl.textContent = formatNumber(maturity);
+        investmentEl.textContent = formatNumber(totalInvestment);
+        interestEl.textContent = formatNumber(interest);
+      }
+
+      document.getElementById('calc-btn').addEventListener('click', calculate);
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        // Reset to defaults
+        monthlyInput.value = 5000;
+        tenureInput.value = 24;
+        rateInput.value = 6.5;
+        calculate();
+      });
+
+      // Initial calculation on page load
+      calculate();
+    })();
+  </script>
+</body>
+</html>

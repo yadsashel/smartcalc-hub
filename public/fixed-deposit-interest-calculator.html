@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixed Deposit Interest Calculator – MetricBench</title>
+  <meta name="description" content="Calculate the maturity amount and interest earned on a fixed deposit with our high‑contrast, dark‑mode calculator. Includes formula, examples, and FAQs.">
+  <link rel="canonical" href="https://metricbench.vercel.app/fixed-deposit-interest-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config for dark high‑contrast palette
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            body: '#09090b',
+            card: '#111115',
+            primary: '#10b981', // emerald‑500
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-[#111115] border-b border-zinc-800">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between">
+      <a href="/" class="text-2xl font-bold text-emerald-500 hover:underline">MetricBench</a>
+      <nav class="mt-2 sm:mt-0 text-sm text-zinc-300">
+        Personal Finance &amp; Credit / Fixed Deposit Interest Calculator
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <main class="flex-1 max-w-5xl mx-auto px-4">
+    <!-- Calculator Card -->
+    <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6">
+      <h1 class="text-2xl font-semibold mb-4 text-zinc-200">Fixed Deposit Interest Calculator</h1>
+      <form id="fd-form" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex flex-col">
+          <label for="principal" class="mb-1 text-sm text-zinc-300">Principal (₹)</label>
+          <input type="number" id="principal" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0" value="10000">
+        </div>
+        <div class="flex flex-col">
+          <label for="rate" class="mb-1 text-sm text-zinc-300">Annual Rate (%)</label>
+          <input type="number" id="rate" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0" value="5">
+        </div>
+        <div class="flex flex-col">
+          <label for="term" class="mb-1 text-sm text-zinc-300">Term (years)</label>
+          <input type="number" id="term" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0" value="2">
+        </div>
+        <div class="flex flex-col">
+          <label for="frequency" class="mb-1 text-sm text-zinc-300">Compounding Frequency</label>
+          <select id="frequency" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="1">Annually</option>
+            <option value="2">Semi‑Annually</option>
+            <option value="4">Quarterly</option>
+            <option value="12">Monthly</option>
+          </select>
+        </div>
+
+        <div class="col-span-2 sm:col-span-1 flex items-end space-x-2">
+          <button type="button" id="calc-btn" class="w-full bg-emerald-500 text-zinc-950 font-medium py-2 rounded hover:bg-emerald-600 transition">Calculate</button>
+          <button type="reset" id="reset-btn" class="w-full bg-zinc-700 text-zinc-200 font-medium py-2 rounded hover:bg-zinc-600 transition">Reset</button>
+        </div>
+      </form>
+
+      <!-- Results -->
+      <div id="results" class="mt-6 pt-4 border-t border-zinc-700 text-zinc-200">
+        <p class="text-lg font-medium">Maturity Amount: <span id="maturity" class="text-emerald-400">—</span></p>
+        <p class="text-lg font-medium">Total Interest Earned: <span id="interest" class="text-emerald-400">—</span></p>
+        <p class="text-sm text-zinc-300 mt-2">Effective Annual Rate (EAR): <span id="ear" class="text-emerald-300">—</span></p>
+      </div>
+    </section>
+
+    <!-- Mid Ad -->
+    <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+
+    <!-- Guide Section -->
+    <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 mt-6 text-zinc-200">
+      <h2 class="text-xl font-semibold mb-4 text-zinc-100">How the Fixed Deposit Calculator Works</h2>
+      <p class="mb-4">A fixed deposit (FD) earns interest that is compounded at regular intervals. The general formula is:</p>
+      <pre class="bg-[#09090b] p-4 rounded overflow-x-auto text-emerald-300 mb-4">
+M = P × (1 + r/n)^(n×t)
+
+where:
+• M = Maturity amount
+• P = Principal amount
+• r = Annual interest rate (decimal)
+• n = Number of compounding periods per year
+• t = Term in years
+      </pre>
+
+      <h3 class="text-lg font-medium mt-6 mb-2 text-zinc-100">Worked Example 1</h3>
+      <p class="mb-2"><strong>Inputs:</strong> P = ₹10,000, r = 5% (0.05), t = 2 years, n = 1 (annual).</p>
+      <p class="mb-2"><strong>Calculation:</strong></p>
+      <pre class="bg-[#09090b] p-3 rounded overflow-x-auto text-emerald-300 mb-4">
+M = 10,000 × (1 + 0.05/1)^(1×2)
+  = 10,000 × (1.05)^2
+  = 10,000 × 1.1025
+  = ₹11,025.00
+Interest = M – P = ₹1,025.00
+      </pre>
+
+      <h3 class="text-lg font-medium mt-6 mb-2 text-zinc-100">Worked Example 2</h3>
+      <p class="mb-2"><strong>Inputs:</strong> P = ₹25,000, r = 6.5% (0.065), t = 3 years, n = 4 (quarterly).</p>
+      <p class="mb-2"><strong>Calculation:</strong></p>
+      <pre class="bg-[#09090b] p-3 rounded overflow-x-auto text-emerald-300 mb-4">
+M = 25,000 × (1 + 0.065/4)^(4×3)
+  = 25,000 × (1 + 0.01625)^(12)
+  = 25,000 × (1.01625)^12
+  ≈ 25,000 × 1.2155
+  ≈ ₹30,387.50
+Interest ≈ ₹5,387.50
+      </pre>
+
+      <h3 class="text-lg font-medium mt-6 mb-2 text-zinc-100">Frequently Asked Questions</h3>
+      <ul class="list-disc list-inside space-y-2">
+        <li><strong>Can I withdraw before maturity?</strong> Early withdrawal usually incurs a penalty and a lower interest rate. The calculator assumes the deposit stays for the full term.</li>
+        <li><strong>What if the interest rate changes?</strong> The calculator works with a fixed rate. If rates change during the term, you’d need to recalculate with the new rate for the remaining period.</li>
+        <li><strong>Is tax considered?</strong> No. The displayed interest is pre‑tax. Apply your applicable tax rate separately.</li>
+      </ul>
+    </section>
+
+    <!-- Bottom Ad -->
+    <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#111115] border-t border-zinc-800 py-6 mt-8">
+    <div class="max-w-5xl mx-auto px-4 text-sm text-zinc-400 flex flex-col sm:flex-row justify-between items-center">
+      <p>&copy; <span id="year"></span> MetricBench. All rights reserved.</p>
+      <nav class="flex space-x-4 mt-2 sm:mt-0">
+        <a href="/" class="hover:underline text-zinc-300">Home</a>
+        <a href="/about.html" class="hover:underline text-zinc-300">About</a>
+        <a href="/privacy-policy.html" class="hover:underline text-zinc-300">Privacy</a>
+        <a href="/disclaimer.html" class="hover:underline text-zinc-300">Disclaimer</a>
+        <a href="/sitemap.xml" class="hover:underline text-zinc-300">Sitemap</a>
+      </nav>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 mt-4 text-xs text-zinc-600">
+      <p>The calculations provided are for informational purposes only and do not constitute financial advice. Always consult a qualified financial professional before making investment decisions.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Populate current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('fd-form');
+    const principalEl = document.getElementById('principal');
+    const rateEl = document.getElementById('rate');
+    const termEl = document.getElementById('term');
+    const freqEl = document.getElementById('frequency');
+    const maturityEl = document.getElementById('maturity');
+    const interestEl = document.getElementById('interest');
+    const earEl = document.getElementById('ear');
+
+    function formatNumber(num) {
+      return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(num);
+    }
+
+    function calculate() {
+      const P = parseFloat(principalEl.value);
+      const rPercent = parseFloat(rateEl.value);
+      const t = parseFloat(termEl.value);
+      const n = parseInt(freqEl.value, 10);
+
+      // Validation
+      if (isNaN(P) || P <= 0) {
+        alert('Please enter a valid principal greater than 0.');
+        return;
+      }
+      if (isNaN(rPercent) || rPercent < 0) {
+        alert('Please enter a non‑negative interest rate.');
+        return;
+      }
+      if (isNaN(t) || t <= 0) {
+        alert('Please enter a valid term greater than 0.');
+        return;
+      }
+      if (isNaN(n) || n <= 0) {
+        alert('Invalid compounding frequency.');
+        return;
+      }
+
+      const r = rPercent / 100; // convert to decimal
+      const exponent = n * t;
+      const base = 1 + r / n;
+      const M = P * Math.pow(base, exponent);
+      const interest = M - P;
+      const ear = Math.pow(base, n) - 1; // Effective Annual Rate
+
+      // Guard against NaN (should not happen with above checks)
+      if (!isFinite(M) || isNaN(M)) {
+        alert('Calculation error. Please check your inputs.');
+        return;
+      }
+
+      maturityEl.textContent = formatNumber(M.toFixed(2));
+      interestEl.textContent = formatNumber(interest.toFixed(2));
+      earEl.textContent = (ear * 100).toFixed(2) + '%';
+    }
+
+    // Initial calculation on page load
+    calculate();
+
+    document.getElementById('calc-btn').addEventListener('click', calculate);
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      // Reset to defaults
+      principalEl.value = '10000';
+      rateEl.value = '5';
+      termEl.value = '2';
+      freqEl.value = '1';
+      calculate();
+    });
+  </script>
+</body>
+</html>

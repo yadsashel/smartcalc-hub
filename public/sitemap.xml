@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://metricbench.vercel.app/</loc><lastmod>2026-11-29</lastmod><priority>1.0</priority></url>
+<url><loc>https://metricbench.vercel.app/about.html</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+<url><loc>https://metricbench.vercel.app/privacy-policy.html</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+<url><loc>https://metricbench.vercel.app/disclaimer.html</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
 <url><loc>https://metricbench.vercel.app/credit-card-minimum-payment-payoff-calculator.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/credit-card-interest-cost-calculator.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/simple-interest-calculator.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
@@ -14,4 +17,12 @@
 <url><loc>https://metricbench.vercel.app/apr-to-monthly-interest-rate-converter.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/effective-annual-interest-rate-calculator.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/savings-account-growth-calculator.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/emergency-fund-target-calculator.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/monthly-savings-goal-calculator.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/savings-rate-percentage-calculator.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/recurring-deposit-maturity-calculator.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/fixed-deposit-interest-calculator.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/inflation-adjusted-savings-calculator.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/purchasing-power-inflation-calculator.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/retirement-savings-target-calculator.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
 </urlset>

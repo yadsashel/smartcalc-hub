@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savings Rate Percentage Calculator – MetricBench</title>
+  <meta name="description" content="Calculate your savings rate percentage instantly. Enter your income and savings to see what portion of your earnings you are saving.">
+  <link rel="canonical" href="https://metricbench.vercel.app/savings-rate-percentage-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            body: '#09090b',
+            card: '#111115',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="border-b border-zinc-800">
+    <div class="container mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between text-zinc-200">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300 transition-colors">MetricBench</a>
+      <nav class="mt-2 sm:mt-0 text-sm">
+        <span class="text-zinc-400">Personal Finance &amp; Credit</span>
+        <span class="mx-1 text-zinc-600">/</span>
+        <span class="font-medium text-zinc-200">Savings Rate Percentage Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 container mx-auto px-4">
+    <!-- Calculator Card -->
+    <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 max-w-2xl mx-auto">
+      <h1 class="text-2xl font-semibold mb-4 text-zinc-100">Savings Rate Percentage Calculator</h1>
+      <form id="calc-form" class="grid gap-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="flex flex-col">
+            <span class="mb-1 text-sm text-zinc-300">Monthly Income (USD)</span>
+            <input type="number" id="income" min="0" step="any" required
+              class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+          </label>
+          <label class="flex flex-col">
+            <span class="mb-1 text-sm text-zinc-300">Monthly Savings (USD)</span>
+            <input type="number" id="savings" min="0" step="any" required
+              class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+          </label>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <button type="submit"
+            class="bg-emerald-500 text-zinc-950 font-medium py-2 px-4 rounded hover:bg-emerald-400 transition-colors">
+            Calculate
+          </button>
+          <button type="button" id="reset-btn"
+            class="bg-zinc-700 text-zinc-200 font-medium py-2 px-4 rounded hover:bg-zinc-600 transition-colors">
+            Reset
+          </button>
+        </div>
+
+        <p id="error" class="text-red-500 text-sm hidden"></p>
+
+        <div class="mt-4">
+          <p class="text-lg font-medium text-zinc-100">Your Savings Rate:</p>
+          <p id="result" class="text-3xl font-bold text-emerald-400 mt-1">0 %</p>
+        </div>
+
+        <div id="breakdown" class="mt-2 text-sm text-zinc-300 hidden">
+          <p>Saving <span id="savings-val"></span> out of <span id="income-val"></span> yields a rate of <span id="rate-val"></span>%.</p>
+        </div>
+      </form>
+    </section>
+
+    <!-- Mid Ad -->
+    <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+
+    <!-- Guide Section -->
+    <section class="max-w-3xl mx-auto text-zinc-200">
+      <h2 class="text-xl font-semibold mt-8 mb-4 text-zinc-100">How the Savings Rate is Calculated</h2>
+      <p class="mb-4">The savings rate tells you what percentage of your income you are setting aside. The formula is:</p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded p-4 overflow-x-auto text-emerald-400 mb-4">
+Savings Rate (%) = (Monthly Savings ÷ Monthly Income) × 100
+      </pre>
+
+      <h3 class="text-lg font-semibold mt-6 mb-2 text-zinc-100">Worked Example 1</h3>
+      <p class="mb-2"><strong>Income:</strong> $4,500 per month</p>
+      <p class="mb-2"><strong>Savings:</strong> $900 per month</p>
+      <p class="mb-2"><strong>Calculation:</strong></p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded p-3 overflow-x-auto text-emerald-400 mb-4">
+Savings Rate = (900 ÷ 4500) × 100 = 0.20 × 100 = 20 %
+      </pre>
+      <p class="mb-4">You are saving 20 % of your income.</p>
+
+      <h3 class="text-lg font-semibold mt-6 mb-2 text-zinc-100">Worked Example 2</h3>
+      <p class="mb-2"><strong>Income:</strong> $3,200 per month</p>
+      <p class="mb-2"><strong>Savings:</strong> $640 per month</p>
+      <p class="mb-2"><strong>Calculation:</strong></p>
+      <pre class="bg-[#111115] border border-zinc-800 rounded p-3 overflow-x-auto text-emerald-400 mb-4">
+Savings Rate = (640 ÷ 3200) × 100 = 0.20 × 100 = 20 %
+      </pre>
+      <p class="mb-4">Again, a 20 % savings rate.</p>
+
+      <h2 class="text-xl font-semibold mt-8 mb-4 text-zinc-100">Frequently Asked Questions</h2>
+      <dl class="space-y-4">
+        <div>
+          <dt class="font-medium text-emerald-400">What if my savings are higher than my income?</dt>
+          <dd class="mt-1 text-zinc-300">A savings amount greater than income would produce a rate over 100 %, which usually indicates an error in the entered values. Double‑check your numbers.</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-emerald-400">Should I use gross or net income?</dt>
+          <dd class="mt-1 text-zinc-300">Both are valid; just be consistent. Gross income gives a broader view, while net (after‑tax) income reflects what you actually have to spend.</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-emerald-400">How often should I calculate my savings rate?</dt>
+          <dd class="mt-1 text-zinc-300">Review it monthly or quarterly. Tracking regularly helps you stay on target for financial goals.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Bottom Ad -->
+    <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+      <!-- PASTE AD CODE HERE -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 bg-[#111115] py-6 mt-12">
+    <div class="container mx-auto px-4 text-sm text-zinc-400 flex flex-col sm:flex-row justify-between items-center">
+      <p class="mb-2 sm:mb-0">&copy; 2024 MetricBench. All rights reserved.</p>
+      <nav class="flex space-x-4">
+        <a href="/" class="hover:text-zinc-200 transition-colors">Home</a>
+        <a href="/about.html" class="hover:text-zinc-200 transition-colors">About</a>
+        <a href="/privacy-policy.html" class="hover:text-zinc-200 transition-colors">Privacy Policy</a>
+        <a href="/disclaimer.html" class="hover:text-zinc-200 transition-colors">Disclaimer</a>
+        <a href="/sitemap.xml" class="hover:text-zinc-200 transition-colors">Sitemap</a>
+      </nav>
+    </div>
+    <div class="container mx-auto px-4 mt-4 text-xs text-zinc-600 text-center">
+      <p>Financial calculators are for informational purposes only and do not constitute financial advice.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const incomeInput = document.getElementById('income');
+      const savingsInput = document.getElementById('savings');
+      const resultEl = document.getElementById('result');
+      const errorEl = document.getElementById('error');
+      const breakdownEl = document.getElementById('breakdown');
+      const savingsValEl = document.getElementById('savings-val');
+      const incomeValEl = document.getElementById('income-val');
+      const rateValEl = document.getElementById('rate-val');
+      const form = document.getElementById('calc-form');
+      const resetBtn = document.getElementById('reset-btn');
+
+      // Set realistic defaults
+      incomeInput.value = 5000;
+      savingsInput.value = 1000;
+
+      function formatNumber(num) {
+        return Number(num).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      }
+
+      function calculate() {
+        const income = parseFloat(incomeInput.value);
+        const savings = parseFloat(savingsInput.value);
+        errorEl.classList.add('hidden');
+        breakdownEl.classList.add('hidden');
+
+        if (isNaN(income) || isNaN(savings) || income <= 0) {
+          errorEl.textContent = 'Please enter a valid positive income amount.';
+          errorEl.classList.remove('hidden');
+          resultEl.textContent = '0 %';
+          return;
+        }
+        if (savings < 0) {
+          errorEl.textContent = 'Savings cannot be negative.';
+          errorEl.classList.remove('hidden');
+          resultEl.textContent = '0 %';
+          return;
+        }
+
+        const rate = (savings / income) * 100;
+        const roundedRate = Math.round(rate * 100) / 100; // two decimal places
+
+        resultEl.textContent = `${roundedRate}%`;
+        savingsValEl.textContent = `$${formatNumber(savings)}`;
+        incomeValEl.textContent = `$${formatNumber(income)}`;
+        rateValEl.textContent = roundedRate;
+        breakdownEl.classList.remove('hidden');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        calculate();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        incomeInput.value = '';
+        savingsInput.value = '';
+        resultEl.textContent = '0 %';
+        errorEl.classList.add('hidden');
+        breakdownEl.classList.add('hidden');
+        incomeInput.focus();
+      });
+
+      // Initial calculation on load
+      calculate();
+    });
+  </script>
+</body>
+</html>
