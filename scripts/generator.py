@@ -1,18 +1,29 @@
 import json
 import os
 import re
+import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from html import escape
 from google import genai
 from google.genai import types
 
-client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-
 DATA_FILE = "data/topics.json"
 PUBLIC_DIR = "public"
 SITE_NAME = "MetricBench"
 SITE_URL = "https://metricbench.vercel.app"
-MODEL_NAME = "gemini-3.8-flash"
+
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+
+GROQ_MODELS = [
+    "llama-3.3-70b-versatile",
+]
+
+GEMINI_FALLBACK_MODELS = [
+    "gemini-3.8-flash",
+]
 
 os.makedirs(PUBLIC_DIR, exist_ok=True)
 
@@ -21,52 +32,175 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+def clean_html_output(raw_text: str) -> str:
+    cleaned = (raw_text or "").strip()
+    cleaned = re.sub(r"^```(?:html)?\s*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s*```$", "", cleaned).strip()
+    doc_idx = cleaned.lower().find("<!doctype html>")
+    if doc_idx == -1:
+        doc_idx = cleaned.lower().find("<html")
+    if doc_idx > 0:
+        cleaned = cleaned[doc_idx:].strip()
+    return cleaned
+
+
+def is_valid_calculator_html(html: str) -> bool:
+    if not html or len(html) < 2500:
+        return False
+    lowered = html.lower()
+    has_doc = "<!doctype html>" in lowered and "</html>" in lowered
+    has_tailwind = "cdn.tailwindcss.com" in lowered
+    has_script = "<script" in lowered and "</script>" in lowered
+    has_controls = ("<input" in lowered or "<select" in lowered) and "<button" in lowered
+    has_ads = 'id="ad-top"' in lowered and 'id="ad-bottom"' in lowered
+    return has_doc and has_tailwind and has_script and has_controls and has_ads
+
+
+def call_groq_chat(model_name: str, system_prompt: str, user_prompt: str) -> str:
+    if not GROQ_API_KEY:
+        raise RuntimeError("GROQ_API_KEY is not set.")
+
+    payload = {
+        "model": model_name,
+        "temperature": 0.25,
+        "max_tokens": 8192,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+    }
+
+    req = urllib.request.Request(
+        "https://api.groq.com/openai/v1/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {GROQ_API_KEY}",
+            "User-Agent": f"{SITE_NAME}/1.0",
+        },
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+            choices = body.get("choices") or []
+            if not choices:
+                raise RuntimeError("Empty choices returned from Groq.")
+            message = choices[0].get("message") or {}
+            return clean_html_output(message.get("content") or "")
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Groq HTTP {e.code}: {err_body}") from e
+    except urllib.error.URLError as e:
+        raise RuntimeError(f"Groq network error: {e.reason}") from e
+
+
+def call_gemini_fallback(model_name: str, system_prompt: str, user_prompt: str) -> str:
+    if not GEMINI_API_KEY:
+        raise RuntimeError("GEMINI_API_KEY is not set.")
+
+    client = genai.Client(api_key=GEMINI_API_KEY)
+    response = client.models.generate_content(
+        model=model_name,
+        contents=f"{system_prompt}\n\n{user_prompt}",
+        config=types.GenerateContentConfig(
+            temperature=0.25,
+        ),
+    )
+    return clean_html_output(response.text or "")
+
+
+def request_html_from_providers(system_prompt: str, user_prompt: str) -> str:
+    last_error = None
+
+    # 1. Primary provider: Groq
+    for model_name in GROQ_MODELS:
+        for attempt in range(2):
+            try:
+                print(f"   -> Trying Groq ({model_name}, attempt {attempt + 1})...", flush=True)
+                html = call_groq_chat(model_name, system_prompt, user_prompt)
+                if is_valid_calculator_html(html):
+                    return html
+                last_error = RuntimeError(f"Groq output failed quality validation ({model_name}).")
+                break
+            except Exception as e:
+                last_error = e
+                msg = str(e)
+                is_transient = any(
+                    token in msg
+                    for token in ("429", "500", "502", "503", "504", "rate_limit", "over capacity", "timeout", "timed out")
+                )
+                if is_transient and attempt == 0:
+                    time.sleep(3)
+                    continue
+                break
+
+    # 2. Secondary fallback provider: Gemini
+    for model_name in GEMINI_FALLBACK_MODELS:
+        for attempt in range(2):
+            try:
+                print(f"   -> Trying Gemini fallback ({model_name}, attempt {attempt + 1})...", flush=True)
+                html = call_gemini_fallback(model_name, system_prompt, user_prompt)
+                if is_valid_calculator_html(html):
+                    return html
+                last_error = RuntimeError(f"Gemini fallback output failed quality validation ({model_name}).")
+                break
+            except Exception as e:
+                last_error = e
+                msg = str(e)
+                is_transient = any(
+                    token in msg
+                    for token in ("429", "500", "502", "503", "504", "UNAVAILABLE", "RESOURCE_EXHAUSTED")
+                )
+                if is_transient and attempt == 0:
+                    time.sleep(3)
+                    continue
+                break
+
+    raise RuntimeError(f"All providers failed. Last error: {last_error}")
+
+
 def generate_calculator_page(item: dict) -> str:
     title = item["title"]
     category = item.get("category", "General Tools")
     slug = slugify(title)
     canonical_url = f"{SITE_URL}/{slug}.html"
 
-    prompt = f"""
-You are a senior frontend engineer and technical editorial writer building a flagship page for "{SITE_NAME}", a high-authority online calculation & data utility publication.
+    system_prompt = (
+        f"You are a principal frontend engineer and senior technical editor for {SITE_NAME}. "
+        "You produce clean, self-contained, production-grade HTML5 pages with Tailwind CSS and pure Vanilla JavaScript. "
+        "Output ONLY valid raw HTML starting with <!DOCTYPE html> and ending with </html>. Never wrap in markdown fences."
+    )
 
-Create a complete, standalone, responsive HTML5 page in English for the tool:
-- Title / Query: "{title}"
+    user_prompt = f"""
+Build a complete, standalone, responsive HTML5 page in English for:
+- Tool Title: "{title}"
 - Category: "{category}"
 - Canonical URL: "{canonical_url}"
 
-Design & Editorial Standards (editorial precision, calm authority, zero clutter):
+Strict Quality & Editorial Requirements:
 1. Load Tailwind CSS via CDN: <script src="https://cdn.tailwindcss.com"></script>
-2. Use a refined dark slate/zinc palette (bg-zinc-950 background, bg-zinc-900/90 elevated surfaces, border-zinc-800 hairlines, crisp emerald/sky accent highlights, high-contrast typography).
-3. Include a clean top navigation bar with brand name "{SITE_NAME}" linking back to "/index.html" and a breadcrumb showing "{category} / {title}".
-4. Include two clean, unobtrusive ad containers with exact IDs:
-  - <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
-  - <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
-5. Build a rock-solid, interactive calculator widget in pure Vanilla JavaScript with:
-  - Clear labels, units, and sensible realistic default inputs so results appear immediately on load as well as on input/button click.
-  - A primary "Calculate" button and a secondary "Reset" button.
-  - Clear primary output metric + helpful secondary breakdown figures.
-  - Defensive checks against division by zero, negative/invalid numbers, or NaN.
-6. Below the calculator card, provide an authoritative, well-structured guide in clean prose:
-  - How the calculation works & core formula
-  - Two realistic worked examples with numbers
-  - 3 concise, practical FAQs
-7. Include a clean footer with "{SITE_NAME}", a brief disclaimer that estimates are for informational purposes, and links to "/index.html" and "/sitemap.xml".
+2. Use a cohesive dark slate/zinc palette (bg-zinc-950 page background, bg-zinc-900/90 cards, border-zinc-800 borders, emerald-400/500 accents, high-contrast readable typography).
+3. Include a clean header bar with brand "{SITE_NAME}" linking to "/" and a breadcrumb showing "{category} / {title}".
+4. Include these exact two ad containers with zero clutter:
+   - <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
+   - <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
+5. Build a reliable, accurate Vanilla JavaScript calculator card:
+   - Clear input fields with units and realistic default values so results display immediately on page load, as well as on input change or clicking "Calculate".
+   - Include both a "Calculate" button and a "Reset" button.
+   - Display a prominent primary output metric plus clear secondary breakdown metrics.
+   - Guard strictly against division by zero, negative/invalid inputs, and NaN (displaying a clear inline validation notice instead of broken numbers).
+6. Below the calculator, write a thorough, authoritative technical guide in clean prose:
+   - How the calculation works & explicit formula
+   - Two concrete worked examples with realistic numbers
+   - Three practical FAQs
+7. Include a clean footer mentioning "{SITE_NAME}", a note that calculations are for informational purposes, and links to "/" and "/sitemap.xml".
 8. Include proper <title>, <meta name="description">, and <link rel="canonical" href="{canonical_url}">.
-9. Return ONLY raw HTML starting with <!DOCTYPE html>. Never use markdown code fences.
+9. Return ONLY raw HTML starting with <!DOCTYPE html> and ending with </html>.
 """
 
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            temperature=0.4,
-        ),
-    )
-    html = (response.text or "").strip()
-    html = re.sub(r"^```(?:html)?\s*", "", html, flags=re.IGNORECASE)
-    html = re.sub(r"\s*```$", "", html)
-    return html
+    return request_html_from_providers(system_prompt, user_prompt)
 
 
 def rebuild_index_and_sitemap(published_pages: list) -> None:
