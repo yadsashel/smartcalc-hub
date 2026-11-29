@@ -198,30 +198,30 @@ def write_support_pages(year: int) -> list[str]:
     pages = {
         "about.html": (
             f"About {SITE_NAME}",
-            f"Learn how {SITE_NAME} builds fast, transparent financial and quantitative calculators with clear formulas and worked examples.",
+            f"Learn how {SITE_NAME} builds fast, transparent calculators with clear formulas, exportable summaries, and worked examples.",
             "About MetricBench",
             f"""
             <p class="text-zinc-300 leading-relaxed mb-4">
-                {SITE_NAME} is an analytical calculator publication designed to turn complex financial, lending, investment, and business formulas into clear, interactive tools.
+                {SITE_NAME} is an analytical calculator index built to turn financial, lending, investment, and quantitative formulas into clean, interactive tools.
             </p>
             <p class="text-zinc-300 leading-relaxed mb-4">
-                Every calculator pairs live browser-based inputs with explicit formulas, realistic scenarios, and straightforward answers so you can compare numbers before making a commitment.
+                Every calculator pairs instant browser calculations with explicit formulas, realistic scenarios, copyable/exportable summaries, and direct answers.
             </p>
             <p class="text-zinc-300 leading-relaxed">
-                All calculations execute locally in your browser with input validation to prevent invalid states, division by zero, or unverified results.
+                All calculations execute locally in your browser with input validation to prevent invalid states, division by zero, or unverified numbers.
             </p>
             """,
         ),
         "privacy-policy.html": (
             f"Privacy Policy — {SITE_NAME}",
-            f"Privacy policy for {SITE_NAME}: local browser calculations, standard web analytics, and advertising cookies.",
+            f"Privacy policy for {SITE_NAME}: local browser calculations, standard web analytics, and display advertising.",
             "Privacy Policy",
             f"""
             <p class="text-zinc-300 leading-relaxed mb-4">
-                Calculator values you enter into {SITE_NAME} are processed client-side in your browser to compute results immediately and are not stored as personal financial records by the site.
+                Numbers you enter into {SITE_NAME} calculators are processed locally in your browser to compute results immediately and are not stored as personal records by the site.
             </p>
             <p class="text-zinc-300 leading-relaxed mb-4">
-                Like standard web publications, {SITE_NAME} and third-party advertising or analytics partners may use cookies or similar browser technologies to measure traffic, maintain site performance, and serve relevant display advertisements.
+                Standard web analytics and display advertising partners may use cookies or similar browser technologies to measure traffic, maintain performance, and serve ads.
             </p>
             <p class="text-zinc-300 leading-relaxed">
                 You can manage or clear cookies and browser storage at any time through your browser settings.
@@ -234,13 +234,13 @@ def write_support_pages(year: int) -> list[str]:
             "Informational Disclaimer",
             f"""
             <p class="text-zinc-300 leading-relaxed mb-4">
-                All figures, projections, and formulas on {SITE_NAME} are provided strictly for general informational and educational planning purposes. They do not constitute financial, tax, legal, or investment advice.
+                All figures, projections, and formulas on {SITE_NAME} are provided strictly for general informational and planning purposes. They do not constitute financial, tax, legal, or investment advice.
             </p>
             <p class="text-zinc-300 leading-relaxed mb-4">
-                Actual loan terms, interest rates, taxes, fees, and market returns vary by provider, jurisdiction, and individual circumstances.
+                Actual rates, fees, taxes, repayment terms, and market outcomes vary by provider, jurisdiction, and individual circumstances.
             </p>
             <p class="text-zinc-300 leading-relaxed">
-                Always verify critical numbers with a qualified financial or legal professional before signing contracts or executing transactions.
+                Always verify critical numbers with a qualified advisor before making commitments or transactions.
             </p>
             """,
         ),
@@ -295,12 +295,38 @@ def write_support_pages(year: int) -> list[str]:
     return written_slugs
 
 
-def build_editorial_calculator_page(title: str, category: str, slug: str, canonical_url: str) -> str:
+def render_related_section(current_slug: str, category: str, published_pages: list) -> str:
+    same_cat = [p for p in published_pages if p.get("slug") != current_slug and p.get("category") == category]
+    others = [p for p in published_pages if p.get("slug") != current_slug and p.get("category") != category]
+    picks = (same_cat + others)[:3]
+    if not picks:
+        return ""
+
+    items_html = "\n".join([
+        f'<a href="/{escape(p["slug"])}.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition">'
+        f'<div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">{escape(p.get("category", "General Tools"))}</div>'
+        f'<div class="text-sm font-bold text-white leading-snug">{escape(p["title"])}</div>'
+        f'</a>'
+        for p in picks
+    ])
+
+    return f"""
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+                {items_html}
+            </div>
+        </section>
+    """
+
+
+def build_editorial_calculator_page(title: str, category: str, slug: str, canonical_url: str, published_pages: list) -> str:
     esc_title = escape(title)
     esc_category = escape(category)
     esc_url = escape(canonical_url)
     title_low = title.lower()
     year = datetime.now(timezone.utc).year
+    related_html = render_related_section(slug, category, published_pages)
 
     if any(k in title_low for k in ("compound", "interest", "growth", "investment", "return", "roi", "cagr")):
         default_a, label_a, unit_a = "10000", "Initial Base Amount", "$"
@@ -417,7 +443,7 @@ def build_editorial_calculator_page(title: str, category: str, slug: str, canoni
                 {esc_title}
             </h1>
             <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
-                Adjust inputs to model scenarios immediately, inspect the exact formula behind the numbers, and review practical benchmarks below.
+                Adjust inputs to model scenarios immediately, export a quick summary, inspect the formula, and review practical benchmarks below.
             </p>
         </div>
 
@@ -459,16 +485,25 @@ def build_editorial_calculator_page(title: str, category: str, slug: str, canoni
 
                 <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
 
-                <div class="flex items-center gap-3 mt-6">
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
                     <button id="btn-calc" type="button"
-                        class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
                         Calculate
                     </button>
                     <button id="btn-reset" type="button"
                         class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
                         Reset
                     </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
                 </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
             </div>
 
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -492,7 +527,11 @@ def build_editorial_calculator_page(title: str, category: str, slug: str, canoni
             </div>
         </section>
 
-        <article class="mt-12 max-w-4xl space-y-8">
+        <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+            <!-- PASTE AD CODE HERE -->
+        </div>
+
+        <article class="mt-8 max-w-4xl space-y-8">
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
@@ -546,6 +585,8 @@ def build_editorial_calculator_page(title: str, category: str, slug: str, canoni
             </section>
         </article>
 
+        {related_html}
+
         <div id="ad-bottom" class="my-10 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
             <!-- PASTE AD CODE HERE -->
         </div>
@@ -564,8 +605,13 @@ def build_editorial_calculator_page(title: str, category: str, slug: str, canoni
             const errBox = document.getElementById("calc-error");
             const btnCalc = document.getElementById("btn-calc");
             const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
 
             const defaults = {{ a: "{escape(default_a)}", b: "{escape(default_b)}", c: "{escape(default_c)}" }};
+            const toolTitle = "{esc_title}";
+            const toolSlug = "{escape(slug)}";
 
             function fmtMoney(n) {{
                 return new Intl.NumberFormat("en-US", {{
@@ -587,11 +633,31 @@ def build_editorial_calculator_page(title: str, category: str, slug: str, canoni
                 errBox.classList.add("hidden");
             }}
 
+            function setStatus(msg) {{
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {{
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }}, 2500);
+            }}
+
             function setOutputs(primaryVal, secondaryVal, ratioText) {{
                 clearError();
                 outPrimary.textContent = fmtMoney(primaryVal);
                 outSecondary.textContent = fmtMoney(secondaryVal);
                 outRatio.textContent = ratioText;
+            }}
+
+            function getSummaryText() {{
+                return [
+                    toolTitle,
+                    "Input A (" + valA.value + ")",
+                    "Input B (" + valB.value + ")",
+                    "Input C (" + valC.value + ")",
+                    "Primary Output: " + outPrimary.textContent,
+                    "Secondary Breakdown: " + outSecondary.textContent,
+                    "Effective Ratio / Horizon: " + outRatio.textContent
+                ].join(" | ");
             }}
 
             function calculate() {{
@@ -612,6 +678,37 @@ def build_editorial_calculator_page(title: str, category: str, slug: str, canoni
                     valB.value = defaults.b;
                     valC.value = defaults.c;
                     calculate();
+                    setStatus("Reset to defaults.");
+                }});
+            }}
+
+            if (btnCopy) {{
+                btnCopy.addEventListener("click", async () => {{
+                    const text = getSummaryText();
+                    try {{
+                        await navigator.clipboard.writeText(text);
+                        setStatus("Summary copied.");
+                    }} catch (_) {{
+                        setStatus("Copy unavailable in this browser.");
+                    }}
+                }});
+            }}
+
+            if (btnCsv) {{
+                btnCsv.addEventListener("click", () => {{
+                    const rows = [
+                        ["Tool", "Input A", "Input B", "Input C", "Primary Output", "Secondary Breakdown", "Ratio / Horizon"],
+                        [toolTitle, valA.value, valB.value, valC.value, outPrimary.textContent, outSecondary.textContent, outRatio.textContent]
+                    ];
+                    const csv = rows.map((r) => r.map((cell) => '"' + String(cell).replace(/"/g, '""') + '"').join(",")).join("\\n");
+                    const blob = new Blob([csv], {{ type: "text/csv;charset=utf-8;" }});
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.download = toolSlug + "-summary.csv";
+                    link.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
                 }});
             }}
 
@@ -692,10 +789,11 @@ def request_html_from_providers(system_prompt: str, user_prompt: str, fallback_c
         category=fallback_context["category"],
         slug=fallback_context["slug"],
         canonical_url=fallback_context["canonical_url"],
+        published_pages=fallback_context.get("published_pages", []),
     )
 
 
-def generate_calculator_page(item: dict) -> str:
+def generate_calculator_page(item: dict, published_pages: list) -> str:
     title = item["title"]
     category = item.get("category", "General Tools")
     slug = slugify(title)
@@ -718,8 +816,9 @@ Strict Quality & High-Contrast Visual Requirements:
 1. Load Tailwind CSS via CDN: <script src="https://cdn.tailwindcss.com"></script>
 2. Enforce a dark high-contrast palette throughout the entire page: body bg-[#09090b] text-zinc-100, cards bg-[#111115] border-zinc-800, inputs bg-[#09090b] border-zinc-700 text-white, primary actions bg-emerald-500 text-zinc-950, and clear readable text-zinc-200/zinc-300 (never use light white boxes or low-contrast gray on gray).
 3. Include a clean header bar with brand "{SITE_NAME}" linking to "/" and a breadcrumb showing "{category} / {title}".
-4. Include these exact two ad containers:
+4. Include these ad containers:
    - <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400"><!-- PASTE AD CODE HERE --></div>
+   - <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400"><!-- PASTE AD CODE HERE --></div>
    - <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400"><!-- PASTE AD CODE HERE --></div>
 5. Build a reliable Vanilla JavaScript calculator card with realistic default inputs so results appear immediately on page load, plus "Calculate" and "Reset" buttons, secondary breakdown figures, and strict protection against division by zero, negative/invalid numbers, and NaN.
 6. Below the calculator, provide a thorough, authoritative guide in clean prose with formula, two worked examples, and three practical FAQs.
@@ -736,6 +835,7 @@ Strict Quality & High-Contrast Visual Requirements:
             "category": category,
             "slug": slug,
             "canonical_url": canonical_url,
+            "published_pages": published_pages,
         },
     )
 
@@ -780,7 +880,7 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
             f'<span class="text-xs font-semibold text-zinc-300 group-hover:text-emerald-400 transition">Open Tool &rarr;</span>'
             f'</div>'
             f'<h2 class="text-lg font-bold text-white group-hover:text-emerald-300 transition leading-snug">{escape(p["title"])}</h2>'
-            f'<p class="text-sm text-zinc-300 mt-2.5 leading-relaxed">Interactive calculator with live breakdown, formula guide, worked examples, and FAQs.</p>'
+            f'<p class="text-sm text-zinc-300 mt-2.5 leading-relaxed">Interactive calculator with live breakdown, CSV export, formula guide, worked examples, and FAQs.</p>'
             f'</div>'
             f'<div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">'
             f'<span>Formula &amp; Examples</span>'
@@ -841,7 +941,7 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
                 Clear numbers for high-stakes decisions.
             </h1>
             <p class="text-zinc-300 mt-4 text-base sm:text-lg leading-relaxed">
-                Fast browser-based calculators paired with clear formulas, real-world scenarios, and practical guidance.
+                Fast browser-based calculators paired with clear formulas, exportable summaries, real-world scenarios, and practical guidance.
             </p>
 
             <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-7 max-w-xl">
@@ -855,7 +955,7 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
                 </div>
                 <div class="p-4 rounded-xl bg-[#111115] border border-zinc-800">
                     <div class="text-sm sm:text-base font-bold text-white">Actionable</div>
-                    <div class="text-[11px] text-zinc-400 mt-0.5">Worked scenarios</div>
+                    <div class="text-[11px] text-zinc-400 mt-0.5">Export &amp; scenarios</div>
                 </div>
             </div>
 
@@ -966,7 +1066,7 @@ def main() -> None:
         slug = slugify(title)
         print(f"Generating [{category}]: {title} -> {slug}.html", flush=True)
         try:
-            html_content = generate_calculator_page(item)
+            html_content = generate_calculator_page(item, published)
             with open(f"{PUBLIC_DIR}/{slug}.html", "w", encoding="utf-8") as f:
                 f.write(html_content)
             published.append({
