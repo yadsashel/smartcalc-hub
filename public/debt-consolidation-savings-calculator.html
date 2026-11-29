@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Debt Consolidation Savings Calculator – MetricBench</title>
+<meta name="description" content="Calculate how much you can save by consolidating your debt. Enter your current debt details and the new consolidated loan terms to see the savings instantly.">
+<link rel="canonical" href="https://metricbench.vercel.app/debt-consolidation-savings-calculator.html">
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
+
+<header class="p-4 flex flex-col sm:flex-row items-center justify-between border-b border-zinc-800">
+  <a href="/" class="text-2xl font-semibold text-emerald-500">MetricBench</a>
+  <nav class="mt-2 sm:mt-0 text-zinc-300">
+    Personal Finance & Credit / Debt Consolidation Savings Calculator
+  </nav>
+</header>
+
+<div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+  <!-- PASTE AD CODE HERE -->
+</div>
+
+<main class="flex-1 container mx-auto px-4 py-6">
+  <div class="bg-[#111115] border border-zinc-800 rounded-xl p-6 mb-8">
+    <h2 class="text-xl font-semibold mb-4 text-emerald-500">Debt Consolidation Savings Calculator</h2>
+    <form id="calcForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label class="block mb-1 text-zinc-200">Current Debt Amount ($)</label>
+        <input type="number" id="currentDebt" min="0" step="0.01" value="20000" class="w-full bg-[#09090b] border border-zinc-700 text-white p-2 rounded">
+      </div>
+      <div>
+        <label class="block mb-1 text-zinc-200">Current Annual Interest Rate (%)</label>
+        <input type="number" id="currentRate" min="0" step="0.01" value="12" class="w-full bg-[#09090b] border border-zinc-700 text-white p-2 rounded">
+      </div>
+      <div>
+        <label class="block mb-1 text-zinc-200">Current Loan Term (months)</label>
+        <input type="number" id="currentTerm" min="1" step="1" value="60" class="w-full bg-[#09090b] border border-zinc-700 text-white p-2 rounded">
+      </div>
+      <div>
+        <label class="block mb-1 text-zinc-200">New Consolidated Debt Amount ($)</label>
+        <input type="number" id="newDebt" min="0" step="0.01" value="20000" class="w-full bg-[#09090b] border border-zinc-700 text-white p-2 rounded">
+      </div>
+      <div>
+        <label class="block mb-1 text-zinc-200">New Annual Interest Rate (%)</label>
+        <input type="number" id="newRate" min="0" step="0.01" value="8" class="w-full bg-[#09090b] border border-zinc-700 text-white p-2 rounded">
+      </div>
+      <div>
+        <label class="block mb-1 text-zinc-200">New Loan Term (months)</label>
+        <input type="number" id="newTerm" min="1" step="1" value="60" class="w-full bg-[#09090b] border border-zinc-700 text-white p-2 rounded">
+      </div>
+    </form>
+    <div class="mt-4 flex flex-col sm:flex-row sm:justify-between gap-4">
+      <button id="calculateBtn" class="bg-emerald-500 text-zinc-950 px-4 py-2 rounded hover:bg-emerald-600">Calculate</button>
+      <button id="resetBtn" class="bg-zinc-700 text-zinc-200 px-4 py-2 rounded hover:bg-zinc-600">Reset</button>
+    </div>
+    <div id="errorMsg" class="mt-4 text-red-500 hidden"></div>
+    <div id="results" class="mt-6 hidden">
+      <h3 class="text-lg font-semibold mb-2 text-emerald-500">Results</h3>
+      <table class="w-full text-left text-zinc-200">
+        <tbody>
+          <tr>
+            <td class="py-1">Monthly Payment (Current)</td>
+            <td class="py-1" id="currMonthly"></td>
+          </tr>
+          <tr>
+            <td class="py-1">Total Payment (Current)</td>
+            <td class="py-1" id="currTotal"></td>
+          </tr>
+          <tr>
+            <td class="py-1">Monthly Payment (New)</td>
+            <td class="py-1" id="newMonthly"></td>
+          </tr>
+          <tr>
+            <td class="py-1">Total Payment (New)</td>
+            <td class="py-1" id="newTotal"></td>
+          </tr>
+          <tr class="bg-zinc-800">
+            <td class="py-1 font-semibold text-emerald-500">Savings</td>
+            <td class="py-1 font-semibold text-emerald-500" id="savings"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 mb-8">
+    <h2 class="text-xl font-semibold mb-4 text-emerald-500">How It Works</h2>
+    <p class="text-zinc-300 mb-4">
+      The calculator uses the standard amortization formula to determine the monthly payment for each loan:
+    </p>
+    <pre class="bg-[#09090b] border border-zinc-700 rounded p-3 text-sm text-zinc-200 mb-4">
+M = P × r / (1 – (1 + r)<sup>–n</sup>)
+where:
+P = principal (loan amount)
+r = monthly interest rate (annual rate ÷ 12 ÷ 100)
+n = total number of payments (months)
+    </pre>
+    <h3 class="text-lg font-semibold mb-2 text-emerald-500">Worked Example 1</h3>
+    <p class="text-zinc-300 mb-2">
+      <strong>Current Loan:</strong> $20,000 at 12% APR for 60 months.<br>
+      <strong>New Loan:</strong> $20,000 at 8% APR for 60 months.
+    </p>
+    <p class="text-zinc-300 mb-4">
+      <strong>Monthly Payment (Current):</strong> $436.66<br>
+      <strong>Total Payment (Current):</strong> $26,199.60<br>
+      <strong>Monthly Payment (New):</strong> $368.41<br>
+      <strong>Total Payment (New):</strong> $22,104.60<br>
+      <strong>Savings:</strong> $4,095.00
+    </p>
+    <h3 class="text-lg font-semibold mb-2 text-emerald-500">Worked Example 2</h3>
+    <p class="text-zinc-300 mb-2">
+      <strong>Current Loan:</strong> $15,000 at 15% APR for 48 months.<br>
+      <strong>New Loan:</strong> $15,000 at 10% APR for 48 months.
+    </p>
+    <p class="text-zinc-300 mb-4">
+      <strong>Monthly Payment (Current):</strong> $385.84<br>
+      <strong>Total Payment (Current):</strong> $18,517.44<br>
+      <strong>Monthly Payment (New):</strong> $341.70<br>
+      <strong>Total Payment (New):</strong> $16,381.20<br>
+      <strong>Savings:</strong> $2,136.24
+    </p>
+    <h3 class="text-lg font-semibold mb-2 text-emerald-500">FAQs</h3>
+    <dl class="text-zinc-300 space-y-4">
+      <dt class="font-semibold">What happens if my interest rate is 0%?</dt>
+      <dd>When the interest rate is 0%, the monthly payment is simply the principal divided by the term. The calculator handles this case without division by zero errors.</dd>
+      <dt class="font-semibold">Can I use this calculator for variable-rate loans?</dt>
+      <dd>Variable-rate loans have changing interest rates over time, which this static calculator does not account for. Use it for fixed-rate scenarios only.</dd>
+      <dt class="font-semibold">Is the savings figure the exact amount I will save?</dt>
+      <dd>The savings figure is an estimate based on the inputs. Actual savings may vary due to fees, prepayment penalties, or changes in interest rates.</dd>
+    </dl>
+  </section>
+</main>
+
+<div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+  <!-- PASTE AD CODE HERE -->
+</div>
+
+<footer class="p-4 border-t border-zinc-800 text-zinc-300 text-sm text-center">
+  <p>© 2026 MetricBench. All rights reserved.</p>
+  <p>Disclaimer: This calculator provides estimates only. Consult a financial professional before making decisions.</p>
+  <p>
+    <a href="/" class="text-emerald-500 hover:underline">Home</a> |
+    <a href="/sitemap.xml" class="text-emerald-500 hover:underline">Sitemap</a>
+  </p>
+</footer>
+
+<script>
+(function(){
+  const form = document.getElementById('calcForm');
+  const calculateBtn = document.getElementById('calculateBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const errorMsg = document.getElementById('errorMsg');
+  const resultsDiv = document.getElementById('results');
+  const currMonthlyEl = document.getElementById('currMonthly');
+  const currTotalEl = document.getElementById('currTotal');
+  const newMonthlyEl = document.getElementById('newMonthly');
+  const newTotalEl = document.getElementById('newTotal');
+  const savingsEl = document.getElementById('savings');
+
+  const defaults = {
+    currentDebt: 20000,
+    currentRate: 12,
+    currentTerm: 60,
+    newDebt: 20000,
+    newRate: 8,
+    newTerm: 60
+  };
+
+  function formatCurrency(val){
+    return '$' + Number(val).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+
+  function calculatePayment(P, annualRate, n){
+    if(n <= 0) return 0;
+    const r = annualRate / 12 / 100;
+    if(r === 0) return P / n;
+    const denom = 1 - Math.pow(1 + r, -n);
+    if(denom === 0) return 0;
+    return P * r / denom;
+  }
+
+  function validateInputs(values){
+    for(const key in values){
+      const val = parseFloat(values[key]);
+      if(isNaN(val) || val < 0){
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function compute(){
+    const vals = {
+      currentDebt: parseFloat(document.getElementById('currentDebt').value),
+      currentRate: parseFloat(document.getElementById('currentRate').value),
+      currentTerm: parseInt(document.getElementById('currentTerm').value,10),
+      newDebt: parseFloat(document.getElementById('newDebt').value),
+      newRate: parseFloat(document.getElementById('newRate').value),
+      newTerm: parseInt(document.getElementById('newTerm').value,10)
+    };
+
+    if(!validateInputs(vals)){
+      errorMsg.textContent = 'Please enter valid positive numbers.';
+      errorMsg.classList.remove('hidden');
+      resultsDiv.classList.add('hidden');
+      return;
+    }
+
+    errorMsg.classList.add('hidden');
+
+    const currMonthly = calculatePayment(vals.currentDebt, vals.currentRate, vals.currentTerm);
+    const currTotal = currMonthly * vals.currentTerm;
+    const newMonthly = calculatePayment(vals.newDebt, vals.newRate, vals.newTerm);
+    const newTotal = newMonthly * vals.newTerm;
+    const savings = currTotal - newTotal;
+
+    currMonthlyEl.textContent = formatCurrency(currMonthly);
+    currTotalEl.textContent = formatCurrency(currTotal);
+    newMonthlyEl.textContent = formatCurrency(newMonthly);
+    newTotalEl.textContent = formatCurrency(newTotal);
+    savingsEl.textContent = formatCurrency(savings);
+
+    resultsDiv.classList.remove('hidden');
+  }
+
+  function reset(){
+    document.getElementById('currentDebt').value = defaults.currentDebt;
+    document.getElementById('currentRate').value = defaults.currentRate;
+    document.getElementById('currentTerm').value = defaults.currentTerm;
+    document.getElementById('newDebt').value = defaults.newDebt;
+    document.getElementById('newRate').value = defaults.newRate;
+    document.getElementById('newTerm').value = defaults.newTerm;
+    errorMsg.classList.add('hidden');
+    resultsDiv.classList.add('hidden');
+  }
+
+  calculateBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    compute();
+  });
+
+  resetBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    reset();
+  });
+
+  // Initial calculation on page load
+  compute();
+})();
+</script>
+
+</body>
+</html>

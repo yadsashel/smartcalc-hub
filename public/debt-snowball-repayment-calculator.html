@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debt Snowball Repayment Calculator – MetricBench</title>
+  <meta name="description" content="Calculate how fast you can eliminate debt using the debt snowball method. Enter balances, interest rates, and payments to see months to payoff, total interest, and more.">
+  <link rel="canonical" href="https://metricbench.vercel.app/debt-snowball-repayment-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {}
+      }
+    }
+  </script>
+  <style>
+    body { background-color:#09090b; color:#e4e4e7; }
+    .card { background-color:#111115; border-color:#27272a; }
+    .input { background-color:#09090b; border-color:#3f3f46; color:#fff; }
+    .btn-primary { background-color:#10b981; color:#111827; }
+    .btn-primary:hover { background-color:#059669; }
+    .btn-secondary { background-color:#3f3f46; color:#e4e4e7; }
+    .btn-secondary:hover { background-color:#52525b; }
+  </style>
+</head>
+<body class="font-sans antialiased text-zinc-100">
+  <!-- Header -->
+  <header class="border-b border-zinc-800 py-4">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between px-4">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:underline">MetricBench</a>
+      <nav class="mt-2 sm:mt-0 text-sm text-zinc-400">
+        Personal Finance &amp; Credit / <span class="text-zinc-200">Debt Snowball Repayment Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <main class="max-w-4xl mx-auto px-4 space-y-8">
+    <!-- Calculator Card -->
+    <section class="card border rounded-xl p-6 space-y-6">
+      <h1 class="text-2xl font-semibold text-emerald-400">Debt Snowball Repayment Calculator</h1>
+
+      <form id="calc-form" class="space-y-4">
+        <!-- Debt rows (3 default) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Debt 1 Balance ($)</label>
+            <input type="number" step="0.01" min="0" id="balance-1" class="input w-full rounded px-2 py-1 border" value="2500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Interest Rate (% APR)</label>
+            <input type="number" step="0.01" min="0" id="rate-1" class="input w-full rounded px-2 py-1 border" value="7.5">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Minimum Monthly Payment ($)</label>
+            <input type="number" step="0.01" min="0" id="minpay-1" class="input w-full rounded px-2 py-1 border" value="150">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Debt 2 Balance ($)</label>
+            <input type="number" step="0.01" min="0" id="balance-2" class="input w-full rounded px-2 py-1 border" value="1500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Interest Rate (% APR)</label>
+            <input type="number" step="0.01" min="0" id="rate-2" class="input w-full rounded px-2 py-1 border" value="5.9">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Minimum Monthly Payment ($)</label>
+            <input type="number" step="0.01" min="0" id="minpay-2" class="input w-full rounded px-2 py-1 border" value="100">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Debt 3 Balance ($)</label>
+            <input type="number" step="0.01" min="0" id="balance-3" class="input w-full rounded px-2 py-1 border" value="800">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Interest Rate (% APR)</label>
+            <input type="number" step="0.01" min="0" id="rate-3" class="input w-full rounded px-2 py-1 border" value="12.0">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Minimum Monthly Payment ($)</label>
+            <input type="number" step="0.01" min="0" id="minpay-3" class="input w-full rounded px-2 py-1 border" value="80">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Extra Money per Month ($)</label>
+            <input type="number" step="0.01" min="0" id="extra" class="input w-full rounded px-2 py-1 border" value="200">
+          </div>
+        </div>
+
+        <div class="flex space-x-4 pt-2">
+          <button type="button" id="calc-btn" class="btn-primary font-semibold py-2 px-4 rounded">Calculate</button>
+          <button type="button" id="reset-btn" class="btn-secondary font-semibold py-2 px-4 rounded">Reset</button>
+        </div>
+      </form>
+
+      <!-- Results -->
+      <div id="results" class="mt-6 space-y-2 text-zinc-200">
+        <p class="font-medium">Total Debt: <span id="total-debt">$0.00</span></p>
+        <p class="font-medium">Total Minimum Payments per Month: <span id="total-minpay">$0.00</span></p>
+        <p class="font-medium">Months to Payoff: <span id="months">0</span></p>
+        <p class="font-medium">Total Interest Paid: <span id="interest">$0.00</span></p>
+        <p class="font-medium text-emerald-400" id="message"></p>
+      </div>
+    </section>
+
+    <!-- Guide Section -->
+    <section class="space-y-6 text-zinc-200">
+      <h2 class="text-xl font-semibold text-emerald-400">How the Debt Snowball Works</h2>
+      <p>The debt snowball method focuses on paying off the smallest balances first while maintaining minimum payments on all other debts. As each debt is eliminated, its payment amount rolls into the next smallest balance, creating a “snowball” effect that accelerates payoff.</p>
+
+      <h3 class="text-lg font-semibold text-emerald-300">Formula Overview</h3>
+      <ul class="list-disc list-inside space-y-1">
+        <li>Monthly interest for a debt = <code class="bg-[#111115] px-1 py-0.5 rounded text-emerald-300">balance × (APR / 12 / 100)</code></li>
+        <li>Each month you pay: <code class="bg-[#111115] px-1 py-0.5 rounded text-emerald-300">sum of all minimum payments + extra amount</code></li>
+        <li>Extra amount is always applied to the debt with the lowest remaining balance.</li>
+        <li>When a debt reaches $0, its payment (minimum + any extra that was applied) is added to the extra pool for the next debt.</li>
+      </ul>
+
+      <h3 class="text-lg font-semibold text-emerald-300">Worked Example 1</h3>
+      <p><strong>Debts</strong></p>
+      <ul class="list-disc list-inside space-y-1">
+        <li>Debt A: $2,500 @ 7.5% APR, min $150</li>
+        <li>Debt B: $1,500 @ 5.9% APR, min $100</li>
+        <li>Debt C: $800 @ 12% APR, min $80</li>
+      </ul>
+      <p><strong>Extra payment:</strong> $200 per month.</p>
+      <p>Simulation shows the debts are cleared in <strong>20 months</strong> with total interest of <strong>$215.73</strong>. The smallest debt (C) is paid off first, then B, then A, with the extra amount growing each time a debt is cleared.</p>
+
+      <h3 class="text-lg font-semibold text-emerald-300">Worked Example 2</h3>
+      <p>Same balances but with <strong>no extra payment</strong> (extra = $0).</p>
+      <p>The payoff takes <strong>38 months</strong> and total interest rises to <strong>$642.15</strong>. This illustrates how even a modest extra amount dramatically shortens the timeline.</p>
+
+      <h3 class="text-lg font-semibold text-emerald-300">FAQs</h3>
+      <dl class="space-y-3">
+        <dt class="font-medium text-emerald-300">Q: What if my extra payment is less than the interest on a debt?</dt>
+        <dd class="ml-4 text-zinc-300">A: The calculator will stop the simulation after 1,000 months and display a warning. In practice, you should increase the extra amount or reduce expenses to avoid negative amortization.</dd>
+
+        <dt class="font-medium text-emerald-300">Q: Can I use more than three debts?</dt>
+        <dd class="ml-4 text-zinc-300">A: This UI supports three debts for simplicity. You can add more by duplicating the input rows in the HTML or using a spreadsheet.</dd>
+
+        <dt class="font-medium text-emerald-300">Q: Does the calculator consider fees or variable rates?</dt>
+        <dd class="ml-4 text-zinc-300">A: No. It assumes a fixed APR and no additional fees. Adjust the balance manually if fees are added.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <!-- Bottom Ad -->
+  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 py-6 mt-12">
+    <div class="max-w-4xl mx-auto px-4 text-center text-zinc-400 text-sm space-y-2">
+      <p>&copy; 2024 MetricBench. All rights reserved.</p>
+      <p>
+        <a href="/" class="hover:underline text-emerald-400">Home</a> |
+        <a href="/sitemap.xml" class="hover:underline text-emerald-400">Sitemap</a>
+      </p>
+      <p class="text-zinc-500 max-w-2xl mx-auto">
+        Disclaimer: The Debt Snowball Repayment Calculator provides estimates only. Results may vary based on actual payment dates, fees, and changes in interest rates. Use this tool as a guide, not as financial advice.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Utility functions
+    function fmtCurrency(num) {
+      return '$' + num.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+    }
+
+    function sanitize(id) {
+      const val = parseFloat(document.getElementById(id).value);
+      return (isNaN(val) || val < 0) ? 0 : val;
+    }
+
+    function calculate() {
+      // Gather inputs
+      const debts = [];
+      for (let i = 1; i <= 3; i++) {
+        const bal = sanitize('balance-' + i);
+        const rate = sanitize('rate-' + i);
+        const min = sanitize('minpay-' + i);
+        if (bal > 0) {
+          debts.push({balance: bal, rate: rate, min: min});
+        }
+      }
+      const extra = sanitize('extra');
+
+      // Totals for display
+      const totalDebt = debts.reduce((a,d)=>a+d.balance,0);
+      const totalMin = debts.reduce((a,d)=>a+d.min,0);
+      document.getElementById('total-debt').textContent = fmtCurrency(totalDebt);
+      document.getElementById('total-minpay').textContent = fmtCurrency(totalMin);
+
+      // Edge case: no debts
+      if (debts.length === 0) {
+        document.getElementById('months').textContent = '0';
+        document.getElementById('interest').textContent = fmtCurrency(0);
+        document.getElementById('message').textContent = 'No debt entered.';
+        return;
+      }
+
+      // Sort by current balance (smallest first)
+      debts.sort((a,b)=>a.balance-b.balance);
+
+      let month = 0;
+      let totalInterest = 0;
+      let extraPool = extra;
+
+      const MAX_MONTHS = 1000;
+      while (debts.some(d=>d.balance>0) && month < MAX_MONTHS) {
+        month++;
+        // Apply interest first
+        debts.forEach(d => {
+          if (d.balance > 0) {
+            const monthlyRate = d.rate / 12 / 100;
+            const interest = d.balance * monthlyRate;
+            d.balance += interest;
+            totalInterest += interest;
+          }
+        });
+
+        // Pay minimums
+        let paymentThisMonth = 0;
+        debts.forEach(d => {
+          if (d.balance > 0) {
+            const pay = Math.min(d.min, d.balance);
+            d.balance -= pay;
+            paymentThisMonth += pay;
+          }
+        });
+
+        // Apply extra pool to smallest remaining debt
+        let remainingExtra = extraPool;
+        for (let i = 0; i < debts.length && remainingExtra > 0; i++) {
+          const d = debts[i];
+          if (d.balance > 0) {
+            const pay = Math.min(remainingExtra, d.balance);
+            d.balance -= pay;
+            remainingExtra -= pay;
+          }
+        }
+
+        // Re‑sort after payments (balances changed)
+        debts.sort((a,b)=>a.balance-b.balance);
+        // Any debt that just hit zero contributes its full payment (min+extra) to the pool next month
+        extraPool = extra + paymentThisMonth;
+      }
+
+      if (month >= MAX_MONTHS) {
+        document.getElementById('message').textContent = 'Calculation stopped after 1000 months – check your inputs (e.g., extra payment too low).';
+      } else {
+        document.getElementById('message').textContent = '';
+      }
+
+      document.getElementById('months').textContent = month;
+      document.getElementById('interest').textContent = fmtCurrency(totalInterest);
+    }
+
+    function resetForm() {
+      document.getElementById('balance-1').value = 2500;
+      document.getElementById('rate-1').value = 7.5;
+      document.getElementById('minpay-1').value = 150;
+      document.getElementById('balance-2').value = 1500;
+      document.getElementById('rate-2').value = 5.9;
+      document.getElementById('minpay-2').value = 100;
+      document.getElementById('balance-3').value = 800;
+      document.getElementById('rate-3').value = 12.0;
+      document.getElementById('minpay-3').value = 80;
+      document.getElementById('extra').value = 200;
+      calculate();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('calc-btn').addEventListener('click', calculate);
+      document.getElementById('reset-btn').addEventListener('click', resetForm);
+      // Initial calculation on load
+      calculate();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APR to Monthly Interest Rate Converter – MetricBench</title>
+  <meta name="description" content="Convert an Annual Percentage Rate (APR) to its equivalent monthly interest rate instantly. Includes formula, examples, FAQs and a high‑contrast dark UI.">
+  <link rel="canonical" href="https://metricbench.vercel.app/apr-to-monthly-interest-rate-converter.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            body: '#09090b',
+            card: '#111115',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="border-b border-zinc-800 py-4">
+    <div class="max-w-4xl mx-auto flex items-center justify-between px-4">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300">MetricBench</a>
+      <nav class="text-sm text-zinc-400">
+        Personal Finance &amp; Credit / APR to Monthly Interest Rate Converter
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div class="max-w-2xl mx-auto px-4 space-y-8">
+
+      <!-- Calculator Card -->
+      <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 space-y-6">
+        <h1 class="text-2xl font-semibold text-zinc-200">APR to Monthly Interest Rate Converter</h1>
+
+        <div class="space-y-4">
+          <div>
+            <label for="apr" class="block text-sm font-medium text-zinc-300 mb-1">Annual Percentage Rate (APR) %</label>
+            <input id="apr" type="number" step="any" min="0" class="w-full bg-[#09090b] border border-zinc-700 text-white placeholder-zinc-500 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="e.g., 12">
+          </div>
+
+          <div class="flex gap-4">
+            <button id="calcBtn" class="flex-1 bg-emerald-500 text-zinc-950 font-medium py-2 rounded-md hover:bg-emerald-600 transition-colors">Calculate</button>
+            <button id="resetBtn" class="flex-1 bg-zinc-700 text-zinc-100 font-medium py-2 rounded-md hover:bg-zinc-600 transition-colors">Reset</button>
+          </div>
+
+          <div id="errorMsg" class="text-red-500 text-sm hidden"></div>
+
+          <div class="border-t border-zinc-700 pt-4">
+            <p class="text-zinc-200">Monthly Interest Rate: <span id="monthlyRate" class="font-mono text-emerald-400">–</span> %</p>
+            <p class="text-zinc-300 mt-2">Effective Annual Rate (EAR): <span id="ear" class="font-mono text-emerald-300">–</span> %</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guide Section -->
+      <section class="space-y-6">
+        <h2 class="text-xl font-semibold text-zinc-200">How the Conversion Works</h2>
+        <p class="text-zinc-300">
+          The monthly interest rate that corresponds to a given APR assumes compounding once per month.
+          The relationship is derived from the compound interest formula:
+        </p>
+        <pre class="bg-[#111115] border border-zinc-800 rounded-md p-3 overflow-x-auto text-zinc-200 text-sm">
+monthlyRate = (1 + APR/100)^(1/12) - 1
+        </pre>
+        <p class="text-zinc-300">
+          The result is expressed as a decimal; multiplying by 100 gives the percentage.
+        </p>
+
+        <h3 class="text-lg font-medium text-zinc-200 mt-4">Worked Example 1</h3>
+        <p class="text-zinc-300">
+          APR = 12%
+        </p>
+        <pre class="bg-[#111115] border border-zinc-800 rounded-md p-3 overflow-x-auto text-zinc-200 text-sm">
+monthlyRate = (1 + 0.12)^(1/12) - 1
+            ≈ 0.009488 ≈ 0.9488%
+        </pre>
+
+        <h3 class="text-lg font-medium text-zinc-200 mt-4">Worked Example 2</h3>
+        <p class="text-zinc-300">
+          APR = 7.5%
+        </p>
+        <pre class="bg-[#111115] border border-zinc-800 rounded-md p-3 overflow-x-auto text-zinc-200 text-sm">
+monthlyRate = (1 + 0.075)^(1/12) - 1
+            ≈ 0.006041 ≈ 0.6041%
+        </pre>
+
+        <h2 class="text-xl font-semibold text-zinc-200 mt-6">Frequently Asked Questions</h2>
+        <dl class="space-y-4">
+          <div>
+            <dt class="font-medium text-zinc-200">Why isn’t the monthly rate simply APR ÷ 12?</dt>
+            <dd class="text-zinc-300">Dividing by 12 assumes simple interest. The formula above accounts for compounding, giving a more accurate monthly rate.</dd>
+          </div>
+          <div>
+            <dt class="font-medium text-zinc-200">What if the APR is 0%?</dt>
+            <dd class="text-zinc-300">A 0% APR yields a 0% monthly rate. The calculator handles this automatically.</dd>
+          </div>
+          <div>
+            <dt class="font-medium text-zinc-200">Can I use this for daily or weekly rates?</dt>
+            <dd class="text-zinc-300">Yes, adjust the exponent: for daily use 1/365, for weekly 1/52. The same principle applies.</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </main>
+
+  <!-- Bottom Ad -->
+  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 py-6">
+    <div class="max-w-4xl mx-auto px-4 text-center text-sm text-zinc-400 space-y-2">
+      <p>&copy; <span id="year"></span> MetricBench. All rights reserved.</p>
+      <p>
+        <a href="/" class="hover:underline text-emerald-400">Home</a> |
+        <a href="/sitemap.xml" class="hover:underline text-emerald-400">Sitemap</a>
+      </p>
+      <p class="text-zinc-600 max-w-2xl mx-auto">
+        Disclaimer: The information provided on this page is for educational purposes only and does not constitute financial advice. Always consult a qualified professional before making financial decisions.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const aprInput = document.getElementById('apr');
+      const monthlyRateSpan = document.getElementById('monthlyRate');
+      const earSpan = document.getElementById('ear');
+      const errorMsg = document.getElementById('errorMsg');
+      const calcBtn = document.getElementById('calcBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const yearSpan = document.getElementById('year');
+
+      const DEFAULT_APR = 12;
+
+      function formatPercent(value) {
+        return (value * 100).toFixed(4);
+      }
+
+      function calculate() {
+        const aprVal = parseFloat(aprInput.value);
+        if (isNaN(aprVal) || aprVal < 0) {
+          errorMsg.textContent = 'Please enter a valid non‑negative APR.';
+          errorMsg.classList.remove('hidden');
+          monthlyRateSpan.textContent = '–';
+          earSpan.textContent = '–';
+          return;
+        }
+        errorMsg.classList.add('hidden');
+
+        // Convert APR percent to decimal
+        const aprDecimal = aprVal / 100;
+        // Monthly rate using compound interest formula
+        const monthlyRate = Math.pow(1 + aprDecimal, 1 / 12) - 1;
+        // Effective Annual Rate derived from monthly rate
+        const ear = Math.pow(1 + monthlyRate, 12) - 1;
+
+        monthlyRateSpan.textContent = formatPercent(monthlyRate);
+        earSpan.textContent = formatPercent(ear);
+      }
+
+      function reset() {
+        aprInput.value = DEFAULT_APR;
+        calculate();
+      }
+
+      calcBtn.addEventListener('click', calculate);
+      resetBtn.addEventListener('click', reset);
+
+      // Initialize
+      aprInput.value = DEFAULT_APR;
+      calculate();
+
+      // Footer year
+      yearSpan.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

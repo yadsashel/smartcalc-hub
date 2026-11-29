@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Effective Annual Interest Rate Calculator – MetricBench</title>
+<meta name="description" content="Calculate the Effective Annual Interest Rate (EAR) from a nominal rate and compounding frequency. Get instant results, detailed breakdowns, and a comprehensive guide.">
+<link rel="canonical" href="https://metricbench.vercel.app/effective-annual-interest-rate-calculator.html">
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 font-sans">
+<header class="bg-[#111115] border-b border-zinc-800">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+    <a href="/" class="text-2xl font-bold text-emerald-500">MetricBench</a>
+    <nav class="text-sm text-zinc-400">
+      Personal Finance & Credit / Effective Annual Interest Rate Calculator
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-4 py-8">
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 mb-8">
+    <h2 class="text-xl font-semibold text-zinc-200 mb-4">Effective Annual Interest Rate Calculator</h2>
+    <form id="ear-form" class="grid grid-cols-1 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="nominalRate" class="block text-zinc-300 mb-1">Nominal Annual Interest Rate (%)</label>
+          <input type="number" id="nominalRate" name="nominalRate" step="0.01" min="0" value="5" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label for="compounding" class="block text-zinc-300 mb-1">Compounding Periods per Year</label>
+          <input type="number" id="compounding" name="compounding" step="1" min="1" value="12" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:justify-between sm:gap-4">
+        <button type="button" id="calculateBtn" class="bg-emerald-500 text-zinc-950 font-medium py-2 px-4 rounded hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500">Calculate</button>
+        <button type="button" id="resetBtn" class="bg-zinc-700 text-zinc-200 font-medium py-2 px-4 rounded hover:bg-zinc-600 focus:outline-none focus:ring-2 focus:ring-zinc-600">Reset</button>
+      </div>
+      <div id="errorMsg" class="text-red-500 text-sm hidden"></div>
+      <div id="results" class="mt-4 space-y-2 hidden">
+        <p class="text-zinc-200"><strong>Effective Annual Rate:</strong> <span id="earValue" class="text-emerald-500"></span>%</p>
+        <p class="text-zinc-200"><strong>Periodic Rate:</strong> <span id="periodicRate" class="text-emerald-500"></span>%</p>
+        <p class="text-zinc-200"><strong>Formula Breakdown:</strong> (1 + <span id="periodicRateCalc" class="text-emerald-500"></span>)<sup><span id="nCalc" class="text-emerald-500"></span></sup> – 1 = <span id="earCalc" class="text-emerald-500"></span></p>
+      </div>
+    </form>
+  </section>
+
+  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 mb-8">
+    <h3 class="text-lg font-semibold text-zinc-200 mb-4">How the Effective Annual Rate Works</h3>
+    <p class="text-zinc-300 mb-4">
+      The Effective Annual Rate (EAR) reflects the true annual return on an investment or loan when interest is compounded more than once per year. It is calculated with the formula:
+    </p>
+    <pre class="bg-[#111115] border border-zinc-700 rounded p-3 text-sm text-zinc-200 overflow-x-auto">
+EAR = (1 + r/n)^n – 1
+    </pre>
+    <p class="text-zinc-300 mt-4">
+      Where:
+    </p>
+    <ul class="list-disc list-inside text-zinc-300 mb-4">
+      <li><strong>r</strong> – Nominal annual interest rate (decimal)</li>
+      <li><strong>n</strong> – Number of compounding periods per year</li>
+    </ul>
+
+    <h4 class="text-md font-semibold text-zinc-200 mb-2">Worked Example 1</h4>
+    <p class="text-zinc-300 mb-2">
+      <strong>Nominal Rate:</strong> 5% (0.05) <br>
+      <strong>Compounding:</strong> 12 times per year
+    </p>
+    <p class="text-zinc-300 mb-2">
+      EAR = (1 + 0.05/12)^12 – 1 ≈ 0.0512 or <strong>5.12%</strong>
+    </p>
+
+    <h4 class="text-md font-semibold text-zinc-200 mb-2">Worked Example 2</h4>
+    <p class="text-zinc-300 mb-2">
+      <strong>Nominal Rate:</strong> 8% (0.08) <br>
+      <strong>Compounding:</strong> 4 times per year
+    </p>
+    <p class="text-zinc-300 mb-2">
+      EAR = (1 + 0.08/4)^4 – 1 ≈ 0.0823 or <strong>8.23%</strong>
+    </p>
+
+    <h4 class="text-md font-semibold text-zinc-200 mb-2">Frequently Asked Questions</h4>
+    <dl class="text-zinc-300 space-y-4">
+      <dt class="font-medium">Why is EAR higher than the nominal rate?</dt>
+      <dd>Because compounding adds interest on previously earned interest, increasing the effective return.</dd>
+
+      <dt class="font-medium">Can EAR be lower than the nominal rate?</dt>
+      <dd>Only if the nominal rate is negative or if compounding periods are zero, which is not practical.</dd>
+
+      <dt class="font-medium">How does EAR affect loan comparisons?</dt>
+      <dd>EAR provides a standardized basis to compare loans with different compounding schedules, ensuring you see the true cost.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer class="bg-[#111115] border-t border-zinc-800 py-4">
+  <div class="max-w-7xl mx-auto px-4 text-center text-zinc-400 text-sm">
+    © 2026 MetricBench. All rights reserved. | <a href="/" class="text-emerald-500 hover:underline">Home</a> | <a href="/sitemap.xml" class="text-emerald-500 hover:underline">Sitemap</a>
+    <p class="mt-2">This calculator is for educational purposes only. Results are approximate and may not reflect actual financial outcomes.</p>
+  </div>
+</footer>
+
+<script>
+(function() {
+  const nominalInput = document.getElementById('nominalRate');
+  const compoundingInput = document.getElementById('compounding');
+  const calculateBtn = document.getElementById('calculateBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const errorMsg = document.getElementById('errorMsg');
+  const resultsDiv = document.getElementById('results');
+  const earValueSpan = document.getElementById('earValue');
+  const periodicRateSpan = document.getElementById('periodicRate');
+  const periodicRateCalcSpan = document.getElementById('periodicRateCalc');
+  const nCalcSpan = document.getElementById('nCalc');
+  const earCalcSpan = document.getElementById('earCalc');
+
+  const defaults = { nominal: 5, compounding: 12 };
+
+  function calculateEAR() {
+    const nominal = parseFloat(nominalInput.value);
+    const compounding = parseInt(compoundingInput.value, 10);
+
+    if (isNaN(nominal) || isNaN(compounding) || nominal < 0 || compounding <= 0) {
+      errorMsg.textContent = 'Please enter valid positive numbers. Compounding periods must be at least 1.';
+      errorMsg.classList.remove('hidden');
+      resultsDiv.classList.add('hidden');
+      return;
+    }
+
+    const r = nominal / 100;
+    const n = compounding;
+    const periodicRate = r / n;
+    const ear = Math.pow(1 + periodicRate, n) - 1;
+
+    earValueSpan.textContent = (ear * 100).toFixed(4);
+    periodicRateSpan.textContent = (periodicRate * 100).toFixed(4);
+    periodicRateCalcSpan.textContent = periodicRate.toFixed(6);
+    nCalcSpan.textContent = n;
+    earCalcSpan.textContent = ear.toFixed(6);
+
+    errorMsg.classList.add('hidden');
+    resultsDiv.classList.remove('hidden');
+  }
+
+  function resetForm() {
+    nominalInput.value = defaults.nominal;
+    compoundingInput.value = defaults.compounding;
+    errorMsg.classList.add('hidden');
+    resultsDiv.classList.add('hidden');
+    calculateEAR();
+  }
+
+  calculateBtn.addEventListener('click', calculateEAR);
+  resetBtn.addEventListener('click', resetForm);
+
+  // Initial calculation on page load
+  calculateEAR();
+})();
+</script>
+</body>
+</html>

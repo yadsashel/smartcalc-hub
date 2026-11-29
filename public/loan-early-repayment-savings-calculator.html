@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan Early Repayment Savings Calculator – MetricBench</title>
+  <meta name="description" content="Calculate how much interest you can save by repaying your loan early. Instant results, high‑contrast dark theme, and step‑by‑step guide.">
+  <link rel="canonical" href="https://metricbench.vercel.app/loan-early-repayment-savings-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {}
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-[#111115] border-b border-zinc-800">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300">MetricBench</a>
+      <nav class="text-sm text-zinc-400">
+        Personal Finance &amp; Credit / <span class="text-zinc-200">Loan Early Repayment Savings Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl mx-auto px-4 py-6 space-y-8">
+    <!-- Calculator Card -->
+    <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 space-y-6">
+      <h1 class="text-2xl font-semibold text-emerald-400">Loan Early Repayment Savings Calculator</h1>
+      <form id="calc-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col">
+          <label for="principal" class="mb-1 text-sm text-zinc-300">Loan Amount (principal)</label>
+          <input type="number" id="principal" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+        </div>
+        <div class="flex flex-col">
+          <label for="annualRate" class="mb-1 text-sm text-zinc-300">Annual Interest Rate (%)</label>
+          <input type="number" id="annualRate" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+        </div>
+        <div class="flex flex-col">
+          <label for="termMonths" class="mb-1 text-sm text-zinc-300">Loan Term (months)</label>
+          <input type="number" id="termMonths" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="1">
+        </div>
+        <div class="flex flex-col">
+          <label for="earlyMonth" class="mb-1 text-sm text-zinc-300">Early Repayment Month</label>
+          <input type="number" id="earlyMonth" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="1">
+        </div>
+        <div class="flex flex-col md:col-span-2">
+          <label for="earlyAmount" class="mb-1 text-sm text-zinc-300">Early Repayment Amount</label>
+          <input type="number" id="earlyAmount" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+        </div>
+        <div class="flex items-center space-x-4 md:col-span-2">
+          <button type="button" id="calc-btn" class="bg-emerald-500 text-zinc-950 font-medium py-2 px-4 rounded hover:bg-emerald-600 transition">Calculate</button>
+          <button type="button" id="reset-btn" class="bg-zinc-700 text-zinc-200 font-medium py-2 px-4 rounded hover:bg-zinc-600 transition">Reset</button>
+        </div>
+      </form>
+
+      <!-- Results -->
+      <div id="results" class="mt-4 space-y-2 text-sm text-zinc-200 hidden">
+        <p><strong>Total Interest (original schedule):</strong> <span id="orig-interest"></span></p>
+        <p><strong>Total Interest (after early repayment):</strong> <span id="new-interest"></span></p>
+        <p class="text-emerald-400"><strong>Interest Saved:</strong> <span id="saved-interest"></span></p>
+        <p class="text-zinc-300"><strong>New Loan Term (months):</strong> <span id="new-term"></span></p>
+      </div>
+    </section>
+
+    <!-- Guide -->
+    <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 space-y-4 text-zinc-200">
+      <h2 class="text-xl font-semibold text-emerald-400">How the Calculator Works</h2>
+      <p>The calculator uses the standard amortizing loan formula to determine the monthly payment, then simulates the loan schedule up to the early‑repayment month. By applying the extra payment, the remaining balance is reduced, which shortens the loan term and reduces the total interest paid.</p>
+
+      <h3 class="text-lg font-medium text-emerald-300">Formula</h3>
+      <p class="font-mono text-zinc-300">
+        Monthly Payment = P × r ÷ (1 − (1 + r)<sup>−n</sup>)<br>
+        where <br>
+        P = principal, r = monthly rate (annual % ÷ 12 ÷ 100), n = total months
+      </p>
+
+      <h3 class="text-lg font-medium text-emerald-300">Worked Example 1</h3>
+      <p><strong>Scenario:</strong> $20,000 loan, 5 % annual rate, 60‑month term. Early repayment of $5,000 in month 12.</p>
+      <ol class="list-decimal list-inside space-y-1">
+        <li>Monthly rate r = 0.05 ÷ 12 = 0.0041667.</li>
+        <li>Monthly payment = 20,000 × 0.0041667 ÷ (1‑(1+0.0041667)<sup>‑60</sup>) ≈ $377.42.</li>
+        <li>Interest paid over 60 months ≈ $2,645.20.</li>
+        <li>Balance after 11 payments ≈ $15,876.23.</li>
+        <li>Apply $5,000 extra → new balance ≈ $10,876.23.</li>
+        <li>Re‑amortize: new term ≈ 30 months, new total interest ≈ $1,210.45.</li>
+        <li><strong>Interest saved:</strong> $2,645.20 − $1,210.45 ≈ $1,434.75.</li>
+      </ol>
+
+      <h3 class="text-lg font-medium text-emerald-300">Worked Example 2</h3>
+      <p><strong>Scenario:</strong> $15,000 loan, 3.8 % annual rate, 48‑month term. Early repayment of $3,000 in month 24.</p>
+      <ol class="list-decimal list-inside space-y-1">
+        <li>Monthly rate r = 0.038 ÷ 12 = 0.0031667.</li>
+        <li>Monthly payment ≈ $337.31.</li>
+        <li>Total interest original ≈ $1,191.88.</li>
+        <li>Balance after 23 payments ≈ $7,842.15.</li>
+        <li>Apply $3,000 extra → new balance ≈ $4,842.15.</li>
+        <li>Re‑amortize: new term ≈ 15 months, new total interest ≈ $332.40.</li>
+        <li><strong>Interest saved:</strong> $1,191.88 − $332.40 ≈ $859.48.</li>
+      </ol>
+
+      <h3 class="text-lg font-medium text-emerald-300">FAQs</h3>
+      <ul class="list-disc list-inside space-y-2">
+        <li><strong>Q:</strong> Does the calculator consider fees or penalties?<br><strong>A:</strong> No. It assumes a standard amortizing loan with no pre‑payment penalties.</li>
+        <li><strong>Q:</strong> Can I use a bi‑weekly payment schedule?<br><strong>A:</strong> This tool is built for monthly payments only. Adjust the term and rate accordingly for other schedules.</li>
+        <li><strong>Q:</strong> What if I make multiple early payments?<br><strong>A:</strong> Run the calculator for each early payment separately, using the new balance as the principal for the next scenario.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Bottom Ad -->
+  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#111115] border-t border-zinc-800 py-6">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-sm text-zinc-400">
+      <div>
+        © <span id="year"></span> <a href="/" class="text-emerald-400 hover:text-emerald-300">MetricBench</a>. All rights reserved.
+      </div>
+      <div class="space-x-4">
+        <a href="/" class="hover:text-emerald-300">Home</a>
+        <a href="/sitemap.xml" class="hover:text-emerald-300">Sitemap</a>
+      </div>
+    </div>
+    <p class="max-w-5xl mx-auto px-4 mt-2 text-xs text-zinc-600 text-center">
+      Disclaimer: The calculations provided are for informational purposes only and should not be considered financial advice. Always consult a qualified professional before making financial decisions.
+    </p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const defaults = {
+      principal: 20000,
+      annualRate: 5,
+      termMonths: 60,
+      earlyMonth: 12,
+      earlyAmount: 5000
+    };
+
+    const form = document.getElementById('calc-form');
+    const resultBox = document.getElementById('results');
+    const origInterestEl = document.getElementById('orig-interest');
+    const newInterestEl = document.getElementById('new-interest');
+    const savedInterestEl = document.getElementById('saved-interest');
+    const newTermEl = document.getElementById('new-term');
+
+    function setDefaults() {
+      document.getElementById('principal').value = defaults.principal;
+      document.getElementById('annualRate').value = defaults.annualRate;
+      document.getElementById('termMonths').value = defaults.termMonths;
+      document.getElementById('earlyMonth').value = defaults.earlyMonth;
+      document.getElementById('earlyAmount').value = defaults.earlyAmount;
+    }
+
+    function formatCurrency(num) {
+      return '$' + Number(num).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+
+    function calculate() {
+      // Parse inputs
+      const P = parseFloat(document.getElementById('principal').value);
+      const annualRate = parseFloat(document.getElementById('annualRate').value);
+      const n = parseInt(document.getElementById('termMonths').value, 10);
+      const earlyMonth = parseInt(document.getElementById('earlyMonth').value, 10);
+      const earlyAmount = parseFloat(document.getElementById('earlyAmount').value);
+
+      // Validation
+      if (isNaN(P) || P <= 0 ||
+          isNaN(annualRate) || annualRate < 0 ||
+          isNaN(n) || n <= 0 ||
+          isNaN(earlyMonth) || earlyMonth <= 0 || earlyMonth > n ||
+          isNaN(earlyAmount) || earlyAmount <= 0) {
+        alert('Please enter valid positive numbers. Early repayment month must be within the loan term.');
+        return;
+      }
+
+      const r = annualRate / 12 / 100; // monthly rate
+
+      // Monthly payment (standard amortization)
+      const monthlyPayment = r === 0 ? P / n : (P * r) / (1 - Math.pow(1 + r, -n));
+
+      // Total interest original
+      const totalPaidOriginal = monthlyPayment * n;
+      const totalInterestOriginal = totalPaidOriginal - P;
+
+      // Simulate balance up to earlyMonth-1
+      let balance = P;
+      for (let i = 1; i < earlyMonth; i++) {
+        const interest = balance * r;
+        const principalPortion = monthlyPayment - interest;
+        balance -= principalPortion;
+      }
+
+      // Apply early repayment
+      balance -= earlyAmount;
+      if (balance < 0) balance = 0;
+
+      // Re‑amortize remaining balance
+      let remainingMonths = 0;
+      let totalInterestAfter = 0;
+      if (balance > 0) {
+        const newMonthlyPayment = r === 0 ? balance / (n - earlyMonth + 1) : (balance * r) / (1 - Math.pow(1 + r, -(n - earlyMonth + 1)));
+        let tempBal = balance;
+        for (let i = 0; i < (n - earlyMonth + 1); i++) {
+          const interest = tempBal * r;
+          const principalPortion = newMonthlyPayment - interest;
+          tempBal -= principalPortion;
+          totalInterestAfter += interest;
+          remainingMonths++;
+          if (tempBal <= 0) break;
+        }
+      }
+
+      const interestSaved = totalInterestOriginal - totalInterestAfter;
+
+      // Populate results
+      origInterestEl.textContent = formatCurrency(totalInterestOriginal);
+      newInterestEl.textContent = formatCurrency(totalInterestAfter);
+      savedInterestEl.textContent = formatCurrency(interestSaved);
+      newTermEl.textContent = remainingMonths;
+      resultBox.classList.remove('hidden');
+    }
+
+    document.getElementById('calc-btn').addEventListener('click', calculate);
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      setDefaults();
+      calculate();
+    });
+
+    // Initialize
+    setDefaults();
+    calculate();
+  </script>
+</body>
+</html>

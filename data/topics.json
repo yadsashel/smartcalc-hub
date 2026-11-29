@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 6,
-      "category": "Personal Finance & Credit",
-      "title": "Debt Snowball Repayment Calculator"
-    },
-    {
-      "id": 7,
-      "category": "Personal Finance & Credit",
-      "title": "Debt Avalanche Repayment Calculator"
-    },
-    {
-      "id": 8,
-      "category": "Personal Finance & Credit",
-      "title": "Debt Consolidation Savings Calculator"
-    },
-    {
-      "id": 9,
-      "category": "Personal Finance & Credit",
-      "title": "Personal Loan Monthly Payment Calculator"
-    },
-    {
-      "id": 10,
-      "category": "Personal Finance & Credit",
-      "title": "Loan Early Repayment Savings Calculator"
-    },
-    {
-      "id": 11,
-      "category": "Personal Finance & Credit",
-      "title": "APR to Monthly Interest Rate Converter"
-    },
-    {
-      "id": 12,
-      "category": "Personal Finance & Credit",
-      "title": "Effective Annual Interest Rate Calculator"
-    },
-    {
-      "id": 13,
-      "category": "Personal Finance & Credit",
-      "title": "Savings Account Growth Calculator"
-    },
-    {
       "id": 14,
       "category": "Personal Finance & Credit",
       "title": "Emergency Fund Target Calculator"
@@ -5006,6 +4966,54 @@
       "category": "Personal Finance & Credit",
       "title": "Monthly Take-Home Pay Calculator",
       "slug": "monthly-take-home-pay-calculator"
+    },
+    {
+      "id": 6,
+      "category": "Personal Finance & Credit",
+      "title": "Debt Snowball Repayment Calculator",
+      "slug": "debt-snowball-repayment-calculator"
+    },
+    {
+      "id": 7,
+      "category": "Personal Finance & Credit",
+      "title": "Debt Avalanche Repayment Calculator",
+      "slug": "debt-avalanche-repayment-calculator"
+    },
+    {
+      "id": 8,
+      "category": "Personal Finance & Credit",
+      "title": "Debt Consolidation Savings Calculator",
+      "slug": "debt-consolidation-savings-calculator"
+    },
+    {
+      "id": 9,
+      "category": "Personal Finance & Credit",
+      "title": "Personal Loan Monthly Payment Calculator",
+      "slug": "personal-loan-monthly-payment-calculator"
+    },
+    {
+      "id": 10,
+      "category": "Personal Finance & Credit",
+      "title": "Loan Early Repayment Savings Calculator",
+      "slug": "loan-early-repayment-savings-calculator"
+    },
+    {
+      "id": 11,
+      "category": "Personal Finance & Credit",
+      "title": "APR to Monthly Interest Rate Converter",
+      "slug": "apr-to-monthly-interest-rate-converter"
+    },
+    {
+      "id": 12,
+      "category": "Personal Finance & Credit",
+      "title": "Effective Annual Interest Rate Calculator",
+      "slug": "effective-annual-interest-rate-calculator"
+    },
+    {
+      "id": 13,
+      "category": "Personal Finance & Credit",
+      "title": "Savings Account Growth Calculator",
+      "slug": "savings-account-growth-calculator"
     }
   ]
 }

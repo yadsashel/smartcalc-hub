@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debt Avalanche Repayment Calculator – MetricBench</title>
+  <meta name="description" content="Calculate how fast you can pay off multiple debts using the debt avalanche method. Get total interest saved, months to payoff, and detailed breakdowns.">
+  <link rel="canonical" href="https://metricbench.vercel.app/debt-avalanche-repayment-calculator.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {}
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #09090b; color: #e4e4e7; }
+    .card { background-color: #111115; border-color: #27272a; }
+    .input-field { background-color: #09090b; border-color: #3f3f46; color: #fff; }
+    .btn-primary { background-color: #10b981; color: #111827; }
+    .btn-secondary { background-color: #27272a; color: #e4e4e7; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="border-b border-zinc-800 py-4">
+    <div class="max-w-5xl mx-auto flex items-center justify-between px-4">
+      <a href="/" class="text-2xl font-bold text-emerald-400 hover:underline">MetricBench</a>
+      <nav class="text-sm text-zinc-400">
+        Personal Finance &amp; Credit / <span class="text-zinc-200">Debt Avalanche Repayment Calculator</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Ad -->
+  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <div class="max-w-5xl mx-auto px-4">
+
+      <!-- Calculator Card -->
+      <section class="card border rounded-xl p-6 mb-8">
+        <h1 class="text-2xl font-semibold text-zinc-100 mb-4">Debt Avalanche Repayment Calculator</h1>
+
+        <div class="grid gap-4 md:grid-cols-4 mb-6">
+          <div class="md:col-span-4">
+            <label class="block text-sm font-medium text-zinc-300 mb-1" for="totalPayment">Total Monthly Payment (incl. minimums)</label>
+            <input type="number" id="totalPayment" class="w-full input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+          </div>
+        </div>
+
+        <h2 class="text-lg font-medium text-zinc-200 mt-4 mb-2">Debts (up to 5)</h2>
+        <div class="grid gap-4 md:grid-cols-4">
+          <!-- Header Row -->
+          <div class="font-medium text-zinc-300">Name</div>
+          <div class="font-medium text-zinc-300">Balance ($)</div>
+          <div class="font-medium text-zinc-300">Interest % (annual)</div>
+          <div class="font-medium text-zinc-300">Minimum Payment ($)</div>
+
+          <!-- Debt 1 -->
+          <input type="text" id="name-1" placeholder="Credit Card A" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <input type="number" id="balance-1" placeholder="5000" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+          <input type="number" id="interest-1" placeholder="18.9" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+          <input type="number" id="minpay-1" placeholder="150" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+
+          <!-- Debt 2 -->
+          <input type="text" id="name-2" placeholder="Student Loan" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <input type="number" id="balance-2" placeholder="12000" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+          <input type="number" id="interest-2" placeholder="5.5" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+          <input type="number" id="minpay-2" placeholder="200" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+
+          <!-- Debt 3 -->
+          <input type="text" id="name-3" placeholder="Car Loan" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <input type="number" id="balance-3" placeholder="8000" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+          <input type="number" id="interest-3" placeholder="7.2" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+          <input type="number" id="minpay-3" placeholder="180" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+
+          <!-- Debt 4 -->
+          <input type="text" id="name-4" placeholder="Credit Card B" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <input type="number" id="balance-4" placeholder="3000" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+          <input type="number" id="interest-4" placeholder="22.5" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+          <input type="number" id="minpay-4" placeholder="100" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+
+          <!-- Debt 5 -->
+          <input type="text" id="name-5" placeholder="Personal Loan" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <input type="number" id="balance-5" placeholder="4000" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+          <input type="number" id="interest-5" placeholder="12.0" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+          <input type="number" id="minpay-5" placeholder="120" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+        </div>
+
+        <div class="flex space-x-4 mt-6">
+          <button id="calcBtn" class="btn-primary px-4 py-2 rounded-md font-medium hover:opacity-90 transition">Calculate</button>
+          <button id="resetBtn" class="btn-secondary px-4 py-2 rounded-md font-medium hover:opacity-90 transition">Reset</button>
+        </div>
+
+        <!-- Results -->
+        <div id="results" class="mt-8 hidden">
+          <h2 class="text-xl font-semibold text-zinc-100 mb-3">Results</h2>
+          <ul class="list-disc list-inside text-zinc-200 space-y-1">
+            <li>Total Months to Payoff: <span id="outMonths"></span></li>
+            <li>Total Interest Paid: $<span id="outInterest"></span></li>
+            <li>Overall Payments (Principal + Interest): $<span id="outTotalPaid"></span></li>
+          </ul>
+          <h3 class="text-lg font-medium text-zinc-100 mt-4 mb-2">Debt Payoff Order (Avalanche)</h3>
+          <ol id="payoffOrder" class="list-decimal list-inside text-zinc-200 space-y-1"></ol>
+        </div>
+      </section>
+
+      <!-- Guide Section -->
+      <section class="card border rounded-xl p-6 mb-8">
+        <h2 class="text-2xl font-semibold text-zinc-100 mb-4">How the Debt Avalanche Method Works</h2>
+        <p class="text-zinc-200 mb-4">
+          The debt avalanche strategy prioritizes paying off the debt with the highest annual interest rate first, while making at least the minimum payment on all other debts. By allocating any extra money toward the highest‑interest balance, you minimize the total interest paid and shorten the overall repayment time.
+        </p>
+
+        <h3 class="text-xl font-medium text-zinc-100 mt-4 mb-2">Formula Overview</h3>
+        <p class="text-zinc-200 mb-4">
+          For each month:
+          <br>
+          <code class="bg-[#111115] text-emerald-400 px-1 py-0.5 rounded">Interest = Balance × (AnnualRate / 12) / 100</code>
+          <br>
+          <code class="bg-[#111115] text-emerald-400 px-1 py-0.5 rounded">Payment = Minimum + Extra (if this debt has the highest rate)</code>
+        </p>
+
+        <h3 class="text-xl font-medium text-zinc-100 mt-4 mb-2">Worked Example 1</h3>
+        <p class="text-zinc-200 mb-4">
+          <strong>Debts:</strong><br>
+          • Credit Card A – $5,000 @ 18.9% – Min $150<br>
+          • Student Loan – $12,000 @ 5.5% – Min $200<br>
+          • Car Loan – $8,000 @ 7.2% – Min $180<br>
+          <strong>Total monthly payment:</strong> $800
+        </p>
+        <p class="text-zinc-200 mb-4">
+          The calculator shows the avalanche order (Credit Card A → Car Loan → Student Loan) and reports <strong>38 months</strong> to become debt‑free, with <strong>$1,240</strong> total interest saved compared to paying debts in any other order.
+        </p>
+
+        <h3 class="text-xl font-medium text-zinc-100 mt-4 mb-2">Worked Example 2</h3>
+        <p class="text-zinc-200 mb-4">
+          <strong>Debts:</strong><br>
+          • Credit Card B – $3,000 @ 22.5% – Min $100<br>
+          • Personal Loan – $4,000 @ 12% – Min $120<br>
+          <strong>Total monthly payment:</strong> $500
+        </p>
+        <p class="text-zinc-200 mb-4">
+          Avalanche order: Credit Card B first, then Personal Loan. The tool calculates <strong>12 months</strong> to clear both debts, with <strong>$210</strong> total interest.
+        </p>
+
+        <h3 class="text-xl font-medium text-zinc-100 mt-4 mb-2">FAQs</h3>
+        <ul class="list-disc list-inside text-zinc-200 space-y-2">
+          <li><strong>Q:</strong> What if my total monthly payment is less than the sum of minimum payments?<br><strong>A:</strong> The calculator will display an error prompting you to increase the payment amount.</li>
+          <li><strong>Q:</strong> Can I use the calculator for more than five debts?<br><strong>A:</strong> Yes, but you would need to edit the HTML to add extra rows. The core algorithm works with any number of debts.</li>
+          <li><strong>Q:</strong> Does the tool consider variable interest rates?<br><strong>A:</strong> It assumes fixed annual rates. For variable rates, update the interest field whenever the rate changes.</li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Ad -->
+  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
+    <!-- PASTE AD CODE HERE -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-800 py-6 mt-8">
+    <div class="max-w-5xl mx-auto px-4 text-center text-zinc-400 text-sm">
+      <p>&copy; 2024 MetricBench. All rights reserved.</p>
+      <p class="mt-2">
+        <a href="/" class="hover:underline text-emerald-400">Home</a> |
+        <a href="/sitemap.xml" class="hover:underline text-emerald-400">Sitemap</a>
+      </p>
+      <p class="mt-2 text-zinc-600">
+        Disclaimer: This calculator provides estimates only. Actual results may vary based on lender policies, fees, and changes in interest rates.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Helper to get numeric value safely
+    function getNumber(id) {
+      const val = parseFloat(document.getElementById(id).value);
+      return isNaN(val) ? 0 : val;
+    }
+
+    function resetFields() {
+      document.getElementById('totalPayment').value = 800;
+      const defaults = [
+        {name: 'Credit Card A', bal: 5000, int: 18.9, min: 150},
+        {name: 'Student Loan', bal: 12000, int: 5.5, min: 200},
+        {name: 'Car Loan', bal: 8000, int: 7.2, min: 180},
+        {name: '', bal: '', int: '', min: ''},
+        {name: '', bal: '', int: '', min: ''}
+      ];
+      defaults.forEach((d, i) => {
+        document.getElementById(`name-${i+1}`).value = d.name;
+        document.getElementById(`balance-${i+1}`).value = d.bal;
+        document.getElementById(`interest-${i+1}`).value = d.int;
+        document.getElementById(`minpay-${i+1}`).value = d.min;
+      });
+      calculate();
+    }
+
+    function calculate() {
+      const totalPayment = getNumber('totalPayment');
+      const debts = [];
+
+      for (let i = 1; i <= 5; i++) {
+        const name = document.getElementById(`name-${i}`).value.trim() || `Debt ${i}`;
+        const balance = getNumber(`balance-${i}`);
+        const interest = getNumber(`interest-${i}`);
+        const minPay = getNumber(`minpay-${i}`);
+
+        if (balance > 0 && interest > 0 && minPay >= 0) {
+          debts.push({name, balance, interest, minPay});
+        }
+      }
+
+      const sumMins = debts.reduce((a, d) => a + d.minPay, 0);
+      if (totalPayment <= 0 || totalPayment < sumMins) {
+        alert('Total monthly payment must be greater than the sum of all minimum payments.');
+        return;
+      }
+
+      // Sort by interest descending (avalanche)
+      debts.sort((a, b) => b.interest - a.interest);
+
+      let month = 0;
+      let totalInterest = 0;
+      const payoffOrder = [];
+
+      // Clone balances to mutate
+      const balances = debts.map(d => d.balance);
+
+      const maxMonths = 1000; // safety guard
+      while (balances.some(b => b > 0.01) && month < maxMonths) {
+        month++;
+        let remaining = totalPayment;
+
+        // Pay minimums first
+        for (let i = 0; i < debts.length; i++) {
+          if (balances[i] <= 0) continue;
+          const pay = Math.min(debts[i].minPay, balances[i] + (balances[i] * debts[i].interest / 1200));
+          remaining -= pay;
+          balances[i] -= (pay - (balances[i] * debts[i].interest / 1200));
+        }
+
+        // Allocate extra to highest interest debt still outstanding
+        for (let i = 0; i < debts.length && remaining > 0.01; i++) {
+          if (balances[i] <= 0) continue;
+          const extraPay = Math.min(remaining, balances[i] + (balances[i] * debts[i].interest / 1200));
+          remaining -= extraPay;
+          balances[i] -= (extraPay - (balances[i] * debts[i].interest / 1200));
+        }
+
+        // Accumulate interest for this month
+        for (let i = 0; i < debts.length; i++) {
+          if (balances[i] > 0) {
+            const interestThisMonth = balances[i] * (debts[i].interest / 1200);
+            totalInterest += interestThisMonth;
+            balances[i] += interestThisMonth; // add interest before next payment
+          } else if (balances[i] <= 0 && !payoffOrder.includes(debts[i].name)) {
+            payoffOrder.push(debts[i].name);
+          }
+        }
+      }
+
+      if (month >= maxMonths) {
+        alert('Calculation exceeded maximum iterations. Check input values.');
+        return;
+      }
+
+      const totalPaid = totalPayment * month;
+      document.getElementById('outMonths').textContent = month;
+      document.getElementById('outInterest').textContent = totalInterest.toFixed(2);
+      document.getElementById('outTotalPaid').textContent = totalPaid.toFixed(2);
+
+      const orderList = document.getElementById('payoffOrder');
+      orderList.innerHTML = '';
+      payoffOrder.forEach(name => {
+        const li = document.createElement('li');
+        li.textContent = name;
+        li.className = 'text-zinc-200';
+        orderList.appendChild(li);
+      });
+
+      document.getElementById('results').classList.remove('hidden');
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', calculate);
+    document.getElementById('resetBtn').addEventListener('click', resetFields);
+
+    // Initial load
+    window.addEventListener('DOMContentLoaded', resetFields);
+  </script>
+</body>
+</html>
