@@ -1,9 +1,10 @@
-import os
 import json
+import os
 import re
 from datetime import datetime, timezone
 from html import escape
 from google import genai
+from google.genai import types
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
@@ -11,6 +12,7 @@ DATA_FILE = "data/topics.json"
 PUBLIC_DIR = "public"
 SITE_NAME = "MetricBench"
 SITE_URL = "https://metricbench.vercel.app"
+MODEL_NAME = "gemini-2.5-flash"
 
 os.makedirs(PUBLIC_DIR, exist_ok=True)
 
@@ -38,25 +40,28 @@ Design & Editorial Standards (editorial precision, calm authority, zero clutter)
 2. Use a refined dark slate/zinc palette (bg-zinc-950 background, bg-zinc-900/90 elevated surfaces, border-zinc-800 hairlines, crisp emerald/sky accent highlights, high-contrast typography).
 3. Include a clean top navigation bar with brand name "{SITE_NAME}" linking back to "/index.html" and a breadcrumb showing "{category} / {title}".
 4. Include two clean, unobtrusive ad containers with exact IDs:
-   - <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
-   - <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
+  - <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
+  - <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
 5. Build a rock-solid, interactive calculator widget in pure Vanilla JavaScript with:
-   - Clear labels, units, and sensible realistic default inputs so results appear immediately on load as well as on input/button click.
-   - A primary "Calculate" button and a secondary "Reset" button.
-   - Clear primary output metric + helpful secondary breakdown figures.
-   - Defensive checks against division by zero, negative/invalid numbers, or NaN.
+  - Clear labels, units, and sensible realistic default inputs so results appear immediately on load as well as on input/button click.
+  - A primary "Calculate" button and a secondary "Reset" button.
+  - Clear primary output metric + helpful secondary breakdown figures.
+  - Defensive checks against division by zero, negative/invalid numbers, or NaN.
 6. Below the calculator card, provide an authoritative, well-structured guide in clean prose:
-   - How the calculation works & core formula
-   - Two realistic worked examples with numbers
-   - 3 concise, practical FAQs
+  - How the calculation works & core formula
+  - Two realistic worked examples with numbers
+  - 3 concise, practical FAQs
 7. Include a clean footer with "{SITE_NAME}", a brief disclaimer that estimates are for informational purposes, and links to "/index.html" and "/sitemap.xml".
 8. Include proper <title>, <meta name="description">, and <link rel="canonical" href="{canonical_url}">.
 9. Return ONLY raw HTML starting with <!DOCTYPE html>. Never use markdown code fences.
 """
 
     response = client.models.generate_content(
-        model="gemini-3.8-flash",
+        model=MODEL_NAME,
         contents=prompt,
+        config=types.GenerateContentConfig(
+            temperature=0.4,
+        ),
     )
     html = (response.text or "").strip()
     html = re.sub(r"^```(?:html)?\s*", "", html, flags=re.IGNORECASE)
@@ -220,7 +225,7 @@ def main() -> None:
     published = data.get("published", [])
 
     if not pending:
-        print("No more pending topics!")
+        print("No more pending topics!", flush=True)
         return
 
     batch = pending[:5]
@@ -230,7 +235,7 @@ def main() -> None:
         title = item["title"]
         category = item.get("category", "General Tools")
         slug = slugify(title)
-        print(f"Generating [{category}]: {title} -> {slug}.html")
+        print(f"Generating [{category}]: {title} -> {slug}.html", flush=True)
         try:
             html_content = generate_calculator_page(item)
             with open(f"{PUBLIC_DIR}/{slug}.html", "w", encoding="utf-8") as f:
@@ -241,8 +246,9 @@ def main() -> None:
                 "title": title,
                 "slug": slug,
             })
+            print(f"Saved {slug}.html", flush=True)
         except Exception as e:
-            print(f"Error on '{title}': {e}")
+            print(f"Error on '{title}': {e}", flush=True)
             remaining.insert(0, item)
 
     data["pending"] = remaining
@@ -252,7 +258,7 @@ def main() -> None:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
     rebuild_index_and_sitemap(published)
-    print(f"Done! Published total: {len(published)} | Remaining pending: {len(remaining)}")
+    print(f"Done! Published total: {len(published)} | Remaining pending: {len(remaining)}", flush=True)
 
 
 if __name__ == "__main__":
