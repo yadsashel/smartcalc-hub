@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 46,
-      "category": "Personal Finance & Credit",
-      "title": "Credit Card Annual Fee Break-Even Calculator"
-    },
-    {
-      "id": 47,
-      "category": "Personal Finance & Credit",
-      "title": "Credit Score Utilization Impact Estimator"
-    },
-    {
-      "id": 48,
-      "category": "Personal Finance & Credit",
-      "title": "Debt-to-Income Ratio Calculator"
-    },
-    {
-      "id": 49,
-      "category": "Personal Finance & Credit",
-      "title": "Loan-to-Value Ratio Calculator"
-    },
-    {
-      "id": 50,
-      "category": "Personal Finance & Credit",
-      "title": "Personal Debt Repayment Capacity Calculator"
-    },
-    {
-      "id": 51,
-      "category": "Personal Finance & Credit",
-      "title": "Buy Now Pay Later Cost Calculator"
-    },
-    {
-      "id": 52,
-      "category": "Personal Finance & Credit",
-      "title": "Installment Payment Cost Calculator"
-    },
-    {
-      "id": 53,
-      "category": "Personal Finance & Credit",
-      "title": "Payday Loan Effective APR Calculator"
-    },
-    {
       "id": 54,
       "category": "Personal Finance & Credit",
       "title": "Overdraft Interest Cost Calculator"
@@ -5046,6 +5006,54 @@
       "category": "Personal Finance & Credit",
       "title": "Cash Back vs Travel Points Calculator",
       "slug": "cash-back-vs-travel-points-calculator"
+    },
+    {
+      "id": 46,
+      "category": "Personal Finance & Credit",
+      "title": "Credit Card Annual Fee Break-Even Calculator",
+      "slug": "credit-card-annual-fee-break-even-calculator"
+    },
+    {
+      "id": 47,
+      "category": "Personal Finance & Credit",
+      "title": "Credit Score Utilization Impact Estimator",
+      "slug": "credit-score-utilization-impact-estimator"
+    },
+    {
+      "id": 48,
+      "category": "Personal Finance & Credit",
+      "title": "Debt-to-Income Ratio Calculator",
+      "slug": "debt-to-income-ratio-calculator"
+    },
+    {
+      "id": 49,
+      "category": "Personal Finance & Credit",
+      "title": "Loan-to-Value Ratio Calculator",
+      "slug": "loan-to-value-ratio-calculator"
+    },
+    {
+      "id": 50,
+      "category": "Personal Finance & Credit",
+      "title": "Personal Debt Repayment Capacity Calculator",
+      "slug": "personal-debt-repayment-capacity-calculator"
+    },
+    {
+      "id": 51,
+      "category": "Personal Finance & Credit",
+      "title": "Buy Now Pay Later Cost Calculator",
+      "slug": "buy-now-pay-later-cost-calculator"
+    },
+    {
+      "id": 52,
+      "category": "Personal Finance & Credit",
+      "title": "Installment Payment Cost Calculator",
+      "slug": "installment-payment-cost-calculator"
+    },
+    {
+      "id": 53,
+      "category": "Personal Finance & Credit",
+      "title": "Payday Loan Effective APR Calculator",
+      "slug": "payday-loan-effective-apr-calculator"
     }
   ]
 }
