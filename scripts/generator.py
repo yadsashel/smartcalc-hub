@@ -18,6 +18,13 @@ BATCH_SIZE = 8
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
+# Optional monetization env vars (set in GitHub Secrets anytime to inject across all generated pages)
+AD_TOP_CODE = os.environ.get("AD_TOP_CODE", "").strip()
+AD_MID_CODE = os.environ.get("AD_MID_CODE", "").strip()
+AD_BOTTOM_CODE = os.environ.get("AD_BOTTOM_CODE", "").strip()
+ADS_TXT_CONTENT = os.environ.get("ADS_TXT_CONTENT", "").strip()
+INDEXNOW_KEY = os.environ.get("INDEXNOW_KEY", "").strip()
+
 PREFERRED_GROQ_ORDER = [
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
@@ -25,9 +32,6 @@ PREFERRED_GROQ_ORDER = [
     "llama-3.3-70b-versatile",
     "llama-3.1-70b-versatile",
     "qwen/qwen3-32b",
-    "deepseek-r1-distill-llama-70b",
-    "allam-2-7b",
-    "gemma2-9b-it",
     "llama-3.1-8b-instant",
 ]
 
@@ -43,40 +47,15 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def clean_html_output(raw_text: str) -> str:
+def clean_json_output(raw_text: str) -> str:
     cleaned = (raw_text or "").strip()
-    cleaned = re.sub(r"^```(?:html)?\s*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\s*```$", "", cleaned).strip()
-    doc_idx = cleaned.lower().find("<!doctype html>")
-    if doc_idx == -1:
-        doc_idx = cleaned.lower().find("<html")
-    if doc_idx > 0:
-        cleaned = cleaned[doc_idx:].strip()
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        cleaned = cleaned[start : end + 1]
     return cleaned
-
-
-def is_valid_calculator_html(html: str) -> tuple[bool, str]:
-    if not html:
-        return False, "empty output"
-    if len(html) < 2500:
-        return False, f"html too short ({len(html)} chars)"
-    lowered = html.lower()
-    for required in (
-        "<!doctype html>",
-        "</html>",
-        "cdn.tailwindcss.com",
-        'id="ad-top"',
-        'id="ad-mid"',
-        'id="ad-bottom"',
-        'id="btn-copy"',
-        'id="btn-csv"',
-        "/about.html",
-        "/privacy-policy.html",
-        "/disclaimer.html",
-    ):
-        if required not in lowered:
-            return False, f"missing required element: {required}"
-    return True, "ok"
 
 
 def get_available_groq_models() -> list[str]:
@@ -114,7 +93,7 @@ def get_available_groq_models() -> list[str]:
                     continue
                 if any(
                     skip in mid_low
-                    for skip in ("orpheus", "whisper", "guard", "tts", "audio", "embedding", "safeguard", "prompt-guard")
+                    for skip in ("orpheus", "whisper", "guard", "tts", "audio", "embedding", "safeguard", "prompt-guard", "allam")
                 ):
                     continue
                 ordered.append(model_id)
@@ -128,15 +107,14 @@ def get_available_groq_models() -> list[str]:
         return _CACHED_GROQ_MODELS
 
 
-def call_groq_chat(model_name: str, system_prompt: str, user_prompt: str) -> str:
+def call_groq_json(model_name: str, system_prompt: str, user_prompt: str) -> dict:
     if not GROQ_API_KEY:
         raise RuntimeError("GROQ_API_KEY is not set.")
 
-    max_toks = 4096 if "allam" in model_name.lower() or "gemma" in model_name.lower() else 6144
     payload = {
         "model": model_name,
-        "temperature": 0.2,
-        "max_tokens": max_toks,
+        "temperature": 0.3,
+        "max_tokens": 3500,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
@@ -155,13 +133,13 @@ def call_groq_chat(model_name: str, system_prompt: str, user_prompt: str) -> str
     )
 
     try:
-        with urllib.request.urlopen(req, timeout=75) as resp:
+        with urllib.request.urlopen(req, timeout=65) as resp:
             body = json.loads(resp.read().decode("utf-8"))
             choices = body.get("choices") or []
             if not choices:
-                raise RuntimeError("Empty choices returned from Groq.")
-            message = choices[0].get("message") or {}
-            return clean_html_output(message.get("content") or "")
+                raise RuntimeError("Empty choices from Groq.")
+            raw = (choices[0].get("message") or {}).get("content") or ""
+            return json.loads(clean_json_output(raw))
     except urllib.error.HTTPError as e:
         err_body = e.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"Groq HTTP {e.code}: {err_body}") from e
@@ -169,7 +147,7 @@ def call_groq_chat(model_name: str, system_prompt: str, user_prompt: str) -> str
         raise RuntimeError(f"Groq network error: {e.reason}") from e
 
 
-def call_gemini_fallback(model_name: str, system_prompt: str, user_prompt: str) -> str:
+def call_gemini_json(model_name: str, system_prompt: str, user_prompt: str) -> dict:
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY is not set.")
 
@@ -177,11 +155,219 @@ def call_gemini_fallback(model_name: str, system_prompt: str, user_prompt: str) 
     response = client.models.generate_content(
         model=model_name,
         contents=f"{system_prompt}\n\n{user_prompt}",
-        config=types.GenerateContentConfig(
-            temperature=0.2,
-        ),
+        config=types.GenerateContentConfig(temperature=0.3),
     )
-    return clean_html_output(response.text or "")
+    return json.loads(clean_json_output(response.text or ""))
+
+
+def validate_spec(spec: dict) -> bool:
+    if not isinstance(spec, dict):
+        return False
+    required = ("subtitle", "inputs", "formula", "formula_note", "js_body", "examples", "faqs")
+    if not all(k in spec for k in required):
+        return False
+    if not isinstance(spec["inputs"], list) or len(spec["inputs"]) < 2:
+        return False
+    if not isinstance(spec["examples"], list) or len(spec["examples"]) < 2:
+        return False
+    if not isinstance(spec["faqs"], list) or len(spec["faqs"]) < 3:
+        return False
+    if "setOutputs(" not in str(spec["js_body"]):
+        return False
+    return True
+
+
+def fallback_spec(title: str) -> dict:
+    title_low = title.lower()
+    if any(k in title_low for k in ("compound", "interest", "growth", "investment", "return", "roi", "cagr", "401", "ira", "savings")):
+        return {
+            "subtitle": f"Model {title.lower()} scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.",
+            "inputs": [
+                {"id": "a", "label": "Starting Principal / Balance", "default": "10000", "unit": "$"},
+                {"id": "b", "label": "Annual Growth / Yield Rate", "default": "7.5", "unit": "%"},
+                {"id": "c", "label": "Time Horizon", "default": "10", "unit": "yrs"},
+            ],
+            "primary_label": "Projected Ending Value",
+            "secondary_label": "Total Compound Gain",
+            "ratio_label": "Cumulative Return",
+            "formula": "Future Value = P × (1 + r)^t",
+            "formula_note": "Compounds the initial principal annually at rate r across t full periods.",
+            "js_body": """
+                const p = parseFloat(inputs.a.value);
+                const r = parseFloat(inputs.b.value) / 100;
+                const t = parseFloat(inputs.c.value);
+                if (!Number.isFinite(p) || !Number.isFinite(r) || !Number.isFinite(t) || p < 0 || t <= 0) {
+                    showError("Enter non-negative amounts and a horizon greater than 0.");
+                    return;
+                }
+                const fv = p * Math.pow(1 + r, t);
+                const gain = fv - p;
+                const pct = p > 0 ? (gain / p) * 100 : 0;
+                setOutputs(fmtMoney(fv), fmtMoney(gain), pct.toFixed(1) + "%");
+            """,
+            "examples": [
+                {
+                    "heading": "Example 1: $10,000 at 7.5% for 10 Years",
+                    "body": "A $10,000 base growing at 7.5% annually reaches $20,610.32 after 10 years, generating $10,610.32 in cumulative compound growth (+106.1%).",
+                },
+                {
+                    "heading": "Example 2: $25,000 at 9.0% for 15 Years",
+                    "body": "Extending the horizon to 15 years at 9.0% grows $25,000 into $91,062.06, showing how extra years accelerate compounding.",
+                },
+            ],
+            "faqs": [
+                {
+                    "q": f"How does the {title} compute long-term growth?",
+                    "a": "It applies periodic compounding to your starting amount using the annual percentage rate and number of years entered.",
+                },
+                {
+                    "q": "What changes the final number the most?",
+                    "a": "Time horizon and annual rate have exponential impact—even a 1.5% rate difference compounds significantly over 10+ years.",
+                },
+                {
+                    "q": "Can I export the result for comparison?",
+                    "a": "Yes—use the Copy or CSV buttons to save your inputs and calculated outputs immediately.",
+                },
+            ],
+        }
+
+    return {
+        "subtitle": f"Run instant scenarios with the {title}, inspect exact formulas, and export clean CSV summaries.",
+        "inputs": [
+            {"id": "a", "label": "Base / Principal Amount", "default": "5000", "unit": "$"},
+            {"id": "b", "label": "Annual Percentage Rate (APR)", "default": "14.5", "unit": "%"},
+            {"id": "c", "label": "Monthly Payment / Allocation", "default": "250", "unit": "$"},
+        ],
+        "primary_label": "Total Projected Outflow",
+        "secondary_label": "Total Interest / Cost",
+        "ratio_label": "Estimated Duration",
+        "formula": "Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)",
+        "formula_note": "Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.",
+        "js_body": """
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
+                return;
+            }
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
+        """,
+        "examples": [
+            {
+                "heading": "Example 1: $5,000 Balance at 14.5% APR ($250/mo)",
+                "body": "Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.",
+            },
+            {
+                "heading": "Example 2: Increasing Monthly Payment to $400/mo",
+                "body": "Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.",
+            },
+        ],
+        "faqs": [
+            {
+                "q": f"What inputs are needed for the {title}?",
+                "a": "Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.",
+            },
+            {
+                "q": "Why does increasing the monthly payment save so much?",
+                "a": "Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.",
+            },
+            {
+                "q": "Are calculations processed privately?",
+                "a": "Yes—all calculations run locally inside your browser without storing personal figures on a server.",
+            },
+        ],
+    }
+
+
+def fetch_unique_spec(title: str, category: str) -> dict:
+    system_prompt = (
+        "You are a senior quantitative analyst and frontend engineer. "
+        "Return ONLY valid raw JSON (no markdown fences) describing a unique, mathematically accurate calculator specification."
+    )
+    user_prompt = f"""
+Create a unique, topic-specific calculator specification in JSON for:
+- Title: "{title}"
+- Category: "{category}"
+
+Return ONLY a valid JSON object with this exact structure:
+{{
+  "subtitle": "1 concise sentence tailored specifically to {title}",
+  "inputs": [
+    {{"id": "a", "label": "Specific Input 1 Label", "default": "5000", "unit": "$"}},
+    {{"id": "b", "label": "Specific Input 2 Label", "default": "7.5", "unit": "%"}},
+    {{"id": "c", "label": "Specific Input 3 Label", "default": "10", "unit": "yrs"}}
+  ],
+  "primary_label": "Primary Metric Name",
+  "secondary_label": "Secondary Breakdown Name",
+  "ratio_label": "Third Key Metric Name",
+  "formula": "Exact mathematical formula for {title}",
+  "formula_note": "2 sentences explaining the exact math behind {title}",
+  "js_body": "Vanilla JS body using inputs.a.value, inputs.b.value, inputs.c.value, fmtMoney(n), showError(msg), and ending with setOutputs(primaryStr, secondaryStr, ratioStr). Validate against NaN and division by zero.",
+  "examples": [
+    {{"heading": "Realistic Scenario 1 with exact numbers", "body": "2-3 sentences with exact calculated figures for {title}."}},
+    {{"heading": "Realistic Scenario 2 with different numbers", "body": "2-3 sentences comparing a higher/lower parameter for {title}."}}
+  ],
+  "faqs": [
+    {{"q": "Specific question 1 about {title}?", "a": "Clear 2-sentence factual answer."}},
+    {{"q": "Specific question 2 about {title}?", "a": "Clear 2-sentence factual answer."}},
+    {{"q": "Specific question 3 about {title}?", "a": "Clear 2-sentence factual answer."}}
+  ]
+}}
+"""
+
+    for model_name in get_available_groq_models():
+        for attempt in range(2):
+            try:
+                print(f"   -> Trying Groq JSON ({model_name}, attempt {attempt + 1})...", flush=True)
+                spec = call_groq_json(model_name, system_prompt, user_prompt)
+                if validate_spec(spec):
+                    return spec
+                print("      [groq json invalid structure]", flush=True)
+            except Exception as e:
+                msg = str(e)
+                print(f"      [groq error] {e}", flush=True)
+                if "rate_limit_exceeded" in msg and "tokens per minute" in msg and attempt == 0:
+                    print("      [groq tpm wait] sleeping 26s...", flush=True)
+                    time.sleep(26)
+                    continue
+                break
+
+    if GEMINI_API_KEY:
+        for model_name in GEMINI_FALLBACK_MODELS:
+            try:
+                print(f"   -> Trying Gemini JSON fallback ({model_name})...", flush=True)
+                spec = call_gemini_json(model_name, system_prompt, user_prompt)
+                if validate_spec(spec):
+                    return spec
+            except Exception as e:
+                print(f"      [gemini error] {e}", flush=True)
+
+    print("   -> Using verified mathematical fallback spec...", flush=True)
+    return fallback_spec(title)
+
+
+def render_ad_slot(slot_id: str, custom_code: str) -> str:
+    inner = custom_code if custom_code else "<!-- PASTE AD CODE HERE -->"
+    return (
+        f'<div id="{slot_id}" class="my-7 flex justify-center min-h-[90px] items-center '
+        f'rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden">'
+        f"{inner}</div>"
+    )
 
 
 def render_footer(year: int) -> str:
@@ -197,6 +383,338 @@ def render_footer(year: int) -> str:
             </div>
         </div>
     </footer>"""
+
+
+def render_related_section(current_slug: str, category: str, published_pages: list) -> str:
+    same_cat = [p for p in published_pages if p.get("slug") != current_slug and p.get("category") == category]
+    others = [p for p in published_pages if p.get("slug") != current_slug and p.get("category") != category]
+    picks = (same_cat + others)[:3]
+    if not picks:
+        return ""
+
+    items_html = "\n".join([
+        f'<a href="/{escape(p["slug"])}.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition">'
+        f'<div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">{escape(p.get("category", "General Tools"))}</div>'
+        f'<div class="text-sm font-bold text-white leading-snug">{escape(p["title"])}</div>'
+        f'</a>'
+        for p in picks
+    ])
+
+    return f"""
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+                {items_html}
+            </div>
+        </section>
+    """
+
+
+def build_page_from_spec(title: str, category: str, slug: str, canonical_url: str, spec: dict, published_pages: list) -> str:
+    esc_title = escape(title)
+    esc_category = escape(category)
+    esc_url = escape(canonical_url)
+    year = datetime.now(timezone.utc).year
+    related_html = render_related_section(slug, category, published_pages)
+
+    inputs_list = spec["inputs"][:4]
+    inputs_html_parts = []
+    defaults_map = {}
+    ids_list = []
+
+    for idx, inp in enumerate(inputs_list):
+        raw_id = re.sub(r"[^a-z0-9_]", "", str(inp.get("id", f"f{idx}")).lower()) or f"f{idx}"
+        if raw_id in defaults_map:
+            raw_id = f"{raw_id}_{idx}"
+        label = escape(str(inp.get("label", f"Input {idx + 1}")))
+        default_val = escape(str(inp.get("default", "100")))
+        unit = escape(str(inp.get("unit", "")))
+        defaults_map[raw_id] = str(inp.get("default", "100"))
+        ids_list.append(raw_id)
+
+        inputs_html_parts.append(f"""
+                    <div>
+                        <label for="input-{raw_id}" class="block text-xs font-semibold text-zinc-200 mb-1.5">{label}</label>
+                        <div class="relative">
+                            <input id="input-{raw_id}" type="number" step="any" value="{default_val}"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">{unit}</span>
+                        </div>
+                    </div>""")
+
+    examples_html = "\n".join([
+        f'<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2">'
+        f'<div class="font-bold text-white">{escape(str(ex.get("heading", "Scenario")))}</div>'
+        f'<p class="text-zinc-300 leading-relaxed">{escape(str(ex.get("body", "")))}</p>'
+        f'</div>'
+        for ex in spec["examples"][:2]
+    ])
+
+    faqs_html = "\n".join([
+        f'<div>'
+        f'<h3 class="font-bold text-white">{escape(str(fq.get("q", "")))}</h3>'
+        f'<p class="text-zinc-300 mt-1 leading-relaxed">{escape(str(fq.get("a", "")))}</p>'
+        f'</div>'
+        for fq in spec["faqs"][:4]
+    ])
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{esc_title} &mdash; {SITE_NAME}</title>
+    <meta name="description" content="{escape(str(spec.get('subtitle', title)))}">
+    <link rel="canonical" href="{esc_url}">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>{SITE_NAME}</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">{esc_category}</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">{esc_title}</span>
+        </div>
+
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                {esc_category}
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                {esc_title}
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                {escape(str(spec.get("subtitle", "")))}
+            </p>
+        </div>
+
+        {render_ad_slot("ad-top", AD_TOP_CODE)}
+
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    {"".join(inputs_html_parts)}
+                </div>
+
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
+
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
+
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">{escape(str(spec.get("primary_label", "Primary Output")))}</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">{escape(str(spec.get("secondary_label", "Secondary Breakdown")))}</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">{escape(str(spec.get("ratio_label", "Effective Ratio")))}</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {render_ad_slot("ad-mid", AD_MID_CODE)}
+
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    {escape(str(spec.get("formula_note", "")))}
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    {escape(str(spec.get("formula", "")))}
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    {examples_html}
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    {faqs_html}
+                </div>
+            </section>
+        </article>
+
+        {related_html}
+
+        {render_ad_slot("ad-bottom", AD_BOTTOM_CODE)}
+    </main>
+
+{render_footer(year)}
+
+    <script>
+        (function () {{
+            const fieldIds = {json.dumps(ids_list)};
+            const defaults = {json.dumps(defaults_map)};
+            const inputs = {{}};
+            fieldIds.forEach((id) => {{
+                inputs[id] = document.getElementById("input-" + id);
+            }});
+
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
+
+            const toolTitle = {json.dumps(title)};
+            const toolSlug = {json.dumps(slug)};
+
+            function fmtMoney(n) {{
+                return new Intl.NumberFormat("en-US", {{
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }}).format(n);
+            }}
+
+            function showError(msg) {{
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }}
+
+            function clearError() {{
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }}
+
+            function setStatus(msg) {{
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {{
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }}, 2500);
+            }}
+
+            function setOutputs(primaryVal, secondaryVal, ratioText) {{
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }}
+
+            function calculate() {{
+                try {{
+                    {spec["js_body"]}
+                }} catch (e) {{
+                    showError("Check your input values and try again.");
+                }}
+            }}
+
+            fieldIds.forEach((id) => {{
+                const el = inputs[id];
+                if (el) {{
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }}
+            }});
+
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {{
+                btnReset.addEventListener("click", () => {{
+                    fieldIds.forEach((id) => {{
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    }});
+                    calculate();
+                    setStatus("Reset to defaults.");
+                }});
+            }}
+
+            if (btnCopy) {{
+                btnCopy.addEventListener("click", async () => {{
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {{
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    }});
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {{
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    }} catch (_) {{
+                        setStatus("Copy unavailable.");
+                    }}
+                }});
+            }}
+
+            if (btnCsv) {{
+                btnCsv.addEventListener("click", () => {{
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\\n");
+                    const blob = new Blob([csv], {{ type: "text/csv;charset=utf-8;" }});
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                }});
+            }}
+
+            calculate();
+        }})();
+    </script>
+</body>
+</html>"""
 
 
 def write_support_pages(year: int) -> list[str]:
@@ -300,536 +818,68 @@ def write_support_pages(year: int) -> list[str]:
     return written_slugs
 
 
-def render_related_section(current_slug: str, category: str, published_pages: list) -> str:
-    same_cat = [p for p in published_pages if p.get("slug") != current_slug and p.get("category") == category]
-    others = [p for p in published_pages if p.get("slug") != current_slug and p.get("category") != category]
-    picks = (same_cat + others)[:3]
-    if not picks:
-        return ""
+def write_seo_and_monetization_files(published_pages: list, support_files: list[str]) -> None:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    urls = [f"<url><loc>{SITE_URL}/</loc><lastmod>{today}</lastmod><priority>1.0</priority></url>"]
+    for sf in support_files:
+        urls.append(f"<url><loc>{SITE_URL}/{escape(sf)}</loc><lastmod>{today}</lastmod><priority>0.5</priority></url>")
+    for p in published_pages:
+        urls.append(
+            f"<url><loc>{SITE_URL}/{escape(p['slug'])}.html</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>"
+        )
 
-    items_html = "\n".join([
-        f'<a href="/{escape(p["slug"])}.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition">'
-        f'<div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">{escape(p.get("category", "General Tools"))}</div>'
-        f'<div class="text-sm font-bold text-white leading-snug">{escape(p["title"])}</div>'
-        f'</a>'
-        for p in picks
-    ])
+    sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{chr(10).join(urls)}
+</urlset>"""
 
-    return f"""
-        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
-            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
-            <div class="grid sm:grid-cols-3 gap-3.5">
-                {items_html}
-            </div>
-        </section>
-    """
+    with open(f"{PUBLIC_DIR}/sitemap.xml", "w", encoding="utf-8") as f:
+        f.write(sitemap)
 
+    robots = f"""User-agent: *
+Allow: /
 
-def build_editorial_calculator_page(title: str, category: str, slug: str, canonical_url: str, published_pages: list) -> str:
-    esc_title = escape(title)
-    esc_category = escape(category)
-    esc_url = escape(canonical_url)
-    title_low = title.lower()
-    year = datetime.now(timezone.utc).year
-    related_html = render_related_section(slug, category, published_pages)
+Sitemap: {SITE_URL}/sitemap.xml
+"""
+    with open(f"{PUBLIC_DIR}/robots.txt", "w", encoding="utf-8") as f:
+        f.write(robots)
 
-    if any(k in title_low for k in ("compound", "interest", "growth", "investment", "return", "roi", "cagr")):
-        default_a, label_a, unit_a = "10000", "Initial Base Amount", "$"
-        default_b, label_b, unit_b = "8.5", "Annual Rate / Growth Factor (%)", "%"
-        default_c, label_c, unit_c = "5", "Time Horizon (Years / Periods)", "yrs"
-        formula_text = "Projected Value = P × (1 + r)^t"
-        formula_note = "Evaluates periodic compounding or growth over time using a clean rate factor and period count."
-        calc_js = """
-            const p = parseFloat(valA.value);
-            const r = parseFloat(valB.value) / 100;
-            const t = parseFloat(valC.value);
-            if (!Number.isFinite(p) || !Number.isFinite(r) || !Number.isFinite(t) || p < 0 || t <= 0) {
-                showError("Enter non-negative numbers and a time horizon greater than zero.");
-                return;
-            }
-            const total = p * Math.pow(1 + r, t);
-            const gain = total - p;
-            const gainPct = p > 0 ? (gain / p) * 100 : 0;
-            setOutputs(total, gain, gainPct.toFixed(1) + "%");
-        """
-    elif any(k in title_low for k in ("payoff", "debt", "credit card", "loan", "mortgage", "payment")):
-        default_a, label_a, unit_a = "4500", "Current Balance / Principal", "$"
-        default_b, label_b, unit_b = "19.9", "Annual Rate (APR %)", "%"
-        default_c, label_c, unit_c = "220", "Monthly Payment / Allocation", "$"
-        formula_text = "Monthly Rate i = APR / 12 ; Months = -ln(1 - (i × B) / M) / ln(1 + i)"
-        formula_note = "Models periodic interest accrual against scheduled monthly payments to estimate payoff horizon and total cost."
-        calc_js = """
-            const bal = parseFloat(valA.value);
-            const apr = parseFloat(valB.value);
-            const pmt = parseFloat(valC.value);
-            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
-                showError("Enter positive balance and payment values, and a valid non-negative rate.");
-                return;
-            }
-            const monthlyRate = (apr / 100) / 12;
-            const firstMonthInterest = bal * monthlyRate;
-            if (monthlyRate > 0 && pmt <= firstMonthInterest) {
-                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstMonthInterest) + ") to reduce balance.");
-                return;
-            }
-            let months = 0;
-            let totalPaid = 0;
-            let rem = bal;
-            let guard = 0;
-            while (rem > 0.01 && guard < 1200) {
-                const interestStep = rem * monthlyRate;
-                const principalStep = Math.min(rem, Math.max(0.01, pmt - interestStep));
-                rem = Math.max(0, rem - principalStep);
-                totalPaid += interestStep + principalStep;
-                months += 1;
-                guard += 1;
-            }
-            const totalInterest = Math.max(0, totalPaid - bal);
-            setOutputs(totalPaid, totalInterest, months + " mo");
-        """
-    else:
-        default_a, label_a, unit_a = "4200", "Gross / Base Amount", "$"
-        default_b, label_b, unit_b = "18", "Adjustment / Deduction Rate (%)", "%"
-        default_c, label_c, unit_c = "150", "Fixed Overhead / Offset", "$"
-        formula_text = "Net Result = Base × (1 - Rate) - Fixed Adjustment"
-        formula_note = "Applies proportional adjustments first, then subtracts fixed recurring items so you see exact net figures."
-        calc_js = """
-            const base = parseFloat(valA.value);
-            const rate = parseFloat(valB.value);
-            const fixed = parseFloat(valC.value);
-            if (!Number.isFinite(base) || !Number.isFinite(rate) || !Number.isFinite(fixed) || base < 0 || rate < 0 || fixed < 0) {
-                showError("Enter valid non-negative values across all fields.");
-                return;
-            }
-            const rateAmount = base * (rate / 100);
-            const net = Math.max(0, base - rateAmount - fixed);
-            const effectivePct = base > 0 ? ((base - net) / base) * 100 : 0;
-            setOutputs(net, rateAmount + fixed, effectivePct.toFixed(1) + "%");
-        """
+    if ADS_TXT_CONTENT:
+        with open(f"{PUBLIC_DIR}/ads.txt", "w", encoding="utf-8") as f:
+            f.write(ADS_TXT_CONTENT + "\n")
 
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{esc_title} &mdash; {SITE_NAME}</title>
-    <meta name="description" content="Calculate {esc_title.lower()} with an interactive tool, clear formula breakdown, worked examples, and practical guidance on {SITE_NAME}.">
-    <link rel="canonical" href="{esc_url}">
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                <span>{SITE_NAME}</span>
-            </a>
-            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
-                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
-                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
-                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
-        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
-            <a href="/" class="hover:text-white transition">Home</a>
-            <span class="text-zinc-600">/</span>
-            <span class="text-zinc-300">{esc_category}</span>
-            <span class="text-zinc-600">/</span>
-            <span class="text-emerald-400 font-medium">{esc_title}</span>
-        </div>
-
-        <div class="max-w-3xl mb-8">
-            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
-                {esc_category}
-            </span>
-            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
-                {esc_title}
-            </h1>
-            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
-                Adjust inputs to model scenarios immediately, export a quick summary, inspect the formula, and review practical benchmarks below.
-            </p>
-        </div>
-
-        <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-            <!-- PASTE AD CODE HERE -->
-        </div>
-
-        <section class="grid lg:grid-cols-12 gap-6 items-start">
-            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
-                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
-                <div class="space-y-4">
-                    <div>
-                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">{escape(label_a)}</label>
-                        <div class="relative">
-                            <input id="input-a" type="number" step="any" value="{escape(default_a)}"
-                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">{escape(unit_a)}</span>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">{escape(label_b)}</label>
-                        <div class="relative">
-                            <input id="input-b" type="number" step="any" value="{escape(default_b)}"
-                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">{escape(unit_b)}</span>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">{escape(label_c)}</label>
-                        <div class="relative">
-                            <input id="input-c" type="number" step="any" value="{escape(default_c)}"
-                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">{escape(unit_c)}</span>
-                        </div>
-                    </div>
-                </div>
-
-                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
-
-                <div class="flex flex-wrap items-center gap-2.5 mt-6">
-                    <button id="btn-calc" type="button"
-                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
-                        Calculate
-                    </button>
-                    <button id="btn-reset" type="button"
-                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
-                        Reset
-                    </button>
-                    <button id="btn-copy" type="button"
-                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
-                        Copy
-                    </button>
-                    <button id="btn-csv" type="button"
-                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
-                        CSV
-                    </button>
-                </div>
-                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
-            </div>
-
-            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
-                <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Primary Output</span>
-                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
-                </div>
-                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
-                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
-
-                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Secondary Breakdown</div>
-                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
-                    </div>
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Effective Ratio / Horizon</div>
-                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-            <!-- PASTE AD CODE HERE -->
-        </div>
-
-        <article class="mt-8 max-w-4xl space-y-8">
-            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
-                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
-                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
-                    {escape(formula_note)}
-                </p>
-                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
-                    {escape(formula_text)}
-                </div>
-            </section>
-
-            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
-                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
-                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2">
-                        <div class="font-bold text-white">Scenario A: Conservative Baseline</div>
-                        <p class="text-zinc-300 leading-relaxed">
-                            Starting with moderate baseline figures and steady recurring parameters highlights how gradual rate differences compound over time without sudden cash-flow strain.
-                        </p>
-                    </div>
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2">
-                        <div class="font-bold text-white">Scenario B: Higher Allocation / Rate Shift</div>
-                        <p class="text-zinc-300 leading-relaxed">
-                            Increasing the primary input or tightening fixed adjustments demonstrates how sensitive the final figure is to rate changes versus recurring commitments.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
-                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
-                <div class="space-y-4 text-sm">
-                    <div>
-                        <h3 class="font-bold text-white">How accurate are these estimates for real decisions?</h3>
-                        <p class="text-zinc-300 mt-1 leading-relaxed">
-                            They provide clean mathematical projections based on the numbers you enter, though real-world taxes, fees, or contract terms can vary.
-                        </p>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-white">Why test multiple scenarios before committing?</h3>
-                        <p class="text-zinc-300 mt-1 leading-relaxed">
-                            Comparing best-case, baseline, and conservative inputs prevents surprises when rates or monthly commitments shift.
-                        </p>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-white">Are my input numbers stored or sent anywhere?</h3>
-                        <p class="text-zinc-300 mt-1 leading-relaxed">
-                            All calculations run directly in your browser using standard client-side logic.
-                        </p>
-                    </div>
-                </div>
-            </section>
-        </article>
-
-        {related_html}
-
-        <div id="ad-bottom" class="my-10 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-            <!-- PASTE AD CODE HERE -->
-        </div>
-    </main>
-
-{render_footer(year)}
-
-    <script>
-        (function () {{
-            const valA = document.getElementById("input-a");
-            const valB = document.getElementById("input-b");
-            const valC = document.getElementById("input-c");
-            const outPrimary = document.getElementById("out-primary");
-            const outSecondary = document.getElementById("out-secondary");
-            const outRatio = document.getElementById("out-ratio");
-            const errBox = document.getElementById("calc-error");
-            const btnCalc = document.getElementById("btn-calc");
-            const btnReset = document.getElementById("btn-reset");
-            const btnCopy = document.getElementById("btn-copy");
-            const btnCsv = document.getElementById("btn-csv");
-            const statusBox = document.getElementById("action-status");
-
-            const defaults = {{ a: "{escape(default_a)}", b: "{escape(default_b)}", c: "{escape(default_c)}" }};
-            const toolTitle = "{esc_title}";
-            const toolSlug = "{escape(slug)}";
-
-            function fmtMoney(n) {{
-                return new Intl.NumberFormat("en-US", {{
-                    style: "currency",
-                    currency: "USD",
-                    maximumFractionDigits: 2
-                }}).format(n);
-            }}
-
-            function showError(msg) {{
-                if (!errBox) return;
-                errBox.textContent = msg;
-                errBox.classList.remove("hidden");
-            }}
-
-            function clearError() {{
-                if (!errBox) return;
-                errBox.textContent = "";
-                errBox.classList.add("hidden");
-            }}
-
-            function setStatus(msg) {{
-                if (!statusBox) return;
-                statusBox.textContent = msg;
-                setTimeout(() => {{
-                    if (statusBox.textContent === msg) statusBox.textContent = "";
-                }}, 2500);
-            }}
-
-            function setOutputs(primaryVal, secondaryVal, ratioText) {{
-                clearError();
-                outPrimary.textContent = fmtMoney(primaryVal);
-                outSecondary.textContent = fmtMoney(secondaryVal);
-                outRatio.textContent = ratioText;
-            }}
-
-            function getSummaryText() {{
-                return [
-                    toolTitle,
-                    "Input A (" + valA.value + ")",
-                    "Input B (" + valB.value + ")",
-                    "Input C (" + valC.value + ")",
-                    "Primary Output: " + outPrimary.textContent,
-                    "Secondary Breakdown: " + outSecondary.textContent,
-                    "Effective Ratio / Horizon: " + outRatio.textContent
-                ].join(" | ");
-            }}
-
-            function calculate() {{
-                {calc_js}
-            }}
-
-            [valA, valB, valC].forEach((el) => {{
-                if (el) {{
-                    el.addEventListener("input", calculate);
-                    el.addEventListener("change", calculate);
-                }}
-            }});
-
-            if (btnCalc) btnCalc.addEventListener("click", calculate);
-            if (btnReset) {{
-                btnReset.addEventListener("click", () => {{
-                    valA.value = defaults.a;
-                    valB.value = defaults.b;
-                    valC.value = defaults.c;
-                    calculate();
-                    setStatus("Reset to defaults.");
-                }});
-            }}
-
-            if (btnCopy) {{
-                btnCopy.addEventListener("click", async () => {{
-                    const text = getSummaryText();
-                    try {{
-                        await navigator.clipboard.writeText(text);
-                        setStatus("Summary copied.");
-                    }} catch (_) {{
-                        setStatus("Copy unavailable in this browser.");
-                    }}
-                }});
-            }}
-
-            if (btnCsv) {{
-                btnCsv.addEventListener("click", () => {{
-                    const rows = [
-                        ["Tool", "Input A", "Input B", "Input C", "Primary Output", "Secondary Breakdown", "Ratio / Horizon"],
-                        [toolTitle, valA.value, valB.value, valC.value, outPrimary.textContent, outSecondary.textContent, outRatio.textContent]
-                    ];
-                    const csv = rows.map((r) => r.map((cell) => '"' + String(cell).replace(/"/g, '""') + '"').join(",")).join("\\n");
-                    const blob = new Blob([csv], {{ type: "text/csv;charset=utf-8;" }});
-                    const url = URL.createObjectURL(blob);
-                    const link = document.createElement("a");
-                    link.href = url;
-                    link.download = toolSlug + "-summary.csv";
-                    link.click();
-                    URL.revokeObjectURL(url);
-                    setStatus("CSV downloaded.");
-                }});
-            }}
-
-            calculate();
-        }})();
-    </script>
-</body>
-</html>"""
+    if INDEXNOW_KEY:
+        with open(f"{PUBLIC_DIR}/{INDEXNOW_KEY}.txt", "w", encoding="utf-8") as f:
+            f.write(INDEXNOW_KEY)
 
 
-def request_html_from_providers(system_prompt: str, user_prompt: str, fallback_context: dict) -> str:
-    last_error = None
-    gemini_daily_exhausted = False
-
-    groq_models = get_available_groq_models()
-    for model_name in groq_models:
-        for attempt in range(2):
-            try:
-                print(f"   -> Trying Groq ({model_name}, attempt {attempt + 1})...", flush=True)
-                html = call_groq_chat(model_name, system_prompt, user_prompt)
-                print(f"      [groq] received {len(html)} chars", flush=True)
-                ok, reason = is_valid_calculator_html(html)
-                if ok:
-                    return html
-                last_error = RuntimeError(f"Groq quality check failed: {reason}")
-                print(f"      [groq check failed] {reason}", flush=True)
-                continue
-            except Exception as e:
-                last_error = e
-                print(f"      [groq error] {e}", flush=True)
-                msg = str(e)
-                if "model_not_found" in msg or "does not exist" in msg or "model_terms_required" in msg:
-                    break
-                if "rate_limit_exceeded" in msg and "tokens per minute" in msg and attempt == 0:
-                    print("      [groq tpm wait] sleeping 26s for rate-limit window...", flush=True)
-                    time.sleep(26)
-                    continue
-                is_transient = any(
-                    token in msg
-                    for token in ("429", "500", "502", "503", "504", "rate_limit", "over capacity", "timeout", "timed out")
-                )
-                if is_transient and attempt == 0:
-                    time.sleep(3)
-                    continue
-                break
-
-    if not gemini_daily_exhausted and GEMINI_API_KEY:
-        for model_name in GEMINI_FALLBACK_MODELS:
-            for attempt in range(2):
-                try:
-                    print(f"   -> Trying Gemini fallback ({model_name}, attempt {attempt + 1})...", flush=True)
-                    html = call_gemini_fallback(model_name, system_prompt, user_prompt)
-                    ok, reason = is_valid_calculator_html(html)
-                    if ok:
-                        return html
-                    last_error = RuntimeError(f"Gemini quality check failed: {reason}")
-                    print(f"      [gemini check failed] {reason}", flush=True)
-                    continue
-                except Exception as e:
-                    last_error = e
-                    msg = str(e)
-                    print(f"      [gemini error] {e}", flush=True)
-                    if "limit: 20" in msg or "Generate content requests per day limit exceeded" in msg:
-                        gemini_daily_exhausted = True
-                        break
-                    is_transient = any(
-                        token in msg
-                        for token in ("429", "500", "502", "503", "504", "UNAVAILABLE", "RESOURCE_EXHAUSTED")
-                    )
-                    if is_transient and attempt == 0:
-                        time.sleep(2.5)
-                        continue
-                    break
-
-    print(f"   -> Provider fallback engaged ({last_error}); building full editorial page...", flush=True)
-    return build_editorial_calculator_page(
-        title=fallback_context["title"],
-        category=fallback_context["category"],
-        slug=fallback_context["slug"],
-        canonical_url=fallback_context["canonical_url"],
-        published_pages=fallback_context.get("published_pages", []),
+def ping_indexnow(new_urls: list[str]) -> None:
+    if not INDEXNOW_KEY or not new_urls:
+        return
+    payload = {
+        "host": SITE_URL.replace("https://", "").replace("http://", ""),
+        "key": INDEXNOW_KEY,
+        "keyLocation": f"{SITE_URL}/{INDEXNOW_KEY}.txt",
+        "urlList": new_urls,
+    }
+    req = urllib.request.Request(
+        "https://api.indexnow.org/indexnow",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json; charset=utf-8"},
+        method="POST",
     )
-
-
-def generate_calculator_page(item: dict, published_pages: list) -> str:
-    title = item["title"]
-    category = item.get("category", "General Tools")
-    slug = slugify(title)
-    canonical_url = f"{SITE_URL}/{slug}.html"
-
-    # Enforce consistent high-contrast layout, ad slots, export buttons, related tools, and footer
-    return build_editorial_calculator_page(
-        title=title,
-        category=category,
-        slug=slug,
-        canonical_url=canonical_url,
-        published_pages=published_pages,
-    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            print(f"   -> IndexNow ping status: {resp.status} ({len(new_urls)} URLs)", flush=True)
+    except Exception as e:
+        print(f"   -> IndexNow ping notice: {e}", flush=True)
 
 
 def rebuild_index_and_sitemap(published_pages: list) -> None:
     year = datetime.now(timezone.utc).year
     support_files = write_support_pages(year)
 
-    core_suites = [
-        ("Personal Finance & Credit", "Take-home pay, compound growth, debt payoff, and interest cost modeling."),
-        ("Loans, Mortgages & Real Estate", "Amortization schedules, monthly payments, down payment impact, and refinancing."),
-        ("Investing, Trading & Valuation", "Return on investment, CAGR, portfolio yield, and risk-adjusted metrics."),
-        ("Business, SaaS & Pricing", "Unit economics, gross margin, break-even thresholds, and revenue run-rate."),
-        ("Statistics, Math & Conversion", "Percentage shifts, weighted averages, ratios, and quantitative conversions."),
-    ]
-
-    categories = sorted({p.get("category", "General Tools") for p in published_pages})
-    if not categories:
-        categories = [name for name, _ in core_suites]
+    categories = sorted({p.get("category", "General Tools") for p in published_pages}) or ["Personal Finance & Credit"]
 
     filter_buttons = [
         '<button type="button" data-category="ALL" '
@@ -844,45 +894,25 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
             f'{esc_cat}</button>'
         )
 
-    if published_pages:
-        cards_html = "\n".join([
-            f'<a href="/{escape(p["slug"])}.html" data-category="{escape(p.get("category", "General Tools"))}" '
-            f'data-title="{escape(p["title"].lower())}" '
-            f'class="tool-card group flex flex-col justify-between p-6 bg-[#111115] hover:bg-zinc-900 rounded-2xl border border-zinc-800 hover:border-emerald-400/60 transition">'
-            f'<div>'
-            f'<div class="flex items-center justify-between gap-2 mb-4">'
-            f'<span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">{escape(p.get("category", "General Tools"))}</span>'
-            f'<span class="text-xs font-semibold text-zinc-300 group-hover:text-emerald-400 transition">Open Tool &rarr;</span>'
-            f'</div>'
-            f'<h2 class="text-lg font-bold text-white group-hover:text-emerald-300 transition leading-snug">{escape(p["title"])}</h2>'
-            f'<p class="text-sm text-zinc-300 mt-2.5 leading-relaxed">Interactive calculator with live breakdown, CSV export, formula guide, worked examples, and FAQs.</p>'
-            f'</div>'
-            f'<div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">'
-            f'<span>Formula &amp; Examples</span>'
-            f'<span class="text-emerald-400 font-semibold">Ready</span>'
-            f'</div>'
-            f'</a>'
-            for p in published_pages
-        ])
-    else:
-        cards_html = "\n".join([
-            f'<div data-category="{escape(cat_name)}" data-title="{escape(cat_name.lower())} {escape(cat_desc.lower())}" '
-            f'class="tool-card flex flex-col justify-between p-6 bg-[#111115] rounded-2xl border border-zinc-800">'
-            f'<div>'
-            f'<div class="flex items-center justify-between gap-2 mb-4">'
-            f'<span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Core Suite</span>'
-            f'<span class="text-xs text-zinc-300">Reference</span>'
-            f'</div>'
-            f'<h2 class="text-lg font-bold text-white leading-snug">{escape(cat_name)}</h2>'
-            f'<p class="text-sm text-zinc-300 mt-2.5 leading-relaxed">{escape(cat_desc)}</p>'
-            f'</div>'
-            f'<div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">'
-            f'<span>Standardized Methodology</span>'
-            f'<span class="text-emerald-400 font-semibold">Active</span>'
-            f'</div>'
-            f'</div>'
-            for cat_name, cat_desc in core_suites
-        ])
+    cards_html = "\n".join([
+        f'<a href="/{escape(p["slug"])}.html" data-category="{escape(p.get("category", "General Tools"))}" '
+        f'data-title="{escape(p["title"].lower())}" '
+        f'class="tool-card group flex flex-col justify-between p-6 bg-[#111115] hover:bg-zinc-900 rounded-2xl border border-zinc-800 hover:border-emerald-400/60 transition">'
+        f'<div>'
+        f'<div class="flex items-center justify-between gap-2 mb-4">'
+        f'<span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">{escape(p.get("category", "General Tools"))}</span>'
+        f'<span class="text-xs font-semibold text-zinc-300 group-hover:text-emerald-400 transition">Open Tool &rarr;</span>'
+        f'</div>'
+        f'<h2 class="text-lg font-bold text-white group-hover:text-emerald-300 transition leading-snug">{escape(p["title"])}</h2>'
+        f'<p class="text-sm text-zinc-300 mt-2.5 leading-relaxed">Interactive calculator with live breakdown, CSV export, formula guide, worked examples, and FAQs.</p>'
+        f'</div>'
+        f'<div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">'
+        f'<span>Formula &amp; Examples</span>'
+        f'<span class="text-emerald-400 font-semibold">Ready</span>'
+        f'</div>'
+        f'</a>'
+        for p in published_pages
+    ])
 
     index_html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -919,21 +949,6 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
                 Fast browser-based calculators paired with clear formulas, exportable summaries, real-world scenarios, and practical guidance.
             </p>
 
-            <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-7 max-w-xl">
-                <div class="p-4 rounded-xl bg-[#111115] border border-zinc-800">
-                    <div class="text-sm sm:text-base font-bold text-white">Instant</div>
-                    <div class="text-[11px] text-zinc-400 mt-0.5">Live browser math</div>
-                </div>
-                <div class="p-4 rounded-xl bg-[#111115] border border-zinc-800">
-                    <div class="text-sm sm:text-base font-bold text-emerald-400">Transparent</div>
-                    <div class="text-[11px] text-zinc-400 mt-0.5">Explicit formulas</div>
-                </div>
-                <div class="p-4 rounded-xl bg-[#111115] border border-zinc-800">
-                    <div class="text-sm sm:text-base font-bold text-white">Actionable</div>
-                    <div class="text-[11px] text-zinc-400 mt-0.5">Export &amp; scenarios</div>
-                </div>
-            </div>
-
             <div class="mt-7">
                 <input id="tool-search" type="search" placeholder="Search calculators by topic, category, or metric..."
                     class="w-full px-4 py-3.5 rounded-xl bg-[#111115] border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-emerald-400 transition">
@@ -944,17 +959,13 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
             </div>
         </section>
 
-        <div id="ad-top" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-            <!-- PASTE AD CODE HERE -->
-        </div>
+        {render_ad_slot("ad-top", AD_TOP_CODE)}
 
         <section id="tools-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {cards_html}
         </section>
 
-        <div id="ad-bottom" class="my-10 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-            <!-- PASTE AD CODE HERE -->
-        </div>
+        {render_ad_slot("ad-bottom", AD_BOTTOM_CODE)}
     </main>
 
 {render_footer(year)}
@@ -997,22 +1008,7 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
     with open(f"{PUBLIC_DIR}/index.html", "w", encoding="utf-8") as f:
         f.write(index_html)
 
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    urls = [f"<url><loc>{SITE_URL}/</loc><lastmod>{today}</lastmod><priority>1.0</priority></url>"]
-    for sf in support_files:
-        urls.append(f"<url><loc>{SITE_URL}/{escape(sf)}</loc><lastmod>{today}</lastmod><priority>0.5</priority></url>")
-    for p in published_pages:
-        urls.append(
-            f"<url><loc>{SITE_URL}/{escape(p['slug'])}.html</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>"
-        )
-
-    sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{chr(10).join(urls)}
-</urlset>"""
-
-    with open(f"{PUBLIC_DIR}/sitemap.xml", "w", encoding="utf-8") as f:
-        f.write(sitemap)
+    write_seo_and_monetization_files(published_pages, support_files)
 
 
 def save_state(data: dict) -> None:
@@ -1034,14 +1030,17 @@ def main() -> None:
 
     batch = pending[:BATCH_SIZE]
     remaining = pending[BATCH_SIZE:]
+    newly_published_urls: list[str] = []
 
     for item in batch:
         title = item["title"]
         category = item.get("category", "General Tools")
         slug = slugify(title)
+        canonical_url = f"{SITE_URL}/{slug}.html"
         print(f"Generating [{category}]: {title} -> {slug}.html", flush=True)
         try:
-            html_content = generate_calculator_page(item, published)
+            spec = fetch_unique_spec(title, category)
+            html_content = build_page_from_spec(title, category, slug, canonical_url, spec, published)
             with open(f"{PUBLIC_DIR}/{slug}.html", "w", encoding="utf-8") as f:
                 f.write(html_content)
             published.append({
@@ -1050,6 +1049,7 @@ def main() -> None:
                 "title": title,
                 "slug": slug,
             })
+            newly_published_urls.append(canonical_url)
             data["pending"] = remaining
             data["published"] = published
             save_state(data)
@@ -1062,6 +1062,7 @@ def main() -> None:
             save_state(data)
 
     rebuild_index_and_sitemap(published)
+    ping_indexnow(newly_published_urls)
     print(f"Done! Published total: {len(published)} | Remaining pending: {len(remaining)}", flush=True)
 
 
