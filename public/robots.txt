@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://metricbench.vercel.app/sitemap.xml

@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 38,
-      "category": "Personal Finance & Credit",
-      "title": "Biweekly Paycheck Annual Income Calculator"
-    },
-    {
-      "id": 39,
-      "category": "Personal Finance & Credit",
-      "title": "Hourly Wage to Annual Salary Calculator"
-    },
-    {
-      "id": 40,
-      "category": "Personal Finance & Credit",
-      "title": "Annual Salary to Hourly Rate Calculator"
-    },
-    {
-      "id": 41,
-      "category": "Personal Finance & Credit",
-      "title": "Credit Utilization Ratio Calculator"
-    },
-    {
-      "id": 42,
-      "category": "Personal Finance & Credit",
-      "title": "Credit Card Balance Transfer Savings Calculator"
-    },
-    {
-      "id": 43,
-      "category": "Personal Finance & Credit",
-      "title": "Credit Card Payoff Date Calculator"
-    },
-    {
-      "id": 44,
-      "category": "Personal Finance & Credit",
-      "title": "Credit Card Rewards Value Calculator"
-    },
-    {
-      "id": 45,
-      "category": "Personal Finance & Credit",
-      "title": "Cash Back vs Travel Points Calculator"
-    },
-    {
       "id": 46,
       "category": "Personal Finance & Credit",
       "title": "Credit Card Annual Fee Break-Even Calculator"
@@ -5038,6 +4998,54 @@
       "category": "Personal Finance & Credit",
       "title": "Paycheck Budgeting Calculator",
       "slug": "paycheck-budgeting-calculator"
+    },
+    {
+      "id": 38,
+      "category": "Personal Finance & Credit",
+      "title": "Biweekly Paycheck Annual Income Calculator",
+      "slug": "biweekly-paycheck-annual-income-calculator"
+    },
+    {
+      "id": 39,
+      "category": "Personal Finance & Credit",
+      "title": "Hourly Wage to Annual Salary Calculator",
+      "slug": "hourly-wage-to-annual-salary-calculator"
+    },
+    {
+      "id": 40,
+      "category": "Personal Finance & Credit",
+      "title": "Annual Salary to Hourly Rate Calculator",
+      "slug": "annual-salary-to-hourly-rate-calculator"
+    },
+    {
+      "id": 41,
+      "category": "Personal Finance & Credit",
+      "title": "Credit Utilization Ratio Calculator",
+      "slug": "credit-utilization-ratio-calculator"
+    },
+    {
+      "id": 42,
+      "category": "Personal Finance & Credit",
+      "title": "Credit Card Balance Transfer Savings Calculator",
+      "slug": "credit-card-balance-transfer-savings-calculator"
+    },
+    {
+      "id": 43,
+      "category": "Personal Finance & Credit",
+      "title": "Credit Card Payoff Date Calculator",
+      "slug": "credit-card-payoff-date-calculator"
+    },
+    {
+      "id": 44,
+      "category": "Personal Finance & Credit",
+      "title": "Credit Card Rewards Value Calculator",
+      "slug": "credit-card-rewards-value-calculator"
+    },
+    {
+      "id": 45,
+      "category": "Personal Finance & Credit",
+      "title": "Cash Back vs Travel Points Calculator",
+      "slug": "cash-back-vs-travel-points-calculator"
     }
   ]
 }
