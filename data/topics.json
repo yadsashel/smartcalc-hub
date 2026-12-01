@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 54,
-      "category": "Personal Finance & Credit",
-      "title": "Overdraft Interest Cost Calculator"
-    },
-    {
-      "id": 55,
-      "category": "Personal Finance & Credit",
-      "title": "Late Payment Fee Impact Calculator"
-    },
-    {
-      "id": 56,
-      "category": "Personal Finance & Credit",
-      "title": "Currency Exchange Fee Comparison Calculator"
-    },
-    {
-      "id": 57,
-      "category": "Personal Finance & Credit",
-      "title": "Foreign Transaction Fee Calculator"
-    },
-    {
-      "id": 58,
-      "category": "Personal Finance & Credit",
-      "title": "International Money Transfer Cost Estimator"
-    },
-    {
-      "id": 59,
-      "category": "Personal Finance & Credit",
-      "title": "Recurring Investment Growth Calculator"
-    },
-    {
-      "id": 60,
-      "category": "Personal Finance & Credit",
-      "title": "Dollar-Cost Averaging Calculator"
-    },
-    {
-      "id": 61,
-      "category": "Personal Finance & Credit",
-      "title": "Investment Return on Investment Calculator"
-    },
-    {
       "id": 62,
       "category": "Personal Finance & Credit",
       "title": "Annualized Investment Return Calculator"
@@ -5054,6 +5014,54 @@
       "category": "Personal Finance & Credit",
       "title": "Payday Loan Effective APR Calculator",
       "slug": "payday-loan-effective-apr-calculator"
+    },
+    {
+      "id": 54,
+      "category": "Personal Finance & Credit",
+      "title": "Overdraft Interest Cost Calculator",
+      "slug": "overdraft-interest-cost-calculator"
+    },
+    {
+      "id": 55,
+      "category": "Personal Finance & Credit",
+      "title": "Late Payment Fee Impact Calculator",
+      "slug": "late-payment-fee-impact-calculator"
+    },
+    {
+      "id": 56,
+      "category": "Personal Finance & Credit",
+      "title": "Currency Exchange Fee Comparison Calculator",
+      "slug": "currency-exchange-fee-comparison-calculator"
+    },
+    {
+      "id": 57,
+      "category": "Personal Finance & Credit",
+      "title": "Foreign Transaction Fee Calculator",
+      "slug": "foreign-transaction-fee-calculator"
+    },
+    {
+      "id": 58,
+      "category": "Personal Finance & Credit",
+      "title": "International Money Transfer Cost Estimator",
+      "slug": "international-money-transfer-cost-estimator"
+    },
+    {
+      "id": 59,
+      "category": "Personal Finance & Credit",
+      "title": "Recurring Investment Growth Calculator",
+      "slug": "recurring-investment-growth-calculator"
+    },
+    {
+      "id": 60,
+      "category": "Personal Finance & Credit",
+      "title": "Dollar-Cost Averaging Calculator",
+      "slug": "dollar-cost-averaging-calculator"
+    },
+    {
+      "id": 61,
+      "category": "Personal Finance & Credit",
+      "title": "Investment Return on Investment Calculator",
+      "slug": "investment-return-on-investment-calculator"
     }
   ]
 }
