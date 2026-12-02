@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 62,
-      "category": "Personal Finance & Credit",
-      "title": "Annualized Investment Return Calculator"
-    },
-    {
-      "id": 63,
-      "category": "Personal Finance & Credit",
-      "title": "Stock Profit and Loss Calculator"
-    },
-    {
-      "id": 64,
-      "category": "Personal Finance & Credit",
-      "title": "Stock Average Purchase Price Calculator"
-    },
-    {
-      "id": 65,
-      "category": "Personal Finance & Credit",
-      "title": "Dividend Income Calculator"
-    },
-    {
-      "id": 66,
-      "category": "Personal Finance & Credit",
-      "title": "Dividend Reinvestment Growth Calculator"
-    },
-    {
-      "id": 67,
-      "category": "Personal Finance & Credit",
-      "title": "Bond Yield to Maturity Calculator"
-    },
-    {
-      "id": 68,
-      "category": "Personal Finance & Credit",
-      "title": "Bond Price and Yield Calculator"
-    },
-    {
-      "id": 69,
-      "category": "Personal Finance & Credit",
-      "title": "Capital Gains Profit Calculator"
-    },
-    {
       "id": 70,
       "category": "Personal Finance & Credit",
       "title": "Investment Portfolio Allocation Calculator"
@@ -5062,6 +5022,54 @@
       "category": "Personal Finance & Credit",
       "title": "Investment Return on Investment Calculator",
       "slug": "investment-return-on-investment-calculator"
+    },
+    {
+      "id": 62,
+      "category": "Personal Finance & Credit",
+      "title": "Annualized Investment Return Calculator",
+      "slug": "annualized-investment-return-calculator"
+    },
+    {
+      "id": 63,
+      "category": "Personal Finance & Credit",
+      "title": "Stock Profit and Loss Calculator",
+      "slug": "stock-profit-and-loss-calculator"
+    },
+    {
+      "id": 64,
+      "category": "Personal Finance & Credit",
+      "title": "Stock Average Purchase Price Calculator",
+      "slug": "stock-average-purchase-price-calculator"
+    },
+    {
+      "id": 65,
+      "category": "Personal Finance & Credit",
+      "title": "Dividend Income Calculator",
+      "slug": "dividend-income-calculator"
+    },
+    {
+      "id": 66,
+      "category": "Personal Finance & Credit",
+      "title": "Dividend Reinvestment Growth Calculator",
+      "slug": "dividend-reinvestment-growth-calculator"
+    },
+    {
+      "id": 67,
+      "category": "Personal Finance & Credit",
+      "title": "Bond Yield to Maturity Calculator",
+      "slug": "bond-yield-to-maturity-calculator"
+    },
+    {
+      "id": 68,
+      "category": "Personal Finance & Credit",
+      "title": "Bond Price and Yield Calculator",
+      "slug": "bond-price-and-yield-calculator"
+    },
+    {
+      "id": 69,
+      "category": "Personal Finance & Credit",
+      "title": "Capital Gains Profit Calculator",
+      "slug": "capital-gains-profit-calculator"
     }
   ]
 }
