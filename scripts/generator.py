@@ -18,7 +18,7 @@ BATCH_SIZE = 8
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
-# Optional monetization env vars (set in GitHub Secrets anytime to inject across all generated pages)
+# Ad slots & monetization environment variables (configured via GitHub Secrets)
 AD_TOP_CODE = os.environ.get("AD_TOP_CODE", "").strip()
 AD_MID_CODE = os.environ.get("AD_MID_CODE", "").strip()
 AD_BOTTOM_CODE = os.environ.get("AD_BOTTOM_CODE", "").strip()
@@ -361,8 +361,18 @@ Return ONLY a valid JSON object with this exact structure:
     return fallback_spec(title)
 
 
-def render_ad_slot(slot_id: str, custom_code: str) -> str:
-    inner = custom_code if custom_code else "<!-- PASTE AD CODE HERE -->"
+def render_ad_slot(slot_id: str, custom_code: str, occurrence: int = 1) -> str:
+    if not custom_code:
+        inner = "<!-- PASTE AD CODE HERE -->"
+    elif occurrence > 1:
+        inner = re.sub(
+            r'(id=["\'])([^"\']+)(["\'])',
+            lambda m: f"{m.group(1)}{m.group(2)}-{occurrence}{m.group(3)}",
+            custom_code,
+        )
+    else:
+        inner = custom_code
+
     return (
         f'<div id="{slot_id}" class="my-7 flex justify-center min-h-[90px] items-center '
         f'rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden">'
@@ -458,6 +468,12 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
         for fq in spec["faqs"][:4]
     ])
 
+    top_occ = 1
+    mid_occ = 2 if (AD_MID_CODE and AD_MID_CODE == AD_TOP_CODE) else 1
+    bot_occ = 3 if (AD_BOTTOM_CODE and AD_BOTTOM_CODE in (AD_TOP_CODE, AD_MID_CODE)) else (
+        2 if (AD_BOTTOM_CODE and AD_BOTTOM_CODE == AD_TOP_CODE) else 1
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -504,7 +520,7 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
             </p>
         </div>
 
-        {render_ad_slot("ad-top", AD_TOP_CODE)}
+        {render_ad_slot("ad-top", AD_TOP_CODE, top_occ)}
 
         <section class="grid lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -557,7 +573,7 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
             </div>
         </section>
 
-        {render_ad_slot("ad-mid", AD_MID_CODE)}
+        {render_ad_slot("ad-mid", AD_MID_CODE, mid_occ)}
 
         <article class="mt-8 max-w-4xl space-y-8">
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -587,7 +603,7 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
 
         {related_html}
 
-        {render_ad_slot("ad-bottom", AD_BOTTOM_CODE)}
+        {render_ad_slot("ad-bottom", AD_BOTTOM_CODE, bot_occ)}
     </main>
 
 {render_footer(year)}
@@ -914,6 +930,9 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
         for p in published_pages
     ])
 
+    index_top_occ = 1
+    index_bot_occ = 2 if (AD_BOTTOM_CODE and AD_BOTTOM_CODE == AD_TOP_CODE) else 1
+
     index_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -959,13 +978,13 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
             </div>
         </section>
 
-        {render_ad_slot("ad-top", AD_TOP_CODE)}
+        {render_ad_slot("ad-top", AD_TOP_CODE, index_top_occ)}
 
         <section id="tools-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {cards_html}
         </section>
 
-        {render_ad_slot("ad-bottom", AD_BOTTOM_CODE)}
+        {render_ad_slot("ad-bottom", AD_BOTTOM_CODE, index_bot_occ)}
     </main>
 
 {render_footer(year)}
