@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 78,
-      "category": "Personal Finance & Credit",
-      "title": "Crypto Portfolio Allocation Calculator"
-    },
-    {
-      "id": 79,
-      "category": "Personal Finance & Credit",
-      "title": "Risk-to-Reward Ratio Calculator"
-    },
-    {
-      "id": 80,
-      "category": "Personal Finance & Credit",
-      "title": "Position Size and Risk Calculator"
-    },
-    {
-      "id": 81,
-      "category": "Personal Finance & Credit",
-      "title": "Trading Break-Even Price Calculator"
-    },
-    {
-      "id": 82,
-      "category": "Personal Finance & Credit",
-      "title": "Trading Profit Target Calculator"
-    },
-    {
-      "id": 83,
-      "category": "Personal Finance & Credit",
-      "title": "Margin Trading Cost Calculator"
-    },
-    {
-      "id": 84,
-      "category": "Personal Finance & Credit",
-      "title": "Options Break-Even Price Calculator"
-    },
-    {
-      "id": 85,
-      "category": "Personal Finance & Credit",
-      "title": "Options Profit and Loss Calculator"
-    },
-    {
       "id": 86,
       "category": "Personal Finance & Credit",
       "title": "Covered Call Return Calculator"
@@ -5078,6 +5038,54 @@
       "category": "Personal Finance & Credit",
       "title": "Cryptocurrency Staking Rewards Estimator",
       "slug": "cryptocurrency-staking-rewards-estimator"
+    },
+    {
+      "id": 78,
+      "category": "Personal Finance & Credit",
+      "title": "Crypto Portfolio Allocation Calculator",
+      "slug": "crypto-portfolio-allocation-calculator"
+    },
+    {
+      "id": 79,
+      "category": "Personal Finance & Credit",
+      "title": "Risk-to-Reward Ratio Calculator",
+      "slug": "risk-to-reward-ratio-calculator"
+    },
+    {
+      "id": 80,
+      "category": "Personal Finance & Credit",
+      "title": "Position Size and Risk Calculator",
+      "slug": "position-size-and-risk-calculator"
+    },
+    {
+      "id": 81,
+      "category": "Personal Finance & Credit",
+      "title": "Trading Break-Even Price Calculator",
+      "slug": "trading-break-even-price-calculator"
+    },
+    {
+      "id": 82,
+      "category": "Personal Finance & Credit",
+      "title": "Trading Profit Target Calculator",
+      "slug": "trading-profit-target-calculator"
+    },
+    {
+      "id": 83,
+      "category": "Personal Finance & Credit",
+      "title": "Margin Trading Cost Calculator",
+      "slug": "margin-trading-cost-calculator"
+    },
+    {
+      "id": 84,
+      "category": "Personal Finance & Credit",
+      "title": "Options Break-Even Price Calculator",
+      "slug": "options-break-even-price-calculator"
+    },
+    {
+      "id": 85,
+      "category": "Personal Finance & Credit",
+      "title": "Options Profit and Loss Calculator",
+      "slug": "options-profit-and-loss-calculator"
     }
   ]
 }
