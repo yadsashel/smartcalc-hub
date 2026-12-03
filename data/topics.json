@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 70,
-      "category": "Personal Finance & Credit",
-      "title": "Investment Portfolio Allocation Calculator"
-    },
-    {
-      "id": 71,
-      "category": "Personal Finance & Credit",
-      "title": "Portfolio Rebalancing Calculator"
-    },
-    {
-      "id": 72,
-      "category": "Personal Finance & Credit",
-      "title": "Portfolio Risk and Return Estimator"
-    },
-    {
-      "id": 73,
-      "category": "Personal Finance & Credit",
-      "title": "Inflation-Adjusted Investment Return Calculator"
-    },
-    {
-      "id": 74,
-      "category": "Personal Finance & Credit",
-      "title": "Real Estate vs Stock Investment Calculator"
-    },
-    {
-      "id": 75,
-      "category": "Personal Finance & Credit",
-      "title": "Crypto Profit and Loss Calculator"
-    },
-    {
-      "id": 76,
-      "category": "Personal Finance & Credit",
-      "title": "Crypto Average Cost Basis Calculator"
-    },
-    {
-      "id": 77,
-      "category": "Personal Finance & Credit",
-      "title": "Cryptocurrency Staking Rewards Estimator"
-    },
-    {
       "id": 78,
       "category": "Personal Finance & Credit",
       "title": "Crypto Portfolio Allocation Calculator"
@@ -5070,6 +5030,54 @@
       "category": "Personal Finance & Credit",
       "title": "Capital Gains Profit Calculator",
       "slug": "capital-gains-profit-calculator"
+    },
+    {
+      "id": 70,
+      "category": "Personal Finance & Credit",
+      "title": "Investment Portfolio Allocation Calculator",
+      "slug": "investment-portfolio-allocation-calculator"
+    },
+    {
+      "id": 71,
+      "category": "Personal Finance & Credit",
+      "title": "Portfolio Rebalancing Calculator",
+      "slug": "portfolio-rebalancing-calculator"
+    },
+    {
+      "id": 72,
+      "category": "Personal Finance & Credit",
+      "title": "Portfolio Risk and Return Estimator",
+      "slug": "portfolio-risk-and-return-estimator"
+    },
+    {
+      "id": 73,
+      "category": "Personal Finance & Credit",
+      "title": "Inflation-Adjusted Investment Return Calculator",
+      "slug": "inflation-adjusted-investment-return-calculator"
+    },
+    {
+      "id": 74,
+      "category": "Personal Finance & Credit",
+      "title": "Real Estate vs Stock Investment Calculator",
+      "slug": "real-estate-vs-stock-investment-calculator"
+    },
+    {
+      "id": 75,
+      "category": "Personal Finance & Credit",
+      "title": "Crypto Profit and Loss Calculator",
+      "slug": "crypto-profit-and-loss-calculator"
+    },
+    {
+      "id": 76,
+      "category": "Personal Finance & Credit",
+      "title": "Crypto Average Cost Basis Calculator",
+      "slug": "crypto-average-cost-basis-calculator"
+    },
+    {
+      "id": 77,
+      "category": "Personal Finance & Credit",
+      "title": "Cryptocurrency Staking Rewards Estimator",
+      "slug": "cryptocurrency-staking-rewards-estimator"
     }
   ]
 }
