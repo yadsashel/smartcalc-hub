@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 86,
-      "category": "Personal Finance & Credit",
-      "title": "Covered Call Return Calculator"
-    },
-    {
-      "id": 87,
-      "category": "Personal Finance & Credit",
-      "title": "Cash-Secured Put Return Calculator"
-    },
-    {
-      "id": 88,
-      "category": "Personal Finance & Credit",
-      "title": "Foreign Exchange Position Size Calculator"
-    },
-    {
-      "id": 89,
-      "category": "Personal Finance & Credit",
-      "title": "Forex Pip Value Calculator"
-    },
-    {
-      "id": 90,
-      "category": "Personal Finance & Credit",
-      "title": "Forex Spread and Commission Cost Calculator"
-    },
-    {
-      "id": 91,
-      "category": "Personal Finance & Credit",
-      "title": "Retirement FIRE Number Calculator"
-    },
-    {
-      "id": 92,
-      "category": "Personal Finance & Credit",
-      "title": "Coast FIRE Calculator"
-    },
-    {
-      "id": 93,
-      "category": "Personal Finance & Credit",
-      "title": "Lean FIRE vs Fat FIRE Calculator"
-    },
-    {
       "id": 94,
       "category": "Personal Finance & Credit",
       "title": "Financial Independence Timeline Calculator"
@@ -5086,6 +5046,54 @@
       "category": "Personal Finance & Credit",
       "title": "Options Profit and Loss Calculator",
       "slug": "options-profit-and-loss-calculator"
+    },
+    {
+      "id": 86,
+      "category": "Personal Finance & Credit",
+      "title": "Covered Call Return Calculator",
+      "slug": "covered-call-return-calculator"
+    },
+    {
+      "id": 87,
+      "category": "Personal Finance & Credit",
+      "title": "Cash-Secured Put Return Calculator",
+      "slug": "cash-secured-put-return-calculator"
+    },
+    {
+      "id": 88,
+      "category": "Personal Finance & Credit",
+      "title": "Foreign Exchange Position Size Calculator",
+      "slug": "foreign-exchange-position-size-calculator"
+    },
+    {
+      "id": 89,
+      "category": "Personal Finance & Credit",
+      "title": "Forex Pip Value Calculator",
+      "slug": "forex-pip-value-calculator"
+    },
+    {
+      "id": 90,
+      "category": "Personal Finance & Credit",
+      "title": "Forex Spread and Commission Cost Calculator",
+      "slug": "forex-spread-and-commission-cost-calculator"
+    },
+    {
+      "id": 91,
+      "category": "Personal Finance & Credit",
+      "title": "Retirement FIRE Number Calculator",
+      "slug": "retirement-fire-number-calculator"
+    },
+    {
+      "id": 92,
+      "category": "Personal Finance & Credit",
+      "title": "Coast FIRE Calculator",
+      "slug": "coast-fire-calculator"
+    },
+    {
+      "id": 93,
+      "category": "Personal Finance & Credit",
+      "title": "Lean FIRE vs Fat FIRE Calculator",
+      "slug": "lean-fire-vs-fat-fire-calculator"
     }
   ]
 }
