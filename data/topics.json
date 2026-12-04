@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 94,
-      "category": "Personal Finance & Credit",
-      "title": "Financial Independence Timeline Calculator"
-    },
-    {
-      "id": 95,
-      "category": "Personal Finance & Credit",
-      "title": "Child Education Savings Calculator"
-    },
-    {
-      "id": 96,
-      "category": "Personal Finance & Credit",
-      "title": "Wedding Savings Budget Calculator"
-    },
-    {
-      "id": 97,
-      "category": "Personal Finance & Credit",
-      "title": "Vacation Savings Fund Calculator"
-    },
-    {
-      "id": 98,
-      "category": "Personal Finance & Credit",
-      "title": "Large Purchase Savings Timeline Calculator"
-    },
-    {
-      "id": 99,
-      "category": "Personal Finance & Credit",
-      "title": "Rent vs Buy Financial Break-Even Calculator"
-    },
-    {
-      "id": 100,
-      "category": "Personal Finance & Credit",
-      "title": "Lifetime Opportunity Cost of Spending Calculator"
-    },
-    {
-      "id": 101,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Mortgage Monthly Payment Calculator"
-    },
-    {
       "id": 102,
       "category": "Mortgages, Housing & Real Estate",
       "title": "Mortgage Affordability Calculator"
@@ -5094,6 +5054,54 @@
       "category": "Personal Finance & Credit",
       "title": "Lean FIRE vs Fat FIRE Calculator",
       "slug": "lean-fire-vs-fat-fire-calculator"
+    },
+    {
+      "id": 94,
+      "category": "Personal Finance & Credit",
+      "title": "Financial Independence Timeline Calculator",
+      "slug": "financial-independence-timeline-calculator"
+    },
+    {
+      "id": 95,
+      "category": "Personal Finance & Credit",
+      "title": "Child Education Savings Calculator",
+      "slug": "child-education-savings-calculator"
+    },
+    {
+      "id": 96,
+      "category": "Personal Finance & Credit",
+      "title": "Wedding Savings Budget Calculator",
+      "slug": "wedding-savings-budget-calculator"
+    },
+    {
+      "id": 97,
+      "category": "Personal Finance & Credit",
+      "title": "Vacation Savings Fund Calculator",
+      "slug": "vacation-savings-fund-calculator"
+    },
+    {
+      "id": 98,
+      "category": "Personal Finance & Credit",
+      "title": "Large Purchase Savings Timeline Calculator",
+      "slug": "large-purchase-savings-timeline-calculator"
+    },
+    {
+      "id": 99,
+      "category": "Personal Finance & Credit",
+      "title": "Rent vs Buy Financial Break-Even Calculator",
+      "slug": "rent-vs-buy-financial-break-even-calculator"
+    },
+    {
+      "id": 100,
+      "category": "Personal Finance & Credit",
+      "title": "Lifetime Opportunity Cost of Spending Calculator",
+      "slug": "lifetime-opportunity-cost-of-spending-calculator"
+    },
+    {
+      "id": 101,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Mortgage Monthly Payment Calculator",
+      "slug": "mortgage-monthly-payment-calculator"
     }
   ]
 }
