@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 118,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Homeowners Insurance Cost Estimator"
-    },
-    {
-      "id": 119,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Total Homeownership Cost Calculator"
-    },
-    {
-      "id": 120,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Home Equity Loan Payment Calculator"
-    },
-    {
-      "id": 121,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Home Equity Line of Credit Payment Calculator"
-    },
-    {
-      "id": 122,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Home Equity Available Credit Calculator"
-    },
-    {
-      "id": 123,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Home Equity Loan vs Cash-Out Refinance Calculator"
-    },
-    {
-      "id": 124,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Home Equity Growth Estimator"
-    },
-    {
-      "id": 125,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Home Appreciation Value Calculator"
-    },
-    {
       "id": 126,
       "category": "Mortgages, Housing & Real Estate",
       "title": "Home Depreciation and Resale Value Estimator"
@@ -5118,6 +5078,54 @@
       "category": "Mortgages, Housing & Real Estate",
       "title": "Property Tax Monthly Payment Calculator",
       "slug": "property-tax-monthly-payment-calculator"
+    },
+    {
+      "id": 118,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Homeowners Insurance Cost Estimator",
+      "slug": "homeowners-insurance-cost-estimator"
+    },
+    {
+      "id": 119,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Total Homeownership Cost Calculator",
+      "slug": "total-homeownership-cost-calculator"
+    },
+    {
+      "id": 120,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Home Equity Loan Payment Calculator",
+      "slug": "home-equity-loan-payment-calculator"
+    },
+    {
+      "id": 121,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Home Equity Line of Credit Payment Calculator",
+      "slug": "home-equity-line-of-credit-payment-calculator"
+    },
+    {
+      "id": 122,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Home Equity Available Credit Calculator",
+      "slug": "home-equity-available-credit-calculator"
+    },
+    {
+      "id": 123,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Home Equity Loan vs Cash-Out Refinance Calculator",
+      "slug": "home-equity-loan-vs-cash-out-refinance-calculator"
+    },
+    {
+      "id": 124,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Home Equity Growth Estimator",
+      "slug": "home-equity-growth-estimator"
+    },
+    {
+      "id": 125,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Home Appreciation Value Calculator",
+      "slug": "home-appreciation-value-calculator"
     }
   ]
 }
