@@ -363,7 +363,8 @@ Return ONLY a valid JSON object with this exact structure:
 
 def render_ad_slot(slot_id: str, custom_code: str, occurrence: int = 1) -> str:
     if not custom_code:
-        inner = "<!-- PASTE AD CODE HERE -->"
+        inner = "<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div>"
     elif occurrence > 1:
         inner = re.sub(
             r'(id=["\'])([^"\']+)(["\'])',
