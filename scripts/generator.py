@@ -361,18 +361,20 @@ Return ONLY a valid JSON object with this exact structure:
     return fallback_spec(title)
 
 
-def render_ad_slot(slot_id: str, custom_code: str, occurrence: int = 1) -> str:
-    if not custom_code:
-        inner = "<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
-<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div>"
-    elif occurrence > 1:
+def render_ad_slot(slot_id: str, custom_code: str = "", occurrence: int = 1) -> str:
+    adsterra_code = """<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div>"""
+
+    raw_code = custom_code.strip() if custom_code and custom_code.strip() else adsterra_code
+
+    if occurrence > 1:
         inner = re.sub(
             r'(id=["\'])([^"\']+)(["\'])',
             lambda m: f"{m.group(1)}{m.group(2)}-{occurrence}{m.group(3)}",
-            custom_code,
+            raw_code,
         )
     else:
-        inner = custom_code
+        inner = raw_code
 
     return (
         f'<div id="{slot_id}" class="my-7 flex justify-center min-h-[90px] items-center '
