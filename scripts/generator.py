@@ -1,4 +1,4 @@
-ssimport json
+import json
 import os
 import re
 import time
@@ -17,6 +17,9 @@ BATCH_SIZE = 8
 
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+
+DEFAULT_ADSTERRA_CODE = """<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div>"""
 
 # Ad slots & monetization environment variables (configured via GitHub Secrets)
 AD_TOP_CODE = os.environ.get("AD_TOP_CODE", "").strip()
@@ -114,7 +117,7 @@ def call_groq_json(model_name: str, system_prompt: str, user_prompt: str) -> dic
     payload = {
         "model": model_name,
         "temperature": 0.3,
-        "max_tokens": 3500,
+        "max_tokens": 2200,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
@@ -362,10 +365,7 @@ Return ONLY a valid JSON object with this exact structure:
 
 
 def render_ad_slot(slot_id: str, custom_code: str = "", occurrence: int = 1) -> str:
-    adsterra_code = """<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
-<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div>"""
-
-    raw_code = custom_code.strip() if custom_code and custom_code.strip() else adsterra_code
+    raw_code = custom_code.strip() if custom_code and custom_code.strip() else DEFAULT_ADSTERRA_CODE
 
     if occurrence > 1:
         inner = re.sub(
