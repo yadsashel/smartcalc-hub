@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Remodel Budget Calculator &mdash; MetricBench</title>
+    <meta name="description" content="Estimate your kitchen remodel total cost, financing interest, and interest ratio in one simple calculation.">
+    <link rel="canonical" href="https://metricbench.vercel.app/kitchen-remodel-budget-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Mortgages, Housing &amp; Real Estate</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Kitchen Remodel Budget Calculator</span>
+        </div>
+
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                Mortgages, Housing &amp; Real Estate
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Kitchen Remodel Budget Calculator
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                Estimate your kitchen remodel total cost, financing interest, and interest ratio in one simple calculation.
+            </p>
+        </div>
+
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
+
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Estimated Base Remodel Cost</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="5000"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Interest Rate</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="7.5"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Financing Term</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="10"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">yrs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
+
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
+
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Project Cost</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Total Financing Interest</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Interest-to-Cost Ratio</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    The total project cost equals the base remodel cost plus the accumulated interest over the financing term. Interest is calculated as base cost multiplied by the annual rate (as a decimal) and the number of years.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    total = a * (1 + (b/100) * c)
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 1: Moderate budget and standard loan</div><p class="text-zinc-300 leading-relaxed">With a $5,000 base cost, a 7.5% annual interest rate over 10 years, the calculator shows a total cost of $8,750, financing interest of $3,750, and an interest‑to‑cost ratio of 75%.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 2: Larger budget with lower rate</div><p class="text-zinc-300 leading-relaxed">If the base cost is $12,000, the interest rate drops to 5% and the term remains 10 years, the total cost becomes $18,000, interest $6,000, and the ratio falls to 50%.</p></div>
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div><h3 class="font-bold text-white">Can I use the calculator for a zero‑interest promotion?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes; set the Annual Interest Rate to 0% and the calculator will return the total equal to the base cost with a 0% interest ratio.</p></div>
+<div><h3 class="font-bold text-white">What if my financing term is less than one year?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter the term as a fractional year (e.g., 0.5 for six months); the formula scales the interest proportionally.</p></div>
+<div><h3 class="font-bold text-white">Does the calculator account for taxes or permits?</h3><p class="text-zinc-300 mt-1 leading-relaxed">No, it only computes financing interest; you should add taxes, permits, or other fees to the base remodel cost manually.</p></div>
+                </div>
+            </section>
+        </article>
+
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+                <a href="/mortgage-monthly-payment-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Mortgages, Housing &amp; Real Estate</div><div class="text-sm font-bold text-white leading-snug">Mortgage Monthly Payment Calculator</div></a>
+<a href="/mortgage-affordability-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Mortgages, Housing &amp; Real Estate</div><div class="text-sm font-bold text-white leading-snug">Mortgage Affordability Calculator</div></a>
+<a href="/mortgage-qualification-income-estimator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Mortgages, Housing &amp; Real Estate</div><div class="text-sm font-bold text-white leading-snug">Mortgage Qualification Income Estimator</div></a>
+            </div>
+        </section>
+    
+
+        
+    </main>
+
+    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        (function () {
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "5000", "b": "7.5", "c": "10"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
+
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
+
+            const toolTitle = "Kitchen Remodel Budget Calculator";
+            const toolSlug = "kitchen-remodel-budget-calculator";
+
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
+
+            function showError(msg) {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
+
+            function clearError() {
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
+
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
+
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }
+
+            function calculate() {
+                try {
+                    let base = parseFloat(inputs.a.value); let rate = parseFloat(inputs.b.value); let years = parseFloat(inputs.c.value); if (isNaN(base) || isNaN(rate) || isNaN(years) || years === 0) { showError('Please enter valid numbers and ensure the term is non‑zero.'); return; } let interest = base * (rate/100) * years; let total = base + interest; let ratio = interest / base; setOutputs(fmtMoney(total), fmtMoney(interest), (ratio*100).toFixed(2) + '%');
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
+
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
+
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
+
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
+
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
+
+            calculate();
+        })();
+    </script>
+</body>
+</html>

@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 174,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Swimming Pool Volume Calculator"
-    },
-    {
-      "id": 175,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Hot Tub Operating Cost Calculator"
-    },
-    {
-      "id": 176,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Kitchen Remodel Budget Calculator"
-    },
-    {
-      "id": 177,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Bathroom Remodel Cost Estimator"
-    },
-    {
-      "id": 178,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Cabinet Replacement Cost Calculator"
-    },
-    {
-      "id": 179,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Countertop Material Cost Estimator"
-    },
-    {
-      "id": 180,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Window Replacement Cost Calculator"
-    },
-    {
-      "id": 181,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Door Replacement Cost Estimator"
-    },
-    {
       "id": 182,
       "category": "Mortgages, Housing & Real Estate",
       "title": "Insulation Installation Cost Calculator"
@@ -7291,6 +7251,478 @@
           {
             "q": "Do I need to include maintenance costs in this estimator?",
             "a": "This calculator focuses solely on installation and financing costs. Maintenance, utilities, and insurance should be added separately for a full ownership budget."
+          }
+        ]
+      }
+    },
+    {
+      "id": 174,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Swimming Pool Volume Calculator",
+      "slug": "swimming-pool-volume-calculator",
+      "spec": {
+        "subtitle": "Quickly compute the total water volume of a rectangular swimming pool to estimate weight and filling cost.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Pool Length",
+            "default": "12",
+            "unit": "m"
+          },
+          {
+            "id": "b",
+            "label": "Pool Width",
+            "default": "6",
+            "unit": "m"
+          },
+          {
+            "id": "c",
+            "label": "Average Depth",
+            "default": "2.5",
+            "unit": "m"
+          }
+        ],
+        "primary_label": "Pool Volume (m³)",
+        "secondary_label": "Estimated Water Weight (kg)",
+        "ratio_label": "Estimated Filling Cost ($)",
+        "formula": "V = a × b × c",
+        "formula_note": "The volume V of a rectangular pool equals length multiplied by width and average depth. Multiplying V by 1,000 gives the water weight in kilograms, and multiplying V by the local water price (e.g., $0.50 per m³) yields the filling cost.",
+        "js_body": "function calculate(){ const len=parseFloat(inputs.a.value); const wid=parseFloat(inputs.b.value); const dep=parseFloat(inputs.c.value); if(isNaN(len)||isNaN(wid)||isNaN(dep)||len<=0||wid<=0||dep<=0){ showError('All dimensions must be positive numbers.'); return; } const volume=len*wid*dep; const weight=volume*1000; const cost=volume*0.5; const primaryStr=fmtMoney(volume)+' m³'; const secondaryStr=fmtMoney(weight)+' kg'; const ratioStr=fmtMoney(cost); setOutputs(primaryStr, secondaryStr, ratioStr); }",
+        "examples": [
+          {
+            "heading": "Standard Family Pool",
+            "body": "A pool 12 m long, 6 m wide and 2.5 m deep holds 180 m³ of water. That equals about 180,000 kg of water and would cost roughly $90 to fill at $0.50 per m³."
+          },
+          {
+            "heading": "Compact Backyard Pool",
+            "body": "A smaller pool 8 m long, 4 m wide and 1.5 m deep contains 48 m³ of water. Its weight is about 48,000 kg and the filling cost is approximately $24."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can this calculator handle non‑rectangular pool shapes?",
+            "a": "The current formula assumes a rectangular footprint; for irregular shapes you can approximate the volume by averaging dimensions or using a dedicated shape calculator."
+          },
+          {
+            "q": "What water price should I use for the cost estimate?",
+            "a": "Insert your local water utility rate (e.g., $0.45‑$0.60 per cubic meter). The calculator multiplies the volume by the rate you set in the code."
+          },
+          {
+            "q": "Does the calculator account for water displacement by pool equipment?",
+            "a": "No, it provides a raw volume. Subtract the volume occupied by ladders, filters, or other fixtures for a more precise estimate."
+          }
+        ]
+      }
+    },
+    {
+      "id": 175,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Hot Tub Operating Cost Calculator",
+      "slug": "hot-tub-operating-cost-calculator",
+      "spec": {
+        "subtitle": "Estimate the total cost of owning and running a hot tub over its service life",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Initial Hot Tub Purchase Price",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Energy Cost Growth Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Expected Service Life",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total 10‑Year Cost",
+        "secondary_label": "Average Annual Cost",
+        "ratio_label": "Cost Multiple of Purchase Price",
+        "formula": "total = P + (0.02*P) * ((1 + r)^n - 1) / r   where P = a, r = b/100, n = c (if r ≠ 0; otherwise total = P + 0.02*P*n)",
+        "formula_note": "The purchase price P is added to the sum of yearly energy expenses, which start at 2 % of P and grow each year by the rate r. The geometric series formula yields the summed energy cost over n years.",
+        "js_body": "function calculate() {\n  const P = parseFloat(inputs.a.value);\n  const rPct = parseFloat(inputs.b.value);\n  const n = parseFloat(inputs.c.value);\n  if (isNaN(P) || isNaN(rPct) || isNaN(n) || n <= 0) { showError('Please enter valid positive numbers.'); return; }\n  const r = rPct / 100;\n  const baseAnnual = 0.02 * P;\n  let total;\n  if (r === 0) {\n    total = P + baseAnnual * n;\n  } else {\n    const growthFactor = Math.pow(1 + r, n);\n    if (r === 0) { showError('Division by zero in growth calculation.'); return; }\n    total = P + baseAnnual * (growthFactor - 1) / r;\n  }\n  const avgAnnual = total / n;\n  const ratio = total / P;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(avgAnnual);\n  const ratioStr = ratio.toFixed(2) + '×';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Mid‑Range Tub",
+            "body": "With a $5,000 purchase, a 7.5 % yearly energy‑cost increase, and a 10‑year lifespan, the calculator returns a total cost of about $6,413, an average annual cost of $641, and a cost multiple of 1.28× the purchase price."
+          },
+          {
+            "heading": "Scenario 2 – Premium Tub with Slower Energy Inflation",
+            "body": "For an $8,000 tub, a 5 % energy‑cost growth rate, and an 8‑year service life, the total cost is roughly $9,528, the average annual cost $1,191, and the cost multiple 1.19× the original price."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator treat energy‑cost inflation?",
+            "a": "It assumes the first year’s energy expense equals 2 % of the purchase price and then compounds that amount each year by the entered percentage."
+          },
+          {
+            "q": "What if my energy‑cost growth rate is zero?",
+            "a": "The formula simplifies to a linear addition: total = purchase price + (2 % × price × years). The calculator handles this case automatically."
+          },
+          {
+            "q": "Can I use this calculator for a tub that I plan to keep longer than the default years?",
+            "a": "Yes—just change the \"Expected Service Life\" input; the calculator will recompute total, average, and multiple values for any positive number of years."
+          }
+        ]
+      }
+    },
+    {
+      "id": 176,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Kitchen Remodel Budget Calculator",
+      "slug": "kitchen-remodel-budget-calculator",
+      "spec": {
+        "subtitle": "Estimate your kitchen remodel total cost, financing interest, and interest ratio in one simple calculation.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Estimated Base Remodel Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Interest Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Financing Term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Project Cost",
+        "secondary_label": "Total Financing Interest",
+        "ratio_label": "Interest-to-Cost Ratio",
+        "formula": "total = a * (1 + (b/100) * c)",
+        "formula_note": "The total project cost equals the base remodel cost plus the accumulated interest over the financing term. Interest is calculated as base cost multiplied by the annual rate (as a decimal) and the number of years.",
+        "js_body": "let base = parseFloat(inputs.a.value); let rate = parseFloat(inputs.b.value); let years = parseFloat(inputs.c.value); if (isNaN(base) || isNaN(rate) || isNaN(years) || years === 0) { showError('Please enter valid numbers and ensure the term is non‑zero.'); return; } let interest = base * (rate/100) * years; let total = base + interest; let ratio = interest / base; setOutputs(fmtMoney(total), fmtMoney(interest), (ratio*100).toFixed(2) + '%');",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate budget and standard loan",
+            "body": "With a $5,000 base cost, a 7.5% annual interest rate over 10 years, the calculator shows a total cost of $8,750, financing interest of $3,750, and an interest‑to‑cost ratio of 75%."
+          },
+          {
+            "heading": "Scenario 2: Larger budget with lower rate",
+            "body": "If the base cost is $12,000, the interest rate drops to 5% and the term remains 10 years, the total cost becomes $18,000, interest $6,000, and the ratio falls to 50%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can I use the calculator for a zero‑interest promotion?",
+            "a": "Yes; set the Annual Interest Rate to 0% and the calculator will return the total equal to the base cost with a 0% interest ratio."
+          },
+          {
+            "q": "What if my financing term is less than one year?",
+            "a": "Enter the term as a fractional year (e.g., 0.5 for six months); the formula scales the interest proportionally."
+          },
+          {
+            "q": "Does the calculator account for taxes or permits?",
+            "a": "No, it only computes financing interest; you should add taxes, permits, or other fees to the base remodel cost manually."
+          }
+        ]
+      }
+    },
+    {
+      "id": 177,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Bathroom Remodel Cost Estimator",
+      "slug": "bathroom-remodel-cost-estimator",
+      "spec": {
+        "subtitle": "Estimate future bathroom remodel costs by accounting for base budget, inflation, and project timeline.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current base remodel budget",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual cost inflation rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years until remodel",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Estimated Future Cost",
+        "secondary_label": "Inflation Amount",
+        "ratio_label": "Effective Annual Inflation %",
+        "formula": "totalCost = a * (1 + b/100) ^ c",
+        "formula_note": "The total estimated future cost multiplies the current budget by (1 + inflation rate) raised to the number of years. The inflation amount is the difference between totalCost and the base budget, and the effective annual inflation is derived from the growth factor.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('All inputs must be numeric.');\n    return;\n  }\n  if (c === 0) {\n    showError('Years until remodel cannot be zero.');\n    return;\n  }\n  const totalCost = a * Math.pow(1 + b / 100, c);\n  const inflationAmt = totalCost - a;\n  const effectiveAnnual = (Math.pow(totalCost / a, 1 / c) - 1) * 100;\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(inflationAmt);\n  const ratioStr = effectiveAnnual.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate inflation over a decade",
+            "body": "With a $5,000 base budget, a 7.5% annual inflation, and a 10‑year horizon, the estimator yields a total future cost of $11,426. The inflation adds $6,426, and the effective annual inflation works out to 7.50%."
+          },
+          {
+            "heading": "Scenario 2: Higher inflation, shorter timeline",
+            "body": "If the base budget is $8,000, inflation rises to 9%, and the remodel is planned in 5 years, the total cost becomes $12,210. Inflation contributes $4,210, and the effective annual inflation remains 9.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the inflation rate represent?",
+            "a": "It reflects the expected yearly increase in construction and material costs. The rate is applied compoundly over the project timeline."
+          },
+          {
+            "q": "Can I use this calculator for a remodel happening next year?",
+            "a": "Yes; set the years until remodel to 1. The formula will compute the cost after a single year of inflation."
+          },
+          {
+            "q": "What if my budget includes financing fees?",
+            "a": "Include any financing fees in the base remodel budget (input a). The calculator treats the base amount as the total upfront cost before inflation."
+          }
+        ]
+      }
+    },
+    {
+      "id": 178,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Cabinet Replacement Cost Calculator",
+      "slug": "cabinet-replacement-cost-calculator",
+      "spec": {
+        "subtitle": "Estimate the future cost to replace your kitchen cabinets accounting for inflation and lifespan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Cabinet Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Inflation Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Expected Cabinet Lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Future Replacement Cost",
+        "secondary_label": "Cumulative Inflation Factor",
+        "ratio_label": "Annual Inflation Rate",
+        "formula": "FutureCost = a * Math.pow(1 + b/100, c)",
+        "formula_note": "The calculator multiplies the current cabinet cost (a) by (1 + b/100) raised to the power of the lifespan in years (c). This compounds the annual inflation rate over the cabinet’s expected life, yielding the projected replacement cost.",
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(b===-100){\n    showError('Inflation rate cannot be -100%.');\n    return;\n  }\n  const future = a * Math.pow(1 + b/100, c);\n  const cumFactor = Math.pow(1 + b/100, c) - 1;\n  const primaryStr = fmtMoney(future);\n  const secondaryStr = (cumFactor*100).toFixed(2) + '%';\n  const ratioStr = b.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario: Mid‑range kitchen",
+            "body": "With a current cost of $5,000, a 7.5% inflation rate, and a 10‑year lifespan, the future replacement cost is $5,000 × (1.075)^10 ≈ $11,286. The cumulative inflation factor is (1.075)^10 − 1 ≈ 1.257, meaning costs increase by about 126% over the period."
+          },
+          {
+            "heading": "Scenario: Luxury kitchen with lower inflation",
+            "body": "If the cabinets cost $12,000, inflation is 3%, and lifespan is 12 years, the future cost is $12,000 × (1.03)^12 ≈ $16,447. The cumulative inflation factor is (1.03)^12 − 1 ≈ 0.425, a 42.5% increase."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle zero inflation?",
+            "a": "When the inflation rate is 0%, the future replacement cost equals the current cost, as the formula reduces to a * 1^c = a. The cumulative inflation factor will be 0%."
+          },
+          {
+            "q": "Can I use a negative inflation rate (deflation)?",
+            "a": "Yes, a negative rate is allowed as long as it is greater than -100%. The formula will decrease the future cost accordingly. A rate of -100% would cause division by zero and is blocked."
+          },
+          {
+            "q": "What does the cumulative inflation factor represent?",
+            "a": "It shows the total percentage increase (or decrease) in cabinet cost over the entire lifespan, calculated as (1 + b/100)^c − 1. It helps you understand overall price change beyond the single future cost figure."
+          }
+        ]
+      }
+    },
+    {
+      "id": 179,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Countertop Material Cost Estimator",
+      "slug": "countertop-material-cost-estimator",
+      "spec": {
+        "subtitle": "Estimate the upfront and annualized cost of countertop materials based on area, price per square foot, and amortization period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total countertop area (sq ft)",
+            "default": "50",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Material cost per square foot",
+            "default": "120",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Amortization period (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Material Cost",
+        "secondary_label": "Annual Amortized Cost",
+        "ratio_label": "Cost per Sq Ft per Year",
+        "formula": "totalCost = a * b; annualCost = totalCost / c; costPerSqFtPerYear = b / c",
+        "formula_note": "First, multiply the countertop area by the material price per square foot to get the total material cost. Then divide that total by the amortization period to spread the expense annually, and finally divide the material price per square foot by the years to obtain the cost per square foot each year.",
+        "js_body": "const area = parseFloat(inputs.a.value);\nconst pricePerSqFt = parseFloat(inputs.b.value);\nconst years = parseFloat(inputs.c.value);\nif (isNaN(area) || isNaN(pricePerSqFt) || isNaN(years)) {\n  showError('Please enter valid numeric values for all inputs.');\n  return;\n}\nif (years === 0) {\n  showError('Amortization period cannot be zero.');\n  return;\n}\nconst totalCost = area * pricePerSqFt;\nconst annualCost = totalCost / years;\nconst costPerSqFtPerYear = pricePerSqFt / years;\nconst primaryStr = fmtMoney(totalCost);\nconst secondaryStr = fmtMoney(annualCost);\nconst ratioStr = fmtMoney(costPerSqFtPerYear) + '/sq ft/yr';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1: Standard kitchen remodel",
+            "body": "With a 60 sq ft countertop area, a material price of $130 per sq ft, and a 10‑year amortization, the total material cost is $7,800, the annual amortized cost is $780, and the cost per sq ft per year is $13."
+          },
+          {
+            "heading": "Scenario 2: Premium material over a shorter term",
+            "body": "If the countertop area is 40 sq ft, the material costs $150 per sq ft, and the homeowner plans to amortize over 5 years, the total cost rises to $6,000, the yearly expense jumps to $1,200, and the cost per sq ft per year climbs to $30."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the amortization period affect my budgeting?",
+            "a": "A longer amortization spreads the material expense over more years, lowering the annual cost but not changing the total upfront amount. Choose a period that matches your financing or savings plan."
+          },
+          {
+            "q": "Can I include installation labor in this estimator?",
+            "a": "This calculator focuses solely on material costs; you can add labor by increasing the price per square foot before entering the value. Alternatively, calculate labor separately and add it to the total cost."
+          },
+          {
+            "q": "What if my countertop has a non‑rectangular shape?",
+            "a": "Measure the actual surface area in square feet, regardless of shape, and enter that value as the area input. Accurate area measurement ensures the cost estimate remains reliable."
+          }
+        ]
+      }
+    },
+    {
+      "id": 180,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Window Replacement Cost Calculator",
+      "slug": "window-replacement-cost-calculator",
+      "spec": {
+        "subtitle": "Estimate your annual energy savings, payback period, and ROI for new windows.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Estimated total replacement cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Estimated annual energy savings (as % of cost)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Expected lifespan of the new windows",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Savings",
+        "secondary_label": "Payback Period",
+        "ratio_label": "Return on Investment (ROI)",
+        "formula": "primary = a * (b/100); secondary = a / primary; ratio = ((primary * c) - a) / a * 100",
+        "formula_note": "The calculator first converts the percentage savings into a dollar amount (annual savings). It then divides the upfront cost by that savings to get the payback period and computes ROI over the window lifespan.",
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || c <= 0) {\n    showError('Please enter positive numeric values for all fields.');\n    return;\n  }\n  var primary = a * (b / 100);\n  if (primary === 0) {\n    showError('Annual savings cannot be zero. Adjust the percentage value.');\n    return;\n  }\n  var secondary = a / primary;\n  var ratio = ((primary * c) - a) / a * 100;\n  var primaryStr = fmtMoney(primary) + ' per year';\n  var secondaryStr = secondary.toFixed(2) + ' years';\n  var ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate cost, modest savings",
+            "body": "With a $8,000 replacement cost, a 6% annual savings rate yields $480 saved each year. The payback period is about 16.67 years, and the ROI over a 12‑year lifespan is -28%, indicating the investment does not recoup within its life."
+          },
+          {
+            "heading": "Scenario 2 – Lower cost, higher savings",
+            "body": "For a $5,000 project and an 8% savings rate, annual savings are $400. The payback period drops to 12.5 years, and over a 15‑year lifespan the ROI is +20%, showing a positive return."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the annual savings percentage determined?",
+            "a": "It reflects the estimated reduction in heating and cooling costs expressed as a percentage of the total window replacement expense. Home energy audits or manufacturer data can provide this figure."
+          },
+          {
+            "q": "What if the calculated payback period exceeds the window lifespan?",
+            "a": "A payback period longer than the lifespan means the investment will not be fully recovered before the windows need replacement. Consider higher‑efficiency windows or additional energy‑saving measures."
+          },
+          {
+            "q": "Can I include tax credits or rebates in the calculation?",
+            "a": "Yes—subtract any applicable rebates or tax credits from the total cost (input a) before running the calculator to get a more accurate ROI."
+          }
+        ]
+      }
+    },
+    {
+      "id": 181,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Door Replacement Cost Estimator",
+      "slug": "door-replacement-cost-estimator",
+      "spec": {
+        "subtitle": "Estimate the future cost to replace your doors accounting for inflation and lifespan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current door cost (including installation)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual price‑increase rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Expected service life of the door",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Future Replacement Cost",
+        "secondary_label": "Cumulative Inflation Adjustment",
+        "ratio_label": "Effective Annual Increase",
+        "formula": "futureCost = a * (1 + b/100) ^ c",
+        "formula_note": "The future cost multiplies the current cost by the inflation factor (1 + rate) raised to the number of years. The cumulative adjustment is the factor minus one, and the effective annual increase is derived from the geometric mean of the total growth.",
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numeric values and ensure years > 0.');\n    return;\n  }\n  var factor = Math.pow(1 + b/100, c);\n  var futureCost = a * factor;\n  var cumulativeAdj = factor - 1; // as a decimal\n  var effectiveAnnual = (Math.pow(factor, 1/c) - 1) * 100; // percent\n  var primaryStr = fmtMoney(futureCost);\n  var secondaryStr = fmtMoney(a * cumulativeAdj);\n  var ratioStr = effectiveAnnual.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard residential door",
+            "body": "With a current cost of $5,000, a 7.5 % annual increase, and a 10‑year lifespan, the estimator yields a future replacement cost of $10,388. The cumulative inflation adjustment adds $5,388, and the effective annual increase remains 7.50 %."
+          },
+          {
+            "heading": "Scenario 2 – Premium steel door with longer life",
+            "body": "If the door costs $8,000, the annual increase is 5 %, and the lifespan is 15 years, the future cost rises to $16,386. The inflation adjustment contributes $8,386, while the effective annual increase is 5.00 %."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the calculator use compound growth instead of simple linear increase?",
+            "a": "Door prices typically rise with inflation, which compounds each year. Using compound growth reflects the realistic escalation of costs over time."
+          },
+          {
+            "q": "Can I use this estimator for commercial properties?",
+            "a": "Yes, but adjust the input values to match commercial door costs and the specific inflation rates applicable to your market."
+          },
+          {
+            "q": "What if I expect a one‑time price jump rather than a steady rate?",
+            "a": "Replace the annual rate with an equivalent average rate that reflects the expected jump, or run separate scenarios to compare outcomes."
           }
         ]
       }
