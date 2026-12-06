@@ -14,6 +14,7 @@ PUBLIC_DIR = "public"
 SITE_NAME = "MetricBench"
 SITE_URL = "https://metricbench.vercel.app"
 BATCH_SIZE = 8
+REFRESH_EXISTING_PUBLISHED = True
 
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -365,16 +366,11 @@ Return ONLY a valid JSON object with this exact structure:
 
 
 def render_ad_slot(slot_id: str, custom_code: str = "", occurrence: int = 1) -> str:
-    raw_code = custom_code.strip() if custom_code and custom_code.strip() else DEFAULT_ADSTERRA_CODE
+    raw_code = custom_code.strip() if custom_code and custom_code.strip() else ""
+    if not raw_code and slot_id == "ad-top":
+        raw_code = DEFAULT_ADSTERRA_CODE
 
-    if occurrence > 1:
-        inner = re.sub(
-            r'(id=["\'])([^"\']+)(["\'])',
-            lambda m: f"{m.group(1)}{m.group(2)}-{occurrence}{m.group(3)}",
-            raw_code,
-        )
-    else:
-        inner = raw_code
+    inner = raw_code if raw_code else "<!-- PASTE AD CODE HERE -->"
 
     return (
         f'<div id="{slot_id}" class="my-7 flex justify-center min-h-[90px] items-center '
@@ -471,12 +467,6 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
         for fq in spec["faqs"][:4]
     ])
 
-    top_occ = 1
-    mid_occ = 2 if (AD_MID_CODE and AD_MID_CODE == AD_TOP_CODE) else 1
-    bot_occ = 3 if (AD_BOTTOM_CODE and AD_BOTTOM_CODE in (AD_TOP_CODE, AD_MID_CODE)) else (
-        2 if (AD_BOTTOM_CODE and AD_BOTTOM_CODE == AD_TOP_CODE) else 1
-    )
-
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -523,7 +513,7 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
             </p>
         </div>
 
-        {render_ad_slot("ad-top", AD_TOP_CODE, top_occ)}
+        {render_ad_slot("ad-top", AD_TOP_CODE, 1)}
 
         <section class="grid lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -576,7 +566,7 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
             </div>
         </section>
 
-        {render_ad_slot("ad-mid", AD_MID_CODE, mid_occ)}
+        {render_ad_slot("ad-mid", AD_MID_CODE, 1)}
 
         <article class="mt-8 max-w-4xl space-y-8">
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -606,7 +596,7 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
 
         {related_html}
 
-        {render_ad_slot("ad-bottom", AD_BOTTOM_CODE, bot_occ)}
+        {render_ad_slot("ad-bottom", AD_BOTTOM_CODE, 1)}
     </main>
 
 {render_footer(year)}
@@ -734,6 +724,23 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
     </script>
 </body>
 </html>"""
+
+
+def refresh_all_published_pages(published_pages: list) -> None:
+    if not REFRESH_EXISTING_PUBLISHED or not published_pages:
+        return
+    print(f"Refreshing {len(published_pages)} existing published pages with ads & layout...", flush=True)
+    for item in published_pages:
+        title = item.get("title", "")
+        category = item.get("category", "General Tools")
+        slug = item.get("slug") or slugify(title)
+        if not title or not slug:
+            continue
+        canonical_url = f"{SITE_URL}/{slug}.html"
+        spec = item.get("spec") if validate_spec(item.get("spec")) else fallback_spec(title)
+        html_content = build_page_from_spec(title, category, slug, canonical_url, spec, published_pages)
+        with open(f"{PUBLIC_DIR}/{slug}.html", "w", encoding="utf-8") as f:
+            f.write(html_content)
 
 
 def write_support_pages(year: int) -> list[str]:
@@ -895,6 +902,7 @@ def ping_indexnow(new_urls: list[str]) -> None:
 
 
 def rebuild_index_and_sitemap(published_pages: list) -> None:
+    refresh_all_published_pages(published_pages)
     year = datetime.now(timezone.utc).year
     support_files = write_support_pages(year)
 
@@ -932,9 +940,6 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
         f'</a>'
         for p in published_pages
     ])
-
-    index_top_occ = 1
-    index_bot_occ = 2 if (AD_BOTTOM_CODE and AD_BOTTOM_CODE == AD_TOP_CODE) else 1
 
     index_html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -981,13 +986,13 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
             </div>
         </section>
 
-        {render_ad_slot("ad-top", AD_TOP_CODE, index_top_occ)}
+        {render_ad_slot("ad-top", AD_TOP_CODE, 1)}
 
         <section id="tools-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {cards_html}
         </section>
 
-        {render_ad_slot("ad-bottom", AD_BOTTOM_CODE, index_bot_occ)}
+        {render_ad_slot("ad-bottom", AD_BOTTOM_CODE, 1)}
     </main>
 
 {render_footer(year)}
@@ -1070,6 +1075,7 @@ def main() -> None:
                 "category": category,
                 "title": title,
                 "slug": slug,
+                "spec": spec,
             })
             newly_published_urls.append(canonical_url)
             data["pending"] = remaining
