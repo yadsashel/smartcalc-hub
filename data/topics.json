@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 166,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Roof Pitch and Angle Calculator"
-    },
-    {
-      "id": 167,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Roof Surface Area Calculator"
-    },
-    {
-      "id": 168,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Gutter Length and Capacity Calculator"
-    },
-    {
-      "id": 169,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Driveway Paving Cost Estimator"
-    },
-    {
-      "id": 170,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Concrete Patio Cost Calculator"
-    },
-    {
-      "id": 171,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Deck Building Cost Estimator"
-    },
-    {
-      "id": 172,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Fence Installation Cost Calculator"
-    },
-    {
-      "id": 173,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Swimming Pool Installation Cost Estimator"
-    },
-    {
       "id": 174,
       "category": "Mortgages, Housing & Real Estate",
       "title": "Swimming Pool Volume Calculator"
@@ -6859,6 +6819,478 @@
           {
             "q": "Do I need to round up the final bundle count?",
             "a": "Yes, you must round up because you cannot purchase a fraction of a bundle. The calculator automatically applies the ceiling function."
+          }
+        ]
+      }
+    },
+    {
+      "id": 166,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Roof Pitch and Angle Calculator",
+      "slug": "roof-pitch-and-angle-calculator",
+      "spec": {
+        "subtitle": "Calculate the roof angle, pitch percentage, and cost efficiency for any roof design",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Roof Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Roof Pitch",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Roof Age",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Roof Angle (°)",
+        "secondary_label": "Roof Pitch (%)",
+        "ratio_label": "Cost per Pitch‑Year ($/%)",
+        "formula": "angle = arctan(pitch/100) * 180/π\\nratio = cost / (pitch * age)",
+        "formula_note": "The roof angle is the arctangent of the pitch expressed as a decimal, converted from radians to degrees. The cost per pitch‑year metric divides the total roof cost by the product of pitch percentage and roof age, giving a cost efficiency per unit of slope over time.",
+        "js_body": "const a = parseFloat(inputs.a.value);const b = parseFloat(inputs.b.value);const c = parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)){showError(\"All inputs must be numbers.\");return;}if(b===0||c===0){showError(\"Pitch and age cannot be zero.\");return;}const angle = Math.atan(b/100)*180/Math.PI;const ratio = a/(b*c);const primaryStr = angle.toFixed(2)+\"°\";const secondaryStr = b.toFixed(2)+\"%\";const ratioStr = fmtMoney(ratio);setOutputs(primaryStr,secondaryStr,ratioStr);",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1",
+            "body": "For a roof costing $5,000 with a 7.5% pitch over 10 years, the roof angle is approximately 4.29°. The cost per pitch‑year comes out to about $66.67, indicating moderate cost efficiency."
+          },
+          {
+            "heading": "Realistic Scenario 2",
+            "body": "If the roof costs $8,000, has a steeper 12% pitch, and is only 5 years old, the angle rises to roughly 6.84°. The cost per pitch‑year increases to $133.33, showing higher cost per unit of slope over time."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the roof pitch percentage represent?",
+            "a": "Roof pitch percentage is the rise over run expressed as a percent, indicating how steep the roof is. A higher percentage means a steeper roof, which can affect material costs and drainage."
+          },
+          {
+            "q": "Why is the roof age included in the calculation?",
+            "a": "Including roof age allows the cost per pitch‑year metric to reflect how long the roof has been in use, giving insight into long‑term cost efficiency. It helps compare newer versus older roofs of similar pitch."
+          },
+          {
+            "q": "Can I use this calculator for non‑standard roof shapes?",
+            "a": "The calculator assumes a simple, uniform pitch across the roof. For complex shapes like gable or mansard roofs, you may need to calculate each segment separately and then average the results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 167,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Roof Surface Area Calculator",
+      "slug": "roof-surface-area-calculator",
+      "spec": {
+        "subtitle": "Calculate the exact roof surface area accounting for pitch to estimate material needs",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Roof Length (ft)",
+            "default": "50",
+            "unit": "ft"
+          },
+          {
+            "id": "b",
+            "label": "Roof Width (ft)",
+            "default": "30",
+            "unit": "ft"
+          },
+          {
+            "id": "c",
+            "label": "Roof Pitch (rise per 12 horizontal)",
+            "default": "4",
+            "unit": "ratio"
+          }
+        ],
+        "primary_label": "Adjusted Roof Area (sq ft)",
+        "secondary_label": "Flat Roof Area (sq ft)",
+        "ratio_label": "Coverage Ratio",
+        "formula": "AdjustedArea = a * b * sqrt(1 + (c/12)^2)",
+        "formula_note": "The flat area is simply length × width. To account for pitch, multiply the flat area by the slope factor √(1 + (rise/12)²). The coverage ratio is the adjusted area divided by the flat area.",
+        "js_body": "function calculate() {\n  const len = parseFloat(inputs.a.value);\n  const wid = parseFloat(inputs.b.value);\n  const pitch = parseFloat(inputs.c.value);\n  if (isNaN(len) || isNaN(wid) || isNaN(pitch)) { showError('All inputs must be numeric.'); return; }\n  const flat = len * wid;\n  const slopeFactor = Math.sqrt(1 + Math.pow(pitch / 12, 2));\n  const adjusted = flat * slopeFactor;\n  if (flat === 0) { showError('Width or length cannot be zero.'); return; }\n  const ratio = adjusted / flat;\n  const primaryStr = fmtMoney(adjusted) + ' sq ft';\n  const secondaryStr = fmtMoney(flat) + ' sq ft';\n  const ratioStr = (ratio * 100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Standard 50 ft × 30 ft roof with 4/12 pitch",
+            "body": "The flat area is 1,500 sq ft. Applying the 4/12 pitch gives a slope factor of √(1 + (4/12)²)≈1.06, so the adjusted area is about 1,590 sq ft. The coverage ratio is roughly 106%."
+          },
+          {
+            "heading": "Scenario 2: Larger 80 ft × 40 ft roof with steep 9/12 pitch",
+            "body": "Flat area equals 3,200 sq ft. The 9/12 pitch yields a slope factor of √(1 + (9/12)²)≈1.30, producing an adjusted area of about 4,160 sq ft. The coverage ratio rises to about 130%, indicating significantly more material is needed."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does pitch increase the required roofing material?",
+            "a": "Pitch adds slope, so the actual surface length is longer than the horizontal projection. The slope factor accounts for this extra distance, increasing the material estimate."
+          },
+          {
+            "q": "Can I use this calculator for flat roofs?",
+            "a": "Yes; set the pitch value to 0. The slope factor becomes 1, so the adjusted area equals the flat area, giving the correct material amount for a flat roof."
+          },
+          {
+            "q": "What units should I enter for length and width?",
+            "a": "Enter all linear dimensions in the same unit (feet is common). The calculator will output the area in square feet, preserving consistency."
+          }
+        ]
+      }
+    },
+    {
+      "id": 168,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Gutter Length and Capacity Calculator",
+      "slug": "gutter-length-and-capacity-calculator",
+      "spec": {
+        "subtitle": "Calculate the total gutter length needed and the flow capacity to handle design rainfall for any roof.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Roof perimeter (linear feet)",
+            "default": "500",
+            "unit": "ft"
+          },
+          {
+            "id": "b",
+            "label": "Design rainfall intensity (in/hr)",
+            "default": "5",
+            "unit": "in/hr"
+          },
+          {
+            "id": "c",
+            "label": "Safety factor (dimensionless)",
+            "default": "1.2",
+            "unit": ""
+          }
+        ],
+        "primary_label": "Total Gutter Length",
+        "secondary_label": "Required Gutter Flow Capacity",
+        "ratio_label": "Capacity per Foot",
+        "formula": "L = a; Q = a * b * 0.623 * c / 60; R = Q / a",
+        "formula_note": "The total gutter length L equals the roof perimeter a. The required flow capacity Q (gallons per minute) is derived from the runoff equation Q = A·I·C·F, where A is the area approximated by a·1 ft, I is rainfall intensity b, 0.623 converts in‑hr·sq ft to gallons, and c is a safety factor; the ratio R is simply Q divided by the length.",
+        "js_body": "const a = parseFloat(inputs.a.value); const b = parseFloat(inputs.b.value); const c = parseFloat(inputs.c.value); if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) { showError('Please enter valid numbers and a non‑zero roof perimeter.'); return; } const L = a; const Q = a * b * 0.623 * c / 60; const R = Q / a; const primaryStr = fmtMoney(L) + ' ft'; const secondaryStr = fmtMoney(Q) + ' gpm'; const ratioStr = fmtMoney(R) + ' gpm/ft'; setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate roof and rainfall",
+            "body": "With a 400 ft perimeter, a design intensity of 4 in/hr, and a safety factor of 1.0, the calculator yields a required capacity of about 16.6 gpm and a capacity‑per‑foot of 0.04 gpm/ft. The total gutter length remains 400 ft."
+          },
+          {
+            "heading": "Scenario 2 – Large roof with heavy rain",
+            "body": "For an 800 ft perimeter, 6 in/hr intensity, and a safety factor of 1.2, the required flow jumps to roughly 59.8 gpm, giving 0.075 gpm/ft of capacity. The gutter length needed is 800 ft, illustrating how higher intensity and safety factors increase capacity dramatically."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the 0.623 conversion factor derived?",
+            "a": "0.623 converts inches of rain over one square foot per hour into gallons per minute (1 in · 1 sq ft = 0.623 gpm). It is a standard constant in runoff calculations."
+          },
+          {
+            "q": "Why include a safety factor?",
+            "a": "The safety factor (c) accounts for debris, undersized gutters, or unexpected storm spikes, ensuring the system remains functional under worst‑case conditions."
+          },
+          {
+            "q": "Can this calculator handle multiple gutter runs on the same roof?",
+            "a": "Yes. Sum the perimeters of all runs for input a; the formula will then provide the combined capacity needed for the entire gutter network."
+          }
+        ]
+      }
+    },
+    {
+      "id": 169,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Driveway Paving Cost Estimator",
+      "slug": "driveway-paving-cost-estimator",
+      "spec": {
+        "subtitle": "Estimate the total cost of paving your driveway over its expected lifespan, including annual maintenance.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Initial paving cost (materials & labor)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual maintenance rate (as % of initial cost)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Expected lifespan of the pavement",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Lifetime Cost",
+        "secondary_label": "Annual Maintenance Cost",
+        "ratio_label": "Average Annual Cost",
+        "formula": "totalCost = a + (a * b/100 * c); maintenanceAnnual = a * b/100; averageAnnual = totalCost / c;",
+        "formula_note": "The total lifetime cost adds the initial paving expense to the cumulative maintenance expense (initial cost multiplied by the maintenance rate and lifespan). The average annual cost is simply the total cost divided by the number of years, while the annual maintenance cost is the initial cost times the maintenance percentage.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numeric values and ensure lifespan is not zero.');\n    return;\n  }\n  const maintenanceAnnual = a * b / 100;\n  const totalCost = a + (maintenanceAnnual * c);\n  const averageAnnual = totalCost / c;\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(maintenanceAnnual);\n  const ratioStr = fmtMoney(averageAnnual);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Standard driveway",
+            "body": "With an initial cost of $5,000, a 7.5% annual maintenance rate, and a 10‑year lifespan, the calculator returns a total lifetime cost of $8,750, an annual maintenance cost of $375, and an average annual cost of $875."
+          },
+          {
+            "heading": "Scenario 2: Premium materials",
+            "body": "If the initial cost rises to $9,000 while the maintenance rate stays at 7.5% and the lifespan remains 10 years, the total lifetime cost becomes $15,750, the yearly maintenance cost $675, and the average annual cost $1,575, illustrating how higher upfront spending increases overall expense."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the maintenance rate determined?",
+            "a": "The maintenance rate reflects the typical yearly upkeep cost as a percentage of the original paving expense. It varies by material type and local climate conditions."
+          },
+          {
+            "q": "Can I use this estimator for different pavement materials?",
+            "a": "Yes; simply adjust the initial cost and maintenance rate to match the material you plan to use. Concrete, asphalt, and pavers each have distinct cost structures."
+          },
+          {
+            "q": "What if my driveway will be replaced before the estimated lifespan?",
+            "a": "Enter the expected number of years you anticipate using the pavement in the lifespan field. The calculator will proportionally reduce the total and average costs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 170,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Concrete Patio Cost Calculator",
+      "slug": "concrete-patio-cost-calculator",
+      "spec": {
+        "subtitle": "Estimate the total cost and financing of a concrete patio based on material expense, interest rate, and loan term.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Estimated material & labor cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual interest rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Loan term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Cost with Financing",
+        "secondary_label": "Total Interest Paid",
+        "ratio_label": "Annual Payment",
+        "formula": "primary = a + a * (b/100) * c; secondary = a * (b/100) * c; ratio = primary / c",
+        "formula_note": "The calculator first computes interest as the product of the principal amount, the annual rate (as a decimal), and the number of years. It then adds this interest to the principal for the total cost and divides by the term to obtain the yearly payment.",
+        "js_body": "function calculate(){ const A=parseFloat(inputs.a.value); const B=parseFloat(inputs.b.value); const C=parseFloat(inputs.c.value); if(isNaN(A)||isNaN(B)||isNaN(C)||C===0){ showError('Please enter valid numbers and a non‑zero loan term.'); return; } const interest=A*(B/100)*C; const total=A+interest; const annual=total/C; setOutputs(fmtMoney(total), fmtMoney(interest), fmtMoney(annual)); }",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate budget, standard rate",
+            "body": "With a $5,000 material estimate, a 7.5% interest rate, and a 10‑year term, the interest equals $3,750, the total payable is $8,750, and the annual payment works out to $875."
+          },
+          {
+            "heading": "Scenario 2: Higher budget, lower rate, shorter term",
+            "body": "If the patio costs $8,000, the interest rate is 5%, and the loan is repaid over 5 years, interest totals $2,000, the overall cost becomes $10,000, and the yearly payment is $2,000."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What costs are included in the estimated material & labor cost?",
+            "a": "Include concrete, reinforcement, base preparation, and contractor labor. Exclude permits, landscaping, or optional features."
+          },
+          {
+            "q": "How is the interest calculated?",
+            "a": "Interest is simple, not compounded: principal × (annual rate ÷ 100) × number of years. This matches typical home improvement loan calculations."
+          },
+          {
+            "q": "Can I change the loan term to shorten my payments?",
+            "a": "Yes; a shorter term reduces total interest but raises the annual payment. Adjust the 'Loan term' input to see the impact."
+          }
+        ]
+      }
+    },
+    {
+      "id": 171,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Deck Building Cost Estimator",
+      "slug": "deck-building-cost-estimator",
+      "spec": {
+        "subtitle": "Estimate the total financing cost of building a deck based on base price, interest rate, and loan term.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base Deck Construction Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Financing Interest Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Loan Term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Repayment Amount",
+        "secondary_label": "Monthly Payment",
+        "ratio_label": "Interest Cost Ratio",
+        "formula": "monthly = a * (r) / (1 - (1 + r) ^ (-n)); total = monthly * n; ratio = total / a where r = b/100/12 and n = c*12",
+        "formula_note": "First the monthly interest rate r is derived from the annual rate b. Using the amortization formula, monthly payment = principal * r / (1‑(1+r)^‑n). Total repayment is monthly multiplied by total months n, and the ratio compares total repayment to the original cost.",
+        "js_body": "function calculate(){\n  var P = parseFloat(inputs.a.value);\n  var rate = parseFloat(inputs.b.value);\n  var years = parseFloat(inputs.c.value);\n  if(isNaN(P)||isNaN(rate)||isNaN(years)||P<=0||rate<0||years<=0){\n    showError('Please enter positive numeric values for all fields.');\n    return;\n  }\n  var r = rate/100/12; // monthly rate\n  var n = years*12; // total months\n  if(r===0){\n    var monthly = P/n;\n  } else {\n    var denominator = 1 - Math.pow(1+r, -n);\n    if(denominator===0){\n      showError('Invalid parameters leading to division by zero.');\n      return;\n    }\n    var monthly = P * r / denominator;\n  }\n  var total = monthly * n;\n  var ratio = total / P;\n  var primaryStr = fmtMoney(total);\n  var secondaryStr = fmtMoney(monthly) + '/mo';\n  var ratioStr = (ratio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard financing (Base $5,000, 7.5% interest, 10‑year term)",
+            "body": "With a $5,000 deck cost, a 7.5% annual rate over 10 years yields a monthly payment of about $59.40, a total repayment of $7,128, and an interest cost ratio of 142.6%."
+          },
+          {
+            "heading": "Scenario 2 – Shorter term, lower rate (Base $8,000, 5% interest, 5‑year term)",
+            "body": "Financing $8,000 at 5% for 5 years results in a monthly payment of roughly $150.80, a total repayment of $9,048, and an interest cost ratio of 113.1%, showing lower overall interest despite a higher principal."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can I use the estimator if I plan to pay cash instead of financing?",
+            "a": "Yes; set the interest rate to 0% and the calculator will simply divide the base cost by the loan term to show a zero‑interest monthly amount."
+          },
+          {
+            "q": "Does the calculator account for taxes or permits?",
+            "a": "No, it only estimates financing costs. Add any additional fees to the base cost before using the tool for a more accurate total."
+          },
+          {
+            "q": "What happens if the interest rate is very high?",
+            "a": "The formula remains valid, but the monthly payment and total repayment will increase sharply, and the interest cost ratio will exceed 200% in extreme cases."
+          }
+        ]
+      }
+    },
+    {
+      "id": 172,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Fence Installation Cost Calculator",
+      "slug": "fence-installation-cost-calculator",
+      "spec": {
+        "subtitle": "Estimate your fence project's total, yearly, and per‑foot costs based on length, material price, and lifespan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Fence Length",
+            "default": "5000",
+            "unit": "ft"
+          },
+          {
+            "id": "b",
+            "label": "Cost per Foot",
+            "default": "7.5",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Expected Lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Installation Cost",
+        "secondary_label": "Annualized Cost",
+        "ratio_label": "Cost per Foot per Year",
+        "formula": "TotalCost = a * b; AnnualCost = TotalCost / c; CostPerFootPerYear = b / c",
+        "formula_note": "The total cost is simply the fence length multiplied by the material cost per foot. Annualized cost spreads that total over the expected lifespan, and the per‑foot‑per‑year metric divides the unit cost by the lifespan.",
+        "js_body": "var length = parseFloat(inputs.a.value);\nvar costPerFoot = parseFloat(inputs.b.value);\nvar lifespan = parseFloat(inputs.c.value);\nif (isNaN(length) || isNaN(costPerFoot) || isNaN(lifespan) || lifespan === 0) {\n  showError(\"Please enter valid numbers and ensure lifespan is not zero.\");\n  return;\n}\nvar total = length * costPerFoot;\nvar annual = total / lifespan;\nvar perFootYear = costPerFoot / lifespan;\nsetOutputs(fmtMoney(total), fmtMoney(annual), fmtMoney(perFootYear));",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate length and price",
+            "body": "A 2,000‑ft fence at $8 per foot with a 12‑year lifespan costs $16,000 total. Spread over 12 years, the annual cost is about $1,333.33, and the cost per foot per year is $0.67."
+          },
+          {
+            "heading": "Scenario 2 – Longer fence with lower material cost",
+            "body": "A 3,500‑ft fence at $6 per foot lasting 8 years totals $21,000. The yearly expense is $2,625, and the cost per foot per year rises to $0.75."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing the lifespan affect the annual cost?",
+            "a": "A longer lifespan spreads the same total cost over more years, lowering the annualized expense. Conversely, a shorter lifespan raises the yearly amount."
+          },
+          {
+            "q": "Can I include maintenance fees in this calculator?",
+            "a": "Add an extra line item to the cost per foot before calculating; the formula will then reflect the higher total and derived metrics."
+          },
+          {
+            "q": "Is the calculator suitable for irregular fence shapes?",
+            "a": "Yes, as long as you provide the total linear footage of all fence sections, the calculator treats the length as a single value."
+          }
+        ]
+      }
+    },
+    {
+      "id": 173,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Swimming Pool Installation Cost Estimator",
+      "slug": "swimming-pool-installation-cost-estimator",
+      "spec": {
+        "subtitle": "Estimate the total cost and financing impact of installing a swimming pool.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base Installation Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Interest Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Financing Term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Repayment Amount",
+        "secondary_label": "Total Interest Paid",
+        "ratio_label": "Interest-to-Principal Ratio",
+        "formula": "total = a * (1 + (b/100) * c)",
+        "formula_note": "The formula applies simple interest to the base installation cost over the financing term. It multiplies the principal by one plus the product of the annual rate (as a decimal) and the number of years.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  if (c === 0) { showError('Financing term cannot be zero.'); return; }\n  const total = a * (1 + (b / 100) * c);\n  const interest = total - a;\n  const ratio = a === 0 ? 0 : interest / a;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(interest);\n  const ratioStr = (ratio * 100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate cost and rate",
+            "body": "With a base cost of $8,000, a 6% annual interest rate, and a 8‑year term, the total repayment is $11,840, the interest paid is $3,840, and the interest‑to‑principal ratio is 48%."
+          },
+          {
+            "heading": "Scenario 2: Higher cost and longer term",
+            "body": "If the pool costs $12,000, the rate is 5%, and the loan runs for 12 years, the total repayment rises to $19,200, interest paid $7,200, and the ratio climbs to 60%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can I use a different interest calculation method?",
+            "a": "Yes, you can replace the simple‑interest formula with a compound‑interest version for more precise financing scenarios. Adjust the formula to total = a * Math.pow(1 + b/100, c)."
+          },
+          {
+            "q": "What does the interest‑to‑principal ratio tell me?",
+            "a": "It shows the proportion of interest relative to the original pool cost, helping you compare financing offers. A lower percentage means you pay less extra over the loan term."
+          },
+          {
+            "q": "Do I need to include maintenance costs in this estimator?",
+            "a": "This calculator focuses solely on installation and financing costs. Maintenance, utilities, and insurance should be added separately for a full ownership budget."
           }
         ]
       }
