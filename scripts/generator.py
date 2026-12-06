@@ -16,6 +16,18 @@ SITE_URL = "https://metricbench.vercel.app"
 BATCH_SIZE = 8
 REFRESH_EXISTING_PUBLISHED = True
 
+GOOGLE_VERIFICATION_FILE = "google1dca411aa188f10d.html"
+GOOGLE_VERIFICATION_CONTENT = "google-site-verification: google1dca411aa188f10d.html"
+GOOGLE_META_TAG = '<meta name="google-site-verification" content="wd-nrzZq9wFAfFKWKq9Qaj5T7SBPm66Yw-k-TRKcYF8" />'
+
+BING_VERIFICATION_FILE = "BingSiteAuth.xml"
+BING_VERIFICATION_CONTENT = (
+    '<?xml version="1.0"?>\n'
+    "<users>\n"
+    "\t<user>ED87F22ADE06B48FEA2F4067CD431913</user>\n"
+    "</users>\n"
+)
+
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
@@ -861,6 +873,14 @@ def write_support_pages(year: int) -> list[str]:
 
 
 def write_seo_and_monetization_files(published_pages: list, support_files: list[str]) -> None:
+    if GOOGLE_VERIFICATION_FILE and GOOGLE_VERIFICATION_CONTENT:
+        with open(f"{PUBLIC_DIR}/{GOOGLE_VERIFICATION_FILE}", "w", encoding="utf-8") as f:
+            f.write(GOOGLE_VERIFICATION_CONTENT)
+
+    if BING_VERIFICATION_FILE and BING_VERIFICATION_CONTENT:
+        with open(f"{PUBLIC_DIR}/{BING_VERIFICATION_FILE}", "w", encoding="utf-8") as f:
+            f.write(BING_VERIFICATION_CONTENT)
+
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     urls = [f"<url><loc>{SITE_URL}/</loc><lastmod>{today}</lastmod><priority>1.0</priority></url>"]
     for sf in support_files:
@@ -965,6 +985,7 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{SITE_NAME} &mdash; Precision Calculators &amp; Analytical Tools</title>
     <meta name="description" content="Clean calculators across finance, business, and quantitative topics with formulas, worked examples, and practical guidance.">
+    {GOOGLE_META_TAG}
     <link rel="canonical" href="{SITE_URL}/">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
