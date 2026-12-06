@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 126,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Home Depreciation and Resale Value Estimator"
-    },
-    {
-      "id": 127,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Home Selling Net Proceeds Calculator"
-    },
-    {
-      "id": 128,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Real Estate Agent Commission Calculator"
-    },
-    {
-      "id": 129,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Home Purchase Closing Cost Estimator"
-    },
-    {
-      "id": 130,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Buyer vs Seller Closing Cost Calculator"
-    },
-    {
-      "id": 131,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "House Flipping Profit Calculator"
-    },
-    {
-      "id": 132,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Fix-and-Flip Renovation Budget Estimator"
-    },
-    {
-      "id": 133,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Rental Property Cash Flow Calculator"
-    },
-    {
       "id": 134,
       "category": "Mortgages, Housing & Real Estate",
       "title": "Rental Property ROI Calculator"
@@ -5126,6 +5086,54 @@
       "category": "Mortgages, Housing & Real Estate",
       "title": "Home Appreciation Value Calculator",
       "slug": "home-appreciation-value-calculator"
+    },
+    {
+      "id": 126,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Home Depreciation and Resale Value Estimator",
+      "slug": "home-depreciation-and-resale-value-estimator"
+    },
+    {
+      "id": 127,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Home Selling Net Proceeds Calculator",
+      "slug": "home-selling-net-proceeds-calculator"
+    },
+    {
+      "id": 128,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Real Estate Agent Commission Calculator",
+      "slug": "real-estate-agent-commission-calculator"
+    },
+    {
+      "id": 129,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Home Purchase Closing Cost Estimator",
+      "slug": "home-purchase-closing-cost-estimator"
+    },
+    {
+      "id": 130,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Buyer vs Seller Closing Cost Calculator",
+      "slug": "buyer-vs-seller-closing-cost-calculator"
+    },
+    {
+      "id": 131,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "House Flipping Profit Calculator",
+      "slug": "house-flipping-profit-calculator"
+    },
+    {
+      "id": 132,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Fix-and-Flip Renovation Budget Estimator",
+      "slug": "fix-and-flip-renovation-budget-estimator"
+    },
+    {
+      "id": 133,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Rental Property Cash Flow Calculator",
+      "slug": "rental-property-cash-flow-calculator"
     }
   ]
 }
