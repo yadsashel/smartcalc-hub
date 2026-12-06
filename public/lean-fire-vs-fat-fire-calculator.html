@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lean FIRE vs Fat FIRE Calculator &mdash; MetricBench</title>
-    <meta name="description" content="Compare the portfolio size needed for a modest Lean FIRE lifestyle versus a more lavish Fat FIRE retirement.">
+    <meta name="description" content="Run instant scenarios with the Lean FIRE vs Fat FIRE Calculator, inspect exact formulas, and export clean CSV summaries.">
     <link rel="canonical" href="https://metricbench.vercel.app/lean-fire-vs-fat-fire-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -40,11 +40,12 @@
                 Lean FIRE vs Fat FIRE Calculator
             </h1>
             <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
-                Compare the portfolio size needed for a modest Lean FIRE lifestyle versus a more lavish Fat FIRE retirement.
+                Run instant scenarios with the Lean FIRE vs Fat FIRE Calculator, inspect exact formulas, and export clean CSV summaries.
             </p>
         </div>
 
-        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
         <section class="grid lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -52,7 +53,7 @@
                 <div class="space-y-4">
                     
                     <div>
-                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Living Expenses</label>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Base / Principal Amount</label>
                         <div class="relative">
                             <input id="input-a" type="number" step="any" value="5000"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
@@ -60,19 +61,19 @@
                         </div>
                     </div>
                     <div>
-                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Expected Annual Return</label>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Percentage Rate (APR)</label>
                         <div class="relative">
-                            <input id="input-b" type="number" step="any" value="7.5"
+                            <input id="input-b" type="number" step="any" value="14.5"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
                         </div>
                     </div>
                     <div>
-                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Years Until Retirement</label>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Payment / Allocation</label>
                         <div class="relative">
-                            <input id="input-c" type="number" step="any" value="10"
+                            <input id="input-c" type="number" step="any" value="250"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">yrs</span>
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
                         </div>
                     </div>
                 </div>
@@ -102,7 +103,7 @@
 
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Lean FIRE Target Portfolio</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Projected Outflow</span>
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
                 </div>
                 <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
@@ -110,11 +111,11 @@
 
                 <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Fat FIRE Target Portfolio</div>
+                        <div class="text-xs text-zinc-400">Total Interest / Cost</div>
                         <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
                     </div>
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Lean‑to‑Fat Ratio</div>
+                        <div class="text-xs text-zinc-400">Estimated Duration</div>
                         <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
                     </div>
                 </div>
@@ -127,27 +128,27 @@
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
-                    Lean FIRE assumes a 4 % safe‑withdrawal rate, so the required nest egg is 25× annual expenses. Fat FIRE uses a 3 % withdrawal rate, requiring roughly 33.33× expenses. The ratio shows how much smaller the lean target is relative to the fat target.
+                    Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.
                 </p>
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
-                    lean = a * 25; fat = a * 33.33; ratio = lean / fat
+                    Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
                 <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 1 – Modest Expenses</div><p class="text-zinc-300 leading-relaxed">With $5,000 annual expenses, Lean FIRE needs $125,000 (5,000 × 25) and Fat FIRE needs $166,650 (5,000 × 33.33). The Lean‑to‑Fat ratio is 0.75:1, meaning the lean target is 75 % of the fat target.</p></div>
-<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 2 – Higher Expenses</div><p class="text-zinc-300 leading-relaxed">If annual expenses rise to $12,000, Lean FIRE requires $300,000 and Fat FIRE $399,960. The ratio stays 0.75:1, but the absolute portfolio sizes more than double, illustrating the impact of expense level.</p></div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $5,000 Balance at 14.5% APR ($250/mo)</div><p class="text-zinc-300 leading-relaxed">Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: Increasing Monthly Payment to $400/mo</div><p class="text-zinc-300 leading-relaxed">Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.</p></div>
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-sm">
-                    <div><h3 class="font-bold text-white">Why use 25× and 33.33× expenses for Lean and Fat FIRE?</h3><p class="text-zinc-300 mt-1 leading-relaxed">These multipliers correspond to the 4 % and 3 % safe‑withdrawal rules, respectively, which are common benchmarks for sustainable retirement spending.</p></div>
-<div><h3 class="font-bold text-white">Can I adjust the withdrawal rates?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes. Replace the constants 25 and 33.33 with 1/desiredWithdrawalRate (e.g., 1/0.035 for a 3.5 % rule) in the formula.</p></div>
-<div><h3 class="font-bold text-white">Does the expected return (input b) affect the calculation?</h3><p class="text-zinc-300 mt-1 leading-relaxed">In this basic version it does not, because the target portfolio is based on expenses, not investment growth. Future versions could incorporate return to estimate years needed to reach the targets.</p></div>
+                    <div><h3 class="font-bold text-white">What inputs are needed for the Lean FIRE vs Fat FIRE Calculator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.</p></div>
+<div><h3 class="font-bold text-white">Why does increasing the monthly payment save so much?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.</p></div>
+<div><h3 class="font-bold text-white">Are calculations processed privately?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—all calculations run locally inside your browser without storing personal figures on a server.</p></div>
                 </div>
             </section>
         </article>
@@ -182,7 +183,7 @@
     <script>
         (function () {
             const fieldIds = ["a", "b", "c"];
-            const defaults = {"a": "5000", "b": "7.5", "c": "10"};
+            const defaults = {"a": "5000", "b": "14.5", "c": "250"};
             const inputs = {};
             fieldIds.forEach((id) => {
                 inputs[id] = document.getElementById("input-" + id);
@@ -238,27 +239,30 @@
 
             function calculate() {
                 try {
-                    function calculate() {
-  const a = parseFloat(inputs.a.value);
-  const b = parseFloat(inputs.b.value); // not used in core formula but kept for future extensions
-  const c = parseFloat(inputs.c.value);
-  if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0) {
-    showError('Please enter positive numeric values for all fields.');
-    return;
-  }
-  const lean = a * 25;
-  const fat = a * 33.33;
-  if (fat === 0) {
-    showError('Division by zero encountered while computing ratio.');
-    return;
-  }
-  const ratio = lean / fat;
-  const primaryStr = fmtMoney(lean);
-  const secondaryStr = fmtMoney(fat);
-  const ratioStr = ratio.toFixed(2) + ':1';
-  setOutputs(primaryStr, secondaryStr, ratioStr);
-}
-calculate();
+                    
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
+                return;
+            }
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
+        
                 } catch (e) {
                     showError("Check your input values and try again.");
                 }

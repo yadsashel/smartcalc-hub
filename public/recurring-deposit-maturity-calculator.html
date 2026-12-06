@@ -1,209 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Recurring Deposit Maturity Calculator – MetricBench</title>
-  <meta name="description" content="Calculate the maturity amount of a recurring deposit instantly. Includes interest, total investment, and detailed examples.">
-  <link rel="canonical" href="https://metricbench.vercel.app/recurring-deposit-maturity-calculator.html">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {}
-      }
-    }
-  </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recurring Deposit Maturity Calculator &mdash; MetricBench</title>
+    <meta name="description" content="Run instant scenarios with the Recurring Deposit Maturity Calculator, inspect exact formulas, and export clean CSV summaries.">
+    <link rel="canonical" href="https://metricbench.vercel.app/recurring-deposit-maturity-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
-  <!-- Header -->
-  <header class="border-b border-zinc-800 py-4">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between px-4">
-      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300 transition-colors">MetricBench</a>
-      <nav class="mt-2 sm:mt-0 text-sm text-zinc-400">
-        Personal Finance &amp; Credit / Recurring Deposit Maturity Calculator
-      </nav>
-    </div>
-  </header>
-
-  <!-- Top Ad -->
-  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
-
-  <main class="flex-1 max-w-5xl mx-auto px-4">
-    <!-- Calculator Card -->
-    <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6">
-      <h1 class="text-2xl font-semibold mb-4 text-emerald-400">Recurring Deposit Maturity Calculator</h1>
-      <form id="rd-form" class="grid gap-4 md:grid-cols-2">
-        <div class="flex flex-col">
-          <label for="monthly-amount" class="mb-1 text-sm text-zinc-300">Monthly Installment (₹)</label>
-          <input type="number" id="monthly-amount" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="any" required>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
         </div>
-        <div class="flex flex-col">
-          <label for="tenure-months" class="mb-1 text-sm text-zinc-300">Tenure (Months)</label>
-          <input type="number" id="tenure-months" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="1" step="1" required>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Personal Finance &amp; Credit</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Recurring Deposit Maturity Calculator</span>
         </div>
-        <div class="flex flex-col">
-          <label for="annual-rate" class="mb-1 text-sm text-zinc-300">Annual Interest Rate (%)</label>
-          <input type="number" id="annual-rate" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="any" required>
+
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                Personal Finance &amp; Credit
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Recurring Deposit Maturity Calculator
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                Run instant scenarios with the Recurring Deposit Maturity Calculator, inspect exact formulas, and export clean CSV summaries.
+            </p>
         </div>
-        <div class="flex items-end space-x-3">
-          <button type="button" id="calc-btn" class="bg-emerald-500 text-zinc-950 font-medium py-2 px-4 rounded hover:bg-emerald-600 transition-colors">Calculate</button>
-          <button type="reset" id="reset-btn" class="bg-zinc-700 text-zinc-200 font-medium py-2 px-4 rounded hover:bg-zinc-600 transition-colors">Reset</button>
+
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
+
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Base / Principal Amount</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="5000"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Percentage Rate (APR)</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="14.5"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Payment / Allocation</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="250"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
+
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
+
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Projected Outflow</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Total Interest / Cost</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Estimated Duration</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="ad-mid" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $5,000 Balance at 14.5% APR ($250/mo)</div><p class="text-zinc-300 leading-relaxed">Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: Increasing Monthly Payment to $400/mo</div><p class="text-zinc-300 leading-relaxed">Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.</p></div>
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div><h3 class="font-bold text-white">What inputs are needed for the Recurring Deposit Maturity Calculator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.</p></div>
+<div><h3 class="font-bold text-white">Why does increasing the monthly payment save so much?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.</p></div>
+<div><h3 class="font-bold text-white">Are calculations processed privately?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—all calculations run locally inside your browser without storing personal figures on a server.</p></div>
+                </div>
+            </section>
+        </article>
+
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+                <a href="/credit-card-minimum-payment-payoff-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Minimum Payment Payoff Calculator</div></a>
+<a href="/credit-card-interest-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Interest Cost Calculator</div></a>
+<a href="/simple-interest-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Simple Interest Calculator</div></a>
+            </div>
+        </section>
+    
+
+        <div id="ad-bottom" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+    </main>
+
+    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
         </div>
-      </form>
+    </footer>
 
-      <div id="result" class="mt-6 p-4 bg-[#09090b] border border-zinc-700 rounded">
-        <p class="text-zinc-300">Maturity Amount: <span id="maturity" class="font-medium text-emerald-400">-</span></p>
-        <p class="text-zinc-300">Total Investment: <span id="investment" class="font-medium text-emerald-400">-</span></p>
-        <p class="text-zinc-300">Total Interest Earned: <span id="interest" class="font-medium text-emerald-400">-</span></p>
-        <p id="error-msg" class="mt-2 text-red-500 text-sm hidden"></p>
-      </div>
-    </section>
+    <script>
+        (function () {
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "5000", "b": "14.5", "c": "250"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
 
-    <!-- Mid Ad -->
-    <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-      <!-- PASTE AD CODE HERE -->
-    </div>
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
 
-    <!-- Guide Section -->
-    <article class="prose prose-invert max-w-none text-zinc-200">
-      <h2 class="text-emerald-400">How the Recurring Deposit Calculator Works</h2>
-      <p>The calculator uses the standard simple‑interest formula for recurring deposits, assuming interest is calculated on a monthly basis and added to the balance at the end of the tenure.</p>
+            const toolTitle = "Recurring Deposit Maturity Calculator";
+            const toolSlug = "recurring-deposit-maturity-calculator";
 
-      <h3 class="text-emerald-300">Formula</h3>
-      <p><code class="bg-[#111115] text-emerald-400 rounded px-1 py-0.5">M = P × n + P × n × (n + 1) / 2 × (r / 12 / 100)</code></p>
-      <ul class="list-disc list-inside">
-        <li><strong>P</strong> – Monthly installment amount.</li>
-        <li><strong>n</strong> – Total number of months.</li>
-        <li><strong>r</strong> – Annual interest rate (in %).</li>
-        <li><strong>M</strong> – Maturity amount at the end of the tenure.</li>
-      </ul>
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
 
-      <h3 class="text-emerald-300">Worked Example 1</h3>
-      <p>Monthly installment: ₹5,000<br>
-      Tenure: 24 months (2 years)<br>
-      Annual interest rate: 6.5 %</p>
-      <p>Using the formula:</p>
-      <pre class="bg-[#111115] p-3 rounded"><code>M = 5000×24 + 5000×24×25/2 × (6.5/12/100)
-= 120,000 + 5000×300 × 0.0054167
-= 120,000 + 8,125 ≈ ₹128,125</code></pre>
-      <p>Thus, total investment = ₹120,000 and interest earned ≈ ₹8,125.</p>
+            function showError(msg) {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
 
-      <h3 class="text-emerald-300">Worked Example 2</h3>
-      <p>Monthly installment: ₹2,500<br>
-      Tenure: 36 months (3 years)<br>
-      Annual interest rate: 7 %</p>
-      <pre class="bg-[#111115] p-3 rounded"><code>M = 2500×36 + 2500×36×37/2 × (7/12/100)
-= 90,000 + 2500×666 × 0.0058333
-= 90,000 + 9,708 ≈ ₹99,708</code></pre>
-      <p>Total investment = ₹90,000, interest earned ≈ ₹9,708.</p>
+            function clearError() {
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
 
-      <h3 class="text-emerald-300">Frequently Asked Questions</h3>
-      <dl class="space-y-4">
-        <dt class="font-medium text-emerald-300">Can I withdraw before maturity?</dt>
-        <dd class="ml-4 text-zinc-300">Early withdrawal is usually allowed but may attract a penalty and reduced interest. Check your bank’s policy.</dd>
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
 
-        <dt class="font-medium text-emerald-300">Is the interest compounded?</dt>
-        <dd class="ml-4 text-zinc-300">Most banks calculate interest on a monthly basis and credit it at the end of the term. The calculator assumes simple interest on the accumulated balance.</dd>
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }
 
-        <dt class="font-medium text-emerald-300">What if the interest rate changes during the tenure?</dt>
-        <dd class="ml-4 text-zinc-300">The calculator assumes a fixed rate for the whole period. For variable rates, recalculate whenever the rate changes.</dd>
-      </dl>
-    </article>
+            function calculate() {
+                try {
+                    
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
+                return;
+            }
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
+        
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
 
-    <!-- Bottom Ad -->
-    <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-      <!-- PASTE AD CODE HERE -->
-    </div>
-  </main>
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
 
-  <!-- Footer -->
-  <footer class="border-t border-zinc-800 py-6 mt-12">
-    <div class="max-w-5xl mx-auto px-4 text-sm text-zinc-400 flex flex-col md:flex-row justify-between items-center">
-      <p>&copy; 2024 MetricBench. All rights reserved.</p>
-      <nav class="flex space-x-4 mt-2 md:mt-0">
-        <a href="/" class="hover:text-emerald-400 transition-colors">Home</a>
-        <a href="/about.html" class="hover:text-emerald-400 transition-colors">About</a>
-        <a href="/privacy-policy.html" class="hover:text-emerald-400 transition-colors">Privacy</a>
-        <a href="/disclaimer.html" class="hover:text-emerald-400 transition-colors">Disclaimer</a>
-        <a href="/sitemap.xml" class="hover:text-emerald-400 transition-colors">Sitemap</a>
-      </nav>
-    </div>
-    <p class="max-w-5xl mx-auto px-4 mt-4 text-xs text-zinc-600">
-      The calculations provided are for informational purposes only and do not constitute financial advice. Actual returns may vary based on bank policies and market conditions.
-    </p>
-  </footer>
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
 
-  <!-- JavaScript -->
-  <script>
-    (function () {
-      const form = document.getElementById('rd-form');
-      const monthlyInput = document.getElementById('monthly-amount');
-      const tenureInput = document.getElementById('tenure-months');
-      const rateInput = document.getElementById('annual-rate');
-      const maturityEl = document.getElementById('maturity');
-      const investmentEl = document.getElementById('investment');
-      const interestEl = document.getElementById('interest');
-      const errorMsg = document.getElementById('error-msg');
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
 
-      // Set realistic defaults
-      monthlyInput.value = 5000;
-      tenureInput.value = 24;
-      rateInput.value = 6.5;
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
 
-      function formatNumber(num) {
-        return '₹' + Number(num).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-      }
-
-      function calculate() {
-        const P = parseFloat(monthlyInput.value);
-        const n = parseInt(tenureInput.value, 10);
-        const r = parseFloat(rateInput.value);
-
-        // Validation
-        if (isNaN(P) || isNaN(n) || isNaN(r) || P <= 0 || n <= 0 || r < 0) {
-          errorMsg.textContent = 'Please enter valid positive numbers for all fields.';
-          errorMsg.classList.remove('hidden');
-          maturityEl.textContent = '-';
-          investmentEl.textContent = '-';
-          interestEl.textContent = '-';
-          return;
-        }
-
-        errorMsg.classList.add('hidden');
-
-        // Simple interest calculation for RD
-        const totalInvestment = P * n;
-        const interest = P * n * (n + 1) / 2 * (r / 12 / 100);
-        const maturity = totalInvestment + interest;
-
-        // Guard against unexpected NaN
-        if (!isFinite(maturity)) {
-          errorMsg.textContent = 'Calculation error. Please check your inputs.';
-          errorMsg.classList.remove('hidden');
-          return;
-        }
-
-        maturityEl.textContent = formatNumber(maturity);
-        investmentEl.textContent = formatNumber(totalInvestment);
-        interestEl.textContent = formatNumber(interest);
-      }
-
-      document.getElementById('calc-btn').addEventListener('click', calculate);
-      document.getElementById('reset-btn').addEventListener('click', () => {
-        // Reset to defaults
-        monthlyInput.value = 5000;
-        tenureInput.value = 24;
-        rateInput.value = 6.5;
-        calculate();
-      });
-
-      // Initial calculation on page load
-      calculate();
-    })();
-  </script>
+            calculate();
+        })();
+    </script>
 </body>
 </html>

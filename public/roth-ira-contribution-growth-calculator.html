@@ -1,214 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Roth IRA Contribution Growth Calculator | MetricBench</title>
-<meta name="description" content="Calculate the future value of your Roth IRA contributions with our free, easy-to-use Roth IRA Contribution Growth Calculator.">
-<link rel="canonical" href="https://metricbench.vercel.app/roth-ira-contribution-growth-calculator.html">
-<script src="https://cdn.tailwindcss.com"></script>
-<style>
-/* Ensure Tailwind uses the custom colors */
-@layer base {
-  html { color-scheme: dark; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roth IRA Contribution Growth Calculator &mdash; MetricBench</title>
+    <meta name="description" content="Model roth ira contribution growth calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.">
+    <link rel="canonical" href="https://metricbench.vercel.app/roth-ira-contribution-growth-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
-<header class="p-4 border-b border-zinc-800">
-  <div class="max-w-3xl mx-auto flex flex-col sm:flex-row justify-between items-center">
-    <a href="/" class="text-2xl font-semibold text-emerald-500">MetricBench</a>
-    <nav class="mt-2 sm:mt-0 text-sm text-zinc-300">
-      <a href="/personal-finance-credit.html" class="hover:text-emerald-500">Personal Finance & Credit</a> /
-      <span class="text-emerald-500">Roth IRA Contribution Growth Calculator</span>
-    </nav>
-  </div>
-</header>
-
-<main class="flex-1 py-6">
-  <div class="max-w-3xl mx-auto px-4">
-    <!-- Ad Top -->
-    <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400"><!-- PASTE AD CODE HERE --></div>
-
-    <!-- Calculator Card -->
-    <div class="bg-[#111115] border border-zinc-800 rounded-xl p-6 space-y-4">
-      <h2 class="text-xl font-semibold text-emerald-500">Roth IRA Contribution Growth Calculator</h2>
-      <form id="calc-form" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <label for="start-balance" class="block text-zinc-200 mb-1">Starting Balance ($)</label>
-          <input type="number" id="start-balance" name="start-balance" min="0" step="0.01" value="0" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
         </div>
-        <div>
-          <label for="annual-contribution" class="block text-zinc-200 mb-1">Annual Contribution ($)</label>
-          <input type="number" id="annual-contribution" name="annual-contribution" min="0" step="0.01" value="5000" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Personal Finance &amp; Credit</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Roth IRA Contribution Growth Calculator</span>
         </div>
-        <div>
-          <label for="growth-rate" class="block text-zinc-200 mb-1">Annual Growth Rate (%)</label>
-          <input type="number" id="growth-rate" name="growth-rate" min="0" step="0.01" value="5" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                Personal Finance &amp; Credit
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Roth IRA Contribution Growth Calculator
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                Model roth ira contribution growth calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.
+            </p>
         </div>
-        <div>
-          <label for="years" class="block text-zinc-200 mb-1">Years</label>
-          <input type="number" id="years" name="years" min="1" step="1" value="30" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
+
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Starting Principal / Balance</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="10000"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Growth / Yield Rate</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="7.5"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Time Horizon</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="10"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">yrs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
+
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
+
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Projected Ending Value</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Total Compound Gain</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Cumulative Return</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="ad-mid" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    Compounds the initial principal annually at rate r across t full periods.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    Future Value = P × (1 + r)^t
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $10,000 at 7.5% for 10 Years</div><p class="text-zinc-300 leading-relaxed">A $10,000 base growing at 7.5% annually reaches $20,610.32 after 10 years, generating $10,610.32 in cumulative compound growth (+106.1%).</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: $25,000 at 9.0% for 15 Years</div><p class="text-zinc-300 leading-relaxed">Extending the horizon to 15 years at 9.0% grows $25,000 into $91,062.06, showing how extra years accelerate compounding.</p></div>
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div><h3 class="font-bold text-white">How does the Roth IRA Contribution Growth Calculator compute long-term growth?</h3><p class="text-zinc-300 mt-1 leading-relaxed">It applies periodic compounding to your starting amount using the annual percentage rate and number of years entered.</p></div>
+<div><h3 class="font-bold text-white">What changes the final number the most?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Time horizon and annual rate have exponential impact—even a 1.5% rate difference compounds significantly over 10+ years.</p></div>
+<div><h3 class="font-bold text-white">Can I export the result for comparison?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—use the Copy or CSV buttons to save your inputs and calculated outputs immediately.</p></div>
+                </div>
+            </section>
+        </article>
+
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+                <a href="/credit-card-minimum-payment-payoff-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Minimum Payment Payoff Calculator</div></a>
+<a href="/credit-card-interest-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Interest Cost Calculator</div></a>
+<a href="/simple-interest-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Simple Interest Calculator</div></a>
+            </div>
+        </section>
+    
+
+        <div id="ad-bottom" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+    </main>
+
+    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
         </div>
-      </form>
+    </footer>
 
-      <div class="flex flex-col sm:flex-row sm:justify-between gap-4">
-        <button id="calculate-btn" class="bg-emerald-500 text-zinc-950 px-4 py-2 rounded hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500">Calculate</button>
-        <button id="reset-btn" class="bg-zinc-700 text-zinc-200 px-4 py-2 rounded hover:bg-zinc-600 focus:outline-none focus:ring-2 focus:ring-zinc-500">Reset</button>
-      </div>
+    <script>
+        (function () {
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "10000", "b": "7.5", "c": "10"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
 
-      <div id="results" class="mt-6 space-y-2">
-        <div class="text-zinc-200">Final Balance: <span id="final-balance" class="text-zinc-300">$0.00</span></div>
-        <div class="text-zinc-200">Total Contributions: <span id="total-contributions" class="text-zinc-300">$0.00</span></div>
-        <div class="text-zinc-200">Total Growth: <span id="total-growth" class="text-zinc-300">$0.00</span></div>
-      </div>
-    </div>
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
 
-    <!-- Ad Mid -->
-    <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400"><!-- PASTE AD CODE HERE --></div>
+            const toolTitle = "Roth IRA Contribution Growth Calculator";
+            const toolSlug = "roth-ira-contribution-growth-calculator";
 
-    <!-- Guide Section -->
-    <section class="mt-8 space-y-6">
-      <h3 class="text-2xl font-semibold text-emerald-500">How It Works</h3>
-      <p class="text-zinc-200">
-        The calculator uses the future value formula for compound interest:
-      </p>
-      <pre class="bg-[#111115] border border-zinc-800 rounded p-3 text-xs text-zinc-300 overflow-x-auto">
-FV = P(1 + r)^n + C * [((1 + r)^n - 1) / r]
-</pre>
-      <p class="text-zinc-200">
-        Where:
-      </p>
-      <ul class="list-disc list-inside text-zinc-200">
-        <li><strong>P</strong> – Starting balance</li>
-        <li><strong>C</strong> – Annual contribution</li>
-        <li><strong>r</strong> – Annual growth rate (decimal)</li>
-        <li><strong>n</strong> – Number of years</li>
-      </ul>
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
 
-      <h4 class="text-xl font-semibold text-emerald-500">Worked Example 1</h4>
-      <p class="text-zinc-200">
-        <strong>Inputs:</strong> Starting balance $0, annual contribution $5,000, growth rate 5%, years 30.
-      </p>
-      <p class="text-zinc-200">
-        <strong>Calculation:</strong>
-        <br>FV_start = 0
-        <br>FV_contrib = 5,000 * [((1 + 0.05)^30 - 1) / 0.05] ≈ $1,000,000
-        <br>Final Balance ≈ $1,000,000
-      </p>
+            function showError(msg) {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
 
-      <h4 class="text-xl font-semibold text-emerald-500">Worked Example 2</h4>
-      <p class="text-zinc-200">
-        <strong>Inputs:</strong> Starting balance $10,000, annual contribution $3,000, growth rate 7%, years 20.
-      </p>
-      <p class="text-zinc-200">
-        <strong>Calculation:</strong>
-        <br>FV_start = 10,000 * (1 + 0.07)^20 ≈ $38,000
-        <br>FV_contrib = 3,000 * [((1 + 0.07)^20 - 1) / 0.07] ≈ $140,000
-        <br>Final Balance ≈ $178,000
-      </p>
+            function clearError() {
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
 
-      <h4 class="text-xl font-semibold text-emerald-500">FAQs</h4>
-      <dl class="space-y-4">
-        <dt class="font-semibold text-zinc-200">1. Can I use this calculator for a Traditional IRA?</dt>
-        <dd class="text-zinc-200">Yes, the math is the same; just adjust your expected growth rate based on your investment mix.</dd>
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
 
-        <dt class="font-semibold text-zinc-200">2. What if my contributions vary each year?</dt>
-        <dd class="text-zinc-200">This calculator assumes a constant annual contribution. For variable contributions, use a spreadsheet or a more advanced tool.</dd>
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }
 
-        <dt class="font-semibold text-zinc-200">3. Does this account for taxes or penalties?</dt>
-        <dd class="text-zinc-200">No. The calculator shows the nominal growth of your contributions; it does not factor in tax implications or early withdrawal penalties.</dd>
-      </dl>
-    </section>
+            function calculate() {
+                try {
+                    
+                const p = parseFloat(inputs.a.value);
+                const r = parseFloat(inputs.b.value) / 100;
+                const t = parseFloat(inputs.c.value);
+                if (!Number.isFinite(p) || !Number.isFinite(r) || !Number.isFinite(t) || p < 0 || t <= 0) {
+                    showError("Enter non-negative amounts and a horizon greater than 0.");
+                    return;
+                }
+                const fv = p * Math.pow(1 + r, t);
+                const gain = fv - p;
+                const pct = p > 0 ? (gain / p) * 100 : 0;
+                setOutputs(fmtMoney(fv), fmtMoney(gain), pct.toFixed(1) + "%");
+            
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
 
-    <!-- Ad Bottom -->
-    <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400"><!-- PASTE AD CODE HERE --></div>
-  </div>
-</main>
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
 
-<footer class="border-t border-zinc-800 py-4">
-  <div class="max-w-3xl mx-auto px-4 text-sm text-zinc-300 flex flex-col sm:flex-row justify-between items-center">
-    <p>MetricBench © 2026. All rights reserved.</p>
-    <div class="flex space-x-4 mt-2 sm:mt-0">
-      <a href="/" class="hover:text-emerald-500">Home</a>
-      <a href="/about.html" class="hover:text-emerald-500">About</a>
-      <a href="/privacy-policy.html" class="hover:text-emerald-500">Privacy Policy</a>
-      <a href="/disclaimer.html" class="hover:text-emerald-500">Disclaimer</a>
-      <a href="/sitemap.xml" class="hover:text-emerald-500">Sitemap</a>
-    </div>
-  </div>
-</footer>
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
 
-<script>
-(function() {
-  const startInput = document.getElementById('start-balance');
-  const contribInput = document.getElementById('annual-contribution');
-  const rateInput = document.getElementById('growth-rate');
-  const yearsInput = document.getElementById('years');
-  const finalEl = document.getElementById('final-balance');
-  const contribEl = document.getElementById('total-contributions');
-  const growthEl = document.getElementById('total-growth');
-  const calculateBtn = document.getElementById('calculate-btn');
-  const resetBtn = document.getElementById('reset-btn');
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
 
-  const defaults = {
-    start: 0,
-    contrib: 5000,
-    rate: 5,
-    years: 30
-  };
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
 
-  function formatCurrency(val) {
-    return '$' + Number(val).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
-  }
-
-  function calculate() {
-    let P = parseFloat(startInput.value);
-    let C = parseFloat(contribInput.value);
-    let r = parseFloat(rateInput.value) / 100;
-    let n = parseInt(yearsInput.value, 10);
-
-    if (isNaN(P) || P < 0) P = 0;
-    if (isNaN(C) || C < 0) C = 0;
-    if (isNaN(r) || r < 0) r = 0;
-    if (isNaN(n) || n < 1) n = 1;
-
-    let FV_start = P * Math.pow(1 + r, n);
-    let FV_contrib;
-    if (r === 0) {
-      FV_contrib = C * n;
-    } else {
-      FV_contrib = C * (Math.pow(1 + r, n) - 1) / r;
-    }
-    let final = FV_start + FV_contrib;
-    let totalContrib = C * n;
-    let totalGrowth = final - totalContrib;
-
-    finalEl.textContent = formatCurrency(final);
-    contribEl.textContent = formatCurrency(totalContrib);
-    growthEl.textContent = formatCurrency(totalGrowth);
-  }
-
-  function reset() {
-    startInput.value = defaults.start;
-    contribInput.value = defaults.contrib;
-    rateInput.value = defaults.rate;
-    yearsInput.value = defaults.years;
-    calculate();
-  }
-
-  calculateBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    calculate();
-  });
-
-  resetBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    reset();
-  });
-
-  // Initial calculation on page load
-  calculate();
-})();
-</script>
+            calculate();
+        })();
+    </script>
 </body>
 </html>

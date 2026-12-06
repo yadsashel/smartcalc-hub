@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wedding Savings Budget Calculator &mdash; MetricBench</title>
-    <meta name="description" content="Calculate how much you need to save each month to afford your dream wedding.">
+    <meta name="description" content="Model wedding savings budget calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.">
     <link rel="canonical" href="https://metricbench.vercel.app/wedding-savings-budget-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -40,11 +40,12 @@
                 Wedding Savings Budget Calculator
             </h1>
             <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
-                Calculate how much you need to save each month to afford your dream wedding.
+                Model wedding savings budget calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.
             </p>
         </div>
 
-        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
         <section class="grid lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -52,25 +53,25 @@
                 <div class="space-y-4">
                     
                     <div>
-                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Desired Wedding Cost</label>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Starting Principal / Balance</label>
                         <div class="relative">
-                            <input id="input-a" type="number" step="any" value="20000"
+                            <input id="input-a" type="number" step="any" value="10000"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
                         </div>
                     </div>
                     <div>
-                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Expected Annual Investment Return</label>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Growth / Yield Rate</label>
                         <div class="relative">
-                            <input id="input-b" type="number" step="any" value="5"
+                            <input id="input-b" type="number" step="any" value="7.5"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
                         </div>
                     </div>
                     <div>
-                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Years Until Wedding</label>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Time Horizon</label>
                         <div class="relative">
-                            <input id="input-c" type="number" step="any" value="2"
+                            <input id="input-c" type="number" step="any" value="10"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">yrs</span>
                         </div>
@@ -102,7 +103,7 @@
 
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Monthly Savings Needed</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Projected Ending Value</span>
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
                 </div>
                 <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
@@ -110,11 +111,11 @@
 
                 <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Total Savings at Wedding (incl. interest)</div>
+                        <div class="text-xs text-zinc-400">Total Compound Gain</div>
                         <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
                     </div>
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Interest Contribution Ratio</div>
+                        <div class="text-xs text-zinc-400">Cumulative Return</div>
                         <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
                     </div>
                 </div>
@@ -127,27 +128,27 @@
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
-                    The formula rearranges the future‑value of an ordinary annuity to solve for the required monthly contribution. It accounts for compound interest earned each month over the total number of months until the wedding.
+                    Compounds the initial principal annually at rate r across t full periods.
                 </p>
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
-                    monthly = target * i / ((1 + i) ** (years * 12) - 1) where i = (rate/100)/12
+                    Future Value = P × (1 + r)^t
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
                 <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 1: $30,000 wedding in 3 years with 4% return</div><p class="text-zinc-300 leading-relaxed">Using a $30,000 target, 4% annual return, and 3 years, the calculator shows a monthly savings need of about $785, total contributions of $28,260, and an interest contribution ratio of roughly 6.2%.</p></div>
-<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 2: $15,000 wedding in 1 year with 0% return</div><p class="text-zinc-300 leading-relaxed">With a $15,000 goal, 0% return, and only 1 year to save, you must set aside $1,250 each month, total contributions equal the target ($15,000), and the interest contribution ratio is 0%.</p></div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $10,000 at 7.5% for 10 Years</div><p class="text-zinc-300 leading-relaxed">A $10,000 base growing at 7.5% annually reaches $20,610.32 after 10 years, generating $10,610.32 in cumulative compound growth (+106.1%).</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: $25,000 at 9.0% for 15 Years</div><p class="text-zinc-300 leading-relaxed">Extending the horizon to 15 years at 9.0% grows $25,000 into $91,062.06, showing how extra years accelerate compounding.</p></div>
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-sm">
-                    <div><h3 class="font-bold text-white">What if my expected investment return is zero?</h3><p class="text-zinc-300 mt-1 leading-relaxed">The calculator falls back to a simple division of the target amount by the total months, giving you the straight‑line monthly savings needed.</p></div>
-<div><h3 class="font-bold text-white">Can I input a negative interest rate?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Negative rates are allowed mathematically, but they will increase the required monthly savings because the formula assumes the interest reduces the amount you need to contribute.</p></div>
-<div><h3 class="font-bold text-white">How does the Interest Contribution Ratio help me?</h3><p class="text-zinc-300 mt-1 leading-relaxed">It shows what percentage of the total amount saved comes from investment earnings, letting you see how much your savings plan relies on growth versus direct contributions.</p></div>
+                    <div><h3 class="font-bold text-white">How does the Wedding Savings Budget Calculator compute long-term growth?</h3><p class="text-zinc-300 mt-1 leading-relaxed">It applies periodic compounding to your starting amount using the annual percentage rate and number of years entered.</p></div>
+<div><h3 class="font-bold text-white">What changes the final number the most?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Time horizon and annual rate have exponential impact—even a 1.5% rate difference compounds significantly over 10+ years.</p></div>
+<div><h3 class="font-bold text-white">Can I export the result for comparison?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—use the Copy or CSV buttons to save your inputs and calculated outputs immediately.</p></div>
                 </div>
             </section>
         </article>
@@ -182,7 +183,7 @@
     <script>
         (function () {
             const fieldIds = ["a", "b", "c"];
-            const defaults = {"a": "20000", "b": "5", "c": "2"};
+            const defaults = {"a": "10000", "b": "7.5", "c": "10"};
             const inputs = {};
             fieldIds.forEach((id) => {
                 inputs[id] = document.getElementById("input-" + id);
@@ -238,35 +239,19 @@
 
             function calculate() {
                 try {
-                    function calculate(){
-  const target = parseFloat(inputs.a.value);
-  const rate = parseFloat(inputs.b.value);
-  const years = parseFloat(inputs.c.value);
-  if(isNaN(target)||isNaN(rate)||isNaN(years)||years===0){
-    showError('Please enter valid numbers and a non‑zero number of years');
-    return;
-  }
-  const i = rate/100/12;
-  const N = years*12;
-  let monthly;
-  if(i===0){
-    monthly = target / N;
-  } else {
-    const denominator = Math.pow(1+i, N) - 1;
-    if(denominator===0){
-      showError('Invalid parameters causing division by zero');
-      return;
-    }
-    monthly = target * i / denominator;
-  }
-  const total = monthly * N;
-  const interest = total - target;
-  const ratio = interest/total;
-  const primaryStr = fmtMoney(monthly) + '/mo';
-  const secondaryStr = fmtMoney(total);
-  const ratioStr = (ratio*100).toFixed(2) + '%';
-  setOutputs(primaryStr, secondaryStr, ratioStr);
-}
+                    
+                const p = parseFloat(inputs.a.value);
+                const r = parseFloat(inputs.b.value) / 100;
+                const t = parseFloat(inputs.c.value);
+                if (!Number.isFinite(p) || !Number.isFinite(r) || !Number.isFinite(t) || p < 0 || t <= 0) {
+                    showError("Enter non-negative amounts and a horizon greater than 0.");
+                    return;
+                }
+                const fv = p * Math.pow(1 + r, t);
+                const gain = fv - p;
+                const pct = p > 0 ? (gain / p) * 100 : 0;
+                setOutputs(fmtMoney(fv), fmtMoney(gain), pct.toFixed(1) + "%");
+            
                 } catch (e) {
                     showError("Check your input values and try again.");
                 }

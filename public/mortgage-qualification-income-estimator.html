@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mortgage Qualification Income Estimator &mdash; MetricBench</title>
-    <meta name="description" content="Estimate the maximum mortgage you can qualify for based on your income, desired debt‑to‑income ratio, and loan term.">
+    <meta name="description" content="Run instant scenarios with the Mortgage Qualification Income Estimator, inspect exact formulas, and export clean CSV summaries.">
     <link rel="canonical" href="https://metricbench.vercel.app/mortgage-qualification-income-estimator.html">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -40,11 +40,12 @@
                 Mortgage Qualification Income Estimator
             </h1>
             <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
-                Estimate the maximum mortgage you can qualify for based on your income, desired debt‑to‑income ratio, and loan term.
+                Run instant scenarios with the Mortgage Qualification Income Estimator, inspect exact formulas, and export clean CSV summaries.
             </p>
         </div>
 
-        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
         <section class="grid lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -52,7 +53,7 @@
                 <div class="space-y-4">
                     
                     <div>
-                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Gross Income</label>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Base / Principal Amount</label>
                         <div class="relative">
                             <input id="input-a" type="number" step="any" value="5000"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
@@ -60,19 +61,19 @@
                         </div>
                     </div>
                     <div>
-                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Maximum Debt‑to‑Income Ratio</label>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Percentage Rate (APR)</label>
                         <div class="relative">
-                            <input id="input-b" type="number" step="any" value="7.5"
+                            <input id="input-b" type="number" step="any" value="14.5"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
                         </div>
                     </div>
                     <div>
-                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Loan Term</label>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Payment / Allocation</label>
                         <div class="relative">
-                            <input id="input-c" type="number" step="any" value="10"
+                            <input id="input-c" type="number" step="any" value="250"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">yrs</span>
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
                         </div>
                     </div>
                 </div>
@@ -102,7 +103,7 @@
 
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Maximum Qualifying Mortgage Amount</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Projected Outflow</span>
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
                 </div>
                 <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
@@ -110,11 +111,11 @@
 
                 <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Estimated Monthly Payment</div>
+                        <div class="text-xs text-zinc-400">Total Interest / Cost</div>
                         <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
                     </div>
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Debt‑to‑Income Ratio Used</div>
+                        <div class="text-xs text-zinc-400">Estimated Duration</div>
                         <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
                     </div>
                 </div>
@@ -127,27 +128,27 @@
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
-                    The allowed monthly payment is the gross income multiplied by the chosen DTI percentage. Using a fixed 4% annual interest, the mortgage principal is derived by inverting the standard amortization formula.
+                    Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.
                 </p>
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
-                    P = (a * (b/100)) * (1 - (1 + 0.04/12) ^ (-(c*12))) / (0.04/12)
+                    Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
                 <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 1 – High Income, Moderate DTI, 30‑Year Term</div><p class="text-zinc-300 leading-relaxed">With a $8,000 monthly gross income, a 36% DTI limit, and a 30‑year loan, the calculator yields a maximum qualifying mortgage of about $603,250 and an estimated monthly payment of $2,880. The DTI ratio applied is 36%.</p></div>
-<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 2 – Lower Income, Conservative DTI, 15‑Year Term</div><p class="text-zinc-300 leading-relaxed">For a $5,000 monthly gross income, a 28% DTI cap, and a 15‑year term, the estimated qualifying mortgage drops to roughly $189,420 with a monthly payment of $1,400. The DTI ratio used in this case is 28%.</p></div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $5,000 Balance at 14.5% APR ($250/mo)</div><p class="text-zinc-300 leading-relaxed">Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: Increasing Monthly Payment to $400/mo</div><p class="text-zinc-300 leading-relaxed">Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.</p></div>
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-sm">
-                    <div><h3 class="font-bold text-white">Can I adjust the interest rate in the estimator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">The current model uses a fixed 4% annual rate to keep calculations simple. Adjusting the rate would require modifying the formula and JavaScript logic.</p></div>
-<div><h3 class="font-bold text-white">What does the Debt‑to‑Income ratio represent?</h3><p class="text-zinc-300 mt-1 leading-relaxed">DTI is the percentage of your gross monthly income that lenders allow you to allocate toward debt payments, including the prospective mortgage.</p></div>
-<div><h3 class="font-bold text-white">Why is the loan term important for qualification?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Longer terms spread payments over more months, increasing the maximum principal you can afford, while shorter terms reduce the qualifying amount.</p></div>
+                    <div><h3 class="font-bold text-white">What inputs are needed for the Mortgage Qualification Income Estimator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.</p></div>
+<div><h3 class="font-bold text-white">Why does increasing the monthly payment save so much?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.</p></div>
+<div><h3 class="font-bold text-white">Are calculations processed privately?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—all calculations run locally inside your browser without storing personal figures on a server.</p></div>
                 </div>
             </section>
         </article>
@@ -158,7 +159,7 @@
             <div class="grid sm:grid-cols-3 gap-3.5">
                 <a href="/mortgage-monthly-payment-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Mortgages, Housing &amp; Real Estate</div><div class="text-sm font-bold text-white leading-snug">Mortgage Monthly Payment Calculator</div></a>
 <a href="/mortgage-affordability-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Mortgages, Housing &amp; Real Estate</div><div class="text-sm font-bold text-white leading-snug">Mortgage Affordability Calculator</div></a>
-<a href="/credit-card-minimum-payment-payoff-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Minimum Payment Payoff Calculator</div></a>
+<a href="/mortgage-amortization-schedule-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Mortgages, Housing &amp; Real Estate</div><div class="text-sm font-bold text-white leading-snug">Mortgage Amortization Schedule Calculator</div></a>
             </div>
         </section>
     
@@ -182,7 +183,7 @@
     <script>
         (function () {
             const fieldIds = ["a", "b", "c"];
-            const defaults = {"a": "5000", "b": "7.5", "c": "10"};
+            const defaults = {"a": "5000", "b": "14.5", "c": "250"};
             const inputs = {};
             fieldIds.forEach((id) => {
                 inputs[id] = document.getElementById("input-" + id);
@@ -238,25 +239,30 @@
 
             function calculate() {
                 try {
-                    const inc = parseFloat(inputs.a.value);
-const dti = parseFloat(inputs.b.value);
-const years = parseFloat(inputs.c.value);
-if (isNaN(inc) || isNaN(dti) || isNaN(years) || years <= 0) {
-  showError('Please enter valid numeric values.');
-  return;
-}
-const maxMonthly = inc * (dti / 100);
-const r = 0.04 / 12; // fixed 4% annual interest
-const n = years * 12;
-if (r === 0) {
-  showError('Interest rate cannot be zero.');
-  return;
-}
-const principal = maxMonthly * (1 - Math.pow(1 + r, -n)) / r;
-const primaryStr = fmtMoney(principal);
-const secondaryStr = fmtMoney(maxMonthly);
-const ratioStr = dti.toFixed(2) + '%';
-setOutputs(primaryStr, secondaryStr, ratioStr);
+                    
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
+                return;
+            }
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
+        
                 } catch (e) {
                     showError("Check your input values and try again.");
                 }

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stock Profit and Loss Calculator &mdash; MetricBench</title>
-    <meta name="description" content="Calculate your total profit, annualized return, and profit‑to‑investment ratio for a stock holding.">
+    <meta name="description" content="Run instant scenarios with the Stock Profit and Loss Calculator, inspect exact formulas, and export clean CSV summaries.">
     <link rel="canonical" href="https://metricbench.vercel.app/stock-profit-and-loss-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -40,11 +40,12 @@
                 Stock Profit and Loss Calculator
             </h1>
             <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
-                Calculate your total profit, annualized return, and profit‑to‑investment ratio for a stock holding.
+                Run instant scenarios with the Stock Profit and Loss Calculator, inspect exact formulas, and export clean CSV summaries.
             </p>
         </div>
 
-        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
         <section class="grid lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -52,7 +53,7 @@
                 <div class="space-y-4">
                     
                     <div>
-                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Initial Investment Amount</label>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Base / Principal Amount</label>
                         <div class="relative">
                             <input id="input-a" type="number" step="any" value="5000"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
@@ -60,19 +61,19 @@
                         </div>
                     </div>
                     <div>
-                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Expected Annual Return Rate</label>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Percentage Rate (APR)</label>
                         <div class="relative">
-                            <input id="input-b" type="number" step="any" value="7.5"
+                            <input id="input-b" type="number" step="any" value="14.5"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
                         </div>
                     </div>
                     <div>
-                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Holding Period</label>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Payment / Allocation</label>
                         <div class="relative">
-                            <input id="input-c" type="number" step="any" value="10"
+                            <input id="input-c" type="number" step="any" value="250"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">yrs</span>
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
                         </div>
                     </div>
                 </div>
@@ -102,7 +103,7 @@
 
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Profit</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Projected Outflow</span>
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
                 </div>
                 <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
@@ -110,11 +111,11 @@
 
                 <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Annualized Return</div>
+                        <div class="text-xs text-zinc-400">Total Interest / Cost</div>
                         <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
                     </div>
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Profit‑to‑Investment Ratio</div>
+                        <div class="text-xs text-zinc-400">Estimated Duration</div>
                         <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
                     </div>
                 </div>
@@ -127,27 +128,27 @@
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
-                    The profit is the difference between the future value of the investment and the initial amount, using compound interest. Annualized return converts the total growth back to an equivalent yearly percentage, and the ratio expresses profit relative to the original capital.
+                    Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.
                 </p>
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
-                    Profit = a * ((1 + b/100) ^ c - 1); Annualized Return = ((1 + b/100) ^ (1/c) - 1) * 100; Ratio = Profit / a
+                    Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
                 <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 1: $5,000 invested at 7.5% for 10 years</div><p class="text-zinc-300 leading-relaxed">The calculator shows a total profit of $3,952.84, an annualized return of 7.50%, and a profit‑to‑investment ratio of 0.79.</p></div>
-<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 2: $8,000 invested at 5% for 15 years</div><p class="text-zinc-300 leading-relaxed">With a lower rate but longer horizon, the profit rises to $8,306.12, the annualized return stays at 5.00%, and the ratio improves to 1.04, illustrating the power of time.</p></div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $5,000 Balance at 14.5% APR ($250/mo)</div><p class="text-zinc-300 leading-relaxed">Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: Increasing Monthly Payment to $400/mo</div><p class="text-zinc-300 leading-relaxed">Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.</p></div>
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-sm">
-                    <div><h3 class="font-bold text-white">What if the return rate is negative?</h3><p class="text-zinc-300 mt-1 leading-relaxed">A negative rate will produce a profit value that is actually a loss, and the annualized return will also be negative, reflecting a decline in investment value.</p></div>
-<div><h3 class="font-bold text-white">Can I use this calculator for dividend‑only stocks?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes, treat the dividend yield as the annual return rate; the formula assumes reinvestment of those dividends each year.</p></div>
-<div><h3 class="font-bold text-white">Does the calculator account for taxes or fees?</h3><p class="text-zinc-300 mt-1 leading-relaxed">No, the basic model ignores taxes, commissions, and other fees; you can subtract those amounts from the profit after calculation for a net figure.</p></div>
+                    <div><h3 class="font-bold text-white">What inputs are needed for the Stock Profit and Loss Calculator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.</p></div>
+<div><h3 class="font-bold text-white">Why does increasing the monthly payment save so much?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.</p></div>
+<div><h3 class="font-bold text-white">Are calculations processed privately?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—all calculations run locally inside your browser without storing personal figures on a server.</p></div>
                 </div>
             </section>
         </article>
@@ -182,7 +183,7 @@
     <script>
         (function () {
             const fieldIds = ["a", "b", "c"];
-            const defaults = {"a": "5000", "b": "7.5", "c": "10"};
+            const defaults = {"a": "5000", "b": "14.5", "c": "250"};
             const inputs = {};
             fieldIds.forEach((id) => {
                 inputs[id] = document.getElementById("input-" + id);
@@ -238,20 +239,30 @@
 
             function calculate() {
                 try {
-                    let principal = parseFloat(inputs.a.value);
-let rate = parseFloat(inputs.b.value);
-let years = parseFloat(inputs.c.value);
-if (isNaN(principal) || isNaN(rate) || isNaN(years) || years === 0) {
-  showError('Please enter valid numeric values and a non‑zero holding period.');
-  return;
-}
-let profit = principal * (Math.pow(1 + rate/100, years) - 1);
-let annualized = (Math.pow(1 + rate/100, 1/years) - 1) * 100;
-let ratio = profit / principal;
-let primaryStr = fmtMoney(profit);
-let secondaryStr = annualized.toFixed(2) + '%';
-let ratioStr = ratio.toFixed(2);
-setOutputs(primaryStr, secondaryStr, ratioStr);
+                    
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
+                return;
+            }
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
+        
                 } catch (e) {
                     showError("Check your input values and try again.");
                 }

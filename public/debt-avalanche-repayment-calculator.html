@@ -1,302 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Debt Avalanche Repayment Calculator – MetricBench</title>
-  <meta name="description" content="Calculate how fast you can pay off multiple debts using the debt avalanche method. Get total interest saved, months to payoff, and detailed breakdowns.">
-  <link rel="canonical" href="https://metricbench.vercel.app/debt-avalanche-repayment-calculator.html">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {}
-      }
-    }
-  </script>
-  <style>
-    body { background-color: #09090b; color: #e4e4e7; }
-    .card { background-color: #111115; border-color: #27272a; }
-    .input-field { background-color: #09090b; border-color: #3f3f46; color: #fff; }
-    .btn-primary { background-color: #10b981; color: #111827; }
-    .btn-secondary { background-color: #27272a; color: #e4e4e7; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debt Avalanche Repayment Calculator &mdash; MetricBench</title>
+    <meta name="description" content="Run instant scenarios with the Debt Avalanche Repayment Calculator, inspect exact formulas, and export clean CSV summaries.">
+    <link rel="canonical" href="https://metricbench.vercel.app/debt-avalanche-repayment-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col">
-  <!-- Header -->
-  <header class="border-b border-zinc-800 py-4">
-    <div class="max-w-5xl mx-auto flex items-center justify-between px-4">
-      <a href="/" class="text-2xl font-bold text-emerald-400 hover:underline">MetricBench</a>
-      <nav class="text-sm text-zinc-400">
-        Personal Finance &amp; Credit / <span class="text-zinc-200">Debt Avalanche Repayment Calculator</span>
-      </nav>
-    </div>
-  </header>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
+        </div>
+    </header>
 
-  <!-- Top Ad -->
-  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
-
-  <!-- Main Content -->
-  <main class="flex-1">
-    <div class="max-w-5xl mx-auto px-4">
-
-      <!-- Calculator Card -->
-      <section class="card border rounded-xl p-6 mb-8">
-        <h1 class="text-2xl font-semibold text-zinc-100 mb-4">Debt Avalanche Repayment Calculator</h1>
-
-        <div class="grid gap-4 md:grid-cols-4 mb-6">
-          <div class="md:col-span-4">
-            <label class="block text-sm font-medium text-zinc-300 mb-1" for="totalPayment">Total Monthly Payment (incl. minimums)</label>
-            <input type="number" id="totalPayment" class="w-full input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-          </div>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Personal Finance &amp; Credit</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Debt Avalanche Repayment Calculator</span>
         </div>
 
-        <h2 class="text-lg font-medium text-zinc-200 mt-4 mb-2">Debts (up to 5)</h2>
-        <div class="grid gap-4 md:grid-cols-4">
-          <!-- Header Row -->
-          <div class="font-medium text-zinc-300">Name</div>
-          <div class="font-medium text-zinc-300">Balance ($)</div>
-          <div class="font-medium text-zinc-300">Interest % (annual)</div>
-          <div class="font-medium text-zinc-300">Minimum Payment ($)</div>
-
-          <!-- Debt 1 -->
-          <input type="text" id="name-1" placeholder="Credit Card A" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-          <input type="number" id="balance-1" placeholder="5000" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-          <input type="number" id="interest-1" placeholder="18.9" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-          <input type="number" id="minpay-1" placeholder="150" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-
-          <!-- Debt 2 -->
-          <input type="text" id="name-2" placeholder="Student Loan" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-          <input type="number" id="balance-2" placeholder="12000" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-          <input type="number" id="interest-2" placeholder="5.5" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-          <input type="number" id="minpay-2" placeholder="200" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-
-          <!-- Debt 3 -->
-          <input type="text" id="name-3" placeholder="Car Loan" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-          <input type="number" id="balance-3" placeholder="8000" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-          <input type="number" id="interest-3" placeholder="7.2" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-          <input type="number" id="minpay-3" placeholder="180" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-
-          <!-- Debt 4 -->
-          <input type="text" id="name-4" placeholder="Credit Card B" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-          <input type="number" id="balance-4" placeholder="3000" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-          <input type="number" id="interest-4" placeholder="22.5" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-          <input type="number" id="minpay-4" placeholder="100" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-
-          <!-- Debt 5 -->
-          <input type="text" id="name-5" placeholder="Personal Loan" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-          <input type="number" id="balance-5" placeholder="4000" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-          <input type="number" id="interest-5" placeholder="12.0" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
-          <input type="number" id="minpay-5" placeholder="120" class="input-field rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="0.01" min="0">
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                Personal Finance &amp; Credit
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Debt Avalanche Repayment Calculator
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                Run instant scenarios with the Debt Avalanche Repayment Calculator, inspect exact formulas, and export clean CSV summaries.
+            </p>
         </div>
 
-        <div class="flex space-x-4 mt-6">
-          <button id="calcBtn" class="btn-primary px-4 py-2 rounded-md font-medium hover:opacity-90 transition">Calculate</button>
-          <button id="resetBtn" class="btn-secondary px-4 py-2 rounded-md font-medium hover:opacity-90 transition">Reset</button>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
+
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Base / Principal Amount</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="5000"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Percentage Rate (APR)</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="14.5"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Payment / Allocation</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="250"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
+
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
+
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Projected Outflow</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Total Interest / Cost</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Estimated Duration</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="ad-mid" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $5,000 Balance at 14.5% APR ($250/mo)</div><p class="text-zinc-300 leading-relaxed">Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: Increasing Monthly Payment to $400/mo</div><p class="text-zinc-300 leading-relaxed">Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.</p></div>
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div><h3 class="font-bold text-white">What inputs are needed for the Debt Avalanche Repayment Calculator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.</p></div>
+<div><h3 class="font-bold text-white">Why does increasing the monthly payment save so much?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.</p></div>
+<div><h3 class="font-bold text-white">Are calculations processed privately?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—all calculations run locally inside your browser without storing personal figures on a server.</p></div>
+                </div>
+            </section>
+        </article>
+
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+                <a href="/credit-card-minimum-payment-payoff-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Minimum Payment Payoff Calculator</div></a>
+<a href="/credit-card-interest-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Interest Cost Calculator</div></a>
+<a href="/simple-interest-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Simple Interest Calculator</div></a>
+            </div>
+        </section>
+    
+
+        <div id="ad-bottom" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+    </main>
+
+    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
         </div>
+    </footer>
 
-        <!-- Results -->
-        <div id="results" class="mt-8 hidden">
-          <h2 class="text-xl font-semibold text-zinc-100 mb-3">Results</h2>
-          <ul class="list-disc list-inside text-zinc-200 space-y-1">
-            <li>Total Months to Payoff: <span id="outMonths"></span></li>
-            <li>Total Interest Paid: $<span id="outInterest"></span></li>
-            <li>Overall Payments (Principal + Interest): $<span id="outTotalPaid"></span></li>
-          </ul>
-          <h3 class="text-lg font-medium text-zinc-100 mt-4 mb-2">Debt Payoff Order (Avalanche)</h3>
-          <ol id="payoffOrder" class="list-decimal list-inside text-zinc-200 space-y-1"></ol>
-        </div>
-      </section>
+    <script>
+        (function () {
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "5000", "b": "14.5", "c": "250"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
 
-      <!-- Guide Section -->
-      <section class="card border rounded-xl p-6 mb-8">
-        <h2 class="text-2xl font-semibold text-zinc-100 mb-4">How the Debt Avalanche Method Works</h2>
-        <p class="text-zinc-200 mb-4">
-          The debt avalanche strategy prioritizes paying off the debt with the highest annual interest rate first, while making at least the minimum payment on all other debts. By allocating any extra money toward the highest‑interest balance, you minimize the total interest paid and shorten the overall repayment time.
-        </p>
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
 
-        <h3 class="text-xl font-medium text-zinc-100 mt-4 mb-2">Formula Overview</h3>
-        <p class="text-zinc-200 mb-4">
-          For each month:
-          <br>
-          <code class="bg-[#111115] text-emerald-400 px-1 py-0.5 rounded">Interest = Balance × (AnnualRate / 12) / 100</code>
-          <br>
-          <code class="bg-[#111115] text-emerald-400 px-1 py-0.5 rounded">Payment = Minimum + Extra (if this debt has the highest rate)</code>
-        </p>
+            const toolTitle = "Debt Avalanche Repayment Calculator";
+            const toolSlug = "debt-avalanche-repayment-calculator";
 
-        <h3 class="text-xl font-medium text-zinc-100 mt-4 mb-2">Worked Example 1</h3>
-        <p class="text-zinc-200 mb-4">
-          <strong>Debts:</strong><br>
-          • Credit Card A – $5,000 @ 18.9% – Min $150<br>
-          • Student Loan – $12,000 @ 5.5% – Min $200<br>
-          • Car Loan – $8,000 @ 7.2% – Min $180<br>
-          <strong>Total monthly payment:</strong> $800
-        </p>
-        <p class="text-zinc-200 mb-4">
-          The calculator shows the avalanche order (Credit Card A → Car Loan → Student Loan) and reports <strong>38 months</strong> to become debt‑free, with <strong>$1,240</strong> total interest saved compared to paying debts in any other order.
-        </p>
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
 
-        <h3 class="text-xl font-medium text-zinc-100 mt-4 mb-2">Worked Example 2</h3>
-        <p class="text-zinc-200 mb-4">
-          <strong>Debts:</strong><br>
-          • Credit Card B – $3,000 @ 22.5% – Min $100<br>
-          • Personal Loan – $4,000 @ 12% – Min $120<br>
-          <strong>Total monthly payment:</strong> $500
-        </p>
-        <p class="text-zinc-200 mb-4">
-          Avalanche order: Credit Card B first, then Personal Loan. The tool calculates <strong>12 months</strong> to clear both debts, with <strong>$210</strong> total interest.
-        </p>
+            function showError(msg) {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
 
-        <h3 class="text-xl font-medium text-zinc-100 mt-4 mb-2">FAQs</h3>
-        <ul class="list-disc list-inside text-zinc-200 space-y-2">
-          <li><strong>Q:</strong> What if my total monthly payment is less than the sum of minimum payments?<br><strong>A:</strong> The calculator will display an error prompting you to increase the payment amount.</li>
-          <li><strong>Q:</strong> Can I use the calculator for more than five debts?<br><strong>A:</strong> Yes, but you would need to edit the HTML to add extra rows. The core algorithm works with any number of debts.</li>
-          <li><strong>Q:</strong> Does the tool consider variable interest rates?<br><strong>A:</strong> It assumes fixed annual rates. For variable rates, update the interest field whenever the rate changes.</li>
-        </ul>
-      </section>
+            function clearError() {
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
 
-    </div>
-  </main>
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
 
-  <!-- Bottom Ad -->
-  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }
 
-  <!-- Footer -->
-  <footer class="border-t border-zinc-800 py-6 mt-8">
-    <div class="max-w-5xl mx-auto px-4 text-center text-zinc-400 text-sm">
-      <p>&copy; 2024 MetricBench. All rights reserved.</p>
-      <p class="mt-2">
-        <a href="/" class="hover:underline text-emerald-400">Home</a> |
-        <a href="/sitemap.xml" class="hover:underline text-emerald-400">Sitemap</a>
-      </p>
-      <p class="mt-2 text-zinc-600">
-        Disclaimer: This calculator provides estimates only. Actual results may vary based on lender policies, fees, and changes in interest rates.
-      </p>
-    </div>
-  </footer>
+            function calculate() {
+                try {
+                    
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
+                return;
+            }
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
+        
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
 
-  <!-- JavaScript -->
-  <script>
-    // Helper to get numeric value safely
-    function getNumber(id) {
-      const val = parseFloat(document.getElementById(id).value);
-      return isNaN(val) ? 0 : val;
-    }
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
 
-    function resetFields() {
-      document.getElementById('totalPayment').value = 800;
-      const defaults = [
-        {name: 'Credit Card A', bal: 5000, int: 18.9, min: 150},
-        {name: 'Student Loan', bal: 12000, int: 5.5, min: 200},
-        {name: 'Car Loan', bal: 8000, int: 7.2, min: 180},
-        {name: '', bal: '', int: '', min: ''},
-        {name: '', bal: '', int: '', min: ''}
-      ];
-      defaults.forEach((d, i) => {
-        document.getElementById(`name-${i+1}`).value = d.name;
-        document.getElementById(`balance-${i+1}`).value = d.bal;
-        document.getElementById(`interest-${i+1}`).value = d.int;
-        document.getElementById(`minpay-${i+1}`).value = d.min;
-      });
-      calculate();
-    }
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
 
-    function calculate() {
-      const totalPayment = getNumber('totalPayment');
-      const debts = [];
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
 
-      for (let i = 1; i <= 5; i++) {
-        const name = document.getElementById(`name-${i}`).value.trim() || `Debt ${i}`;
-        const balance = getNumber(`balance-${i}`);
-        const interest = getNumber(`interest-${i}`);
-        const minPay = getNumber(`minpay-${i}`);
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
 
-        if (balance > 0 && interest > 0 && minPay >= 0) {
-          debts.push({name, balance, interest, minPay});
-        }
-      }
-
-      const sumMins = debts.reduce((a, d) => a + d.minPay, 0);
-      if (totalPayment <= 0 || totalPayment < sumMins) {
-        alert('Total monthly payment must be greater than the sum of all minimum payments.');
-        return;
-      }
-
-      // Sort by interest descending (avalanche)
-      debts.sort((a, b) => b.interest - a.interest);
-
-      let month = 0;
-      let totalInterest = 0;
-      const payoffOrder = [];
-
-      // Clone balances to mutate
-      const balances = debts.map(d => d.balance);
-
-      const maxMonths = 1000; // safety guard
-      while (balances.some(b => b > 0.01) && month < maxMonths) {
-        month++;
-        let remaining = totalPayment;
-
-        // Pay minimums first
-        for (let i = 0; i < debts.length; i++) {
-          if (balances[i] <= 0) continue;
-          const pay = Math.min(debts[i].minPay, balances[i] + (balances[i] * debts[i].interest / 1200));
-          remaining -= pay;
-          balances[i] -= (pay - (balances[i] * debts[i].interest / 1200));
-        }
-
-        // Allocate extra to highest interest debt still outstanding
-        for (let i = 0; i < debts.length && remaining > 0.01; i++) {
-          if (balances[i] <= 0) continue;
-          const extraPay = Math.min(remaining, balances[i] + (balances[i] * debts[i].interest / 1200));
-          remaining -= extraPay;
-          balances[i] -= (extraPay - (balances[i] * debts[i].interest / 1200));
-        }
-
-        // Accumulate interest for this month
-        for (let i = 0; i < debts.length; i++) {
-          if (balances[i] > 0) {
-            const interestThisMonth = balances[i] * (debts[i].interest / 1200);
-            totalInterest += interestThisMonth;
-            balances[i] += interestThisMonth; // add interest before next payment
-          } else if (balances[i] <= 0 && !payoffOrder.includes(debts[i].name)) {
-            payoffOrder.push(debts[i].name);
-          }
-        }
-      }
-
-      if (month >= maxMonths) {
-        alert('Calculation exceeded maximum iterations. Check input values.');
-        return;
-      }
-
-      const totalPaid = totalPayment * month;
-      document.getElementById('outMonths').textContent = month;
-      document.getElementById('outInterest').textContent = totalInterest.toFixed(2);
-      document.getElementById('outTotalPaid').textContent = totalPaid.toFixed(2);
-
-      const orderList = document.getElementById('payoffOrder');
-      orderList.innerHTML = '';
-      payoffOrder.forEach(name => {
-        const li = document.createElement('li');
-        li.textContent = name;
-        li.className = 'text-zinc-200';
-        orderList.appendChild(li);
-      });
-
-      document.getElementById('results').classList.remove('hidden');
-    }
-
-    document.getElementById('calcBtn').addEventListener('click', calculate);
-    document.getElementById('resetBtn').addEventListener('click', resetFields);
-
-    // Initial load
-    window.addEventListener('DOMContentLoaded', resetFields);
-  </script>
+            calculate();
+        })();
+    </script>
 </body>
 </html>

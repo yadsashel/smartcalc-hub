@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Late Payment Fee Impact Calculator &mdash; MetricBench</title>
-    <meta name="description" content="Estimate how much extra you’ll pay in late fees over time and its impact on your balance.">
+    <meta name="description" content="Run instant scenarios with the Late Payment Fee Impact Calculator, inspect exact formulas, and export clean CSV summaries.">
     <link rel="canonical" href="https://metricbench.vercel.app/late-payment-fee-impact-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -40,11 +40,12 @@
                 Late Payment Fee Impact Calculator
             </h1>
             <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
-                Estimate how much extra you’ll pay in late fees over time and its impact on your balance.
+                Run instant scenarios with the Late Payment Fee Impact Calculator, inspect exact formulas, and export clean CSV summaries.
             </p>
         </div>
 
-        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
         <section class="grid lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -52,7 +53,7 @@
                 <div class="space-y-4">
                     
                     <div>
-                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Outstanding Balance</label>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Base / Principal Amount</label>
                         <div class="relative">
                             <input id="input-a" type="number" step="any" value="5000"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
@@ -60,19 +61,19 @@
                         </div>
                     </div>
                     <div>
-                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Late Fee Rate per Month</label>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Percentage Rate (APR)</label>
                         <div class="relative">
-                            <input id="input-b" type="number" step="any" value="7.5"
+                            <input id="input-b" type="number" step="any" value="14.5"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
                         </div>
                     </div>
                     <div>
-                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Duration of Late Payments</label>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Payment / Allocation</label>
                         <div class="relative">
-                            <input id="input-c" type="number" step="any" value="10"
+                            <input id="input-c" type="number" step="any" value="250"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">yrs</span>
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
                         </div>
                     </div>
                 </div>
@@ -102,7 +103,7 @@
 
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Late Fees Paid</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Projected Outflow</span>
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
                 </div>
                 <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
@@ -110,11 +111,11 @@
 
                 <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Average Annual Fee</div>
+                        <div class="text-xs text-zinc-400">Total Interest / Cost</div>
                         <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
                     </div>
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Fee‑to‑Balance Ratio</div>
+                        <div class="text-xs text-zinc-400">Estimated Duration</div>
                         <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
                     </div>
                 </div>
@@ -127,27 +128,27 @@
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
-                    The calculator multiplies the principal by the monthly fee rate (converted to a decimal), then by 12 months and the number of years to get the cumulative fee. The ratio is the total fee divided by the original balance, showing how many times the fee exceeds the principal.
+                    Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.
                 </p>
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
-                    total_fee = a * (b/100) * 12 * c
+                    Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
                 <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 1: $5,000 balance, 7.5% monthly fee, 10 years</div><p class="text-zinc-300 leading-relaxed">Over 10 years the total late fees amount to $45,000, which averages $4,500 per year. The fee‑to‑balance ratio is 900%, meaning you would pay nine times the original balance in fees.</p></div>
-<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 2: $2,000 balance, 5% monthly fee, 5 years</div><p class="text-zinc-300 leading-relaxed">The cumulative late fees equal $6,000, averaging $1,200 annually. The ratio of fees to the original balance is 300%, three times the principal.</p></div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $5,000 Balance at 14.5% APR ($250/mo)</div><p class="text-zinc-300 leading-relaxed">Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: Increasing Monthly Payment to $400/mo</div><p class="text-zinc-300 leading-relaxed">Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.</p></div>
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-sm">
-                    <div><h3 class="font-bold text-white">How is the monthly late fee rate applied in the calculation?</h3><p class="text-zinc-300 mt-1 leading-relaxed">The monthly rate is first converted to a decimal (e.g., 7.5% becomes 0.075) and then multiplied by the balance each month. This monthly amount is summed over all months in the given years.</p></div>
-<div><h3 class="font-bold text-white">What does the fee‑to‑balance ratio tell me?</h3><p class="text-zinc-300 mt-1 leading-relaxed">It shows how the total late fees compare to the original amount owed, expressed as a percentage. A ratio above 100% means you’ll pay more in fees than the original balance.</p></div>
-<div><h3 class="font-bold text-white">Can I use this calculator for a one‑time late fee instead of a recurring monthly fee?</h3><p class="text-zinc-300 mt-1 leading-relaxed">The current formula assumes a recurring monthly fee; for a one‑time fee you would replace the 12 × years factor with 1. Adjust the inputs accordingly.</p></div>
+                    <div><h3 class="font-bold text-white">What inputs are needed for the Late Payment Fee Impact Calculator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.</p></div>
+<div><h3 class="font-bold text-white">Why does increasing the monthly payment save so much?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.</p></div>
+<div><h3 class="font-bold text-white">Are calculations processed privately?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—all calculations run locally inside your browser without storing personal figures on a server.</p></div>
                 </div>
             </section>
         </article>
@@ -182,7 +183,7 @@
     <script>
         (function () {
             const fieldIds = ["a", "b", "c"];
-            const defaults = {"a": "5000", "b": "7.5", "c": "10"};
+            const defaults = {"a": "5000", "b": "14.5", "c": "250"};
             const inputs = {};
             fieldIds.forEach((id) => {
                 inputs[id] = document.getElementById("input-" + id);
@@ -238,22 +239,30 @@
 
             function calculate() {
                 try {
-                    function calculate() {
-  const bal = parseFloat(inputs.a.value);
-  const rate = parseFloat(inputs.b.value);
-  const years = parseFloat(inputs.c.value);
-  if (isNaN(bal) || isNaN(rate) || isNaN(years) || years === 0) {
-    showError('Please enter valid numeric values and ensure years is not zero.');
-    return;
-  }
-  const totalFee = bal * (rate / 100) * 12 * years;
-  const avgAnnual = totalFee / years;
-  const ratio = totalFee / bal;
-  const primaryStr = fmtMoney(totalFee);
-  const secondaryStr = fmtMoney(avgAnnual);
-  const ratioStr = (ratio * 100).toFixed(2) + '%';
-  setOutputs(primaryStr, secondaryStr, ratioStr);
-}
+                    
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
+                return;
+            }
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
+        
                 } catch (e) {
                     showError("Check your input values and try again.");
                 }

@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 134,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Rental Property ROI Calculator"
-    },
-    {
-      "id": 135,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Rental Property Cap Rate Calculator"
-    },
-    {
-      "id": 136,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Gross Rent Multiplier Calculator"
-    },
-    {
-      "id": 137,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Net Operating Income Calculator for Real Estate"
-    },
-    {
-      "id": 138,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Cash-on-Cash Rental Property Return Calculator"
-    },
-    {
-      "id": 139,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Rental Property Break-Even Occupancy Calculator"
-    },
-    {
-      "id": 140,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Vacancy Loss Estimator for Rental Properties"
-    },
-    {
-      "id": 141,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Rental Yield Calculator"
-    },
-    {
       "id": 142,
       "category": "Mortgages, Housing & Real Estate",
       "title": "Rent Increase Impact Calculator"
@@ -5134,6 +5094,478 @@
       "category": "Mortgages, Housing & Real Estate",
       "title": "Rental Property Cash Flow Calculator",
       "slug": "rental-property-cash-flow-calculator"
+    },
+    {
+      "id": 134,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Rental Property ROI Calculator",
+      "slug": "rental-property-roi-calculator",
+      "spec": {
+        "subtitle": "Estimate your rental property's cash‑on‑cash return, total cash flow, and overall ROI over a chosen holding period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Initial Investment (Down Payment)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Net Cash‑Flow Yield",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Holding Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Cash‑on‑Cash Return",
+        "secondary_label": "Total Cash Flow",
+        "ratio_label": "Overall ROI",
+        "formula": "cashOnCash = b; totalCashFlow = a * (b/100) * c; overallROI = (totalCashFlow / a) * 100",
+        "formula_note": "Cash‑on‑cash return is simply the annual net‑cash‑flow yield expressed as a percentage. Total cash flow multiplies that annual amount by the holding period, and overall ROI compares the accumulated cash flow to the original investment.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {\n    showError('Please enter valid numbers and ensure the investment is non‑zero.');\n    return;\n  }\n  const cashOnCash = b; // already a percentage\n  const totalCashFlow = a * (b / 100) * c;\n  const overallROI = (totalCashFlow / a) * 100;\n  const primaryStr = cashOnCash.toFixed(2) + '%';\n  const secondaryStr = fmtMoney(totalCashFlow);\n  const ratioStr = overallROI.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Modest Investment, Strong Yield",
+            "body": "With a $5,000 down payment, a 7.5% annual net‑cash‑flow yield, and a 10‑year hold, the calculator shows a cash‑on‑cash return of 7.50%, total cash flow of $3,750, and an overall ROI of 75.00%."
+          },
+          {
+            "heading": "Scenario 2 – Larger Investment, Lower Yield",
+            "body": "If the down payment rises to $20,000 but the yield drops to 5% over the same 10‑year period, cash‑on‑cash is 5.00%, total cash flow becomes $10,000, and overall ROI falls to 50.00%, illustrating the impact of yield on profitability."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does cash‑on‑cash return represent?",
+            "a": "It measures the annual return on the actual cash you invested, expressed as a percentage of that investment."
+          },
+          {
+            "q": "Why is the holding period important?",
+            "a": "The longer you hold the property, the more cumulative cash flow you generate, which directly raises the overall ROI."
+          },
+          {
+            "q": "Can I include appreciation in this calculator?",
+            "a": "This version focuses on cash flow only; to factor appreciation you would need a separate calculation that adds projected property value gains."
+          }
+        ]
+      }
+    },
+    {
+      "id": 135,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Rental Property Cap Rate Calculator",
+      "slug": "rental-property-cap-rate-calculator",
+      "spec": {
+        "subtitle": "Determine the annual rate of return on a rental property based on net operating income and current market value.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Net Operating Income (NOI)",
+            "default": "12000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Current Property Market Value",
+            "default": "250000",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Target Cap Rate",
+            "default": "5.0",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Calculated Cap Rate",
+        "secondary_label": "Implied Property Value",
+        "ratio_label": "NOI to Value Ratio",
+        "formula": "Cap Rate = (Annual NOI / Property Value) * 100",
+        "formula_note": "The capitalization rate is calculated by dividing the annual net operating income by the current market value of the property. This metric excludes financing costs and provides a direct measure of the property's yield relative to its price.",
+        "js_body": "const noi = parseFloat(inputs.a.value);\nconst value = parseFloat(inputs.b.value);\nconst target = parseFloat(inputs.c.value);\n\nif (isNaN(noi) || isNaN(value) || isNaN(target)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (value === 0) {\n  showError('Property value cannot be zero.');\n  return;\n}\n\nconst capRate = (noi / value) * 100;\nconst impliedValue = noi / (target / 100);\nconst ratio = noi / value;\n\nconst primaryStr = fmtMoney(capRate, 2) + '%';\nconst secondaryStr = fmtMoney(impliedValue, 0);\nconst ratioStr = fmtMoney(ratio, 4);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Single-Family Rental",
+            "body": "For a property valued at $250,000 with an annual NOI of $12,000, the calculated cap rate is 4.80%. This indicates a moderate return typical for stable residential markets."
+          },
+          {
+            "heading": "High-Yield Commercial Property",
+            "body": "If the same $12,000 NOI is applied to a property with a lower market value of $200,000, the cap rate increases to 6.00%. This higher yield reflects the lower purchase price relative to the income stream."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is considered a good cap rate for rental properties?",
+            "body": "A good cap rate typically ranges from 4% to 10%, depending on the location and property type. Higher-risk properties generally require higher cap rates to compensate investors for the increased risk."
+          },
+          {
+            "q": "How does the cap rate differ from cash-on-cash return?",
+            "body": "Cap rate is based on the total property value and excludes financing, while cash-on-cash return is based on the initial cash investment and includes debt. Cap rate is used for comparing properties without financing, whereas cash-on-cash return reflects the actual return on invested cash."
+          },
+          {
+            "q": "Can the cap rate be negative?",
+            "body": "Yes, the cap rate can be negative if the annual net operating income is negative, meaning the property costs more to operate than it generates in revenue. This indicates a loss-making property that requires immediate attention or renovation."
+          }
+        ]
+      }
+    },
+    {
+      "id": 136,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Gross Rent Multiplier Calculator",
+      "slug": "gross-rent-multiplier-calculator",
+      "spec": {
+        "subtitle": "Quickly assess a property's investment efficiency by calculating its Gross Rent Multiplier.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Purchase Price",
+            "default": "250000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Monthly Gross Rent",
+            "default": "1800",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Vacancy Rate",
+            "default": "5",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Gross Rent Multiplier (GRM)",
+        "secondary_label": "Annual Gross Income",
+        "ratio_label": "Cap Rate",
+        "formula": "GRM = a / (b * 12 * (1 - c/100))",
+        "formula_note": "The GRM is the purchase price divided by the annual gross rent after adjusting for vacancy. The cap rate is the annual gross rent divided by the purchase price, expressed as a percentage.",
+        "js_body": "let price = parseFloat(inputs.a.value);\nlet rent = parseFloat(inputs.b.value);\nlet vacancy = parseFloat(inputs.c.value);\nif (isNaN(price) || isNaN(rent) || isNaN(vacancy)) { showError('Please enter valid numbers.'); return; }\nif (price === 0) { showError('Purchase price cannot be zero.'); return; }\nlet annualRent = rent * 12 * (1 - vacancy / 100);\nif (annualRent === 0) { showError('Annual rent after vacancy cannot be zero.'); return; }\nlet grm = price / annualRent;\nlet capRate = (annualRent / price) * 100;\nlet primaryStr = grm.toFixed(2);\nlet secondaryStr = fmtMoney(annualRent.toFixed(2));\nlet ratioStr = capRate.toFixed(2) + '%';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate rent, low vacancy",
+            "body": "A property priced at $250,000 with $1,800 monthly rent and a 5% vacancy yields an annual gross income of $20,520. The GRM is 12.16 and the cap rate is 8.21%."
+          },
+          {
+            "heading": "Scenario 2: Higher rent, higher vacancy",
+            "body": "If the same price property rents for $2,200 monthly but experiences a 12% vacancy, annual gross income drops to $23,232. The GRM improves to 10.77, while the cap rate rises to 9.29%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the Gross Rent Multiplier useful?",
+            "a": "GRM provides a quick, rent‑focused snapshot of investment value without accounting for expenses. It helps compare properties before deeper financial analysis."
+          },
+          {
+            "q": "How does vacancy rate affect the GRM?",
+            "a": "A higher vacancy rate reduces the effective annual rent, increasing the GRM and indicating a less efficient investment. Adjusting for vacancy yields a more realistic metric."
+          },
+          {
+            "q": "Can I use GRM for multi‑family properties?",
+            "a": "Yes, sum the gross rents of all units and apply the same formula. Ensure the vacancy rate reflects the entire portfolio."
+          }
+        ]
+      }
+    },
+    {
+      "id": 137,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Net Operating Income Calculator for Real Estate",
+      "slug": "net-operating-income-calculator-for-real-estate",
+      "spec": {
+        "subtitle": "Calculate annual and total net operating income for a rental property based on income, expense ratio, and holding period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Rental Income",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Operating Expense Ratio",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Holding Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual NOI",
+        "secondary_label": "Total NOI (Holding Period)",
+        "ratio_label": "Average Monthly NOI",
+        "formula": "Annual NOI = a × (1 - b/100); Total NOI = Annual NOI × c; Monthly NOI = Annual NOI ÷ 12",
+        "formula_note": "First, the gross income is reduced by the operating expense ratio to obtain the annual net operating income. Then the annual NOI is multiplied by the holding period for total NOI, and divided by 12 to get the average monthly NOI.",
+        "js_body": "function calculate() {\n  var gross = parseFloat(inputs.a.value);\n  var expRatio = parseFloat(inputs.b.value);\n  var years = parseFloat(inputs.c.value);\n  if (isNaN(gross) || isNaN(expRatio) || isNaN(years) || years === 0) {\n    showError(\"Please enter valid numbers and a non‑zero holding period.\");\n    return;\n  }\n  var annualNOI = gross * (1 - expRatio / 100);\n  var totalNOI = annualNOI * years;\n  var monthlyNOI = annualNOI / 12;\n  var primaryStr = fmtMoney(annualNOI);\n  var secondaryStr = fmtMoney(totalNOI);\n  var ratioStr = fmtMoney(monthlyNOI);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1: Moderate Income Property",
+            "body": "A property generates $120,000 in annual gross rent with a 30% expense ratio and a 10‑year holding period. The calculator shows an Annual NOI of $84,000, a Total NOI of $840,000 over ten years, and an Average Monthly NOI of $7,000."
+          },
+          {
+            "heading": "Realistic Scenario 2: Smaller Property with Lower Expenses",
+            "body": "With $80,000 gross rent, a 25% expense ratio, and a 5‑year holding period, the Annual NOI is $60,000, the Total NOI equals $300,000, and the Average Monthly NOI works out to $5,000."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the operating expense ratio represent?",
+            "a": "It is the percentage of gross rental income spent on property operating costs such as maintenance, taxes, and insurance. Subtracting it from 100% yields the portion of income that becomes net operating income."
+          },
+          {
+            "q": "Why is the holding period needed for NOI calculations?",
+            "a": "The holding period lets investors see the cumulative NOI they can expect over the time they plan to own the asset. It multiplies the annual NOI to project total cash flow before financing costs."
+          },
+          {
+            "q": "Can this calculator handle monthly rent inputs?",
+            "a": "Yes; simply enter the annualized amount (monthly rent × 12) in the Gross Rental Income field. The formulas work on an annual basis, then derive the monthly NOI for easy comparison."
+          }
+        ]
+      }
+    },
+    {
+      "id": 138,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Cash-on-Cash Rental Property Return Calculator",
+      "slug": "cash-on-cash-rental-property-return-calculator",
+      "spec": {
+        "subtitle": "Calculate the annual cash‑on‑cash return, total cash earnings, and multi‑year ROI for a rental property.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total cash invested (down payment + closing costs)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Expected annual cash‑flow rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Holding period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Cash‑on‑Cash Return",
+        "secondary_label": "Total Cash Earned Over Holding Period",
+        "ratio_label": "Cumulative ROI Over Holding Period",
+        "formula": "primary = b; secondary = a * (b/100) * c; ratio = b * c",
+        "formula_note": "The annual cash‑on‑cash return is simply the cash‑flow rate (b%). Total cash earned equals the annual cash flow (a × b/100) multiplied by the number of years held (c). The cumulative ROI is the total cash earned divided by the initial cash invested, expressed as a percentage, which simplifies to b × c.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('All inputs must be numeric.');\n    return;\n  }\n  if (a === 0) {\n    showError('Total cash invested cannot be zero.');\n    return;\n  }\n  const annualCashFlow = a * (b / 100);\n  const primary = b; // percent\n  const secondary = annualCashFlow * c; // dollars\n  const ratio = (secondary / a) * 100; // percent\n  const primaryStr = primary.toFixed(2) + '%';\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate investment and cash‑flow rate",
+            "body": "With $5,000 invested, a 7.5% annual cash‑flow rate, and a 10‑year hold, the calculator shows an annual cash‑on‑cash return of 7.50%, total cash earned of $3,750, and a cumulative ROI of 75.00%."
+          },
+          {
+            "heading": "Scenario 2: Higher cash‑flow rate, shorter hold",
+            "body": "If the same $5,000 is invested but the property yields a 10% cash‑flow rate and is held for 5 years, the annual return rises to 10.00%, total cash earned becomes $2,500, and the cumulative ROI reaches 50.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the cash‑on‑cash return expressed as a percentage?",
+            "a": "It compares the yearly cash income directly to the cash you actually put into the investment, making it easy to benchmark against other opportunities."
+          },
+          {
+            "q": "Can I include appreciation in this calculator?",
+            "a": "This tool isolates cash flow only; to factor appreciation you would need a separate calculation that adds projected property value gains."
+          },
+          {
+            "q": "What if my cash‑flow rate changes over time?",
+            "a": "The calculator assumes a constant rate; for variable rates you would recalculate each year or use a more advanced model that incorporates growth assumptions."
+          }
+        ]
+      }
+    },
+    {
+      "id": 139,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Rental Property Break-Even Occupancy Calculator",
+      "slug": "rental-property-break-even-occupancy-calculator",
+      "spec": {
+        "subtitle": "Calculate the minimum occupancy percentage a rental property needs to cover its expenses and mortgage.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Operating Expenses (excluding mortgage)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Mortgage Interest Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Loan Term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Break‑Even Occupancy Rate",
+        "secondary_label": "Required Monthly Rent to Cover Costs",
+        "ratio_label": "Cash‑Flow Margin",
+        "formula": "BreakEvenOccupancy = (OperatingExpenses + LoanAmount * (InterestRate/100)) / (MonthlyRent * 12)",
+        "formula_note": "The formula adds annual operating expenses to the annual interest cost (loan amount times interest rate) and divides by the potential gross income at full occupancy (monthly rent times 12). The result is the occupancy percentage needed to break even.",
+        "js_body": "const opExp = parseFloat(inputs.a.value);\nconst rate = parseFloat(inputs.b.value);\nconst term = parseFloat(inputs.c.value);\nif (isNaN(opExp) || isNaN(rate) || isNaN(term)) { showError('Please enter valid numbers'); return; }\n// Assumptions for the calculation\nconst purchasePrice = 200000; // $\nconst downPaymentPct = 20; // %\nconst loanAmt = purchasePrice * (1 - downPaymentPct/100);\nconst monthlyRent = 1200; // $\nconst annualMortgageInterest = loanAmt * (rate/100);\nconst breakEvenOcc = (opExp + annualMortgageInterest) / (monthlyRent * 12);\nif (!isFinite(breakEvenOcc) || breakEvenOcc === 0) { showError('Calculation error'); return; }\nconst requiredMonthlyRent = (opExp + annualMortgageInterest) / 12;\nconst cashFlowMargin = (monthlyRent - requiredMonthlyRent) / requiredMonthlyRent;\nconst primaryStr = (breakEvenOcc * 100).toFixed(2) + '%';\nconst secondaryStr = fmtMoney(requiredMonthlyRent);\nconst ratioStr = (cashFlowMargin * 100).toFixed(2) + '%';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate expenses and interest",
+            "body": "With $5,000 operating costs, a 7.5% interest rate over 10 years, the break‑even occupancy is 45.83%, the property needs $1,250 monthly rent to cover costs, and the cash‑flow margin at $1,200 rent is –4.00%."
+          },
+          {
+            "heading": "Scenario 2 – Higher expenses, lower interest",
+            "body": "If operating expenses rise to $8,000 but the interest rate drops to 5% (same term), break‑even occupancy climbs to 56.67%, required rent becomes $1,417, and the cash‑flow margin at $1,200 rent is –15.33%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the break‑even occupancy rate represent?",
+            "a": "It shows the minimum percentage of the year the unit must be rented to cover all operating expenses and mortgage interest. Anything below this rate results in a net loss."
+          },
+          {
+            "q": "Can I change the assumed monthly rent in the calculator?",
+            "a": "The current model uses a fixed $1,200 rent for simplicity; you can modify the JavaScript constant \"monthlyRent\" to reflect your actual expected rent."
+          },
+          {
+            "q": "Why are property price and down‑payment hard‑coded?",
+            "a": "They provide a consistent loan amount for the example; you can replace those constants with additional inputs if you need a fully customizable tool."
+          }
+        ]
+      }
+    },
+    {
+      "id": 140,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Vacancy Loss Estimator for Rental Properties",
+      "slug": "vacancy-loss-estimator-for-rental-properties",
+      "spec": {
+        "subtitle": "Estimate how much rental income you could lose to vacancies over a chosen holding period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Potential Rent",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average Vacancy Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Holding Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Vacancy Loss",
+        "secondary_label": "Annual Vacancy Loss",
+        "ratio_label": "Vacancy Loss Ratio",
+        "formula": "totalLoss = a * 12 * (b/100) * c",
+        "formula_note": "The calculator multiplies the monthly rent (a) by 12 to get annual potential rent, applies the vacancy percentage (b/100), and then scales it by the number of years (c). This yields the total dollar amount lost to vacancies over the entire holding period.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (b === 0) {\n    showError('Vacancy rate cannot be zero for meaningful results.');\n    return;\n  }\n  const annualLoss = a * 12 * (b / 100);\n  const totalLoss = annualLoss * c;\n  const ratioStr = b.toFixed(2) + '%';\n  const primaryStr = fmtMoney(totalLoss);\n  const secondaryStr = fmtMoney(annualLoss);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate vacancy over 10 years",
+            "body": "With a $5,000 monthly rent, a 7.5% vacancy rate, and a 10‑year horizon, the annual vacancy loss is $4,500 (5,000 × 12 × 0.075). Over ten years the total loss equals $45,000, representing a 7.5% loss of potential income."
+          },
+          {
+            "heading": "Scenario 2 – Higher vacancy over 5 years",
+            "body": "If the same property experiences a 12% vacancy rate and is held for only 5 years, the annual loss rises to $7,200 (5,000 × 12 × 0.12) and the total loss is $36,000, showing how a higher vacancy rate can outweigh a shorter holding period."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the vacancy rate determined?",
+            "a": "The vacancy rate is the historical average percentage of time a unit remains unoccupied. It is usually sourced from market reports or the landlord’s own occupancy data."
+          },
+          {
+            "q": "Can I use this calculator for multiple units?",
+            "a": "Yes. Multiply the monthly rent (a) by the number of identical units before entering it, or run the calculator separately for each unit type and sum the results."
+          },
+          {
+            "q": "Does the calculator account for rent increases over time?",
+            "a": "No. It assumes a constant monthly rent throughout the holding period. To model rent growth, adjust the monthly rent input to reflect an average expected rent."
+          }
+        ]
+      }
+    },
+    {
+      "id": 141,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Rental Yield Calculator",
+      "slug": "rental-yield-calculator",
+      "spec": {
+        "subtitle": "Calculate your gross and net rental yield to assess the profitability of your real estate investment.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Rent",
+            "default": "12000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Property Purchase Price",
+            "default": "250000",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Annual Operating Expenses",
+            "default": "3000",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Gross Rental Yield",
+        "secondary_label": "Net Rental Yield",
+        "ratio_label": "Annual Net Income",
+        "formula": "Gross Yield = (Annual Gross Rent / Purchase Price) * 100; Net Yield = ((Annual Gross Rent - Annual Operating Expenses) / Purchase Price) * 100",
+        "formula_note": "Gross rental yield measures the return on investment before accounting for any costs, providing a quick snapshot of income potential. Net rental yield offers a more accurate picture by subtracting annual operating expenses from the gross rent before dividing by the purchase price.",
+        "js_body": "const rent = parseFloat(inputs.a.value);\nconst price = parseFloat(inputs.b.value);\nconst expenses = parseFloat(inputs.c.value);\n\nif (isNaN(rent) || isNaN(price) || isNaN(expenses)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (price <= 0) {\n  showError('Purchase price must be greater than zero.');\n  return;\n}\n\nconst grossYield = (rent / price) * 100;\nconst netIncome = rent - expenses;\nconst netYield = (netIncome / price) * 100;\n\nconst primaryStr = fmtMoney(grossYield, 2) + '%';\nconst secondaryStr = fmtMoney(netYield, 2) + '%';\nconst ratioStr = fmtMoney(netIncome, 2) + ' ' + inputs.c.unit;\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Urban Apartment",
+            "body": "For a property purchased at $250,000 with an annual rent of $12,000 and expenses of $3,000, the gross yield is 4.80%. The net yield is 3.60%, resulting in an annual net income of $9,000."
+          },
+          {
+            "heading": "High-Yield Suburban Property",
+            "body": "If the purchase price is lowered to $200,000 while keeping the same rent and expenses, the gross yield increases to 6.00%. The net yield rises to 4.50%, demonstrating how a lower entry price significantly boosts return percentages."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the difference between gross and net rental yield?",
+            "a": "Gross yield only considers the total rent income relative to the purchase price, ignoring all costs. Net yield subtracts annual operating expenses from the rent, providing a more realistic measure of actual profit."
+          },
+          {
+            "q": "What is considered a good rental yield?",
+            "a": "A gross yield above 5% is generally considered good for most markets, while a net yield above 3-4% is often seen as healthy. However, this varies significantly by location, property type, and current interest rates."
+          },
+          {
+            "q": "Which expenses should be included in the net yield calculation?",
+            "a": "Include recurring annual costs such as property management fees, insurance, maintenance, and property taxes. Do not include mortgage interest or principal payments, as these are financing costs, not operating expenses."
+          }
+        ]
+      }
     }
   ]
 }

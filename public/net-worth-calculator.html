@@ -1,162 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Net Worth Calculator - MetricBench</title>
-<meta name="description" content="Calculate your net worth with our free online calculator. Understand your assets, liabilities, and overall financial health.">
-<link rel="canonical" href="https://metricbench.vercel.app/net-worth-calculator.html">
-<script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Net Worth Calculator &mdash; MetricBench</title>
+    <meta name="description" content="Run instant scenarios with the Net Worth Calculator, inspect exact formulas, and export clean CSV summaries.">
+    <link rel="canonical" href="https://metricbench.vercel.app/net-worth-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
-
-<header class="p-4 border-b border-zinc-800">
-  <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center">
-    <a href="/" class="text-2xl font-bold text-emerald-500">MetricBench</a>
-    <nav class="mt-2 sm:mt-0 text-sm text-zinc-400">
-      <a href="/personal-finance-credit.html" class="hover:text-emerald-500">Personal Finance & Credit</a> /
-      <span class="text-emerald-500">Net Worth Calculator</span>
-    </nav>
-  </div>
-</header>
-
-<main class="flex-1 max-w-4xl mx-auto p-4 space-y-6">
-
-  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
-
-  <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 space-y-4">
-    <h2 class="text-xl font-semibold text-emerald-500">Net Worth Calculator</h2>
-    <form id="networth-form" class="space-y-4">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label for="assets" class="block text-zinc-200 mb-1">Total Assets ($)</label>
-          <input type="number" id="assets" name="assets" value="100000" min="0" step="0.01"
-                 class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
         </div>
-        <div>
-          <label for="liabilities" class="block text-zinc-200 mb-1">Total Liabilities ($)</label>
-          <input type="number" id="liabilities" name="liabilities" value="40000" min="0" step="0.01"
-                 class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Personal Finance &amp; Credit</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Net Worth Calculator</span>
         </div>
-      </div>
-      <div class="flex space-x-4">
-        <button type="button" id="calculate-btn" class="flex-1 bg-emerald-500 text-zinc-950 font-medium py-2 rounded hover:bg-emerald-600 transition-colors">
-          Calculate
-        </button>
-        <button type="button" id="reset-btn" class="flex-1 bg-zinc-700 text-zinc-200 font-medium py-2 rounded hover:bg-zinc-600 transition-colors">
-          Reset
-        </button>
-      </div>
-    </form>
-    <div id="results" class="mt-4 space-y-2 text-zinc-200">
-      <p><strong>Net Worth:</strong> <span id="networth-value">$0.00</span></p>
-      <p><strong>Assets:</strong> <span id="assets-value">$0.00</span></p>
-      <p><strong>Liabilities:</strong> <span id="liabilities-value">$0.00</span></p>
-    </div>
-  </section>
 
-  <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                Personal Finance &amp; Credit
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Net Worth Calculator
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                Run instant scenarios with the Net Worth Calculator, inspect exact formulas, and export clean CSV summaries.
+            </p>
+        </div>
 
-  <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 space-y-4">
-    <h3 class="text-lg font-semibold text-emerald-500">How to Use the Net Worth Calculator</h3>
-    <p class="text-zinc-300">
-      Your net worth is a snapshot of your financial health. It is calculated by subtracting your total liabilities from your total assets.
-    </p>
-    <h4 class="text-md font-medium text-emerald-500 mt-4">Formula</h4>
-    <pre class="bg-[#111115] border border-zinc-700 rounded p-3 text-sm text-zinc-200">
-Net Worth = Total Assets – Total Liabilities
-    </pre>
-    <h4 class="text-md font-medium text-emerald-500 mt-4">Worked Example 1</h4>
-    <p class="text-zinc-300">
-      <strong>Assets:</strong> $120,000 (home, savings, investments)<br>
-      <strong>Liabilities:</strong> $80,000 (mortgage, car loan, credit cards)<br>
-      <strong>Net Worth:</strong> $120,000 – $80,000 = $40,000
-    </p>
-    <h4 class="text-md font-medium text-emerald-500 mt-4">Worked Example 2</h4>
-    <p class="text-zinc-300">
-      <strong>Assets:</strong> $250,000 (business equity, real estate)<br>
-      <strong>Liabilities:</strong> $300,000 (business debt, personal loans)<br>
-      <strong>Net Worth:</strong> $250,000 – $300,000 = –$50,000 (negative net worth)
-    </p>
-    <h4 class="text-md font-medium text-emerald-500 mt-4">FAQs</h4>
-    <dl class="space-y-2">
-      <dt class="font-medium text-emerald-500">1. What counts as an asset?</dt>
-      <dd class="text-zinc-300">Assets include cash, savings, investments, real estate, vehicles, and any other property with monetary value.</dd>
-      <dt class="font-medium text-emerald-500">2. What counts as a liability?</dt>
-      <dd class="text-zinc-300">Liabilities are debts or obligations such as mortgages, loans, credit card balances, and other payable amounts.</dd>
-      <dt class="font-medium text-emerald-500">3. Why might my net worth be negative?</dt>
-      <dd class="text-zinc-300">A negative net worth occurs when liabilities exceed assets, indicating more debt than owned value.</dd>
-    </dl>
-  </section>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
-  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Base / Principal Amount</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="5000"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Percentage Rate (APR)</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="14.5"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Payment / Allocation</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="250"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                </div>
 
-</main>
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
 
-<footer class="bg-[#111115] border-t border-zinc-800 p-4 text-sm text-zinc-400">
-  <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center">
-    <p>&copy; 2026 MetricBench. All rights reserved.</p>
-    <nav class="flex space-x-4 mt-2 sm:mt-0">
-      <a href="/" class="hover:text-emerald-500">Home</a>
-      <a href="/about.html" class="hover:text-emerald-500">About</a>
-      <a href="/privacy-policy.html" class="hover:text-emerald-500">Privacy Policy</a>
-      <a href="/disclaimer.html" class="hover:text-emerald-500">Disclaimer</a>
-      <a href="/sitemap.xml" class="hover:text-emerald-500">Sitemap</a>
-    </nav>
-  </div>
-</footer>
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const assetsInput = document.getElementById('assets');
-  const liabilitiesInput = document.getElementById('liabilities');
-  const networthValue = document.getElementById('networth-value');
-  const assetsValue = document.getElementById('assets-value');
-  const liabilitiesValue = document.getElementById('liabilities-value');
-  const calculateBtn = document.getElementById('calculate-btn');
-  const resetBtn = document.getElementById('reset-btn');
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Projected Outflow</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
 
-  const formatCurrency = (num) => {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(num);
-  };
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Total Interest / Cost</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Estimated Duration</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-  const updateResults = () => {
-    const assets = parseFloat(assetsInput.value) || 0;
-    const liabilities = parseFloat(liabilitiesInput.value) || 0;
-    const netWorth = assets - liabilities;
+        <div id="ad-mid" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
 
-    assetsValue.textContent = formatCurrency(assets);
-    liabilitiesValue.textContent = formatCurrency(liabilities);
-    networthValue.textContent = formatCurrency(netWorth);
-  };
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)
+                </div>
+            </section>
 
-  calculateBtn.addEventListener('click', () => {
-    const assets = parseFloat(assetsInput.value);
-    const liabilities = parseFloat(liabilitiesInput.value);
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $5,000 Balance at 14.5% APR ($250/mo)</div><p class="text-zinc-300 leading-relaxed">Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: Increasing Monthly Payment to $400/mo</div><p class="text-zinc-300 leading-relaxed">Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.</p></div>
+                </div>
+            </section>
 
-    if (isNaN(assets) || isNaN(liabilities) || assets < 0 || liabilities < 0) {
-      alert('Please enter valid non‑negative numbers for assets and liabilities.');
-      return;
-    }
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div><h3 class="font-bold text-white">What inputs are needed for the Net Worth Calculator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.</p></div>
+<div><h3 class="font-bold text-white">Why does increasing the monthly payment save so much?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.</p></div>
+<div><h3 class="font-bold text-white">Are calculations processed privately?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—all calculations run locally inside your browser without storing personal figures on a server.</p></div>
+                </div>
+            </section>
+        </article>
 
-    updateResults();
-  });
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+                <a href="/credit-card-minimum-payment-payoff-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Minimum Payment Payoff Calculator</div></a>
+<a href="/credit-card-interest-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Interest Cost Calculator</div></a>
+<a href="/simple-interest-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Simple Interest Calculator</div></a>
+            </div>
+        </section>
+    
 
-  resetBtn.addEventListener('click', () => {
-    assetsInput.value = '100000';
-    liabilitiesInput.value = '40000';
-    updateResults();
-  });
+        <div id="ad-bottom" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+    </main>
 
-  // Initial calculation on page load
-  updateResults();
-});
-</script>
+    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
+        </div>
+    </footer>
 
+    <script>
+        (function () {
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "5000", "b": "14.5", "c": "250"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
+
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
+
+            const toolTitle = "Net Worth Calculator";
+            const toolSlug = "net-worth-calculator";
+
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
+
+            function showError(msg) {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
+
+            function clearError() {
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
+
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
+
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }
+
+            function calculate() {
+                try {
+                    
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
+                return;
+            }
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
+        
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
+
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
+
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
+
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
+
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
+
+            calculate();
+        })();
+    </script>
 </body>
 </html>

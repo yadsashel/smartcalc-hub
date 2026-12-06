@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zero-Based Budget Planner Calculator &mdash; MetricBench</title>
-    <meta name="description" content="Calculate zero-based budget planner calculator with an interactive tool, clear formula breakdown, worked examples, and practical guidance on MetricBench.">
+    <meta name="description" content="Run instant scenarios with the Zero-Based Budget Planner Calculator, inspect exact formulas, and export clean CSV summaries.">
     <link rel="canonical" href="https://metricbench.vercel.app/zero-based-budget-planner-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -40,40 +40,38 @@
                 Zero-Based Budget Planner Calculator
             </h1>
             <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
-                Adjust inputs to model scenarios immediately, export a quick summary, inspect the formula, and review practical benchmarks below.
+                Run instant scenarios with the Zero-Based Budget Planner Calculator, inspect exact formulas, and export clean CSV summaries.
             </p>
         </div>
 
-        <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-            <!-- PASTE AD CODE HERE -->
-        </div>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
         <section class="grid lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
                 <div class="space-y-4">
+                    
                     <div>
-                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Gross / Base Amount</label>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Base / Principal Amount</label>
                         <div class="relative">
-                            <input id="input-a" type="number" step="any" value="4200"
+                            <input id="input-a" type="number" step="any" value="5000"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
                         </div>
                     </div>
-
                     <div>
-                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Adjustment / Deduction Rate (%)</label>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Percentage Rate (APR)</label>
                         <div class="relative">
-                            <input id="input-b" type="number" step="any" value="18"
+                            <input id="input-b" type="number" step="any" value="14.5"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
                         </div>
                     </div>
-
                     <div>
-                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Fixed Overhead / Offset</label>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Payment / Allocation</label>
                         <div class="relative">
-                            <input id="input-c" type="number" step="any" value="150"
+                            <input id="input-c" type="number" step="any" value="250"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
                         </div>
@@ -105,7 +103,7 @@
 
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Primary Output</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Projected Outflow</span>
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
                 </div>
                 <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
@@ -113,71 +111,44 @@
 
                 <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Secondary Breakdown</div>
+                        <div class="text-xs text-zinc-400">Total Interest / Cost</div>
                         <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
                     </div>
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Effective Ratio / Horizon</div>
+                        <div class="text-xs text-zinc-400">Estimated Duration</div>
                         <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-            <!-- PASTE AD CODE HERE -->
-        </div>
+        <div id="ad-mid" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
 
         <article class="mt-8 max-w-4xl space-y-8">
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
-                    Applies proportional adjustments first, then subtracts fixed recurring items so you see exact net figures.
+                    Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.
                 </p>
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
-                    Net Result = Base × (1 - Rate) - Fixed Adjustment
+                    Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
                 <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2">
-                        <div class="font-bold text-white">Scenario A: Conservative Baseline</div>
-                        <p class="text-zinc-300 leading-relaxed">
-                            Starting with moderate baseline figures and steady recurring parameters highlights how gradual rate differences compound over time without sudden cash-flow strain.
-                        </p>
-                    </div>
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2">
-                        <div class="font-bold text-white">Scenario B: Higher Allocation / Rate Shift</div>
-                        <p class="text-zinc-300 leading-relaxed">
-                            Increasing the primary input or tightening fixed adjustments demonstrates how sensitive the final figure is to rate changes versus recurring commitments.
-                        </p>
-                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $5,000 Balance at 14.5% APR ($250/mo)</div><p class="text-zinc-300 leading-relaxed">Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: Increasing Monthly Payment to $400/mo</div><p class="text-zinc-300 leading-relaxed">Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.</p></div>
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-sm">
-                    <div>
-                        <h3 class="font-bold text-white">How accurate are these estimates for real decisions?</h3>
-                        <p class="text-zinc-300 mt-1 leading-relaxed">
-                            They provide clean mathematical projections based on the numbers you enter, though real-world taxes, fees, or contract terms can vary.
-                        </p>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-white">Why test multiple scenarios before committing?</h3>
-                        <p class="text-zinc-300 mt-1 leading-relaxed">
-                            Comparing best-case, baseline, and conservative inputs prevents surprises when rates or monthly commitments shift.
-                        </p>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-white">Are my input numbers stored or sent anywhere?</h3>
-                        <p class="text-zinc-300 mt-1 leading-relaxed">
-                            All calculations run directly in your browser using standard client-side logic.
-                        </p>
-                    </div>
+                    <div><h3 class="font-bold text-white">What inputs are needed for the Zero-Based Budget Planner Calculator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.</p></div>
+<div><h3 class="font-bold text-white">Why does increasing the monthly payment save so much?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.</p></div>
+<div><h3 class="font-bold text-white">Are calculations processed privately?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—all calculations run locally inside your browser without storing personal figures on a server.</p></div>
                 </div>
             </section>
         </article>
@@ -193,9 +164,7 @@
         </section>
     
 
-        <div id="ad-bottom" class="my-10 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-            <!-- PASTE AD CODE HERE -->
-        </div>
+        <div id="ad-bottom" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
     </main>
 
     <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
@@ -213,9 +182,13 @@
 
     <script>
         (function () {
-            const valA = document.getElementById("input-a");
-            const valB = document.getElementById("input-b");
-            const valC = document.getElementById("input-c");
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "5000", "b": "14.5", "c": "250"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
+
             const outPrimary = document.getElementById("out-primary");
             const outSecondary = document.getElementById("out-secondary");
             const outRatio = document.getElementById("out-ratio");
@@ -226,7 +199,6 @@
             const btnCsv = document.getElementById("btn-csv");
             const statusBox = document.getElementById("action-status");
 
-            const defaults = { a: "4200", b: "18", c: "150" };
             const toolTitle = "Zero-Based Budget Planner Calculator";
             const toolSlug = "zero-based-budget-planner-calculator";
 
@@ -260,40 +232,44 @@
 
             function setOutputs(primaryVal, secondaryVal, ratioText) {
                 clearError();
-                outPrimary.textContent = fmtMoney(primaryVal);
-                outSecondary.textContent = fmtMoney(secondaryVal);
-                outRatio.textContent = ratioText;
-            }
-
-            function getSummaryText() {
-                return [
-                    toolTitle,
-                    "Input A (" + valA.value + ")",
-                    "Input B (" + valB.value + ")",
-                    "Input C (" + valC.value + ")",
-                    "Primary Output: " + outPrimary.textContent,
-                    "Secondary Breakdown: " + outSecondary.textContent,
-                    "Effective Ratio / Horizon: " + outRatio.textContent
-                ].join(" | ");
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
             }
 
             function calculate() {
-                
-            const base = parseFloat(valA.value);
-            const rate = parseFloat(valB.value);
-            const fixed = parseFloat(valC.value);
-            if (!Number.isFinite(base) || !Number.isFinite(rate) || !Number.isFinite(fixed) || base < 0 || rate < 0 || fixed < 0) {
-                showError("Enter valid non-negative values across all fields.");
+                try {
+                    
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
                 return;
             }
-            const rateAmount = base * (rate / 100);
-            const net = Math.max(0, base - rateAmount - fixed);
-            const effectivePct = base > 0 ? ((base - net) / base) * 100 : 0;
-            setOutputs(net, rateAmount + fixed, effectivePct.toFixed(1) + "%");
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
         
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
             }
 
-            [valA, valB, valC].forEach((el) => {
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
                 if (el) {
                     el.addEventListener("input", calculate);
                     el.addEventListener("change", calculate);
@@ -303,9 +279,9 @@
             if (btnCalc) btnCalc.addEventListener("click", calculate);
             if (btnReset) {
                 btnReset.addEventListener("click", () => {
-                    valA.value = defaults.a;
-                    valB.value = defaults.b;
-                    valC.value = defaults.c;
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
                     calculate();
                     setStatus("Reset to defaults.");
                 });
@@ -313,29 +289,33 @@
 
             if (btnCopy) {
                 btnCopy.addEventListener("click", async () => {
-                    const text = getSummaryText();
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
                     try {
-                        await navigator.clipboard.writeText(text);
+                        await navigator.clipboard.writeText(parts.join(" | "));
                         setStatus("Summary copied.");
                     } catch (_) {
-                        setStatus("Copy unavailable in this browser.");
+                        setStatus("Copy unavailable.");
                     }
                 });
             }
 
             if (btnCsv) {
                 btnCsv.addEventListener("click", () => {
-                    const rows = [
-                        ["Tool", "Input A", "Input B", "Input C", "Primary Output", "Secondary Breakdown", "Ratio / Horizon"],
-                        [toolTitle, valA.value, valB.value, valC.value, outPrimary.textContent, outSecondary.textContent, outRatio.textContent]
-                    ];
-                    const csv = rows.map((r) => r.map((cell) => '"' + String(cell).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
                     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
                     const url = URL.createObjectURL(blob);
-                    const link = document.createElement("a");
-                    link.href = url;
-                    link.download = toolSlug + "-summary.csv";
-                    link.click();
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
                     URL.revokeObjectURL(url);
                     setStatus("CSV downloaded.");
                 });

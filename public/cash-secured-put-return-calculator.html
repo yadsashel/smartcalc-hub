@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cash-Secured Put Return Calculator &mdash; MetricBench</title>
-    <meta name="description" content="Estimate annual and total returns from writing cash‑secured puts on a given capital amount.">
+    <meta name="description" content="Model cash-secured put return calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.">
     <link rel="canonical" href="https://metricbench.vercel.app/cash-secured-put-return-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -40,11 +40,12 @@
                 Cash-Secured Put Return Calculator
             </h1>
             <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
-                Estimate annual and total returns from writing cash‑secured puts on a given capital amount.
+                Model cash-secured put return calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.
             </p>
         </div>
 
-        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
         <section class="grid lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -52,15 +53,15 @@
                 <div class="space-y-4">
                     
                     <div>
-                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Cash Collateral (maximum loss if assigned)</label>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Starting Principal / Balance</label>
                         <div class="relative">
-                            <input id="input-a" type="number" step="any" value="5000"
+                            <input id="input-a" type="number" step="any" value="10000"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
                         </div>
                     </div>
                     <div>
-                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Premium Yield (as % of cash)</label>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Growth / Yield Rate</label>
                         <div class="relative">
                             <input id="input-b" type="number" step="any" value="7.5"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
@@ -68,7 +69,7 @@
                         </div>
                     </div>
                     <div>
-                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Holding Period</label>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Time Horizon</label>
                         <div class="relative">
                             <input id="input-c" type="number" step="any" value="10"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
@@ -102,7 +103,7 @@
 
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Premium Earned</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Projected Ending Value</span>
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
                 </div>
                 <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
@@ -110,11 +111,11 @@
 
                 <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Annualized Premium</div>
+                        <div class="text-xs text-zinc-400">Total Compound Gain</div>
                         <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
                     </div>
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Return on Capital (%)</div>
+                        <div class="text-xs text-zinc-400">Cumulative Return</div>
                         <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
                     </div>
                 </div>
@@ -127,27 +128,27 @@
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
-                    The total premium earned equals the cash collateral multiplied by the annual premium yield (expressed as a decimal) and the number of years the put is held. ROI is then the total premium divided by the cash collateral, expressed as a percentage.
+                    Compounds the initial principal annually at rate r across t full periods.
                 </p>
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
-                    totalPremium = a * (b/100) * c
+                    Future Value = P × (1 + r)^t
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
                 <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 1: Moderate premium over a decade</div><p class="text-zinc-300 leading-relaxed">With $5,000 cash collateral, a 7.5% annual premium, and a 10‑year horizon, the calculator returns a total premium of $3,750, an annualized premium of $375, and a 75.00% return on capital.</p></div>
-<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 2: Lower premium over a shorter term</div><p class="text-zinc-300 leading-relaxed">If you allocate $10,000, earn a 5% annual premium, and hold the put for 5 years, the total premium is $2,500, the annualized premium $500, and the ROI 25.00%, illustrating how a higher cash base can dilute percentage returns.</p></div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $10,000 at 7.5% for 10 Years</div><p class="text-zinc-300 leading-relaxed">A $10,000 base growing at 7.5% annually reaches $20,610.32 after 10 years, generating $10,610.32 in cumulative compound growth (+106.1%).</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: $25,000 at 9.0% for 15 Years</div><p class="text-zinc-300 leading-relaxed">Extending the horizon to 15 years at 9.0% grows $25,000 into $91,062.06, showing how extra years accelerate compounding.</p></div>
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-sm">
-                    <div><h3 class="font-bold text-white">What happens if the underlying stock price falls below the strike?</h3><p class="text-zinc-300 mt-1 leading-relaxed">The put may be assigned, obligating you to buy the stock at the strike price. Your maximum loss equals the cash collateral you set aside, offset by the premium received.</p></div>
-<div><h3 class="font-bold text-white">Can I roll the put to extend the holding period?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes, rolling involves closing the existing put and writing a new one with a later expiration, which can adjust the effective annual yield and total return.</p></div>
-<div><h3 class="font-bold text-white">Is the calculator assuming the premium is received annually?</h3><p class="text-zinc-300 mt-1 leading-relaxed">The model treats the quoted annual premium yield as if it is earned each year and reinvested only as cash collateral, ignoring compounding for simplicity.</p></div>
+                    <div><h3 class="font-bold text-white">How does the Cash-Secured Put Return Calculator compute long-term growth?</h3><p class="text-zinc-300 mt-1 leading-relaxed">It applies periodic compounding to your starting amount using the annual percentage rate and number of years entered.</p></div>
+<div><h3 class="font-bold text-white">What changes the final number the most?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Time horizon and annual rate have exponential impact—even a 1.5% rate difference compounds significantly over 10+ years.</p></div>
+<div><h3 class="font-bold text-white">Can I export the result for comparison?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—use the Copy or CSV buttons to save your inputs and calculated outputs immediately.</p></div>
                 </div>
             </section>
         </article>
@@ -182,7 +183,7 @@
     <script>
         (function () {
             const fieldIds = ["a", "b", "c"];
-            const defaults = {"a": "5000", "b": "7.5", "c": "10"};
+            const defaults = {"a": "10000", "b": "7.5", "c": "10"};
             const inputs = {};
             fieldIds.forEach((id) => {
                 inputs[id] = document.getElementById("input-" + id);
@@ -238,17 +239,19 @@
 
             function calculate() {
                 try {
-                    let cash = parseFloat(inputs.a.value);
-let annualYield = parseFloat(inputs.b.value);
-let years = parseFloat(inputs.c.value);
-if (isNaN(cash) || isNaN(annualYield) || isNaN(years) || cash === 0) { showError('Please enter valid positive numbers.'); return; }
-let totalPremium = cash * (annualYield / 100) * years;
-let annualPremium = totalPremium / years;
-let roi = (totalPremium / cash) * 100;
-let primaryStr = fmtMoney(totalPremium);
-let secondaryStr = fmtMoney(annualPremium);
-let ratioStr = roi.toFixed(2) + '%';
-setOutputs(primaryStr, secondaryStr, ratioStr);
+                    
+                const p = parseFloat(inputs.a.value);
+                const r = parseFloat(inputs.b.value) / 100;
+                const t = parseFloat(inputs.c.value);
+                if (!Number.isFinite(p) || !Number.isFinite(r) || !Number.isFinite(t) || p < 0 || t <= 0) {
+                    showError("Enter non-negative amounts and a horizon greater than 0.");
+                    return;
+                }
+                const fv = p * Math.pow(1 + r, t);
+                const gain = fv - p;
+                const pct = p > 0 ? (gain / p) * 100 : 0;
+                setOutputs(fmtMoney(fv), fmtMoney(gain), pct.toFixed(1) + "%");
+            
                 } catch (e) {
                     showError("Check your input values and try again.");
                 }

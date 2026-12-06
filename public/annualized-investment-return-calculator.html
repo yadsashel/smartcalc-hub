@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Annualized Investment Return Calculator &mdash; MetricBench</title>
-    <meta name="description" content="Calculate the compound annual growth rate of an investment based on initial amount, expected return, and holding period.">
+    <meta name="description" content="Model annualized investment return calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.">
     <link rel="canonical" href="https://metricbench.vercel.app/annualized-investment-return-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -40,11 +40,12 @@
                 Annualized Investment Return Calculator
             </h1>
             <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
-                Calculate the compound annual growth rate of an investment based on initial amount, expected return, and holding period.
+                Model annualized investment return calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.
             </p>
         </div>
 
-        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
         <section class="grid lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -52,15 +53,15 @@
                 <div class="space-y-4">
                     
                     <div>
-                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Initial Investment Amount</label>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Starting Principal / Balance</label>
                         <div class="relative">
-                            <input id="input-a" type="number" step="any" value="5000"
+                            <input id="input-a" type="number" step="any" value="10000"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
                         </div>
                     </div>
                     <div>
-                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Expected Annual Return Rate</label>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Growth / Yield Rate</label>
                         <div class="relative">
                             <input id="input-b" type="number" step="any" value="7.5"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
@@ -68,7 +69,7 @@
                         </div>
                     </div>
                     <div>
-                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Investment Horizon</label>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Time Horizon</label>
                         <div class="relative">
                             <input id="input-c" type="number" step="any" value="10"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
@@ -102,7 +103,7 @@
 
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Future Value</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Projected Ending Value</span>
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
                 </div>
                 <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
@@ -110,11 +111,11 @@
 
                 <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Total Gain</div>
+                        <div class="text-xs text-zinc-400">Total Compound Gain</div>
                         <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
                     </div>
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Compound Annual Growth Rate (CAGR)</div>
+                        <div class="text-xs text-zinc-400">Cumulative Return</div>
                         <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
                     </div>
                 </div>
@@ -127,27 +128,27 @@
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
-                    The future value (FV) is computed by compounding the initial amount a at the annual rate b for c years. The total gain is FV minus the initial amount, while the CAGR equals the input rate b.
+                    Compounds the initial principal annually at rate r across t full periods.
                 </p>
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
-                    FV = a * (1 + b/100) ^ c
+                    Future Value = P × (1 + r)^t
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
                 <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario: $5,000 invested at 7.5% for 10 years</div><p class="text-zinc-300 leading-relaxed">Using the formula, FV ≈ $5,000 × (1.075)^10 ≈ $10,300. The total gain is about $5,300, and the CAGR remains 7.5%.</p></div>
-<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario: $8,000 invested at 5% for 15 years</div><p class="text-zinc-300 leading-relaxed">FV ≈ $8,000 × (1.05)^15 ≈ $16,640. The investment earns roughly $8,640 in gain, with a CAGR of 5%.</p></div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $10,000 at 7.5% for 10 Years</div><p class="text-zinc-300 leading-relaxed">A $10,000 base growing at 7.5% annually reaches $20,610.32 after 10 years, generating $10,610.32 in cumulative compound growth (+106.1%).</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: $25,000 at 9.0% for 15 Years</div><p class="text-zinc-300 leading-relaxed">Extending the horizon to 15 years at 9.0% grows $25,000 into $91,062.06, showing how extra years accelerate compounding.</p></div>
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-sm">
-                    <div><h3 class="font-bold text-white">What does the calculator assume about the return rate?</h3><p class="text-zinc-300 mt-1 leading-relaxed">It assumes a constant annual return rate that compounds once per year. Real‑world returns may vary year to year.</p></div>
-<div><h3 class="font-bold text-white">Can I use the calculator for negative returns?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes, entering a negative percentage will compute a declining future value. The total gain will be negative, indicating a loss.</p></div>
-<div><h3 class="font-bold text-white">Does the calculator account for additional contributions?</h3><p class="text-zinc-300 mt-1 leading-relaxed">No, it only evaluates a single lump‑sum investment. For periodic contributions, a different annuity calculator is needed.</p></div>
+                    <div><h3 class="font-bold text-white">How does the Annualized Investment Return Calculator compute long-term growth?</h3><p class="text-zinc-300 mt-1 leading-relaxed">It applies periodic compounding to your starting amount using the annual percentage rate and number of years entered.</p></div>
+<div><h3 class="font-bold text-white">What changes the final number the most?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Time horizon and annual rate have exponential impact—even a 1.5% rate difference compounds significantly over 10+ years.</p></div>
+<div><h3 class="font-bold text-white">Can I export the result for comparison?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—use the Copy or CSV buttons to save your inputs and calculated outputs immediately.</p></div>
                 </div>
             </section>
         </article>
@@ -182,7 +183,7 @@
     <script>
         (function () {
             const fieldIds = ["a", "b", "c"];
-            const defaults = {"a": "5000", "b": "7.5", "c": "10"};
+            const defaults = {"a": "10000", "b": "7.5", "c": "10"};
             const inputs = {};
             fieldIds.forEach((id) => {
                 inputs[id] = document.getElementById("input-" + id);
@@ -238,7 +239,19 @@
 
             function calculate() {
                 try {
-                    let P = parseFloat(inputs.a.value); let r = parseFloat(inputs.b.value); let n = parseFloat(inputs.c.value); if (isNaN(P) || isNaN(r) || isNaN(n) || n === 0) { showError('Please enter valid numbers and a non‑zero horizon.'); return; } let FV = P * Math.pow(1 + r/100, n); let gain = FV - P; let cagr = r; let primaryStr = fmtMoney(FV); let secondaryStr = fmtMoney(gain); let ratioStr = cagr.toFixed(2) + '%'; setOutputs(primaryStr, secondaryStr, ratioStr);
+                    
+                const p = parseFloat(inputs.a.value);
+                const r = parseFloat(inputs.b.value) / 100;
+                const t = parseFloat(inputs.c.value);
+                if (!Number.isFinite(p) || !Number.isFinite(r) || !Number.isFinite(t) || p < 0 || t <= 0) {
+                    showError("Enter non-negative amounts and a horizon greater than 0.");
+                    return;
+                }
+                const fv = p * Math.pow(1 + r, t);
+                const gain = fv - p;
+                const pct = p > 0 ? (gain / p) * 100 : 0;
+                setOutputs(fmtMoney(fv), fmtMoney(gain), pct.toFixed(1) + "%");
+            
                 } catch (e) {
                     showError("Check your input values and try again.");
                 }

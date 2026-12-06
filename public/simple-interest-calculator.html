@@ -1,180 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simple Interest Calculator – MetricBench</title>
-  <meta name="description" content="Calculate simple interest instantly with our dark‑mode dashboard. Includes step‑by‑step guide, examples, and FAQs.">
-  <link rel="canonical" href="https://metricbench.vercel.app/simple-interest-calculator.html">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body { @apply bg-[#09090b] text-zinc-100 font-sans; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Interest Calculator &mdash; MetricBench</title>
+    <meta name="description" content="Model simple interest calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.">
+    <link rel="canonical" href="https://metricbench.vercel.app/simple-interest-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="min-h-screen flex flex-col">
-  <!-- Header -->
-  <header class="bg-zinc-900/75 border-b border-zinc-800/90">
-    <div class="max-w-5xl mx-auto flex items-center justify-between p-4">
-      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-500">MetricBench</a>
-      <nav class="text-sm text-zinc-400">
-        <span class="text-emerald-400">Personal Finance &amp; Credit</span> /
-        <span class="text-zinc-200">Simple Interest Calculator</span>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-4xl mx-auto w-full p-4 space-y-8">
-    <!-- Top Ad -->
-    <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
-
-    <!-- Calculator Card -->
-    <section class="bg-zinc-900/75 border border-zinc-800/90 rounded-xl p-6 shadow-lg">
-      <h1 class="text-2xl font-semibold text-emerald-400 mb-4">Simple Interest Calculator</h1>
-      <form id="si-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="flex flex-col">
-          <label for="principal" class="text-sm text-zinc-300 mb-1">Principal (P) – $</label>
-          <input type="number" id="principal" min="0" step="0.01" class="bg-zinc-800/50 border border-zinc-800/90 rounded px-3 py-2 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500" required>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
         </div>
-        <div class="flex flex-col">
-          <label for="rate" class="text-sm text-zinc-300 mb-1">Annual Rate (r) – %</label>
-          <input type="number" id="rate" min="0" step="0.01" class="bg-zinc-800/50 border border-zinc-800/90 rounded px-3 py-2 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500" required>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Personal Finance &amp; Credit</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Simple Interest Calculator</span>
         </div>
-        <div class="flex flex-col">
-          <label for="time" class="text-sm text-zinc-300 mb-1">Time (t) – years</label>
-          <input type="number" id="time" min="0" step="0.01" class="bg-zinc-800/50 border border-zinc-800/90 rounded px-3 py-2 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500" required>
+
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                Personal Finance &amp; Credit
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Simple Interest Calculator
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                Model simple interest calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.
+            </p>
         </div>
-        <div class="flex items-end space-x-2">
-          <button type="submit" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-2 rounded transition">Calculate</button>
-          <button type="reset" id="reset-btn" class="flex-1 bg-zinc-700 hover:bg-zinc-600 text-zinc-200 font-medium py-2 rounded transition">Reset</button>
+
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
+
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Starting Principal / Balance</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="10000"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Growth / Yield Rate</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="7.5"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Time Horizon</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="10"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">yrs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
+
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
+
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Projected Ending Value</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Total Compound Gain</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Cumulative Return</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="ad-mid" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    Compounds the initial principal annually at rate r across t full periods.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    Future Value = P × (1 + r)^t
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $10,000 at 7.5% for 10 Years</div><p class="text-zinc-300 leading-relaxed">A $10,000 base growing at 7.5% annually reaches $20,610.32 after 10 years, generating $10,610.32 in cumulative compound growth (+106.1%).</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: $25,000 at 9.0% for 15 Years</div><p class="text-zinc-300 leading-relaxed">Extending the horizon to 15 years at 9.0% grows $25,000 into $91,062.06, showing how extra years accelerate compounding.</p></div>
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div><h3 class="font-bold text-white">How does the Simple Interest Calculator compute long-term growth?</h3><p class="text-zinc-300 mt-1 leading-relaxed">It applies periodic compounding to your starting amount using the annual percentage rate and number of years entered.</p></div>
+<div><h3 class="font-bold text-white">What changes the final number the most?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Time horizon and annual rate have exponential impact—even a 1.5% rate difference compounds significantly over 10+ years.</p></div>
+<div><h3 class="font-bold text-white">Can I export the result for comparison?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—use the Copy or CSV buttons to save your inputs and calculated outputs immediately.</p></div>
+                </div>
+            </section>
+        </article>
+
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+                <a href="/credit-card-minimum-payment-payoff-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Minimum Payment Payoff Calculator</div></a>
+<a href="/credit-card-interest-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Interest Cost Calculator</div></a>
+<a href="/compound-interest-growth-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Compound Interest Growth Calculator</div></a>
+            </div>
+        </section>
+    
+
+        <div id="ad-bottom" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+    </main>
+
+    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
         </div>
-      </form>
+    </footer>
 
-      <div class="mt-6 p-4 bg-zinc-800/50 border border-zinc-800/90 rounded">
-        <p class="text-lg font-medium text-emerald-400">Interest Earned: <span id="interest-result" class="text-emerald-300">$0.00</span></p>
-        <p class="text-sm text-zinc-400">Total Amount (Principal + Interest): <span id="total-result" class="text-emerald-300">$0.00</span></p>
-      </div>
-    </section>
+    <script>
+        (function () {
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "10000", "b": "7.5", "c": "10"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
 
-    <!-- Guide -->
-    <section class="bg-zinc-900/75 border border-zinc-800/90 rounded-xl p-6 shadow-lg">
-      <h2 class="text-xl font-semibold text-emerald-400 mb-4">How Simple Interest Works</h2>
-      <p class="mb-4 text-zinc-200">
-        Simple interest is calculated only on the original principal, not on accumulated interest. The formula is:
-      </p>
-      <pre class="bg-zinc-800/50 border border-zinc-800/90 rounded p-3 text-emerald-300 mb-4">I = P × r × t ÷ 100</pre>
-      <p class="mb-4 text-zinc-200"><strong>I</strong> = Interest earned<br>
-        <strong>P</strong> = Principal amount<br>
-        <strong>r</strong> = Annual interest rate (in %)<br>
-        <strong>t</strong> = Time in years
-      </p>
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
 
-      <h3 class="text-lg font-medium text-emerald-400 mt-6 mb-2">Worked Example 1</h3>
-      <p class="text-zinc-200 mb-2"><strong>Problem:</strong> Invest $5,000 at 4.5% per year for 3 years.</p>
-      <p class="text-zinc-200"><strong>Solution:</strong></p>
-      <pre class="bg-zinc-800/50 border border-zinc-800/90 rounded p-3 text-emerald-300 mb-4">
-I = 5,000 × 4.5 × 3 ÷ 100
-I = 5,000 × 13.5 ÷ 100
-I = 67,500 ÷ 100
-I = $675.00
-Total = $5,000 + $675 = $5,675.00
-      </pre>
+            const toolTitle = "Simple Interest Calculator";
+            const toolSlug = "simple-interest-calculator";
 
-      <h3 class="text-lg font-medium text-emerald-400 mt-6 mb-2">Worked Example 2</h3>
-      <p class="text-zinc-200 mb-2"><strong>Problem:</strong> Borrow $2,200 at 7% annual rate for 18 months (1.5 years).</p>
-      <p class="text-zinc-200"><strong>Solution:</strong></p>
-      <pre class="bg-zinc-800/50 border border-zinc-800/90 rounded p-3 text-emerald-300 mb-4">
-I = 2,200 × 7 × 1.5 ÷ 100
-I = 2,200 × 10.5 ÷ 100
-I = 23,100 ÷ 100
-I = $231.00
-Total repayment = $2,200 + $231 = $2,431.00
-      </pre>
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
 
-      <h3 class="text-lg font-medium text-emerald-400 mt-6 mb-2">Frequently Asked Questions</h3>
-      <ul class="list-disc list-inside text-zinc-200 space-y-2">
-        <li><strong>Can I use this calculator for monthly rates?</strong> Convert the monthly rate to an annual percentage (multiply by 12) and adjust the time to years.</li>
-        <li><strong>What if the time period isn’t a whole number of years?</strong> The calculator accepts decimal years (e.g., 1.75 years = 21 months).</li>
-        <li><strong>Is simple interest appropriate for long‑term investments?</strong> For long periods, compound interest usually yields a more accurate picture because interest is earned on interest.</li>
-      </ul>
-    </section>
+            function showError(msg) {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
 
-    <!-- Bottom Ad -->
-    <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-800 bg-zinc-900/40 text-xs text-zinc-500"><!-- PASTE AD CODE HERE --></div>
-  </main>
+            function clearError() {
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
 
-  <!-- Footer -->
-  <footer class="bg-zinc-900/75 border-t border-zinc-800/90 py-6">
-    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-zinc-400 px-4">
-      <p>&copy; <span id="year"></span> MetricBench. All rights reserved.</p>
-      <div class="flex space-x-4">
-        <a href="/" class="hover:text-emerald-400">Home</a>
-        <a href="/sitemap.xml" class="hover:text-emerald-400">Sitemap</a>
-      </div>
-    </div>
-    <p class="text-center text-xs text-zinc-600 mt-2 px-4">
-      Disclaimer: The calculator provides estimates only. Consult a financial professional for personalized advice.
-    </p>
-  </footer>
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
 
-  <!-- JavaScript -->
-  <script>
-    // Set current year in footer
-    document.getElementById('year').textContent = new Date().getFullYear();
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }
 
-    const form = document.getElementById('si-form');
-    const principalInput = document.getElementById('principal');
-    const rateInput = document.getElementById('rate');
-    const timeInput = document.getElementById('time');
-    const interestEl = document.getElementById('interest-result');
-    const totalEl = document.getElementById('total-result');
-    const resetBtn = document.getElementById('reset-btn');
+            function calculate() {
+                try {
+                    
+                const p = parseFloat(inputs.a.value);
+                const r = parseFloat(inputs.b.value) / 100;
+                const t = parseFloat(inputs.c.value);
+                if (!Number.isFinite(p) || !Number.isFinite(r) || !Number.isFinite(t) || p < 0 || t <= 0) {
+                    showError("Enter non-negative amounts and a horizon greater than 0.");
+                    return;
+                }
+                const fv = p * Math.pow(1 + r, t);
+                const gain = fv - p;
+                const pct = p > 0 ? (gain / p) * 100 : 0;
+                setOutputs(fmtMoney(fv), fmtMoney(gain), pct.toFixed(1) + "%");
+            
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
 
-    // Default values for immediate result on load
-    const defaults = { principal: 1000, rate: 5, time: 2 };
-    principalInput.value = defaults.principal;
-    rateInput.value = defaults.rate;
-    timeInput.value = defaults.time;
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
 
-    function formatCurrency(num) {
-      return '$' + Number(num).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
-    }
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
 
-    function calculate() {
-      const P = parseFloat(principalInput.value);
-      const r = parseFloat(rateInput.value);
-      const t = parseFloat(timeInput.value);
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
 
-      // Validation
-      if (isNaN(P) || isNaN(r) || isNaN(t) || P < 0 || r < 0 || t < 0) {
-        interestEl.textContent = 'Invalid input';
-        totalEl.textContent = 'Invalid input';
-        return;
-      }
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
 
-      // Simple interest formula
-      const interest = (P * r * t) / 100;
-      const total = P + interest;
-
-      interestEl.textContent = formatCurrency(interest);
-      totalEl.textContent = formatCurrency(total);
-    }
-
-    // Initial calculation on page load
-    calculate();
-
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      calculate();
-    });
-
-    resetBtn.addEventListener('click', function() {
-      // Reset to defaults
-      principalInput.value = defaults.principal;
-      rateInput.value = defaults.rate;
-      timeInput.value = defaults.time;
-      calculate();
-    });
-  </script>
+            calculate();
+        })();
+    </script>
 </body>
 </html>

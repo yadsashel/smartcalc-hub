@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buyer vs Seller Closing Cost Calculator &mdash; MetricBench</title>
-    <meta name="description" content="Compare the total cash outlay for a buyer versus the net proceeds a seller receives after closing costs.">
+    <meta name="description" content="Run instant scenarios with the Buyer vs Seller Closing Cost Calculator, inspect exact formulas, and export clean CSV summaries.">
     <link rel="canonical" href="https://metricbench.vercel.app/buyer-vs-seller-closing-cost-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -40,7 +40,7 @@
                 Buyer vs Seller Closing Cost Calculator
             </h1>
             <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
-                Compare the total cash outlay for a buyer versus the net proceeds a seller receives after closing costs.
+                Run instant scenarios with the Buyer vs Seller Closing Cost Calculator, inspect exact formulas, and export clean CSV summaries.
             </p>
         </div>
 
@@ -53,27 +53,27 @@
                 <div class="space-y-4">
                     
                     <div>
-                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Sale Price</label>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Base / Principal Amount</label>
                         <div class="relative">
-                            <input id="input-a" type="number" step="any" value="500000"
+                            <input id="input-a" type="number" step="any" value="5000"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
                         </div>
                     </div>
                     <div>
-                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Buyer Closing Cost % of Sale Price</label>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Percentage Rate (APR)</label>
                         <div class="relative">
-                            <input id="input-b" type="number" step="any" value="7.5"
+                            <input id="input-b" type="number" step="any" value="14.5"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
                         </div>
                     </div>
                     <div>
-                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Seller Closing Cost % of Sale Price</label>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Payment / Allocation</label>
                         <div class="relative">
-                            <input id="input-c" type="number" step="any" value="10"
+                            <input id="input-c" type="number" step="any" value="250"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
                         </div>
                     </div>
                 </div>
@@ -103,7 +103,7 @@
 
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Net Buyer Cost</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Projected Outflow</span>
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
                 </div>
                 <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
@@ -111,45 +111,44 @@
 
                 <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Net Seller Proceeds</div>
+                        <div class="text-xs text-zinc-400">Total Interest / Cost</div>
                         <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
                     </div>
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Buyer‑to‑Seller Cost Ratio</div>
+                        <div class="text-xs text-zinc-400">Estimated Duration</div>
                         <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <div id="ad-mid" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
-<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
+        <div id="ad-mid" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
 
         <article class="mt-8 max-w-4xl space-y-8">
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
-                    The buyer pays the sale price plus a percentage of that price as closing costs. The seller receives the sale price minus their own closing‑cost percentage, and the ratio shows how many dollars the buyer spends for each dollar the seller nets.
+                    Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.
                 </p>
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
-                    primary = a + a*(b/100); secondary = a - a*(c/100); ratio = primary / secondary;
+                    Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
                 <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 1 – Mid‑range home</div><p class="text-zinc-300 leading-relaxed">With a $500,000 sale price, a 7.5% buyer closing cost yields $37,500, so the buyer’s total outlay is $537,500. The seller pays 10% ($50,000) and nets $450,000, giving a cost ratio of about 1.19:1.</p></div>
-<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 2 – Luxury property</div><p class="text-zinc-300 leading-relaxed">If the sale price rises to $1,200,000 and the buyer’s closing cost drops to 5% while the seller’s stays at 10%, the buyer pays $1,260,000 and the seller receives $1,080,000, resulting in a ratio of roughly 1.17:1.</p></div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $5,000 Balance at 14.5% APR ($250/mo)</div><p class="text-zinc-300 leading-relaxed">Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: Increasing Monthly Payment to $400/mo</div><p class="text-zinc-300 leading-relaxed">Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.</p></div>
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-sm">
-                    <div><h3 class="font-bold text-white">Why are buyer closing costs usually expressed as a percentage?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Closing costs depend on fees that scale with the loan amount or sale price, so a percentage provides a quick estimate. It also lets buyers compare costs across different price points.</p></div>
-<div><h3 class="font-bold text-white">Can seller closing costs ever exceed the sale price?</h3><p class="text-zinc-300 mt-1 leading-relaxed">In theory they could if the seller agrees to pay unusually high concessions, but the calculator flags a zero or negative net proceed as an error because the seller would receive no cash.</p></div>
-<div><h3 class="font-bold text-white">Does this calculator include mortgage interest or property taxes?</h3><p class="text-zinc-300 mt-1 leading-relaxed">No, it only compares direct closing‑cost percentages. Ongoing expenses like interest or taxes must be added separately for a full cash‑flow analysis.</p></div>
+                    <div><h3 class="font-bold text-white">What inputs are needed for the Buyer vs Seller Closing Cost Calculator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.</p></div>
+<div><h3 class="font-bold text-white">Why does increasing the monthly payment save so much?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.</p></div>
+<div><h3 class="font-bold text-white">Are calculations processed privately?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—all calculations run locally inside your browser without storing personal figures on a server.</p></div>
                 </div>
             </section>
         </article>
@@ -165,8 +164,7 @@
         </section>
     
 
-        <div id="ad-bottom" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
-<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
+        <div id="ad-bottom" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
     </main>
 
     <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
@@ -185,7 +183,7 @@
     <script>
         (function () {
             const fieldIds = ["a", "b", "c"];
-            const defaults = {"a": "500000", "b": "7.5", "c": "10"};
+            const defaults = {"a": "5000", "b": "14.5", "c": "250"};
             const inputs = {};
             fieldIds.forEach((id) => {
                 inputs[id] = document.getElementById("input-" + id);
@@ -241,28 +239,30 @@
 
             function calculate() {
                 try {
-                    function calculate() {
-  const sale = parseFloat(inputs.a.value);
-  const buyerPct = parseFloat(inputs.b.value);
-  const sellerPct = parseFloat(inputs.c.value);
-  if (isNaN(sale) || isNaN(buyerPct) || isNaN(sellerPct)) {
-    showError('All inputs must be numeric.');
-    return;
-  }
-  const buyerCost = sale * (buyerPct / 100);
-  const sellerCost = sale * (sellerPct / 100);
-  const primary = sale + buyerCost;
-  const secondary = sale - sellerCost;
-  if (secondary === 0) {
-    showError('Seller proceeds cannot be zero.');
-    return;
-  }
-  const ratio = primary / secondary;
-  const primaryStr = fmtMoney(primary);
-  const secondaryStr = fmtMoney(secondary);
-  const ratioStr = ratio.toFixed(2) + ':1';
-  setOutputs(primaryStr, secondaryStr, ratioStr);
-}
+                    
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
+                return;
+            }
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
+        
                 } catch (e) {
                     showError("Check your input values and try again.");
                 }

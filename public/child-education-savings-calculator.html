@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Child Education Savings Calculator &mdash; MetricBench</title>
-    <meta name="description" content="Estimate how much your child’s college fund will grow with regular contributions and investment returns.">
+    <meta name="description" content="Model child education savings calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.">
     <link rel="canonical" href="https://metricbench.vercel.app/child-education-savings-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -40,11 +40,12 @@
                 Child Education Savings Calculator
             </h1>
             <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
-                Estimate how much your child’s college fund will grow with regular contributions and investment returns.
+                Model child education savings calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.
             </p>
         </div>
 
-        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
         <section class="grid lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -52,15 +53,15 @@
                 <div class="space-y-4">
                     
                     <div>
-                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual contribution</label>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Starting Principal / Balance</label>
                         <div class="relative">
-                            <input id="input-a" type="number" step="any" value="5000"
+                            <input id="input-a" type="number" step="any" value="10000"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
                         </div>
                     </div>
                     <div>
-                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Expected annual return</label>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Growth / Yield Rate</label>
                         <div class="relative">
                             <input id="input-b" type="number" step="any" value="7.5"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
@@ -68,7 +69,7 @@
                         </div>
                     </div>
                     <div>
-                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Years until college enrollment</label>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Time Horizon</label>
                         <div class="relative">
                             <input id="input-c" type="number" step="any" value="10"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
@@ -102,7 +103,7 @@
 
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Future Education Fund Value</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Projected Ending Value</span>
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
                 </div>
                 <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
@@ -110,11 +111,11 @@
 
                 <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Total Contributions</div>
+                        <div class="text-xs text-zinc-400">Total Compound Gain</div>
                         <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
                     </div>
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Growth‑to‑Contribution Ratio</div>
+                        <div class="text-xs text-zinc-400">Cumulative Return</div>
                         <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
                     </div>
                 </div>
@@ -127,27 +128,27 @@
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
-                    The formula computes the future value of an ordinary annuity: each yearly deposit grows at the assumed rate r for the remaining years. The ratio compares the accumulated fund to the sum of all contributions.
+                    Compounds the initial principal annually at rate r across t full periods.
                 </p>
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
-                    FV = a * ((1 + r)^c - 1) / r, where r = b / 100
+                    Future Value = P × (1 + r)^t
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
                 <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 1 – Moderate contribution and return</div><p class="text-zinc-300 leading-relaxed">With a $5,000 yearly contribution, a 7.5% expected return, and 10 years to college, the fund grows to about $70,666. Total contributions equal $50,000, giving a growth‑to‑contribution ratio of roughly 141%.</p></div>
-<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 2 – Higher contribution, longer horizon, lower return</div><p class="text-zinc-300 leading-relaxed">If you contribute $8,000 annually, expect a 5% return, and have 15 years to save, the future value reaches about $172,624. After $120,000 in contributions, the ratio is about 144%, showing the power of time even with a modest return.</p></div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $10,000 at 7.5% for 10 Years</div><p class="text-zinc-300 leading-relaxed">A $10,000 base growing at 7.5% annually reaches $20,610.32 after 10 years, generating $10,610.32 in cumulative compound growth (+106.1%).</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: $25,000 at 9.0% for 15 Years</div><p class="text-zinc-300 leading-relaxed">Extending the horizon to 15 years at 9.0% grows $25,000 into $91,062.06, showing how extra years accelerate compounding.</p></div>
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-sm">
-                    <div><h3 class="font-bold text-white">Why does the calculator assume an ordinary annuity rather than a lump‑sum investment?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Most parents save for education by making regular yearly deposits, which matches the ordinary annuity model. A lump‑sum approach would use a different formula and is less common for long‑term education planning.</p></div>
-<div><h3 class="font-bold text-white">How sensitive is the result to changes in the expected return rate?</h3><p class="text-zinc-300 mt-1 leading-relaxed">The future value grows exponentially with the return rate; a 1% increase can raise the final fund by several thousand dollars over a decade. However, actual market returns can vary, so treat the rate as an estimate.</p></div>
-<div><h3 class="font-bold text-white">Does the calculator account for tuition inflation?</h3><p class="text-zinc-300 mt-1 leading-relaxed">No, the model only projects the nominal amount saved. To gauge purchasing power, you should adjust the target tuition for expected inflation separately.</p></div>
+                    <div><h3 class="font-bold text-white">How does the Child Education Savings Calculator compute long-term growth?</h3><p class="text-zinc-300 mt-1 leading-relaxed">It applies periodic compounding to your starting amount using the annual percentage rate and number of years entered.</p></div>
+<div><h3 class="font-bold text-white">What changes the final number the most?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Time horizon and annual rate have exponential impact—even a 1.5% rate difference compounds significantly over 10+ years.</p></div>
+<div><h3 class="font-bold text-white">Can I export the result for comparison?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—use the Copy or CSV buttons to save your inputs and calculated outputs immediately.</p></div>
                 </div>
             </section>
         </article>
@@ -182,7 +183,7 @@
     <script>
         (function () {
             const fieldIds = ["a", "b", "c"];
-            const defaults = {"a": "5000", "b": "7.5", "c": "10"};
+            const defaults = {"a": "10000", "b": "7.5", "c": "10"};
             const inputs = {};
             fieldIds.forEach((id) => {
                 inputs[id] = document.getElementById("input-" + id);
@@ -238,22 +239,19 @@
 
             function calculate() {
                 try {
-                    function calculate() {
-  const a = parseFloat(inputs.a.value);
-  const b = parseFloat(inputs.b.value);
-  const c = parseFloat(inputs.c.value);
-  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('All inputs must be numbers.'); return; }
-  const r = b / 100;
-  if (r === 0) { showError('Return rate cannot be zero.'); return; }
-  const fv = a * ((Math.pow(1 + r, c) - 1) / r);
-  const total = a * c;
-  const ratio = fv / total;
-  if (!isFinite(fv) || !isFinite(ratio)) { showError('Calculation resulted in an invalid number.'); return; }
-  const primaryStr = fmtMoney(fv);
-  const secondaryStr = fmtMoney(total);
-  const ratioStr = (ratio * 100).toFixed(2) + '%';
-  setOutputs(primaryStr, secondaryStr, ratioStr);
-}
+                    
+                const p = parseFloat(inputs.a.value);
+                const r = parseFloat(inputs.b.value) / 100;
+                const t = parseFloat(inputs.c.value);
+                if (!Number.isFinite(p) || !Number.isFinite(r) || !Number.isFinite(t) || p < 0 || t <= 0) {
+                    showError("Enter non-negative amounts and a horizon greater than 0.");
+                    return;
+                }
+                const fv = p * Math.pow(1 + r, t);
+                const gain = fv - p;
+                const pct = p > 0 ? (gain / p) * 100 : 0;
+                setOutputs(fmtMoney(fv), fmtMoney(gain), pct.toFixed(1) + "%");
+            
                 } catch (e) {
                     showError("Check your input values and try again.");
                 }

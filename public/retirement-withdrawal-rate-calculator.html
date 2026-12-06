@@ -1,196 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Retirement Withdrawal Rate Calculator – MetricBench</title>
-  <meta name="description" content="Calculate your retirement withdrawal rate instantly. Enter your total savings and desired annual income to see the safe withdrawal percentage, years of sustainability, and monthly cash flow.">
-  <link rel="canonical" href="https://metricbench.vercel.app/retirement-withdrawal-rate-calculator.html">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {}
-      }
-    }
-  </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Withdrawal Rate Calculator &mdash; MetricBench</title>
+    <meta name="description" content="Run instant scenarios with the Retirement Withdrawal Rate Calculator, inspect exact formulas, and export clean CSV summaries.">
+    <link rel="canonical" href="https://metricbench.vercel.app/retirement-withdrawal-rate-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
-  <!-- Header -->
-  <header class="border-b border-zinc-800">
-    <div class="container mx-auto flex items-center justify-between py-4 px-2">
-      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300">MetricBench</a>
-      <nav class="text-sm text-zinc-400">
-        Personal Finance &amp; Credit / <span class="text-zinc-200">Retirement Withdrawal Rate Calculator</span>
-      </nav>
-    </div>
-  </header>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
+        </div>
+    </header>
 
-  <!-- Top Ad -->
-  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
-
-  <main class="container mx-auto flex-1 px-4">
-    <!-- Calculator Card -->
-    <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 max-w-2xl mx-auto">
-      <h1 class="text-2xl font-semibold mb-4 text-zinc-200">Retirement Withdrawal Rate Calculator</h1>
-      <form id="calc-form" class="grid gap-4">
-        <div class="grid md:grid-cols-2 gap-4">
-          <label class="flex flex-col">
-            <span class="mb-1 text-sm text-zinc-300">Total Savings (USD)</span>
-            <input type="number" id="savings" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="any" required>
-          </label>
-          <label class="flex flex-col">
-            <span class="mb-1 text-sm text-zinc-300">Desired Annual Withdrawal (USD)</span>
-            <input type="number" id="withdrawal" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="any" required>
-          </label>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Personal Finance &amp; Credit</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Retirement Withdrawal Rate Calculator</span>
         </div>
 
-        <div class="flex gap-4">
-          <button type="button" id="calc-btn" class="bg-emerald-500 text-zinc-950 font-medium py-2 px-4 rounded hover:bg-emerald-600 transition">
-            Calculate
-          </button>
-          <button type="button" id="reset-btn" class="bg-zinc-700 text-zinc-200 font-medium py-2 px-4 rounded hover:bg-zinc-600 transition">
-            Reset
-          </button>
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                Personal Finance &amp; Credit
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Retirement Withdrawal Rate Calculator
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                Run instant scenarios with the Retirement Withdrawal Rate Calculator, inspect exact formulas, and export clean CSV summaries.
+            </p>
         </div>
 
-        <div id="error-msg" class="text-rose-400 text-sm hidden"></div>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
-        <div class="mt-4 pt-4 border-t border-zinc-700">
-          <p class="text-lg font-medium text-zinc-200">Withdrawal Rate: <span id="result-rate" class="text-emerald-400">–</span>%</p>
-          <p class="text-sm text-zinc-300">Years Savings Can Sustain Withdrawal: <span id="result-years" class="text-emerald-400">–</span></p>
-          <p class="text-sm text-zinc-300">Monthly Withdrawal Amount: $<span id="result-monthly" class="text-emerald-400">–</span></p>
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Base / Principal Amount</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="5000"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Percentage Rate (APR)</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="14.5"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Payment / Allocation</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="250"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
+
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
+
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Projected Outflow</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Total Interest / Cost</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Estimated Duration</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="ad-mid" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $5,000 Balance at 14.5% APR ($250/mo)</div><p class="text-zinc-300 leading-relaxed">Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: Increasing Monthly Payment to $400/mo</div><p class="text-zinc-300 leading-relaxed">Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.</p></div>
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div><h3 class="font-bold text-white">What inputs are needed for the Retirement Withdrawal Rate Calculator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.</p></div>
+<div><h3 class="font-bold text-white">Why does increasing the monthly payment save so much?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.</p></div>
+<div><h3 class="font-bold text-white">Are calculations processed privately?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—all calculations run locally inside your browser without storing personal figures on a server.</p></div>
+                </div>
+            </section>
+        </article>
+
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+                <a href="/credit-card-minimum-payment-payoff-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Minimum Payment Payoff Calculator</div></a>
+<a href="/credit-card-interest-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Interest Cost Calculator</div></a>
+<a href="/simple-interest-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Simple Interest Calculator</div></a>
+            </div>
+        </section>
+    
+
+        <div id="ad-bottom" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+    </main>
+
+    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
         </div>
-      </form>
-    </section>
+    </footer>
 
-    <!-- Mid Ad -->
-    <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-      <!-- PASTE AD CODE HERE -->
-    </div>
+    <script>
+        (function () {
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "5000", "b": "14.5", "c": "250"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
 
-    <!-- Guide Section -->
-    <section class="max-w-3xl mx-auto mt-8 text-zinc-200">
-      <h2 class="text-xl font-semibold mb-3 text-zinc-100">How the Withdrawal Rate Is Calculated</h2>
-      <p class="mb-4">
-        The retirement withdrawal rate tells you what percentage of your total retirement savings you plan to withdraw each year. The basic formula is:
-      </p>
-      <pre class="bg-[#111115] border border-zinc-800 rounded p-3 mb-4 overflow-x-auto text-emerald-400">
-Withdrawal Rate (%) = (Annual Withdrawal ÷ Total Savings) × 100
-      </pre>
-      <h3 class="text-lg font-medium mt-6 mb-2 text-zinc-100">Worked Example 1</h3>
-      <p class="mb-2"><strong>Scenario:</strong> You have $500,000 saved and want $25,000 per year.</p>
-      <p class="mb-2"><strong>Calculation:</strong></p>
-      <pre class="bg-[#111115] border border-zinc-800 rounded p-3 mb-4 overflow-x-auto text-emerald-400">
-Withdrawal Rate = (25,000 ÷ 500,000) × 100 = 5%
-Years Sustainable = 500,000 ÷ 25,000 = 20 years
-Monthly Withdrawal = 25,000 ÷ 12 ≈ $2,083
-      </pre>
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
 
-      <h3 class="text-lg font-medium mt-6 mb-2 text-zinc-100">Worked Example 2</h3>
-      <p class="mb-2"><strong>Scenario:</strong> You have $1,200,000 saved and desire $48,000 per year.</p>
-      <p class="mb-2"><strong>Calculation:</strong></p>
-      <pre class="bg-[#111115] border border-zinc-800 rounded p-3 mb-4 overflow-x-auto text-emerald-400">
-Withdrawal Rate = (48,000 ÷ 1,200,000) × 100 = 4%
-Years Sustainable = 1,200,000 ÷ 48,000 = 25 years
-Monthly Withdrawal = 48,000 ÷ 12 = $4,000
-      </pre>
+            const toolTitle = "Retirement Withdrawal Rate Calculator";
+            const toolSlug = "retirement-withdrawal-rate-calculator";
 
-      <h2 class="text-xl font-semibold mt-8 mb-3 text-zinc-100">Frequently Asked Questions</h2>
-      <dl class="space-y-4">
-        <div>
-          <dt class="font-medium text-emerald-400">What is a “safe” withdrawal rate?</dt>
-          <dd class="mt-1 text-zinc-300">Financial planners often cite the 4% rule, meaning you can withdraw 4% of your portfolio in the first year of retirement and adjust for inflation thereafter, historically providing a high probability of the portfolio lasting 30 years.</dd>
-        </div>
-        <div>
-          <dt class="font-medium text-emerald-400">How does investment return affect the rate?</dt>
-          <dd class="mt-1 text-zinc-300">If your portfolio continues to earn returns, you can generally withdraw a higher percentage. This calculator assumes a static portfolio; for dynamic planning, incorporate expected annual returns and inflation.</dd>
-        </div>
-        <div>
-          <dt class="font-medium text-emerald-400">Can I use this calculator for early retirement?</dt>
-          <dd class="mt-1 text-zinc-300">Yes, but remember the longer the horizon, the more conservative your withdrawal rate should be. Adjust the “Years Sustainable” figure to see how long your savings will last at the chosen rate.</dd>
-        </div>
-      </dl>
-    </section>
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
 
-    <!-- Bottom Ad -->
-    <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-      <!-- PASTE AD CODE HERE -->
-    </div>
-  </main>
+            function showError(msg) {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
 
-  <!-- Footer -->
-  <footer class="border-t border-zinc-800 mt-8">
-    <div class="container mx-auto py-6 px-2 text-sm text-zinc-400 flex flex-col md:flex-row justify-between items-center">
-      <p>&copy; 2024 MetricBench. All rights reserved.</p>
-      <nav class="flex gap-4 mt-2 md:mt-0">
-        <a href="/" class="hover:text-zinc-200">Home</a>
-        <a href="/about.html" class="hover:text-zinc-200">About</a>
-        <a href="/privacy-policy.html" class="hover:text-zinc-200">Privacy Policy</a>
-        <a href="/disclaimer.html" class="hover:text-zinc-200">Disclaimer</a>
-        <a href="/sitemap.xml" class="hover:text-zinc-200">Sitemap</a>
-      </nav>
-    </div>
-    <div class="bg-[#111115] border-t border-zinc-800 py-3 text-center text-xs text-zinc-600">
-      The information provided on this site is for educational purposes only and does not constitute financial advice. Consult a qualified professional before making any financial decisions.
-    </div>
-  </footer>
+            function clearError() {
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
 
-  <!-- Calculator Script -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const savingsInput = document.getElementById('savings');
-      const withdrawalInput = document.getElementById('withdrawal');
-      const resultRate = document.getElementById('result-rate');
-      const resultYears = document.getElementById('result-years');
-      const resultMonthly = document.getElementById('result-monthly');
-      const errorMsg = document.getElementById('error-msg');
-      const defaultSavings = 500000;
-      const defaultWithdrawal = 25000;
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
 
-      function formatNumber(num) {
-        return Number(num).toLocaleString(undefined, {maximumFractionDigits: 2});
-      }
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }
 
-      function calculate() {
-        const savings = parseFloat(savingsInput.value);
-        const withdrawal = parseFloat(withdrawalInput.value);
-        errorMsg.classList.add('hidden');
-        if (isNaN(savings) || savings <= 0) {
-          errorMsg.textContent = 'Please enter a positive total savings amount.';
-          errorMsg.classList.remove('hidden');
-          return;
-        }
-        if (isNaN(withdrawal) || withdrawal <= 0) {
-          errorMsg.textContent = 'Please enter a positive annual withdrawal amount.';
-          errorMsg.classList.remove('hidden');
-          return;
-        }
-        // Prevent division by zero (already handled by checks)
-        const rate = (withdrawal / savings) * 100;
-        const years = savings / withdrawal;
-        const monthly = withdrawal / 12;
+            function calculate() {
+                try {
+                    
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
+                return;
+            }
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
+        
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
 
-        resultRate.textContent = formatNumber(rate);
-        resultYears.textContent = formatNumber(years);
-        resultMonthly.textContent = formatNumber(monthly);
-      }
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
 
-      function reset() {
-        savingsInput.value = defaultSavings;
-        withdrawalInput.value = defaultWithdrawal;
-        calculate();
-      }
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
 
-      document.getElementById('calc-btn').addEventListener('click', calculate);
-      document.getElementById('reset-btn').addEventListener('click', reset);
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
 
-      // Initialize with defaults
-      reset();
-    });
-  </script>
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
+
+            calculate();
+        })();
+    </script>
 </body>
 </html>

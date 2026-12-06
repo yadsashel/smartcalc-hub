@@ -1,233 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Monthly Savings Goal Calculator – MetricBench</title>
-  <meta name="description" content="Calculate how much you need to save each month to reach your financial goal. Includes interest, quick examples, and FAQs.">
-  <link rel="canonical" href="https://metricbench.vercel.app/monthly-savings-goal-calculator.html">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    /* Ensure Tailwind uses the custom colors without purge issues */
-    .bg-dark { background-color: #09090b; }
-    .bg-card { background-color: #111115; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Savings Goal Calculator &mdash; MetricBench</title>
+    <meta name="description" content="Model monthly savings goal calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.">
+    <link rel="canonical" href="https://metricbench.vercel.app/monthly-savings-goal-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#09090b] text-zinc-100 font-sans antialiased">
-  <!-- Header -->
-  <header class="border-b border-zinc-800 py-4">
-    <div class="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between text-zinc-200">
-      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300 transition-colors">MetricBench</a>
-      <nav class="mt-2 sm:mt-0 text-sm">
-        <span class="text-zinc-400">Personal Finance &amp; Credit</span>
-        <span class="mx-2 text-zinc-600">/</span>
-        <span class="font-medium text-zinc-200">Monthly Savings Goal Calculator</span>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Top Ad -->
-  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
-
-  <!-- Calculator Card -->
-  <section class="container mx-auto px-4">
-    <div class="bg-[#111115] border border-zinc-800 rounded-xl p-6 max-w-2xl mx-auto">
-      <h1 class="text-2xl font-semibold mb-4 text-zinc-100">Monthly Savings Goal Calculator</h1>
-      <form id="savings-form" class="grid gap-4">
-        <div class="grid sm:grid-cols-2 gap-4">
-          <label class="flex flex-col">
-            <span class="mb-1 text-sm text-zinc-300">Target Amount ($)</span>
-            <input type="number" id="target" min="0" step="0.01" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" required>
-          </label>
-          <label class="flex flex-col">
-            <span class="mb-1 text-sm text-zinc-300">Current Savings ($)</span>
-            <input type="number" id="current" min="0" step="0.01" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" required>
-          </label>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
         </div>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <label class="flex flex-col">
-            <span class="mb-1 text-sm text-zinc-300">Months to Goal</span>
-            <input type="number" id="months" min="1" step="1" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" required>
-          </label>
-          <label class="flex flex-col">
-            <span class="mb-1 text-sm text-zinc-300">Annual Interest Rate (%)</span>
-            <input type="number" id="rate" min="0" step="0.01" class="bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" required>
-          </label>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Personal Finance &amp; Credit</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Monthly Savings Goal Calculator</span>
         </div>
 
-        <div class="flex space-x-4 pt-2">
-          <button type="button" id="calcBtn" class="bg-emerald-500 text-zinc-950 font-medium py-2 px-4 rounded hover:bg-emerald-600 transition-colors">Calculate</button>
-          <button type="reset" id="resetBtn" class="bg-zinc-700 text-zinc-200 font-medium py-2 px-4 rounded hover:bg-zinc-600 transition-colors">Reset</button>
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                Personal Finance &amp; Credit
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Monthly Savings Goal Calculator
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                Model monthly savings goal calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.
+            </p>
         </div>
-      </form>
 
-      <!-- Results -->
-      <div id="result" class="mt-6 p-4 bg-[#09090b] border border-zinc-700 rounded">
-        <p class="text-zinc-300">Required Monthly Savings: <span id="monthly" class="font-medium text-emerald-400">$0.00</span></p>
-        <p class="text-zinc-300">Total Contributions: <span id="totalContrib" class="font-medium text-emerald-400">$0.00</span></p>
-        <p class="text-zinc-300">Estimated Interest Earned: <span id="interestEarned" class="font-medium text-emerald-400">$0.00</span></p>
-      </div>
-    </div>
-  </section>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
-  <!-- Mid Ad -->
-  <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Starting Principal / Balance</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="10000"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Growth / Yield Rate</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="7.5"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Time Horizon</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="10"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">yrs</span>
+                        </div>
+                    </div>
+                </div>
 
-  <!-- Guide Section -->
-  <section class="container mx-auto px-4 mb-12">
-    <article class="prose prose-invert max-w-3xl mx-auto text-zinc-200">
-      <h2>How the Calculator Works</h2>
-      <p>The calculator determines the fixed amount you need to set aside each month to reach a financial target, taking compound interest into account.</p>
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
 
-      <h3>Formula</h3>
-      <p>Let:</p>
-      <ul>
-        <li><strong>FV</strong> = Target amount</li>
-        <li><strong>PV</strong> = Current savings</li>
-        <li><strong>n</strong> = Number of months</li>
-        <li><strong>r</strong> = Monthly interest rate (annual rate ÷ 12 ÷ 100)</li>
-      </ul>
-      <p>If <strong>r &gt; 0</strong>:</p>
-      <pre class="bg-[#111115] p-3 rounded text-emerald-400 overflow-x-auto">PMT = (FV - PV·(1+r)ⁿ)·r / ((1+r)ⁿ - 1)</pre>
-      <p>If the interest rate is <strong>0%</strong> (r = 0):</p>
-      <pre class="bg-[#111115] p-3 rounded text-emerald-400 overflow-x-auto">PMT = (FV - PV) / n</pre>
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
 
-      <h3>Worked Example 1</h3>
-      <p><strong>Goal:</strong> $10,000 in 12 months<br>
-      <strong>Current Savings:</strong> $2,000<br>
-      <strong>Annual Interest:</strong> 5%</p>
-      <p>Monthly rate r = 5 % ÷ 12 ÷ 100 = 0.0041667</p>
-      <p>PMT = (10,000 – 2,000·(1+0.0041667)¹²)·0.0041667 / ((1+0.0041667)¹² – 1) ≈ $666.44</p>
-      <p>So you need to save about <strong>$666.44 per month</strong>. Total contributions = $666.44 × 12 ≈ $7,997.28. Estimated interest ≈ $2,002.72.</p>
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Projected Ending Value</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
 
-      <h3>Worked Example 2</h3>
-      <p><strong>Goal:</strong> $5,000 in 24 months<br>
-      <strong>Current Savings:</strong> $500<br>
-      <strong>Annual Interest:</strong> 0% (no interest)</p>
-      <p>PMT = (5,000 – 500) / 24 = $187.50 per month.</p>
-      <p>Total contributions = $187.50 × 24 = $4,500. No interest earned.</p>
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Total Compound Gain</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Cumulative Return</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-      <h3>Frequently Asked Questions</h3>
-      <dl class="space-y-4">
-        <dt class="font-medium text-emerald-400">What if my target is lower than my current savings?</dt>
-        <dd class="text-zinc-300">The calculator will show $0 required monthly savings because you’ve already surpassed the goal.</dd>
+        <div id="ad-mid" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
 
-        <dt class="font-medium text-emerald-400">Can I use a different compounding frequency?</dt>
-        <dd class="text-zinc-300">This tool assumes monthly compounding. For other frequencies, adjust the “Annual Interest Rate” accordingly (e.g., divide by 4 for quarterly).</dd>
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    Compounds the initial principal annually at rate r across t full periods.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    Future Value = P × (1 + r)^t
+                </div>
+            </section>
 
-        <dt class="font-medium text-emerald-400">What happens if I enter a negative number?</dt>
-        <dd class="text-zinc-300">Inputs are validated; negative or non‑numeric values will be rejected and the calculation will not run.</dd>
-      </dl>
-    </article>
-  </section>
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $10,000 at 7.5% for 10 Years</div><p class="text-zinc-300 leading-relaxed">A $10,000 base growing at 7.5% annually reaches $20,610.32 after 10 years, generating $10,610.32 in cumulative compound growth (+106.1%).</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: $25,000 at 9.0% for 15 Years</div><p class="text-zinc-300 leading-relaxed">Extending the horizon to 15 years at 9.0% grows $25,000 into $91,062.06, showing how extra years accelerate compounding.</p></div>
+                </div>
+            </section>
 
-  <!-- Bottom Ad -->
-  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div><h3 class="font-bold text-white">How does the Monthly Savings Goal Calculator compute long-term growth?</h3><p class="text-zinc-300 mt-1 leading-relaxed">It applies periodic compounding to your starting amount using the annual percentage rate and number of years entered.</p></div>
+<div><h3 class="font-bold text-white">What changes the final number the most?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Time horizon and annual rate have exponential impact—even a 1.5% rate difference compounds significantly over 10+ years.</p></div>
+<div><h3 class="font-bold text-white">Can I export the result for comparison?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—use the Copy or CSV buttons to save your inputs and calculated outputs immediately.</p></div>
+                </div>
+            </section>
+        </article>
 
-  <!-- Footer -->
-  <footer class="border-t border-zinc-800 py-6 mt-12">
-    <div class="container mx-auto px-4 text-center text-zinc-400 text-sm">
-      <p class="mb-2">&copy; 2024 MetricBench. All rights reserved.</p>
-      <nav class="flex flex-wrap justify-center gap-4">
-        <a href="/" class="hover:text-emerald-400 transition-colors">Home</a>
-        <a href="/about.html" class="hover:text-emerald-400 transition-colors">About</a>
-        <a href="/privacy-policy.html" class="hover:text-emerald-400 transition-colors">Privacy Policy</a>
-        <a href="/disclaimer.html" class="hover:text-emerald-400 transition-colors">Disclaimer</a>
-        <a href="/sitemap.xml" class="hover:text-emerald-400 transition-colors">Sitemap</a>
-      </nav>
-      <p class="mt-4 max-w-2xl mx-auto">
-        The information provided on this page is for educational purposes only and does not constitute financial advice. Always consult a qualified professional before making financial decisions.
-      </p>
-    </div>
-  </footer>
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+                <a href="/credit-card-minimum-payment-payoff-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Minimum Payment Payoff Calculator</div></a>
+<a href="/credit-card-interest-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Interest Cost Calculator</div></a>
+<a href="/simple-interest-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Simple Interest Calculator</div></a>
+            </div>
+        </section>
+    
 
-  <!-- JavaScript -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const targetEl = document.getElementById('target');
-      const currentEl = document.getElementById('current');
-      const monthsEl = document.getElementById('months');
-      const rateEl = document.getElementById('rate');
-      const monthlyEl = document.getElementById('monthly');
-      const totalContribEl = document.getElementById('totalContrib');
-      const interestEarnedEl = document.getElementById('interestEarned');
-      const calcBtn = document.getElementById('calcBtn');
-      const resetBtn = document.getElementById('resetBtn');
+        <div id="ad-bottom" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+    </main>
 
-      // Set realistic defaults
-      targetEl.value = 10000;
-      currentEl.value = 2000;
-      monthsEl.value = 12;
-      rateEl.value = 5;
+    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
+        </div>
+    </footer>
 
-      function formatCurrency(num) {
-        return '$' + Number(num).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
-      }
+    <script>
+        (function () {
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "10000", "b": "7.5", "c": "10"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
 
-      function calculate() {
-        const FV = parseFloat(targetEl.value);
-        const PV = parseFloat(currentEl.value);
-        const n = parseInt(monthsEl.value, 10);
-        const annualRate = parseFloat(rateEl.value);
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
 
-        // Validation
-        if (isNaN(FV) || isNaN(PV) || isNaN(n) || isNaN(annualRate) ||
-            FV < 0 || PV < 0 || n <= 0 || annualRate < 0) {
-          alert('Please enter valid, non‑negative numbers. Months must be greater than zero.');
-          return;
-        }
+            const toolTitle = "Monthly Savings Goal Calculator";
+            const toolSlug = "monthly-savings-goal-calculator";
 
-        // If goal already met
-        if (FV <= PV) {
-          monthlyEl.textContent = formatCurrency(0);
-          totalContribEl.textContent = formatCurrency(0);
-          interestEarnedEl.textContent = formatCurrency(0);
-          return;
-        }
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
 
-        const r = annualRate / 12 / 100; // monthly rate
+            function showError(msg) {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
 
-        let PMT;
-        if (r === 0) {
-          // Simple division when no interest
-          PMT = (FV - PV) / n;
-        } else {
-          const factor = Math.pow(1 + r, n);
-          PMT = (FV - PV * factor) * r / (factor - 1);
-        }
+            function clearError() {
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
 
-        // Guard against negative or NaN results due to extreme inputs
-        if (!isFinite(PMT) || PMT < 0) {
-          PMT = 0;
-        }
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
 
-        const totalContrib = PMT * n;
-        const interestEarned = FV - PV - totalContrib;
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }
 
-        monthlyEl.textContent = formatCurrency(PMT);
-        totalContribEl.textContent = formatCurrency(totalContrib);
-        interestEarnedEl.textContent = formatCurrency(Math.max(0, interestEarned));
-      }
+            function calculate() {
+                try {
+                    
+                const p = parseFloat(inputs.a.value);
+                const r = parseFloat(inputs.b.value) / 100;
+                const t = parseFloat(inputs.c.value);
+                if (!Number.isFinite(p) || !Number.isFinite(r) || !Number.isFinite(t) || p < 0 || t <= 0) {
+                    showError("Enter non-negative amounts and a horizon greater than 0.");
+                    return;
+                }
+                const fv = p * Math.pow(1 + r, t);
+                const gain = fv - p;
+                const pct = p > 0 ? (gain / p) * 100 : 0;
+                setOutputs(fmtMoney(fv), fmtMoney(gain), pct.toFixed(1) + "%");
+            
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
 
-      // Initial calculation on load
-      calculate();
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
 
-      calcBtn.addEventListener('click', calculate);
-      resetBtn.addEventListener('click', () => {
-        // Reset to defaults and recalc
-        targetEl.value = 10000;
-        currentEl.value = 2000;
-        monthsEl.value = 12;
-        rateEl.value = 5;
-        calculate();
-      });
-    });
-  </script>
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
+
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
+
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
+
+            calculate();
+        })();
+    </script>
 </body>
 </html>

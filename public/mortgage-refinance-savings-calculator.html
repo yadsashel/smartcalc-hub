@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mortgage Refinance Savings Calculator &mdash; MetricBench</title>
-    <meta name="description" content="Estimate how much you can save by refinancing your mortgage at a lower interest rate">
+    <meta name="description" content="Model mortgage refinance savings calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.">
     <link rel="canonical" href="https://metricbench.vercel.app/mortgage-refinance-savings-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -40,11 +40,12 @@
                 Mortgage Refinance Savings Calculator
             </h1>
             <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
-                Estimate how much you can save by refinancing your mortgage at a lower interest rate
+                Model mortgage refinance savings calculator scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.
             </p>
         </div>
 
-        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
         <section class="grid lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -52,15 +53,15 @@
                 <div class="space-y-4">
                     
                     <div>
-                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Current loan balance</label>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Starting Principal / Balance</label>
                         <div class="relative">
-                            <input id="input-a" type="number" step="any" value="5000"
+                            <input id="input-a" type="number" step="any" value="10000"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
                             <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
                         </div>
                     </div>
                     <div>
-                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Current annual interest rate</label>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Growth / Yield Rate</label>
                         <div class="relative">
                             <input id="input-b" type="number" step="any" value="7.5"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
@@ -68,7 +69,7 @@
                         </div>
                     </div>
                     <div>
-                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Remaining term</label>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Time Horizon</label>
                         <div class="relative">
                             <input id="input-c" type="number" step="any" value="10"
                                 class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
@@ -102,7 +103,7 @@
 
             <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Savings Over Remaining Term</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Projected Ending Value</span>
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
                 </div>
                 <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
@@ -110,11 +111,11 @@
 
                 <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Monthly Savings</div>
+                        <div class="text-xs text-zinc-400">Total Compound Gain</div>
                         <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
                     </div>
                     <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
-                        <div class="text-xs text-zinc-400">Savings as % of Current Payment</div>
+                        <div class="text-xs text-zinc-400">Cumulative Return</div>
                         <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
                     </div>
                 </div>
@@ -127,27 +128,27 @@
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
-                    The calculator first computes the current monthly payment using the standard amortization formula with the existing rate (r1). It then assumes a refinance that reduces the rate by 1 percentage point (r2) and recomputes the payment. The difference multiplied by the number of remaining months gives total savings.
+                    Compounds the initial principal annually at rate r across t full periods.
                 </p>
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
-                    totalSavings = (P * r1 / (1 - (1 + r1) ^ (-n)) - P * r2 / (1 - (1 + r2) ^ (-n))) * n; where P = a, r1 = b/1200, r2 = (b - 1)/1200, n = c * 12
+                    Future Value = P × (1 + r)^t
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
                 <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 1 – $5,000 balance, 7.5% rate, 10‑year term</div><p class="text-zinc-300 leading-relaxed">Refinancing at 6.5% reduces the monthly payment from $60.38 to $55.64, saving $4.74 per month. Over the 10‑year horizon this equals $571.20 in total savings.</p></div>
-<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 2 – $5,000 balance, 5% rate, 10‑year term</div><p class="text-zinc-300 leading-relaxed">With a lower starting rate, the monthly payment drops from $53.03 to $48.30 after a 1‑point cut, saving $4.73 per month. The total saving remains roughly $568 over the term, showing the effect scales with the rate differential.</p></div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $10,000 at 7.5% for 10 Years</div><p class="text-zinc-300 leading-relaxed">A $10,000 base growing at 7.5% annually reaches $20,610.32 after 10 years, generating $10,610.32 in cumulative compound growth (+106.1%).</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: $25,000 at 9.0% for 15 Years</div><p class="text-zinc-300 leading-relaxed">Extending the horizon to 15 years at 9.0% grows $25,000 into $91,062.06, showing how extra years accelerate compounding.</p></div>
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-sm">
-                    <div><h3 class="font-bold text-white">What if my current rate is already low?</h3><p class="text-zinc-300 mt-1 leading-relaxed">If the current rate is near the minimum (e.g., 2%), the assumed 1% point reduction may produce a negative new rate, and the calculator will show an error. You can adjust the model to use a smaller reduction.</p></div>
-<div><h3 class="font-bold text-white">Does the calculator include closing costs?</h3><p class="text-zinc-300 mt-1 leading-relaxed">No. It only compares payment amounts. To assess net benefit, subtract any refinancing fees from the total savings.</p></div>
-<div><h3 class="font-bold text-white">Can I change the assumed rate reduction?</h3><p class="text-zinc-300 mt-1 leading-relaxed">The JavaScript uses a fixed 1‑percentage‑point drop. You can modify the variable `rateNew = rateCurr - 1` to any other reduction you expect.</p></div>
+                    <div><h3 class="font-bold text-white">How does the Mortgage Refinance Savings Calculator compute long-term growth?</h3><p class="text-zinc-300 mt-1 leading-relaxed">It applies periodic compounding to your starting amount using the annual percentage rate and number of years entered.</p></div>
+<div><h3 class="font-bold text-white">What changes the final number the most?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Time horizon and annual rate have exponential impact—even a 1.5% rate difference compounds significantly over 10+ years.</p></div>
+<div><h3 class="font-bold text-white">Can I export the result for comparison?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—use the Copy or CSV buttons to save your inputs and calculated outputs immediately.</p></div>
                 </div>
             </section>
         </article>
@@ -182,7 +183,7 @@
     <script>
         (function () {
             const fieldIds = ["a", "b", "c"];
-            const defaults = {"a": "5000", "b": "7.5", "c": "10"};
+            const defaults = {"a": "10000", "b": "7.5", "c": "10"};
             const inputs = {};
             fieldIds.forEach((id) => {
                 inputs[id] = document.getElementById("input-" + id);
@@ -238,26 +239,19 @@
 
             function calculate() {
                 try {
-                    function calculate() {
-  const P = parseFloat(inputs.a.value);
-  const rateCurr = parseFloat(inputs.b.value);
-  const years = parseFloat(inputs.c.value);
-  if (isNaN(P) || isNaN(rateCurr) || isNaN(years) || years <= 0) { showError('Please enter valid numeric values.'); return; }
-  const rateNew = rateCurr - 1; // assume 1% point reduction
-  if (rateNew <= 0) { showError('Refinanced rate must be positive.'); return; }
-  const r1 = rateCurr / 1200; // monthly rate
-  const r2 = rateNew / 1200;
-  const n = years * 12;
-  const currPay = P * r1 / (1 - Math.pow(1 + r1, -n));
-  const newPay = P * r2 / (1 - Math.pow(1 + r2, -n));
-  const monthlySavings = currPay - newPay;
-  const totalSavings = monthlySavings * n;
-  const ratio = (monthlySavings / currPay) * 100;
-  const primaryStr = fmtMoney(totalSavings);
-  const secondaryStr = fmtMoney(monthlySavings);
-  const ratioStr = ratio.toFixed(2) + "%";
-  setOutputs(primaryStr, secondaryStr, ratioStr);
-}
+                    
+                const p = parseFloat(inputs.a.value);
+                const r = parseFloat(inputs.b.value) / 100;
+                const t = parseFloat(inputs.c.value);
+                if (!Number.isFinite(p) || !Number.isFinite(r) || !Number.isFinite(t) || p < 0 || t <= 0) {
+                    showError("Enter non-negative amounts and a horizon greater than 0.");
+                    return;
+                }
+                const fv = p * Math.pow(1 + r, t);
+                const gain = fv - p;
+                const pct = p > 0 ? (gain / p) * 100 : 0;
+                setOutputs(fmtMoney(fv), fmtMoney(gain), pct.toFixed(1) + "%");
+            
                 } catch (e) {
                     showError("Check your input values and try again.");
                 }

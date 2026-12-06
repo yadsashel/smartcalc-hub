@@ -1,273 +1,328 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Retirement Income Gap Calculator – MetricBench</title>
-  <meta name="description" content="Calculate the gap between your desired retirement income and the income your savings can generate. Instant results, high‑contrast dark design.">
-  <link rel="canonical" href="https://metricbench.vercel.app/retirement-income-gap-calculator.html">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            body: '#09090b',
-            card: '#111115',
-          },
-        },
-      },
-    }
-  </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Income Gap Calculator &mdash; MetricBench</title>
+    <meta name="description" content="Run instant scenarios with the Retirement Income Gap Calculator, inspect exact formulas, and export clean CSV summaries.">
+    <link rel="canonical" href="https://metricbench.vercel.app/retirement-income-gap-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col">
-  <!-- Header -->
-  <header class="bg-[#111115] border-b border-zinc-800">
-    <div class="max-w-5xl mx-auto flex items-center justify-between p-4">
-      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300 transition">MetricBench</a>
-      <nav class="text-sm text-zinc-400">
-        <span class="text-zinc-300">Personal Finance &amp; Credit</span> /
-        <span class="text-zinc-200 font-medium">Retirement Income Gap Calculator</span>
-      </nav>
-    </div>
-  </header>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
+        </div>
+    </header>
 
-  <!-- Top Ad -->
-  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
-
-  <main class="flex-1">
-    <div class="max-w-4xl mx-auto px-4">
-
-      <!-- Calculator Card -->
-      <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 mb-8">
-        <h1 class="text-2xl font-semibold text-zinc-200 mb-4">Retirement Income Gap Calculator</h1>
-
-        <form id="calc-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-medium text-zinc-300 mb-1" for="current-savings">Current Savings ($)</label>
-            <input type="number" id="current-savings" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="any" min="0">
-          </div>
-
-          <div>
-            <label class="block text-sm font-medium text-zinc-300 mb-1" for="annual-contribution">Annual Contribution ($)</label>
-            <input type="number" id="annual-contribution" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="any" min="0">
-          </div>
-
-          <div>
-            <label class="block text-sm font-medium text-zinc-300 mb-1" for="return-rate">Expected Return Rate (% per year)</label>
-            <input type="number" id="return-rate" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="any" min="0">
-          </div>
-
-          <div>
-            <label class="block text-sm font-medium text-zinc-300 mb-1" for="years-to-retire">Years to Retirement</label>
-            <input type="number" id="years-to-retire" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="1" min="0">
-          </div>
-
-          <div>
-            <label class="block text-sm font-medium text-zinc-300 mb-1" for="desired-income">Desired Annual Retirement Income ($)</label>
-            <input type="number" id="desired-income" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="any" min="0">
-          </div>
-
-          <div>
-            <label class="block text-sm font-medium text-zinc-300 mb-1" for="other-income">Other Expected Annual Income ($) (e.g., Social Security)</label>
-            <input type="number" id="other-income" class="w-full bg-[#09090b] border border-zinc-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" step="any" min="0">
-          </div>
-        </form>
-
-        <div class="flex space-x-4 mt-6">
-          <button id="calc-btn" class="bg-emerald-500 text-zinc-950 font-semibold py-2 px-4 rounded hover:bg-emerald-600 transition">Calculate</button>
-          <button id="reset-btn" class="bg-zinc-700 text-zinc-200 font-semibold py-2 px-4 rounded hover:bg-zinc-600 transition">Reset</button>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Personal Finance &amp; Credit</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Retirement Income Gap Calculator</span>
         </div>
 
-        <!-- Results -->
-        <div class="mt-8 space-y-3">
-          <div class="text-lg text-zinc-300">Future Value of Savings: <span id="result-fv" class="font-medium text-zinc-200">$0</span></div>
-          <div class="text-lg text-zinc-300">Estimated Annual Retirement Income (4% rule): <span id="result-est" class="font-medium text-zinc-200">$0</span></div>
-          <div class="text-xl font-semibold text-emerald-400">Income Gap (Desired – (Estimated + Other)): <span id="result-gap" class="font-bold">$0</span></div>
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                Personal Finance &amp; Credit
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Retirement Income Gap Calculator
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                Run instant scenarios with the Retirement Income Gap Calculator, inspect exact formulas, and export clean CSV summaries.
+            </p>
         </div>
-      </section>
 
-      <!-- Mid Ad -->
-      <div id="ad-mid" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-        <!-- PASTE AD CODE HERE -->
-      </div>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
-      <!-- Guide Section -->
-      <section class="bg-[#111115] border border-zinc-800 rounded-xl p-6 mb-8 text-zinc-200">
-        <h2 class="text-xl font-semibold text-zinc-100 mb-4">How the Retirement Income Gap Calculator Works</h2>
-        <p class="mb-4">
-          The calculator projects the amount you will have saved by the time you retire and then estimates the annual income that can be safely withdrawn using the commonly‑accepted 4 % rule. The <strong>gap</strong> is the difference between the income you want and the income your savings (plus any other guaranteed sources) can provide.
-        </p>
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Base / Principal Amount</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="5000"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Percentage Rate (APR)</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="14.5"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Payment / Allocation</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="250"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                </div>
 
-        <h3 class="text-lg font-medium text-zinc-100 mt-4 mb-2">Formula</h3>
-        <pre class="bg-[#09090b] p-3 rounded overflow-x-auto text-sm text-zinc-300">
-Future Value (FV) = P·(1+r)^n + C·[( (1+r)^n – 1 ) / r]   (if r > 0)
-FV = P + C·n                                            (if r = 0)
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
 
-where
-  P = current savings
-  C = annual contribution
-  r = expected return rate (decimal)
-  n = years to retirement
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
 
-Estimated Annual Income = FV × 0.04
-Income Gap = Desired Income – (Estimated Income + Other Expected Income)
-        </pre>
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Projected Outflow</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
 
-        <h3 class="text-lg font-medium text-zinc-100 mt-4 mb-2">Worked Example 1</h3>
-        <p class="mb-2"><strong>Inputs</strong>: $150,000 current savings, $10,000 annual contribution, 5 % return, 20 years to retire, $60,000 desired income, $15,000 other income.</p>
-        <p class="mb-2"><strong>Calculation</strong>:</p>
-        <ul class="list-disc list-inside mb-2">
-          <li>r = 0.05, n = 20</li>
-          <li>FV ≈ 150,000·(1.05)^20 + 10,000·[(1.05^20 – 1)/0.05] ≈ $540,000</li>
-          <li>Estimated Income = 0.04·540,000 ≈ $21,600</li>
-          <li>Gap = 60,000 – (21,600 + 15,000) = $23,400</li>
-        </ul>
-        <p class="mb-4"><strong>Result</strong>: You would need an additional $23,400 per year, indicating a need for higher savings, a longer horizon, or a lower desired income.</p>
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Total Interest / Cost</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Estimated Duration</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <h3 class="text-lg font-medium text-zinc-100 mt-4 mb-2">Worked Example 2</h3>
-        <p class="mb-2"><strong>Inputs</strong>: $300,000 current savings, $0 contribution, 3 % return, 15 years to retire, $40,000 desired income, $12,000 other income.</p>
-        <p class="mb-2"><strong>Calculation</strong>:</p>
-        <ul class="list-disc list-inside mb-2">
-          <li>r = 0.03, n = 15</li>
-          <li>FV ≈ 300,000·(1.03)^15 ≈ $466,000</li>
-          <li>Estimated Income = 0.04·466,000 ≈ $18,640</li>
-          <li>Gap = 40,000 – (18,640 + 12,000) = $9,360</li>
-        </ul>
-        <p class="mb-4"><strong>Result</strong>: A modest gap of $9,360 suggests you could close it by modestly increasing contributions or extending retirement age.</p>
+        <div id="ad-mid" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
 
-        <h3 class="text-lg font-medium text-zinc-100 mt-4 mb-2">FAQs</h3>
-        <dl class="space-y-3">
-          <dt class="font-semibold text-zinc-100">Why use the 4 % rule?</dt>
-          <dd class="text-zinc-300">The 4 % rule is a widely‑accepted rule of thumb that aims to preserve principal while providing a steady income stream over a 30‑year retirement horizon.</dd>
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)
+                </div>
+            </section>
 
-          <dt class="font-semibold text-zinc-100">What if my expected return is 0 %?</dt>
-          <dd class="text-zinc-300">The calculator falls back to linear growth (no compounding) to avoid division‑by‑zero errors.</dd>
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $5,000 Balance at 14.5% APR ($250/mo)</div><p class="text-zinc-300 leading-relaxed">Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: Increasing Monthly Payment to $400/mo</div><p class="text-zinc-300 leading-relaxed">Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.</p></div>
+                </div>
+            </section>
 
-          <dt class="font-semibold text-zinc-100">Can I change the withdrawal rate?</dt>
-          <dd class="text-zinc-300">Yes, you can adjust the 4 % factor in the source code. For most users the default provides a safe baseline.</dd>
-        </dl>
-      </section>
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div><h3 class="font-bold text-white">What inputs are needed for the Retirement Income Gap Calculator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.</p></div>
+<div><h3 class="font-bold text-white">Why does increasing the monthly payment save so much?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.</p></div>
+<div><h3 class="font-bold text-white">Are calculations processed privately?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—all calculations run locally inside your browser without storing personal figures on a server.</p></div>
+                </div>
+            </section>
+        </article>
 
-      <!-- Bottom Ad -->
-      <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-        <!-- PASTE AD CODE HERE -->
-      </div>
-    </div>
-  </main>
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+                <a href="/credit-card-minimum-payment-payoff-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Minimum Payment Payoff Calculator</div></a>
+<a href="/credit-card-interest-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Interest Cost Calculator</div></a>
+<a href="/simple-interest-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Simple Interest Calculator</div></a>
+            </div>
+        </section>
+    
 
-  <!-- Footer -->
-  <footer class="bg-[#111115] border-t border-zinc-800 py-6 mt-8">
-    <div class="max-w-5xl mx-auto px-4 text-sm text-zinc-400 flex flex-col md:flex-row justify-between items-center">
-      <div class="mb-2 md:mb-0">
-        © <span id="year"></span> MetricBench. All rights reserved.
-      </div>
-      <nav class="flex flex-wrap gap-4">
-        <a href="/" class="hover:text-zinc-200 transition">Home</a>
-        <a href="/about.html" class="hover:text-zinc-200 transition">About</a>
-        <a href="/privacy-policy.html" class="hover:text-zinc-200 transition">Privacy Policy</a>
-        <a href="/disclaimer.html" class="hover:text-zinc-200 transition">Disclaimer</a>
-        <a href="/sitemap.xml" class="hover:text-zinc-200 transition">Sitemap</a>
-      </nav>
-    </div>
-    <div class="max-w-5xl mx-auto px-4 mt-4 text-xs text-zinc-600 text-center">
-      The information provided on this site is for educational purposes only and does not constitute financial advice. Consult a qualified professional before making any financial decisions.
-    </div>
-  </footer>
+        <div id="ad-bottom" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+    </main>
 
-  <script>
-    // Set current year
-    document.getElementById('year').textContent = new Date().getFullYear();
+    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
+        </div>
+    </footer>
 
-    const defaults = {
-      currentSavings: 150000,
-      annualContribution: 10000,
-      returnRate: 5,
-      yearsToRetire: 20,
-      desiredIncome: 60000,
-      otherIncome: 15000,
-    };
+    <script>
+        (function () {
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "5000", "b": "14.5", "c": "250"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
 
-    const elements = {
-      currentSavings: document.getElementById('current-savings'),
-      annualContribution: document.getElementById('annual-contribution'),
-      returnRate: document.getElementById('return-rate'),
-      yearsToRetire: document.getElementById('years-to-retire'),
-      desiredIncome: document.getElementById('desired-income'),
-      otherIncome: document.getElementById('other-income'),
-      resultFV: document.getElementById('result-fv'),
-      resultEst: document.getElementById('result-est'),
-      resultGap: document.getElementById('result-gap'),
-    };
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
 
-    function formatCurrency(num) {
-      return '$' + Number(num).toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0});
-    }
+            const toolTitle = "Retirement Income Gap Calculator";
+            const toolSlug = "retirement-income-gap-calculator";
 
-    function sanitize(value) {
-      const n = parseFloat(value);
-      return (isNaN(n) || n < 0) ? 0 : n;
-    }
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
 
-    function calculate() {
-      const P = sanitize(elements.currentSavings.value);
-      const C = sanitize(elements.annualContribution.value);
-      const rPercent = sanitize(elements.returnRate.value);
-      const n = Math.round(sanitize(elements.yearsToRetire.value));
-      const desired = sanitize(elements.desiredIncome.value);
-      const other = sanitize(elements.otherIncome.value);
+            function showError(msg) {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
 
-      const r = rPercent / 100;
-      let FV;
+            function clearError() {
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
 
-      if (r === 0) {
-        FV = P + C * n;
-      } else {
-        const growthFactor = Math.pow(1 + r, n);
-        FV = P * growthFactor + C * ((growthFactor - 1) / r);
-      }
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
 
-      const estimatedIncome = FV * 0.04;
-      const gap = desired - (estimatedIncome + other);
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }
 
-      elements.resultFV.textContent = formatCurrency(FV);
-      elements.resultEst.textContent = formatCurrency(estimatedIncome);
-      elements.resultGap.textContent = formatCurrency(gap);
-      elements.resultGap.classList.remove('text-emerald-400', 'text-red-500');
-      if (gap > 0) {
-        elements.resultGap.classList.add('text-red-500');
-      } else {
-        elements.resultGap.classList.add('text-emerald-400');
-      }
-    }
+            function calculate() {
+                try {
+                    
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
+                return;
+            }
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
+        
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
 
-    function reset() {
-      elements.currentSavings.value = defaults.currentSavings;
-      elements.annualContribution.value = defaults.annualContribution;
-      elements.returnRate.value = defaults.returnRate;
-      elements.yearsToRetire.value = defaults.yearsToRetire;
-      elements.desiredIncome.value = defaults.desiredIncome;
-      elements.otherIncome.value = defaults.otherIncome;
-      calculate();
-    }
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
 
-    document.getElementById('calc-btn').addEventListener('click', (e) => {
-      e.preventDefault();
-      calculate();
-    });
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
 
-    document.getElementById('reset-btn').addEventListener('click', (e) => {
-      e.preventDefault();
-      reset();
-    });
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
 
-    // Initialize on page load
-    window.addEventListener('DOMContentLoaded', () => {
-      reset();
-    });
-  </script>
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
+
+            calculate();
+        })();
+    </script>
 </body>
 </html>

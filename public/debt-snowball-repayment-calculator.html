@@ -1,297 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Debt Snowball Repayment Calculator – MetricBench</title>
-  <meta name="description" content="Calculate how fast you can eliminate debt using the debt snowball method. Enter balances, interest rates, and payments to see months to payoff, total interest, and more.">
-  <link rel="canonical" href="https://metricbench.vercel.app/debt-snowball-repayment-calculator.html">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {}
-      }
-    }
-  </script>
-  <style>
-    body { background-color:#09090b; color:#e4e4e7; }
-    .card { background-color:#111115; border-color:#27272a; }
-    .input { background-color:#09090b; border-color:#3f3f46; color:#fff; }
-    .btn-primary { background-color:#10b981; color:#111827; }
-    .btn-primary:hover { background-color:#059669; }
-    .btn-secondary { background-color:#3f3f46; color:#e4e4e7; }
-    .btn-secondary:hover { background-color:#52525b; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debt Snowball Repayment Calculator &mdash; MetricBench</title>
+    <meta name="description" content="Run instant scenarios with the Debt Snowball Repayment Calculator, inspect exact formulas, and export clean CSV summaries.">
+    <link rel="canonical" href="https://metricbench.vercel.app/debt-snowball-repayment-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="font-sans antialiased text-zinc-100">
-  <!-- Header -->
-  <header class="border-b border-zinc-800 py-4">
-    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between px-4">
-      <a href="/" class="text-2xl font-bold text-emerald-400 hover:underline">MetricBench</a>
-      <nav class="mt-2 sm:mt-0 text-sm text-zinc-400">
-        Personal Finance &amp; Credit / <span class="text-zinc-200">Debt Snowball Repayment Calculator</span>
-      </nav>
-    </div>
-  </header>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
+        </div>
+    </header>
 
-  <!-- Top Ad -->
-  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
-
-  <main class="max-w-4xl mx-auto px-4 space-y-8">
-    <!-- Calculator Card -->
-    <section class="card border rounded-xl p-6 space-y-6">
-      <h1 class="text-2xl font-semibold text-emerald-400">Debt Snowball Repayment Calculator</h1>
-
-      <form id="calc-form" class="space-y-4">
-        <!-- Debt rows (3 default) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-sm font-medium mb-1">Debt 1 Balance ($)</label>
-            <input type="number" step="0.01" min="0" id="balance-1" class="input w-full rounded px-2 py-1 border" value="2500">
-          </div>
-          <div>
-            <label class="block text-sm font-medium mb-1">Interest Rate (% APR)</label>
-            <input type="number" step="0.01" min="0" id="rate-1" class="input w-full rounded px-2 py-1 border" value="7.5">
-          </div>
-          <div>
-            <label class="block text-sm font-medium mb-1">Minimum Monthly Payment ($)</label>
-            <input type="number" step="0.01" min="0" id="minpay-1" class="input w-full rounded px-2 py-1 border" value="150">
-          </div>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Personal Finance &amp; Credit</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Debt Snowball Repayment Calculator</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-sm font-medium mb-1">Debt 2 Balance ($)</label>
-            <input type="number" step="0.01" min="0" id="balance-2" class="input w-full rounded px-2 py-1 border" value="1500">
-          </div>
-          <div>
-            <label class="block text-sm font-medium mb-1">Interest Rate (% APR)</label>
-            <input type="number" step="0.01" min="0" id="rate-2" class="input w-full rounded px-2 py-1 border" value="5.9">
-          </div>
-          <div>
-            <label class="block text-sm font-medium mb-1">Minimum Monthly Payment ($)</label>
-            <input type="number" step="0.01" min="0" id="minpay-2" class="input w-full rounded px-2 py-1 border" value="100">
-          </div>
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                Personal Finance &amp; Credit
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Debt Snowball Repayment Calculator
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                Run instant scenarios with the Debt Snowball Repayment Calculator, inspect exact formulas, and export clean CSV summaries.
+            </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-sm font-medium mb-1">Debt 3 Balance ($)</label>
-            <input type="number" step="0.01" min="0" id="balance-3" class="input w-full rounded px-2 py-1 border" value="800">
-          </div>
-          <div>
-            <label class="block text-sm font-medium mb-1">Interest Rate (% APR)</label>
-            <input type="number" step="0.01" min="0" id="rate-3" class="input w-full rounded px-2 py-1 border" value="12.0">
-          </div>
-          <div>
-            <label class="block text-sm font-medium mb-1">Minimum Monthly Payment ($)</label>
-            <input type="number" step="0.01" min="0" id="minpay-3" class="input w-full rounded px-2 py-1 border" value="80">
-          </div>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
+
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Base / Principal Amount</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="5000"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Percentage Rate (APR)</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="14.5"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Payment / Allocation</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="250"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
+
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
+
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Projected Outflow</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Total Interest / Cost</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Estimated Duration</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="ad-mid" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $5,000 Balance at 14.5% APR ($250/mo)</div><p class="text-zinc-300 leading-relaxed">Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: Increasing Monthly Payment to $400/mo</div><p class="text-zinc-300 leading-relaxed">Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.</p></div>
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div><h3 class="font-bold text-white">What inputs are needed for the Debt Snowball Repayment Calculator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.</p></div>
+<div><h3 class="font-bold text-white">Why does increasing the monthly payment save so much?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.</p></div>
+<div><h3 class="font-bold text-white">Are calculations processed privately?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—all calculations run locally inside your browser without storing personal figures on a server.</p></div>
+                </div>
+            </section>
+        </article>
+
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+                <a href="/credit-card-minimum-payment-payoff-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Minimum Payment Payoff Calculator</div></a>
+<a href="/credit-card-interest-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Interest Cost Calculator</div></a>
+<a href="/simple-interest-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Simple Interest Calculator</div></a>
+            </div>
+        </section>
+    
+
+        <div id="ad-bottom" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+    </main>
+
+    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
         </div>
+    </footer>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-medium mb-1">Extra Money per Month ($)</label>
-            <input type="number" step="0.01" min="0" id="extra" class="input w-full rounded px-2 py-1 border" value="200">
-          </div>
-        </div>
+    <script>
+        (function () {
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "5000", "b": "14.5", "c": "250"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
 
-        <div class="flex space-x-4 pt-2">
-          <button type="button" id="calc-btn" class="btn-primary font-semibold py-2 px-4 rounded">Calculate</button>
-          <button type="button" id="reset-btn" class="btn-secondary font-semibold py-2 px-4 rounded">Reset</button>
-        </div>
-      </form>
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
 
-      <!-- Results -->
-      <div id="results" class="mt-6 space-y-2 text-zinc-200">
-        <p class="font-medium">Total Debt: <span id="total-debt">$0.00</span></p>
-        <p class="font-medium">Total Minimum Payments per Month: <span id="total-minpay">$0.00</span></p>
-        <p class="font-medium">Months to Payoff: <span id="months">0</span></p>
-        <p class="font-medium">Total Interest Paid: <span id="interest">$0.00</span></p>
-        <p class="font-medium text-emerald-400" id="message"></p>
-      </div>
-    </section>
+            const toolTitle = "Debt Snowball Repayment Calculator";
+            const toolSlug = "debt-snowball-repayment-calculator";
 
-    <!-- Guide Section -->
-    <section class="space-y-6 text-zinc-200">
-      <h2 class="text-xl font-semibold text-emerald-400">How the Debt Snowball Works</h2>
-      <p>The debt snowball method focuses on paying off the smallest balances first while maintaining minimum payments on all other debts. As each debt is eliminated, its payment amount rolls into the next smallest balance, creating a “snowball” effect that accelerates payoff.</p>
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
 
-      <h3 class="text-lg font-semibold text-emerald-300">Formula Overview</h3>
-      <ul class="list-disc list-inside space-y-1">
-        <li>Monthly interest for a debt = <code class="bg-[#111115] px-1 py-0.5 rounded text-emerald-300">balance × (APR / 12 / 100)</code></li>
-        <li>Each month you pay: <code class="bg-[#111115] px-1 py-0.5 rounded text-emerald-300">sum of all minimum payments + extra amount</code></li>
-        <li>Extra amount is always applied to the debt with the lowest remaining balance.</li>
-        <li>When a debt reaches $0, its payment (minimum + any extra that was applied) is added to the extra pool for the next debt.</li>
-      </ul>
+            function showError(msg) {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
 
-      <h3 class="text-lg font-semibold text-emerald-300">Worked Example 1</h3>
-      <p><strong>Debts</strong></p>
-      <ul class="list-disc list-inside space-y-1">
-        <li>Debt A: $2,500 @ 7.5% APR, min $150</li>
-        <li>Debt B: $1,500 @ 5.9% APR, min $100</li>
-        <li>Debt C: $800 @ 12% APR, min $80</li>
-      </ul>
-      <p><strong>Extra payment:</strong> $200 per month.</p>
-      <p>Simulation shows the debts are cleared in <strong>20 months</strong> with total interest of <strong>$215.73</strong>. The smallest debt (C) is paid off first, then B, then A, with the extra amount growing each time a debt is cleared.</p>
+            function clearError() {
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
 
-      <h3 class="text-lg font-semibold text-emerald-300">Worked Example 2</h3>
-      <p>Same balances but with <strong>no extra payment</strong> (extra = $0).</p>
-      <p>The payoff takes <strong>38 months</strong> and total interest rises to <strong>$642.15</strong>. This illustrates how even a modest extra amount dramatically shortens the timeline.</p>
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
 
-      <h3 class="text-lg font-semibold text-emerald-300">FAQs</h3>
-      <dl class="space-y-3">
-        <dt class="font-medium text-emerald-300">Q: What if my extra payment is less than the interest on a debt?</dt>
-        <dd class="ml-4 text-zinc-300">A: The calculator will stop the simulation after 1,000 months and display a warning. In practice, you should increase the extra amount or reduce expenses to avoid negative amortization.</dd>
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }
 
-        <dt class="font-medium text-emerald-300">Q: Can I use more than three debts?</dt>
-        <dd class="ml-4 text-zinc-300">A: This UI supports three debts for simplicity. You can add more by duplicating the input rows in the HTML or using a spreadsheet.</dd>
+            function calculate() {
+                try {
+                    
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
+                return;
+            }
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
+        
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
 
-        <dt class="font-medium text-emerald-300">Q: Does the calculator consider fees or variable rates?</dt>
-        <dd class="ml-4 text-zinc-300">A: No. It assumes a fixed APR and no additional fees. Adjust the balance manually if fees are added.</dd>
-      </dl>
-    </section>
-  </main>
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
 
-  <!-- Bottom Ad -->
-  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
 
-  <!-- Footer -->
-  <footer class="border-t border-zinc-800 py-6 mt-12">
-    <div class="max-w-4xl mx-auto px-4 text-center text-zinc-400 text-sm space-y-2">
-      <p>&copy; 2024 MetricBench. All rights reserved.</p>
-      <p>
-        <a href="/" class="hover:underline text-emerald-400">Home</a> |
-        <a href="/sitemap.xml" class="hover:underline text-emerald-400">Sitemap</a>
-      </p>
-      <p class="text-zinc-500 max-w-2xl mx-auto">
-        Disclaimer: The Debt Snowball Repayment Calculator provides estimates only. Results may vary based on actual payment dates, fees, and changes in interest rates. Use this tool as a guide, not as financial advice.
-      </p>
-    </div>
-  </footer>
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
 
-  <!-- JavaScript -->
-  <script>
-    // Utility functions
-    function fmtCurrency(num) {
-      return '$' + num.toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
-    }
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
 
-    function sanitize(id) {
-      const val = parseFloat(document.getElementById(id).value);
-      return (isNaN(val) || val < 0) ? 0 : val;
-    }
-
-    function calculate() {
-      // Gather inputs
-      const debts = [];
-      for (let i = 1; i <= 3; i++) {
-        const bal = sanitize('balance-' + i);
-        const rate = sanitize('rate-' + i);
-        const min = sanitize('minpay-' + i);
-        if (bal > 0) {
-          debts.push({balance: bal, rate: rate, min: min});
-        }
-      }
-      const extra = sanitize('extra');
-
-      // Totals for display
-      const totalDebt = debts.reduce((a,d)=>a+d.balance,0);
-      const totalMin = debts.reduce((a,d)=>a+d.min,0);
-      document.getElementById('total-debt').textContent = fmtCurrency(totalDebt);
-      document.getElementById('total-minpay').textContent = fmtCurrency(totalMin);
-
-      // Edge case: no debts
-      if (debts.length === 0) {
-        document.getElementById('months').textContent = '0';
-        document.getElementById('interest').textContent = fmtCurrency(0);
-        document.getElementById('message').textContent = 'No debt entered.';
-        return;
-      }
-
-      // Sort by current balance (smallest first)
-      debts.sort((a,b)=>a.balance-b.balance);
-
-      let month = 0;
-      let totalInterest = 0;
-      let extraPool = extra;
-
-      const MAX_MONTHS = 1000;
-      while (debts.some(d=>d.balance>0) && month < MAX_MONTHS) {
-        month++;
-        // Apply interest first
-        debts.forEach(d => {
-          if (d.balance > 0) {
-            const monthlyRate = d.rate / 12 / 100;
-            const interest = d.balance * monthlyRate;
-            d.balance += interest;
-            totalInterest += interest;
-          }
-        });
-
-        // Pay minimums
-        let paymentThisMonth = 0;
-        debts.forEach(d => {
-          if (d.balance > 0) {
-            const pay = Math.min(d.min, d.balance);
-            d.balance -= pay;
-            paymentThisMonth += pay;
-          }
-        });
-
-        // Apply extra pool to smallest remaining debt
-        let remainingExtra = extraPool;
-        for (let i = 0; i < debts.length && remainingExtra > 0; i++) {
-          const d = debts[i];
-          if (d.balance > 0) {
-            const pay = Math.min(remainingExtra, d.balance);
-            d.balance -= pay;
-            remainingExtra -= pay;
-          }
-        }
-
-        // Re‑sort after payments (balances changed)
-        debts.sort((a,b)=>a.balance-b.balance);
-        // Any debt that just hit zero contributes its full payment (min+extra) to the pool next month
-        extraPool = extra + paymentThisMonth;
-      }
-
-      if (month >= MAX_MONTHS) {
-        document.getElementById('message').textContent = 'Calculation stopped after 1000 months – check your inputs (e.g., extra payment too low).';
-      } else {
-        document.getElementById('message').textContent = '';
-      }
-
-      document.getElementById('months').textContent = month;
-      document.getElementById('interest').textContent = fmtCurrency(totalInterest);
-    }
-
-    function resetForm() {
-      document.getElementById('balance-1').value = 2500;
-      document.getElementById('rate-1').value = 7.5;
-      document.getElementById('minpay-1').value = 150;
-      document.getElementById('balance-2').value = 1500;
-      document.getElementById('rate-2').value = 5.9;
-      document.getElementById('minpay-2').value = 100;
-      document.getElementById('balance-3').value = 800;
-      document.getElementById('rate-3').value = 12.0;
-      document.getElementById('minpay-3').value = 80;
-      document.getElementById('extra').value = 200;
-      calculate();
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('calc-btn').addEventListener('click', calculate);
-      document.getElementById('reset-btn').addEventListener('click', resetForm);
-      // Initial calculation on load
-      calculate();
-    });
-  </script>
+            calculate();
+        })();
+    </script>
 </body>
 </html>

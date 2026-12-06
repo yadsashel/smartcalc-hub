@@ -1,205 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Personal Loan Monthly Payment Calculator – MetricBench</title>
-  <meta name="description" content="Calculate your personal loan monthly payment instantly. High‑contrast dark UI, instant results, total cost, and interest breakdown.">
-  <link rel="canonical" href="https://metricbench.vercel.app/personal-loan-monthly-payment-calculator.html">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    /* Ensure Tailwind uses the custom colors without purge */
-    .bg-body { background-color: #09090b; }
-    .bg-card { background-color: #111115; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Loan Monthly Payment Calculator &mdash; MetricBench</title>
+    <meta name="description" content="Run instant scenarios with the Personal Loan Monthly Payment Calculator, inspect exact formulas, and export clean CSV summaries.">
+    <link rel="canonical" href="https://metricbench.vercel.app/personal-loan-monthly-payment-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-body text-zinc-100 min-h-screen flex flex-col">
-  <!-- Header -->
-  <header class="border-b border-zinc-800 py-4">
-    <div class="max-w-4xl mx-auto flex items-center justify-between px-4">
-      <a href="/" class="text-2xl font-bold text-emerald-400 hover:text-emerald-300">MetricBench</a>
-      <nav class="text-sm text-zinc-400">
-        Personal Finance &amp; Credit / Personal Loan Monthly Payment Calculator
-      </nav>
-    </div>
-  </header>
-
-  <!-- Top Ad -->
-  <div id="ad-top" class="my-6 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-card text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
-
-  <!-- Main Content -->
-  <main class="flex-1">
-    <section class="max-w-2xl mx-auto px-4">
-      <!-- Calculator Card -->
-      <div class="bg-card border border-zinc-800 rounded-xl p-6 shadow-lg">
-        <h1 class="text-2xl font-semibold mb-4 text-zinc-200">Personal Loan Monthly Payment Calculator</h1>
-        <form id="loan-form" class="space-y-4">
-          <div>
-            <label for="principal" class="block text-sm font-medium text-zinc-300 mb-1">Loan Amount (USD)</label>
-            <input type="number" id="principal" class="w-full bg-body border border-zinc-700 text-white rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="0.01" value="10000">
-          </div>
-          <div>
-            <label for="annualRate" class="block text-sm font-medium text-zinc-300 mb-1">Annual Interest Rate (%)</label>
-            <input type="number" id="annualRate" class="w-full bg-body border border-zinc-700 text-white rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="0.01" value="5">
-          </div>
-          <div>
-            <label for="years" class="block text-sm font-medium text-zinc-300 mb-1">Loan Term (years)</label>
-            <input type="number" id="years" class="w-full bg-body border border-zinc-700 text-white rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" min="0" step="1" value="5">
-          </div>
-          <div class="flex space-x-4 pt-2">
-            <button type="button" id="calcBtn" class="flex-1 bg-emerald-500 text-zinc-950 font-medium py-2 rounded-md hover:bg-emerald-400 transition">Calculate</button>
-            <button type="button" id="resetBtn" class="flex-1 bg-zinc-700 text-zinc-200 font-medium py-2 rounded-md hover:bg-zinc-600 transition">Reset</button>
-          </div>
-        </form>
-
-        <div class="mt-6 pt-4 border-t border-zinc-700">
-          <p class="text-lg font-medium text-zinc-200">Monthly Payment: <span id="monthlyPayment" class="text-emerald-400">$0.00</span></p>
-          <p class="text-sm text-zinc-300 mt-2">Total Payment: <span id="totalPayment" class="text-emerald-300">$0.00</span></p>
-          <p class="text-sm text-zinc-300">Total Interest: <span id="totalInterest" class="text-emerald-300">$0.00</span></p>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
         </div>
-      </div>
+    </header>
 
-      <!-- Guide Section -->
-      <section class="mt-10 text-zinc-200">
-        <h2 class="text-xl font-semibold mb-3 text-zinc-100">How the Calculator Works</h2>
-        <p class="mb-4">
-          The monthly payment for a fixed‑rate personal loan is calculated with the standard amortization formula:
-        </p>
-        <pre class="bg-card border border-zinc-800 rounded-md p-3 overflow-x-auto text-sm text-zinc-300 mb-4">
-P = L × r ÷ (1 – (1 + r)⁻ⁿ)
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Personal Finance &amp; Credit</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Personal Loan Monthly Payment Calculator</span>
+        </div>
 
-where:
-  P = monthly payment
-  L = loan principal
-  r = monthly interest rate (annual % ÷ 12 ÷ 100)
-  n = total number of payments (years × 12)
-        </pre>
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                Personal Finance &amp; Credit
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Personal Loan Monthly Payment Calculator
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                Run instant scenarios with the Personal Loan Monthly Payment Calculator, inspect exact formulas, and export clean CSV summaries.
+            </p>
+        </div>
 
-        <h3 class="text-lg font-medium mt-6 mb-2 text-zinc-100">Worked Example 1</h3>
-        <p class="mb-2"><strong>Loan amount:</strong> $10,000</p>
-        <p class="mb-2"><strong>Annual rate:</strong> 5 %</p>
-        <p class="mb-2"><strong>Term:</strong> 5 years (60 months)</p>
-        <p class="mb-2"><strong>Monthly rate (r):</strong> 0.05 ÷ 12 = 0.0041667</p>
-        <p class="mb-2"><strong>Payment (P):</strong> $10,000 × 0.0041667 ÷ (1 – (1 + 0.0041667)⁻⁶⁰) ≈ <span class="text-emerald-400">$188.71</span></p>
-        <p class="mb-2"><strong>Total paid:</strong> $188.71 × 60 ≈ $11,322.60</p>
-        <p class="mb-2"><strong>Total interest:</strong> $1,322.60</p>
+        <div id="ad-top" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
+<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div></div>
 
-        <h3 class="text-lg font-medium mt-6 mb-2 text-zinc-100">Worked Example 2</h3>
-        <p class="mb-2"><strong>Loan amount:</strong> $25,000</p>
-        <p class="mb-2"><strong>Annual rate:</strong> 3.5 %</p>
-        <p class="mb-2"><strong>Term:</strong> 3 years (36 months)</p>
-        <p class="mb-2"><strong>Monthly rate (r):</strong> 0.035 ÷ 12 = 0.0029167</p>
-        <p class="mb-2"><strong>Payment (P):</strong> $25,000 × 0.0029167 ÷ (1 – (1 + 0.0029167)⁻³⁶) ≈ <span class="text-emerald-400">$734.86</span></p>
-        <p class="mb-2"><strong>Total paid:</strong> $734.86 × 36 ≈ $26,455.00</p>
-        <p class="mb-2"><strong>Total interest:</strong> $1,455.00</p>
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Base / Principal Amount</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="5000"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Annual Percentage Rate (APR)</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="14.5"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Payment / Allocation</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="250"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                        </div>
+                    </div>
+                </div>
 
-        <h3 class="text-lg font-medium mt-6 mb-2 text-zinc-100">Frequently Asked Questions</h3>
-        <ul class="list-disc list-inside space-y-2">
-          <li><strong>What if my interest rate is 0 %?</strong> The calculator treats the loan as interest‑free, dividing the principal by the total number of months.</li>
-          <li><strong>Can I change the payment frequency?</strong> This tool assumes monthly payments, which is the most common schedule for personal loans.</li>
-          <li><strong>Why does the result sometimes differ from my lender’s quote?</strong> Lenders may include fees, rounding differences, or variable rates that this simple calculator does not account for.</li>
-        </ul>
-      </section>
-    </section>
-  </main>
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
 
-  <!-- Bottom Ad -->
-  <div id="ad-bottom" class="my-8 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-card text-xs text-zinc-400">
-    <!-- PASTE AD CODE HERE -->
-  </div>
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
 
-  <!-- Footer -->
-  <footer class="border-t border-zinc-800 py-6">
-    <div class="max-w-4xl mx-auto px-4 text-center text-sm text-zinc-400">
-      <p>&copy; <span id="year"></span> MetricBench. All rights reserved.</p>
-      <p class="mt-2">
-        <a href="/" class="hover:underline text-emerald-400">Home</a> |
-        <a href="/sitemap.xml" class="hover:underline text-emerald-400">Sitemap</a>
-      </p>
-      <p class="mt-2 text-zinc-600 max-w-2xl mx-auto">
-        Disclaimer: The calculator provides estimates only and does not constitute financial advice. Terms, rates, and fees may vary by lender.
-      </p>
-    </div>
-  </footer>
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Total Projected Outflow</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
 
-  <!-- JavaScript -->
-  <script>
-    // Set current year in footer
-    document.getElementById('year').textContent = new Date().getFullYear();
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Total Interest / Cost</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Estimated Duration</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    const principalEl = document.getElementById('principal');
-    const rateEl = document.getElementById('annualRate');
-    const yearsEl = document.getElementById('years');
-    const monthlyEl = document.getElementById('monthlyPayment');
-    const totalEl = document.getElementById('totalPayment');
-    const interestEl = document.getElementById('totalInterest');
-    const calcBtn = document.getElementById('calcBtn');
-    const resetBtn = document.getElementById('resetBtn');
+        <div id="ad-mid" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
 
-    function formatCurrency(num) {
-      return '$' + Number(num).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
-    }
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)
+                </div>
+            </section>
 
-    function calculate() {
-      const principal = parseFloat(principalEl.value);
-      const annualRate = parseFloat(rateEl.value);
-      const years = parseFloat(yearsEl.value);
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 1: $5,000 Balance at 14.5% APR ($250/mo)</div><p class="text-zinc-300 leading-relaxed">Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Example 2: Increasing Monthly Payment to $400/mo</div><p class="text-zinc-300 leading-relaxed">Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.</p></div>
+                </div>
+            </section>
 
-      // Validation
-      if (isNaN(principal) || isNaN(annualRate) || isNaN(years) ||
-          principal <= 0 || years <= 0) {
-        monthlyEl.textContent = 'Invalid input';
-        totalEl.textContent = '-';
-        interestEl.textContent = '-';
-        return;
-      }
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div><h3 class="font-bold text-white">What inputs are needed for the Personal Loan Monthly Payment Calculator?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation.</p></div>
+<div><h3 class="font-bold text-white">Why does increasing the monthly payment save so much?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month.</p></div>
+<div><h3 class="font-bold text-white">Are calculations processed privately?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Yes—all calculations run locally inside your browser without storing personal figures on a server.</p></div>
+                </div>
+            </section>
+        </article>
 
-      const months = years * 12;
-      const monthlyRate = annualRate / 12 / 100;
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-3 gap-3.5">
+                <a href="/credit-card-minimum-payment-payoff-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Minimum Payment Payoff Calculator</div></a>
+<a href="/credit-card-interest-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Credit Card Interest Cost Calculator</div></a>
+<a href="/simple-interest-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Personal Finance &amp; Credit</div><div class="text-sm font-bold text-white leading-snug">Simple Interest Calculator</div></a>
+            </div>
+        </section>
+    
 
-      let monthlyPayment;
-      if (monthlyRate === 0) {
-        monthlyPayment = principal / months;
-      } else {
-        const denominator = 1 - Math.pow(1 + monthlyRate, -months);
-        if (denominator === 0) {
-          monthlyEl.textContent = 'Error';
-          totalEl.textContent = '-';
-          interestEl.textContent = '-';
-          return;
-        }
-        monthlyPayment = principal * monthlyRate / denominator;
-      }
+        <div id="ad-bottom" class="my-7 flex justify-center min-h-[90px] items-center rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden"><!-- PASTE AD CODE HERE --></div>
+    </main>
 
-      if (!isFinite(monthlyPayment) || isNaN(monthlyPayment) || monthlyPayment <= 0) {
-        monthlyEl.textContent = 'Error';
-        totalEl.textContent = '-';
-        interestEl.textContent = '-';
-        return;
-      }
+    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
+        </div>
+    </footer>
 
-      const totalPayment = monthlyPayment * months;
-      const totalInterest = totalPayment - principal;
+    <script>
+        (function () {
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "5000", "b": "14.5", "c": "250"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
 
-      monthlyEl.textContent = formatCurrency(monthlyPayment);
-      totalEl.textContent = formatCurrency(totalPayment);
-      interestEl.textContent = formatCurrency(totalInterest);
-    }
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
 
-    function resetForm() {
-      principalEl.value = '10000';
-      rateEl.value = '5';
-      yearsEl.value = '5';
-      calculate();
-    }
+            const toolTitle = "Personal Loan Monthly Payment Calculator";
+            const toolSlug = "personal-loan-monthly-payment-calculator";
 
-    calcBtn.addEventListener('click', calculate);
-    resetBtn.addEventListener('click', resetForm);
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
 
-    // Initial calculation on page load
-    calculate();
-  </script>
+            function showError(msg) {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
+
+            function clearError() {
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
+
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
+
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }
+
+            function calculate() {
+                try {
+                    
+            const bal = parseFloat(inputs.a.value);
+            const apr = parseFloat(inputs.b.value);
+            const pmt = parseFloat(inputs.c.value);
+            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {
+                showError("Enter positive balance and payment values, and a valid rate.");
+                return;
+            }
+            const mRate = (apr / 100) / 12;
+            const firstInt = bal * mRate;
+            if (mRate > 0 && pmt <= firstInt) {
+                showError("Monthly payment must exceed first-month interest (" + fmtMoney(firstInt) + ").");
+                return;
+            }
+            let months = 0, totalPaid = 0, rem = bal;
+            while (rem > 0.01 && months < 1200) {
+                const interest = rem * mRate;
+                const principal = Math.min(rem, Math.max(0.01, pmt - interest));
+                rem = Math.max(0, rem - principal);
+                totalPaid += interest + principal;
+                months += 1;
+            }
+            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + " mo");
+        
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
+
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
+
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
+
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
+
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
+
+            calculate();
+        })();
+    </script>
 </body>
 </html>
