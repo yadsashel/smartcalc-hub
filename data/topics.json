@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 150,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Real Estate Investment Cash Flow Projection Calculator"
-    },
-    {
-      "id": 151,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "House Price per Square Foot Calculator"
-    },
-    {
-      "id": 152,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Property Price per Square Meter Converter"
-    },
-    {
-      "id": 153,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Land Area and Plot Size Converter"
-    },
-    {
-      "id": 154,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Residential Floor Area Calculator"
-    },
-    {
-      "id": 155,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Usable vs Gross Floor Area Calculator"
-    },
-    {
-      "id": 156,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Room Area Measurement Calculator"
-    },
-    {
-      "id": 157,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Room Paint Coverage Estimator"
-    },
-    {
       "id": 158,
       "category": "Mortgages, Housing & Real Estate",
       "title": "Wallpaper Roll Quantity Calculator"
@@ -5995,6 +5955,478 @@
           {
             "q": "What if my reserve percentage is zero?",
             "a": "A zero percent indicates you are not setting aside any funds, which defeats the purpose of a reserve. The calculator will flag this as an error because a positive reserve is required for meaningful results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 150,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Real Estate Investment Cash Flow Projection Calculator",
+      "slug": "real-estate-investment-cash-flow-projection-calculator",
+      "spec": {
+        "subtitle": "Estimate yearly and cumulative cash flow for a rental property based on income, expense ratio, and holding period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Rental Income",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Operating Expense Ratio",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Holding Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Net Operating Income (NOI)",
+        "secondary_label": "Cumulative NOI Over Holding Period",
+        "ratio_label": "Cash‑Flow Yield (%)",
+        "formula": "NOI = a * (1 - b/100); TotalNOI = NOI * c; Yield = (NOI / a) * 100",
+        "formula_note": "The calculator first reduces the gross rental income by the operating expense percentage to obtain the annual NOI. It then multiplies that NOI by the number of years to get cumulative cash flow and expresses NOI as a percentage of gross income as the cash‑flow yield.",
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  if (a === 0) { showError('Gross income cannot be zero.'); return; }\n  const noi = a * (1 - b/100);\n  const total = noi * c;\n  const yieldPct = (noi / a) * 100;\n  const primaryStr = fmtMoney(noi);\n  const secondaryStr = fmtMoney(total);\n  const ratioStr = yieldPct.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate Income, Low Expenses",
+            "body": "With a $12,000 annual gross rent (a) and a 30% expense ratio (b) over 5 years (c), the annual NOI is $8,400, cumulative NOI is $42,000, and the cash‑flow yield is 70%."
+          },
+          {
+            "heading": "Scenario 2 – Higher Income, Higher Expenses",
+            "body": "If the property generates $20,000 gross rent (a) with a 45% expense ratio (b) held for 8 years (c), the annual NOI becomes $11,000, cumulative NOI $88,000, and the yield drops to 55%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the operating expense ratio represent?",
+            "a": "It is the percentage of gross rental income spent on property management, maintenance, taxes, and insurance. A higher ratio reduces the net operating income."
+          },
+          {
+            "q": "Can I include mortgage payments in this calculator?",
+            "a": "This version focuses on pre‑mortgage cash flow; to account for financing, subtract the annual mortgage payment from the NOI manually."
+          },
+          {
+            "q": "Why is the cash‑flow yield useful?",
+            "a": "Yield shows the efficiency of the investment by expressing NOI as a percentage of gross income, helping compare properties independent of size."
+          }
+        ]
+      }
+    },
+    {
+      "id": 151,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "House Price per Square Foot Calculator",
+      "slug": "house-price-per-square-foot-calculator",
+      "spec": {
+        "subtitle": "Determine the cost efficiency of a property by calculating the price relative to its total square footage.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Purchase Price",
+            "default": "450000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Total Square Footage",
+            "default": "2000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "c",
+            "label": "Local Average Price per Sq Ft",
+            "default": "225",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Price per Square Foot",
+        "secondary_label": "Price Difference from Local Average",
+        "ratio_label": "Value Ratio vs. Market",
+        "formula": "Price per Sq Ft = Total Price / Total Sq Ft; Difference = (Price per Sq Ft - Local Avg) * Total Sq Ft; Ratio = Price per Sq Ft / Local Avg",
+        "formula_note": "The primary metric divides the total purchase price by the total square footage to find the unit cost. The secondary and ratio metrics compare this unit cost against the local average to determine if the property is priced above or below market value.",
+        "js_body": "const price = parseFloat(inputs.a.value);\nconst sqft = parseFloat(inputs.b.value);\nconst localAvg = parseFloat(inputs.c.value);\n\nif (isNaN(price) || isNaN(sqft) || isNaN(localAvg)) {\n  showError('Please enter valid numeric values.');\n  return;\n}\n\nif (sqft <= 0) {\n  showError('Square footage must be greater than zero.');\n  return;\n}\n\nif (localAvg <= 0) {\n  showError('Local average price must be greater than zero.');\n  return;\n}\n\nconst pricePerSqFt = price / sqft;\nconst diffPerSqFt = pricePerSqFt - localAvg;\nconst totalDiff = diffPerSqFt * sqft;\nconst ratio = pricePerSqFt / localAvg;\n\nconst primaryStr = fmtMoney(pricePerSqFt);\nconst secondaryStr = (totalDiff >= 0 ? '+' : '') + fmtMoney(totalDiff);\nconst ratioStr = ratio.toFixed(2) + 'x';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Market Purchase",
+            "body": "For a home priced at $450,000 with 2,000 square feet, the price per square foot is $225.00. If the local average is also $225.00, the price difference is $0.00, indicating the home is priced exactly at market value."
+          },
+          {
+            "heading": "Premium Property Analysis",
+            "body": "Consider a luxury home costing $1,000,000 for 2,500 square feet, resulting in a price per square foot of $400.00. Against a local average of $225.00, this represents a premium of $175.00 per square foot, or a total premium of $437,500 over the average market price."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is price per square foot a useful metric?",
+            "a": "It allows buyers to compare properties of different sizes on a standardized basis. It helps identify whether a larger or smaller home offers better value relative to its size."
+          },
+          {
+            "q": "Does square footage include garages or basements?",
+            "a": "Typically, price per square foot calculations use only finished, above-grade living space. Unfinished basements or garages are usually excluded unless specifically agreed upon in the comparison."
+          },
+          {
+            "q": "How does location affect this calculation?",
+            "a": "Location is the primary driver of the local average price per square foot. A home in a high-demand area will have a higher baseline price per square foot than one in a lower-demand area, making local averages essential for accurate comparison."
+          }
+        ]
+      }
+    },
+    {
+      "id": 152,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Property Price per Square Meter Converter",
+      "slug": "property-price-per-square-meter-converter",
+      "spec": {
+        "subtitle": "Convert a property's total price into cost per square meter and estimate the one‑year appreciation.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Property Price",
+            "default": "500000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Living Area",
+            "default": "120",
+            "unit": "sqm"
+          },
+          {
+            "id": "c",
+            "label": "Annual Appreciation Rate",
+            "default": "3.5",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Price per Square Meter",
+        "secondary_label": "Projected Price per Square Meter (1 yr)",
+        "ratio_label": "Annual Increase per Square Meter",
+        "formula": "price_per_sqm = a / b; projected_price_per_sqm = price_per_sqm * (1 + c/100); annual_increase_per_sqm = price_per_sqm * (c/100)",
+        "formula_note": "First, the total price is divided by the area to obtain the current price per square meter. Then the price is grown by the appreciation rate to show the projected one‑year price and the absolute annual increase per square meter.",
+        "js_body": "const total = parseFloat(inputs.a.value);\nconst area = parseFloat(inputs.b.value);\nconst rate = parseFloat(inputs.c.value);\nif (isNaN(total) || isNaN(area) || isNaN(rate)) { showError('All inputs must be numeric.'); return; }\nif (area === 0) { showError('Living area cannot be zero.'); return; }\nconst pricePerSqm = total / area;\nconst projected = pricePerSqm * (1 + rate / 100);\nconst increase = pricePerSqm * (rate / 100);\nconst primaryStr = fmtMoney(pricePerSqm) + ' /sqm';\nconst secondaryStr = fmtMoney(projected) + ' /sqm';\nconst ratioStr = fmtMoney(increase) + ' /sqm per yr';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range family home",
+            "body": "A $500,000 house with 120 sqm and a 3.5 % appreciation yields $4,166.67 per sqm today. After one year the projected price is $4,307.50 per sqm, an annual increase of $140.83 per sqm."
+          },
+          {
+            "heading": "Scenario 2 – Luxury condo with higher growth",
+            "body": "For a $1,200,000 condo of 80 sqm and a 5 % appreciation, the current price per sqm is $15,000. The projected one‑year price rises to $15,750 per sqm, an increase of $750 per sqm."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle different currencies?",
+            "a": "The calculator works with any numeric currency; simply change the unit symbol in the input label. All results are formatted using the fmtMoney helper, which respects the chosen symbol."
+          },
+          {
+            "q": "Can I use the tool for multi‑year forecasts?",
+            "a": "The current version projects only one year. For multi‑year forecasts, compound the rate manually or extend the formula to (1 + rate/100)^n."
+          },
+          {
+            "q": "What if the living area includes balconies or terraces?",
+            "a": "Include only the usable interior area for the most accurate price per square meter. Adding non‑livable space will lower the calculated price per sqm."
+          }
+        ]
+      }
+    },
+    {
+      "id": 153,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Land Area and Plot Size Converter",
+      "slug": "land-area-and-plot-size-converter",
+      "spec": {
+        "subtitle": "Easily determine how many standard plots fit on a parcel and the land utilization percentage.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Land Area",
+            "default": "5000",
+            "unit": "sq m"
+          },
+          {
+            "id": "b",
+            "label": "Desired Plot Size",
+            "default": "200",
+            "unit": "sq m"
+          },
+          {
+            "id": "c",
+            "label": "Number of Plots",
+            "default": "20",
+            "unit": "plots"
+          }
+        ],
+        "primary_label": "Required Plot Area",
+        "secondary_label": "Remaining Land Area",
+        "ratio_label": "Utilization Percentage",
+        "formula": "required = b * c; remaining = a - required; utilization = (required / a) * 100",
+        "formula_note": "First the calculator multiplies the desired plot size by the number of plots to get the total required area. Then it subtracts this from the total land area and divides by the total to express utilization as a percent.",
+        "js_body": "let total = parseFloat(inputs.a.value);\nlet plotSize = parseFloat(inputs.b.value);\nlet plotCount = parseFloat(inputs.c.value);\nif (isNaN(total) || isNaN(plotSize) || isNaN(plotCount) || plotSize === 0) {\n  showError(\"Please enter valid numeric values.\");\n  return;\n}\nlet required = plotSize * plotCount;\nlet remaining = total - required;\nif (total === 0) {\n  showError(\"Total land area cannot be zero.\");\n  return;\n}\nlet utilization = (required / total) * 100;\nif (remaining < 0) {\n  showError(\"Desired plots exceed total land area.\");\n}\nlet primaryStr = fmtMoney(required) + \" sq m\";\nlet secondaryStr = fmtMoney(Math.max(remaining, 0)) + \" sq m\";\nlet ratioStr = fmtMoney(utilization) + \"%\";\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate Plot Size",
+            "body": "With a 5,000 sq m parcel, a 200 sq m plot, and 20 plots desired, the required area is 4,000 sq m, leaving 1,000 sq m unused. Utilization is 80%."
+          },
+          {
+            "heading": "Scenario 2 – Larger Plot Size",
+            "body": "For an 8,000 sq m lot, a 250 sq m plot, and 25 plots, the required area becomes 6,250 sq m, leaving 1,750 sq m free. Utilization works out to about 78.13%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can the calculator handle irregular plot shapes?",
+            "a": "It assumes rectangular plots defined by area only. For irregular shapes, convert the shape to an equivalent area before using the tool."
+          },
+          {
+            "q": "What happens if the required area exceeds the total land area?",
+            "a": "The script flags an error and warns that the desired number of plots cannot fit on the parcel."
+          },
+          {
+            "q": "Is the utilization percentage capped at 100%?",
+            "a": "The calculation may exceed 100% if inputs are unrealistic; the error message advises adjusting the numbers to stay within the land limits."
+          }
+        ]
+      }
+    },
+    {
+      "id": 154,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Residential Floor Area Calculator",
+      "slug": "residential-floor-area-calculator",
+      "spec": {
+        "subtitle": "Calculate the total permissible floor area and per‑story space from lot size, FAR, and number of stories.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Plot Area",
+            "default": "5000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Floor Area Ratio (FAR)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of Stories",
+            "default": "10",
+            "unit": "floors"
+          }
+        ],
+        "primary_label": "Total Permissible Floor Area",
+        "secondary_label": "Average Floor Area per Story",
+        "ratio_label": "Floor‑to‑Lot Ratio",
+        "formula": "totalFloorArea = a * (b / 100); averagePerFloor = totalFloorArea / c; floorToLotRatio = (totalFloorArea / a) * 100",
+        "formula_note": "The calculator multiplies the plot area by the FAR (expressed as a percentage) to obtain the total permissible floor area. It then divides this total by the number of stories to get the average floor area per story and computes the floor‑to‑lot ratio as a percentage.",
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numeric values for all inputs.');\n    return;\n  }\n  if (c === 0) {\n    showError('Number of stories cannot be zero.');\n    return;\n  }\n  var total = a * (b / 100);\n  var perFloor = total / c;\n  var ratio = (total / a) * 100;\n  var primaryStr = fmtMoney(total) + ' sq ft';\n  var secondaryStr = fmtMoney(perFloor) + ' sq ft per story';\n  var ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate density development",
+            "body": "With a 5,000 sq ft plot, a FAR of 7.5 % yields a total permissible floor area of 375 sq ft (5,000 × 0.075). Spread over 10 stories, each story can be about 37.5 sq ft, and the floor‑to‑lot ratio is 7.5 %."
+          },
+          {
+            "heading": "Scenario 2: High‑rise project",
+            "body": "If the plot is 8,000 sq ft and the FAR is increased to 12 % with 15 stories, the total floor area becomes 960 sq ft, each story averages 64 sq ft, and the floor‑to‑lot ratio rises to 12 %."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the Floor Area Ratio represent?",
+            "a": "FAR is the ratio of total building floor area to the size of the land parcel, expressed as a percentage. A higher FAR allows more floor space on the same plot."
+          },
+          {
+            "q": "Can the calculator handle non‑integer story counts?",
+            "a": "Yes, you may enter fractional story values (e.g., 2.5) to model mezzanines or partial floors. The average per‑story area will be computed accordingly."
+          },
+          {
+            "q": "Why is the floor‑to‑lot ratio shown as a percentage?",
+            "a": "The ratio expresses how much of the lot is effectively used for floor space, making it easy to compare against zoning limits that are often defined in percent."
+          }
+        ]
+      }
+    },
+    {
+      "id": 155,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Usable vs Gross Floor Area Calculator",
+      "slug": "usable-vs-gross-floor-area-calculator",
+      "spec": {
+        "subtitle": "Calculate usable floor area from gross floor area and efficiency to assess real‑estate value.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Gross Floor Area",
+            "default": "5000",
+            "unit": "sf"
+          },
+          {
+            "id": "b",
+            "label": "Efficiency Ratio",
+            "default": "75",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Annual Rent per Usable sf",
+            "default": "12",
+            "unit": "$/yr"
+          }
+        ],
+        "primary_label": "Usable Floor Area",
+        "secondary_label": "Gross Floor Area",
+        "ratio_label": "Efficiency Ratio",
+        "formula": "Usable Floor Area = Gross Floor Area × (Efficiency Ratio / 100)",
+        "formula_note": "The calculator multiplies the gross floor area by the efficiency ratio expressed as a decimal to obtain usable space. The resulting usable area can then be multiplied by the rent per usable square foot to estimate annual rental income.",
+        "js_body": "function calculate(){\n  const gross = parseFloat(inputs.a.value);\n  const effPct = parseFloat(inputs.b.value);\n  const rentPerSf = parseFloat(inputs.c.value);\n  if(isNaN(gross)||isNaN(effPct)||isNaN(rentPerSf)){\n    showError('Please enter valid numeric values.');\n    return;\n  }\n  if(effPct===0){\n    showError('Efficiency ratio cannot be zero.');\n    return;\n  }\n  const usable = gross * (effPct/100);\n  const annualRent = usable * rentPerSf;\n  const primaryStr = fmtMoney(usable) + ' sf';\n  const secondaryStr = fmtMoney(gross) + ' sf';\n  const ratioStr = effPct.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑size office building",
+            "body": "A building with 5,000 sf gross area and a 75 % efficiency yields 3,750 sf usable space. At $12 per usable sf annually, the projected rent is $45,000 per year."
+          },
+          {
+            "heading": "Scenario 2 – High‑efficiency warehouse",
+            "body": "With 8,000 sf gross area and an 85 % efficiency, usable space rises to 6,800 sf. At $10 per usable sf, the annual rent estimate becomes $68,000."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the efficiency ratio determined?",
+            "a": "The efficiency ratio is the percentage of gross area that can be occupied after subtracting structural columns, elevators, and common corridors. It is typically provided by architects or derived from building codes."
+          },
+          {
+            "q": "Can the calculator handle multiple rent tiers?",
+            "a": "The basic version uses a single rent per usable square foot; for tiered rents you would run separate calculations for each tier and sum the results."
+          },
+          {
+            "q": "What if the efficiency ratio is above 100 %?",
+            "a": "An efficiency above 100 % is mathematically possible but unrealistic; the calculator will still compute a usable area, but you should verify the input data."
+          }
+        ]
+      }
+    },
+    {
+      "id": 156,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Room Area Measurement Calculator",
+      "slug": "room-area-measurement-calculator",
+      "spec": {
+        "subtitle": "Quickly calculate a room's floor area, renovation cost, and cost per square foot.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Room Length",
+            "default": "12",
+            "unit": "ft"
+          },
+          {
+            "id": "b",
+            "label": "Room Width",
+            "default": "10",
+            "unit": "ft"
+          },
+          {
+            "id": "c",
+            "label": "Renovation Cost per Sq Ft",
+            "default": "150",
+            "unit": "$/sqft"
+          }
+        ],
+        "primary_label": "Total Floor Area",
+        "secondary_label": "Estimated Renovation Cost",
+        "ratio_label": "Cost per Square Foot",
+        "formula": "primary = a * b; secondary = primary * c; ratio = secondary / primary",
+        "formula_note": "The total floor area is the product of length and width (a × b). Multiplying that area by the cost per square foot (c) yields the renovation estimate, and dividing the estimate by the area returns the original per‑sq‑ft cost.",
+        "js_body": "function calculate() {\n  const len = parseFloat(inputs.a.value);\n  const wid = parseFloat(inputs.b.value);\n  const costPerSqFt = parseFloat(inputs.c.value);\n  if (isNaN(len) || isNaN(wid) || isNaN(costPerSqFt)) {\n    showError('Please enter valid numeric values for all fields.');\n    return;\n  }\n  if (len === 0 || wid === 0) {\n    showError('Length and width must be greater than zero.');\n    return;\n  }\n  const primary = len * wid; // total area\n  const secondary = primary * costPerSqFt; // renovation cost\n  const ratio = secondary / primary; // cost per sq ft (should equal costPerSqFt)\n  const primaryStr = fmtMoney(primary) + ' ft²';\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = fmtMoney(ratio) + '/ft²';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard bedroom",
+            "body": "A 12 ft × 10 ft bedroom yields 120 ft² of floor area. At $150 per ft², the renovation estimate is $18,000, and the cost per square foot remains $150."
+          },
+          {
+            "heading": "Scenario 2 – Larger living room",
+            "body": "A 20 ft × 15 ft living room provides 300 ft². With a higher finish cost of $200 per ft², the total renovation cost is $60,000, while the cost per square foot stays at $200."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can I use meters instead of feet?",
+            "a": "Yes, just enter the dimensions in meters and adjust the cost per square meter accordingly. The calculator treats the numbers as unit‑agnostic."
+          },
+          {
+            "q": "What if I don't know the renovation cost per square foot?",
+            "a": "You can estimate it using local contractor quotes or average market rates. The calculator will still give you the total area even without a cost input."
+          },
+          {
+            "q": "Does the calculator account for ceiling height?",
+            "a": "No, this tool focuses on floor area only. For volume‑related calculations, you would need a separate room volume calculator."
+          }
+        ]
+      }
+    },
+    {
+      "id": 157,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Room Paint Coverage Estimator",
+      "slug": "room-paint-coverage-estimator",
+      "spec": {
+        "subtitle": "Quickly estimate how much paint you need and its cost for any room.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total wall area (sq ft)",
+            "default": "5000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Paint coverage per gallon (sq ft/gal)",
+            "default": "350",
+            "unit": "sq ft/gal"
+          },
+          {
+            "id": "c",
+            "label": "Number of coats",
+            "default": "2",
+            "unit": "coats"
+          }
+        ],
+        "primary_label": "Estimated Paint Cost",
+        "secondary_label": "Gallons Required",
+        "ratio_label": "Gallons per Coat",
+        "formula": "totalCost = ((a * c) / b) * 30",
+        "formula_note": "The calculator multiplies the total wall area (a) by the number of coats (c) and divides by the coverage per gallon (b) to get gallons needed. It then multiplies the gallons by a fixed price of $30 per gallon to produce the estimated cost.",
+        "js_body": "function calculate() {\n  const A = parseFloat(inputs.a.value);\n  const B = parseFloat(inputs.b.value);\n  const C = parseFloat(inputs.c.value);\n  if (isNaN(A) || isNaN(B) || isNaN(C)) { showError('All inputs must be numbers.'); return; }\n  if (B === 0) { showError('Coverage per gallon cannot be zero.'); return; }\n  const gallons = (A * C) / B;\n  const cost = gallons * 30; // $30 per gallon assumed\n  const primaryStr = fmtMoney(cost);\n  const secondaryStr = gallons.toFixed(2) + ' gal';\n  const ratioStr = (gallons / C).toFixed(2) + ' gal/coat';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5,000 sq ft, 350 sq ft/gal, 2 coats",
+            "body": "The estimator calculates 28.57 gal of paint, costing $857.14. Rounded up, you’d purchase 29 gal, which works out to about 14.29 gal per coat."
+          },
+          {
+            "heading": "Scenario 2 – 3,000 sq ft, 400 sq ft/gal, 1 coat",
+            "body": "With a smaller area and higher coverage, only 7.50 gal are needed, costing $225.00. Rounded up, you’d buy 8 gal, giving 7.50 gal per coat."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I account for windows and doors in the wall area?",
+            "a": "Subtract the square footage of windows and doors from the total wall area before entering the value. This yields a more accurate paint requirement."
+          },
+          {
+            "q": "What if I use a paint with a different price per gallon?",
+            "a": "Replace the $30 constant in the formula with your paint’s actual price per gallon. The calculator will then reflect the correct cost."
+          },
+          {
+            "q": "Why should I round up the gallons required?",
+            "a": "Paint is sold in whole gallons, so rounding up ensures you purchase enough to complete the job without running short."
           }
         ]
       }
