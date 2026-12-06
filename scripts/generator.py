@@ -26,6 +26,7 @@ DEFAULT_ADSTERRA_CODE = """<script async fetchpriority="high" data-cfasync="fals
 AD_TOP_CODE = os.environ.get("AD_TOP_CODE", "").strip()
 AD_MID_CODE = os.environ.get("AD_MID_CODE", "").strip()
 AD_BOTTOM_CODE = os.environ.get("AD_BOTTOM_CODE", "").strip()
+AD_POPUNDER_CODE = os.environ.get("AD_POPUNDER_CODE", "").strip()
 ADS_TXT_CONTENT = os.environ.get("ADS_TXT_CONTENT", "").strip()
 INDEXNOW_KEY = os.environ.get("INDEXNOW_KEY", "").strip()
 
@@ -366,17 +367,28 @@ Return ONLY a valid JSON object with this exact structure:
 
 
 def render_ad_slot(slot_id: str, custom_code: str = "", occurrence: int = 1) -> str:
-    raw_code = custom_code.strip() if custom_code and custom_code.strip() else ""
-    if not raw_code and slot_id == "ad-top":
-        raw_code = DEFAULT_ADSTERRA_CODE
+    code = (custom_code or "").strip()
+    if not code and slot_id == "ad-top":
+        code = DEFAULT_ADSTERRA_CODE
 
-    inner = raw_code if raw_code else "<!-- PASTE AD CODE HERE -->"
+    if not code:
+        return ""
 
     return (
         f'<div id="{slot_id}" class="my-7 flex justify-center min-h-[90px] items-center '
         f'rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden">'
-        f"{inner}</div>"
+        f"{code}</div>"
     )
+
+
+def render_popunder_script() -> str:
+    pop_code = (AD_POPUNDER_CODE or "").strip()
+    if not pop_code:
+        return ""
+    return f"""
+    <div id="ad-popunder" class="hidden">
+        {pop_code}
+    </div>"""
 
 
 def render_footer(year: int) -> str:
@@ -425,6 +437,7 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
     esc_url = escape(canonical_url)
     year = datetime.now(timezone.utc).year
     related_html = render_related_section(slug, category, published_pages)
+    popunder_html = render_popunder_script()
 
     inputs_list = spec["inputs"][:4]
     inputs_html_parts = []
@@ -600,6 +613,7 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
     </main>
 
 {render_footer(year)}
+{popunder_html}
 
     <script>
         (function () {{
@@ -744,6 +758,7 @@ def refresh_all_published_pages(published_pages: list) -> None:
 
 
 def write_support_pages(year: int) -> list[str]:
+    popunder_html = render_popunder_script()
     pages = {
         "about.html": (
             f"About {SITE_NAME}",
@@ -835,6 +850,7 @@ def write_support_pages(year: int) -> list[str]:
     </main>
 
 {render_footer(year)}
+{popunder_html}
 </body>
 </html>"""
         with open(f"{PUBLIC_DIR}/{filename}", "w", encoding="utf-8") as f:
@@ -905,6 +921,7 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
     refresh_all_published_pages(published_pages)
     year = datetime.now(timezone.utc).year
     support_files = write_support_pages(year)
+    popunder_html = render_popunder_script()
 
     categories = sorted({p.get("category", "General Tools") for p in published_pages}) or ["Personal Finance & Credit"]
 
@@ -996,6 +1013,7 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
     </main>
 
 {render_footer(year)}
+{popunder_html}
 
     <script>
         (function () {{
