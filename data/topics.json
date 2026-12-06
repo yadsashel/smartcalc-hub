@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 142,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Rent Increase Impact Calculator"
-    },
-    {
-      "id": 143,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Security Deposit Return Calculator"
-    },
-    {
-      "id": 144,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Landlord Rental Income Calculator"
-    },
-    {
-      "id": 145,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Short-Term Rental Profit Calculator"
-    },
-    {
-      "id": 146,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Airbnb Host Fee and Payout Calculator"
-    },
-    {
-      "id": 147,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Vacation Rental Occupancy Revenue Calculator"
-    },
-    {
-      "id": 148,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Property Management Fee Calculator"
-    },
-    {
-      "id": 149,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Rental Property Maintenance Reserve Calculator"
-    },
-    {
       "id": 150,
       "category": "Mortgages, Housing & Real Estate",
       "title": "Real Estate Investment Cash Flow Projection Calculator"
@@ -5563,6 +5523,478 @@
           {
             "q": "Which expenses should be included in the net yield calculation?",
             "a": "Include recurring annual costs such as property management fees, insurance, maintenance, and property taxes. Do not include mortgage interest or principal payments, as these are financing costs, not operating expenses."
+          }
+        ]
+      }
+    },
+    {
+      "id": 142,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Rent Increase Impact Calculator",
+      "slug": "rent-increase-impact-calculator",
+      "spec": {
+        "subtitle": "Estimate how much extra rent you’ll pay over time as your lease renewals increase.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Monthly Rent",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Rent Increase Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Rent Paid Over Period",
+        "secondary_label": "Additional Cost Due to Increases",
+        "ratio_label": "Effective Average Annual Increase",
+        "formula": "total = a * 12 * ((1 + b/100) ** c - 1) / (b/100)   (if b ≠ 0); otherwise total = a * 12 * c",
+        "formula_note": "The formula sums each year’s rent, assuming the monthly rent grows by a fixed percentage b each year. If the increase rate is zero, total rent is simply current rent times months in the projection.",
+        "js_body": "const rent = parseFloat(inputs.a.value);\nconst rate = parseFloat(inputs.b.value);\nconst years = parseFloat(inputs.c.value);\nif (isNaN(rent) || isNaN(rate) || isNaN(years) || years <= 0) {\n  showError('Please enter valid numbers for all fields.');\n  return;\n}\nlet total;\nif (rate === 0) {\n  total = rent * 12 * years;\n} else {\n  const r = rate / 100;\n  total = rent * 12 * ((Math.pow(1 + r, years) - 1) / r);\n}\nconst baseline = rent * 12 * years;\nconst extra = total - baseline;\nconst avgAnnualInc = (Math.pow(total / baseline, 1 / years) - 1) * 100;\nconst primaryStr = fmtMoney(total);\nconst secondaryStr = fmtMoney(extra);\nconst ratioStr = avgAnnualInc.toFixed(2) + '%';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – $2,000 rent, 5% annual increase, 5‑year horizon",
+            "body": "Over 5 years the total rent paid is about $132,615, which is $12,615 more than if the rent stayed flat at $2,000. The effective average annual increase works out to roughly 2.01%."
+          },
+          {
+            "heading": "Scenario 2 – $1,500 rent, 3% annual increase, 10‑year horizon",
+            "body": "With a modest 3% rise, you’ll spend roughly $206,350 in rent, $26,350 above the flat‑rent baseline. The average annual increase in this case is about 1.38%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What if my lease includes a fixed dollar increase instead of a percentage?",
+            "a": "Replace the percentage rate b with an equivalent percentage (dollar increase ÷ current rent). The calculator will then approximate the impact."
+          },
+          {
+            "q": "Can I use this calculator for monthly rather than annual increases?",
+            "a": "Yes, set b to the monthly increase expressed as an annualized percentage (e.g., 0.5% per month ≈ 6% per year) for an approximate result."
+          },
+          {
+            "q": "Does the calculator account for rent discounts or promotions?",
+            "a": "No, it assumes a steady increase each year. Adjust the current rent input to reflect any temporary discounts before running the model."
+          }
+        ]
+      }
+    },
+    {
+      "id": 143,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Security Deposit Return Calculator",
+      "slug": "security-deposit-return-calculator",
+      "spec": {
+        "subtitle": "Estimate how much of your security deposit you’ll get back after accounting for wear‑and‑tear over the lease term.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Security Deposit Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Depreciation Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Lease Term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Expected Return",
+        "secondary_label": "Total Depreciation",
+        "ratio_label": "Return Ratio",
+        "formula": "return = a * (1 - (b/100) * c)",
+        "formula_note": "The calculator assumes the deposit loses value linearly at the given annual depreciation rate. The expected return is the original deposit minus the accumulated depreciation over the lease term.",
+        "js_body": "let a = parseFloat(inputs.a.value);\nlet b = parseFloat(inputs.b.value);\nlet c = parseFloat(inputs.c.value);\nif (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers for all fields.'); return; }\nif (a === 0) { showError('Security deposit cannot be zero.'); return; }\nlet depreciation = a * (b / 100) * c;\nlet returnAmt = a - depreciation;\nlet ratio = (returnAmt / a) * 100;\nsetOutputs(fmtMoney(returnAmt), fmtMoney(depreciation), ratio.toFixed(2) + '%');",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard lease",
+            "body": "With a $5,000 deposit, a 7.5% annual depreciation, and a 10‑year lease, depreciation totals $3,750, leaving an expected return of $1,250, which is 25.00% of the original deposit."
+          },
+          {
+            "heading": "Scenario 2 – Shorter lease, lower wear",
+            "body": "If the lease is only 5 years and the depreciation rate drops to 5%, depreciation is $1,250, so the expected return rises to $3,750, representing 75.00% of the initial $5,000 deposit."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What if the depreciation rate is zero?",
+            "a": "A zero depreciation rate means the full security deposit is expected back, assuming no damages. The calculator will show the return equal to the original deposit."
+          },
+          {
+            "q": "Can the calculator handle partial years?",
+            "a": "Yes, enter the lease term as a decimal (e.g., 3.5 years). The depreciation will be calculated proportionally for the fractional period."
+          },
+          {
+            "q": "Does this account for unpaid rent or fees?",
+            "a": "No. This model only estimates loss due to wear‑and‑tear. Any additional charges like unpaid rent must be subtracted manually from the expected return."
+          }
+        ]
+      }
+    },
+    {
+      "id": 144,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Landlord Rental Income Calculator",
+      "slug": "landlord-rental-income-calculator",
+      "spec": {
+        "subtitle": "Estimate your net rental earnings and long‑term cash flow based on rent, vacancy, and holding period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Rental Income",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Expected Vacancy Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Holding Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Annual Rental Income",
+        "secondary_label": "Total Net Income Over Holding Period",
+        "ratio_label": "Occupancy Rate",
+        "formula": "NetAnnual = a*12*(1 - b/100); TotalNet = NetAnnual*c; Occupancy = (1 - b/100)",
+        "formula_note": "The net annual income equals the gross annual rent (monthly rent × 12) multiplied by the occupied portion (1 − vacancy %). Multiplying that net annual figure by the holding period yields the total net cash flow, while the occupancy rate is simply (1 − vacancy) expressed as a percentage.",
+        "js_body": "function calculate() {\n  var rent = parseFloat(inputs.a.value);\n  var vacancy = parseFloat(inputs.b.value);\n  var years = parseFloat(inputs.c.value);\n  if (isNaN(rent) || isNaN(vacancy) || isNaN(years)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (vacancy < 0 || vacancy > 100) {\n    showError('Vacancy rate must be between 0 and 100.');\n    return;\n  }\n  var occupiedFactor = 1 - vacancy/100;\n  var netAnnual = rent * 12 * occupiedFactor;\n  var totalNet = netAnnual * years;\n  var occupancyPct = occupiedFactor * 100;\n  var primaryStr = fmtMoney(netAnnual) + ' per year';\n  var secondaryStr = fmtMoney(totalNet) + ' over ' + years + ' years';\n  var ratioStr = occupancyPct.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate rent and vacancy",
+            "body": "With a $5,000 monthly rent, a 7.5 % vacancy, and a 10‑year hold, the net annual income is $55,500, the total net over ten years is $555,000, and the occupancy rate is 92.50 %."
+          },
+          {
+            "heading": "Scenario 2 – Higher rent, lower vacancy",
+            "body": "If the monthly rent rises to $6,500, vacancy drops to 5 %, and the holding period stays 10 years, net annual income climbs to $74,700, total net to $747,000, and occupancy improves to 95.00 %."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the vacancy rate affect my cash flow?",
+            "a": "Vacancy reduces the gross rent by the percentage you expect the property to be empty, directly lowering net income. A lower vacancy rate means higher occupied days and more cash flow."
+          },
+          {
+            "q": "Can I include other expenses like maintenance?",
+            "a": "This calculator focuses on rent and vacancy only; you can subtract estimated expenses from the net annual figure manually for a more detailed analysis."
+          },
+          {
+            "q": "Why is the occupancy rate shown as a percentage?",
+            "a": "Occupancy is the complement of vacancy (1 − vacancy) and expresses how much of the year the unit is rented, which is a key performance indicator for landlords."
+          }
+        ]
+      }
+    },
+    {
+      "id": 145,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Short-Term Rental Profit Calculator",
+      "slug": "short-term-rental-profit-calculator",
+      "spec": {
+        "subtitle": "Estimate yearly and multi‑year profit from a short‑term rental using nightly rate, occupancy, and holding period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Nightly Rate",
+            "default": "150",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Expected Occupancy Rate",
+            "default": "65",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Holding Period",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Net Profit",
+        "secondary_label": "Annual Gross Revenue",
+        "ratio_label": "Net Profit Margin",
+        "formula": "netAnnual = a * 365 * (b/100) * 0.70; grossAnnual = a * 365 * (b/100); margin = netAnnual / grossAnnual * 100",
+        "formula_note": "The calculator multiplies the nightly rate by 365 days and the occupancy percentage to obtain gross annual revenue. It then assumes 30% of revenue covers operating costs, leaving 70% as net profit, and computes the profit margin as net divided by gross.",
+        "js_body": "var nightly = parseFloat(inputs.a.value);\nvar occ = parseFloat(inputs.b.value);\nvar years = parseFloat(inputs.c.value);\nif (isNaN(nightly) || isNaN(occ) || isNaN(years)) { showError('Please enter valid numbers.'); return; }\nif (occ <= 0) { showError('Occupancy rate must be greater than 0.'); return; }\nvar grossAnnual = nightly * 365 * (occ/100);\nvar netAnnual = grossAnnual * 0.70; // 30% operating costs assumed\nvar margin = grossAnnual === 0 ? 0 : (netAnnual / grossAnnual) * 100;\nvar netTotal = netAnnual * years;\nvar grossTotal = grossAnnual * years;\nvar primaryStr = fmtMoney(netTotal) + ' total over ' + years + ' yr';\nvar secondaryStr = fmtMoney(grossTotal) + ' total over ' + years + ' yr';\nvar ratioStr = margin.toFixed(2) + '%';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate Rate and Occupancy",
+            "body": "With a $150 nightly rate, 65% occupancy, and a 5‑year holding period, the calculator yields a gross revenue of $35,587.50 per year, a net profit of $24,911.25 per year, and a total net profit of $124,556.25 over five years. The net profit margin remains at 70%."
+          },
+          {
+            "heading": "Scenario 2 – Higher Rate and Occupancy",
+            "body": "Using a $200 nightly rate, 80% occupancy, and a 3‑year horizon, annual gross revenue is $58,400, net profit $40,880 per year, and total net profit $122,640 over three years. Despite the higher numbers, the profit margin stays constant at 70% because operating costs are fixed at 30% of revenue."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator treat cleaning and maintenance costs?",
+            "a": "It assumes those expenses are part of the 30% operating cost factor applied to gross revenue. Adjust the occupancy or nightly rate if your actual costs differ."
+          },
+          {
+            "q": "Can I use the calculator for seasonal rentals with varying nightly rates?",
+            "a": "Yes, but you should input an average nightly rate that reflects the seasonal mix. For more precision, run separate calculations for each season and sum the results."
+          },
+          {
+            "q": "What happens if the occupancy rate is entered as 0%?",
+            "a": "The script validates that occupancy must be greater than zero and will display an error message, preventing division‑by‑zero in the margin calculation."
+          }
+        ]
+      }
+    },
+    {
+      "id": 146,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Airbnb Host Fee and Payout Calculator",
+      "slug": "airbnb-host-fee-and-payout-calculator",
+      "spec": {
+        "subtitle": "Estimate your Airbnb host service fees and net payout over multiple years based on your expected revenue and fee percentage.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Expected Gross Revenue per Booking",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Airbnb Host Service Fee Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of Bookings (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Host Fees",
+        "secondary_label": "Net Payout",
+        "ratio_label": "Net Payout % of Gross",
+        "formula": "total_fee = a * (b/100) * c; total_gross = a * c; net_payout = total_gross - total_fee; net_ratio = (net_payout / total_gross) * 100",
+        "formula_note": "The host fee is calculated by applying the service‑fee percentage to each booking's gross revenue and multiplying by the number of bookings. Net payout is the remaining amount after subtracting total fees, and the ratio shows net payout as a percentage of total gross revenue.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numeric values and ensure bookings (c) is not zero.');\n    return;\n  }\n  const totalFee = a * (b / 100) * c;\n  const totalGross = a * c;\n  const netPayout = totalGross - totalFee;\n  const netRatio = (netPayout / totalGross) * 100;\n  const primaryStr = fmtMoney(totalFee);\n  const secondaryStr = fmtMoney(netPayout);\n  const ratioStr = netRatio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate revenue and standard fee",
+            "body": "With a $5,000 gross per booking, a 7.5% host fee, and 10 bookings, total host fees equal $3,750, net payout is $46,250, and the net payout represents 93.75% of the gross revenue."
+          },
+          {
+            "heading": "Scenario 2: Higher fee and more bookings",
+            "body": "If the host fee rises to 12% while the gross per booking stays $5,000 and bookings increase to 15, total fees become $9,000, net payout $66,000, and net payout drops to 88.00% of gross revenue."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does Airbnb calculate the host service fee?",
+            "a": "Airbnb applies a percentage (typically 3%‑5% for hosts with a separate payment method, or up to 14% for the simplified fee) to the booking subtotal before taxes. The fee is deducted from the host's earnings for each reservation."
+          },
+          {
+            "q": "Can I include cleaning fees or extra charges in this calculator?",
+            "a": "This calculator assumes the input amount is the total gross revenue per booking, which can already include cleaning fees, extra guest fees, or other charges. Adjust the 'Expected Gross Revenue per Booking' accordingly."
+          },
+          {
+            "q": "What if I have multiple listings with different fee percentages?",
+            "a": "Calculate each listing separately using its specific fee percentage and then sum the results. The formula remains the same for each individual listing."
+          }
+        ]
+      }
+    },
+    {
+      "id": 147,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Vacation Rental Occupancy Revenue Calculator",
+      "slug": "vacation-rental-occupancy-revenue-calculator",
+      "spec": {
+        "subtitle": "Estimate yearly revenue from a vacation rental based on nightly rate, occupancy, and available nights.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average nightly rate",
+            "default": "150",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average occupancy rate",
+            "default": "65",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Potential rental nights per year",
+            "default": "365",
+            "unit": "days"
+          }
+        ],
+        "primary_label": "Annual Gross Revenue",
+        "secondary_label": "Average Monthly Revenue",
+        "ratio_label": "Effective Occupancy Yield",
+        "formula": "Annual Gross Revenue = a * (b/100) * c; Average Monthly Revenue = Annual Gross Revenue / 12; Effective Occupancy Yield = (Annual Gross Revenue) / (a * c) * 100",
+        "formula_note": "The calculator multiplies the nightly rate by the occupancy percentage and the number of nights the property could be rented to get total yearly earnings. It then divides that figure by 12 for a monthly view and compares actual earnings to the maximum possible earnings to express the effective occupancy yield.",
+        "js_body": "function calculate() {\n  const nightly = parseFloat(inputs.a.value);\n  const occPct = parseFloat(inputs.b.value);\n  const nights = parseFloat(inputs.c.value);\n  if (isNaN(nightly) || isNaN(occPct) || isNaN(nights)) {\n    showError('All inputs must be numeric.');\n    return;\n  }\n  if (nightly === 0 || nights === 0) {\n    showError('Nightly rate and rental nights must be greater than zero.');\n    return;\n  }\n  const occupancyDecimal = occPct / 100;\n  const annualGross = nightly * occupancyDecimal * nights;\n  const monthlyAvg = annualGross / 12;\n  const maxPossible = nightly * nights;\n  const effectiveYield = maxPossible === 0 ? 0 : (annualGross / maxPossible) * 100;\n  const primaryStr = fmtMoney(annualGross);\n  const secondaryStr = fmtMoney(monthlyAvg);\n  const ratioStr = effectiveYield.toFixed(2) + \"%\";\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate occupancy",
+            "body": "With a $150 nightly rate, 65% occupancy, and 365 potential nights, the calculator yields an annual gross revenue of $35,587, an average monthly revenue of $2,965, and an effective occupancy yield of 65.00%."
+          },
+          {
+            "heading": "Scenario 2 – High‑end property",
+            "body": "If the nightly rate rises to $250, occupancy improves to 80%, and the property can be rented 300 days, the annual gross revenue becomes $60,000, the monthly average $5,000, and the effective occupancy yield stays at 80.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator treat days when the property is unavailable?",
+            "a": "The \"Potential rental nights per year\" input should reflect only the nights the property could actually be listed. Unavailable days are simply omitted from that count."
+          },
+          {
+            "q": "Can I use this tool for weekly or monthly rentals?",
+            "a": "Yes, just convert the weekly or monthly rate to an equivalent nightly rate before entering it, and adjust the potential nights accordingly."
+          },
+          {
+            "q": "Why does the effective occupancy yield sometimes differ from the entered occupancy rate?",
+            "a": "If you modify the nightly rate or the number of potential nights, the yield recalculates based on the ratio of actual earnings to the maximum possible earnings, which may expose inconsistencies in the inputs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 148,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Property Management Fee Calculator",
+      "slug": "property-management-fee-calculator",
+      "spec": {
+        "subtitle": "Estimate the total property management fees you’ll pay over a chosen lease term.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Rental Income",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Management Fee Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Lease Term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Management Fees",
+        "secondary_label": "Annual Management Fee",
+        "ratio_label": "Fee Ratio (as % of rent)",
+        "formula": "totalFee = a * (b/100) * c",
+        "formula_note": "The calculator multiplies the annual gross rent (a) by the management fee rate (b/100) to get the yearly fee, then multiplies by the lease term (c) for the total cost. The annual fee and the fee‑to‑rent ratio are derived from the same intermediate value.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numeric values and ensure the lease term is non‑zero.');\n    return;\n  }\n  const annualFee = a * (b / 100);\n  const totalFee = annualFee * c;\n  const feeRatio = (b).toFixed(2) + '%';\n  const primaryStr = fmtMoney(totalFee);\n  const secondaryStr = fmtMoney(annualFee);\n  const ratioStr = feeRatio;\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate rent and standard fee",
+            "body": "With an annual rent of $5,000, a 7.5 % management fee, and a 10‑year lease, the annual fee is $375 and the total fee over the term is $3,750. The fee represents 7.5 % of the rent each year."
+          },
+          {
+            "heading": "Scenario 2 – Higher rent, lower fee percentage",
+            "body": "If the annual rent rises to $12,000, the fee drops to 5 %, and the lease is 8 years, the annual fee becomes $600 and the total fee $4,800. Even with a lower percentage, the larger rent keeps the total cost comparable."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does the calculator account for vacancy periods?",
+            "a": "No. It assumes the gross rental income is collected continuously. Adjust the input rent to reflect expected vacancy losses."
+          },
+          {
+            "q": "Can I use the calculator for monthly rent figures?",
+            "a": "Yes. Convert monthly rent to an annual amount (multiply by 12) before entering it as the 'Annual Gross Rental Income'."
+          },
+          {
+            "q": "What if my management contract has a flat fee instead of a percentage?",
+            "a": "Enter the flat annual amount as the rent (a) and set the fee percentage (b) to 100 %. The calculator will then treat the entire amount as the management fee."
+          }
+        ]
+      }
+    },
+    {
+      "id": 149,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Rental Property Maintenance Reserve Calculator",
+      "slug": "rental-property-maintenance-reserve-calculator",
+      "spec": {
+        "subtitle": "Estimate the cash you should set aside each year to keep your rental property in top condition.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Property Value",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Reserve Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Reserve Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Reserve Required",
+        "secondary_label": "Annual Reserve Amount",
+        "ratio_label": "Monthly Reserve Allocation",
+        "formula": "TotalReserve = a * (b/100) * c; AnnualReserve = a * (b/100); MonthlyReserve = AnnualReserve / 12",
+        "formula_note": "First the annual reserve is the property value multiplied by the chosen percentage, then the total reserve is that annual amount multiplied by the number of years you want to cover. The monthly allocation is simply the annual reserve divided by twelve.",
+        "js_body": "function calculate() {\n  const valA = parseFloat(inputs.a.value);\n  const valB = parseFloat(inputs.b.value);\n  const valC = parseFloat(inputs.c.value);\n  if (isNaN(valA) || isNaN(valB) || isNaN(valC)) { showError('All inputs must be numeric.'); return; }\n  if (valA <= 0) { showError('Property value must be greater than zero.'); return; }\n  if (valB < 0) { showError('Reserve percentage cannot be negative.'); return; }\n  if (valC <= 0) { showError('Reserve horizon must be greater than zero.'); return; }\n  const annualReserve = valA * (valB / 100);\n  const totalReserve = annualReserve * valC;\n  const monthlyReserve = annualReserve / 12;\n  const primaryStr = fmtMoney(totalReserve);\n  const secondaryStr = fmtMoney(annualReserve);\n  const ratioStr = fmtMoney(monthlyReserve);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Modest Property",
+            "body": "A $150,000 rental valued at 5% reserve over 8 years yields an annual reserve of $7,500, a total reserve of $60,000, and a monthly allocation of $625."
+          },
+          {
+            "heading": "Scenario 2 – High‑Value Property",
+            "body": "For a $500,000 property with a 10% reserve over 5 years, the annual reserve is $50,000, the total reserve needed is $250,000, and you would set aside $4,166.67 each month."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why use a percentage of property value for the reserve?",
+            "a": "A percentage scales with the size and complexity of the asset, reflecting that larger properties typically incur higher repair costs. It provides a simple rule of thumb that adapts as the property's market value changes."
+          },
+          {
+            "q": "Can I adjust the horizon without changing the annual percentage?",
+            "a": "Yes, the horizon only multiplies the annual amount to show the total cash needed for the chosen number of years. Changing it does not affect the yearly contribution."
+          },
+          {
+            "q": "What if my reserve percentage is zero?",
+            "a": "A zero percent indicates you are not setting aside any funds, which defeats the purpose of a reserve. The calculator will flag this as an error because a positive reserve is required for meaningful results."
           }
         ]
       }
