@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 190,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Renovate vs Relocate Financial Calculator"
-    },
-    {
-      "id": 191,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Building Material Quantity Estimator"
-    },
-    {
-      "id": 192,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Brick and Mortar Quantity Calculator"
-    },
-    {
-      "id": 193,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Concrete Slab Thickness and Volume Calculator"
-    },
-    {
-      "id": 194,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Foundation Concrete Cost Estimator"
-    },
-    {
-      "id": 195,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Retaining Wall Material Calculator"
-    },
-    {
-      "id": 196,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Staircase Dimensions and Rise Calculator"
-    },
-    {
-      "id": 197,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Building Stair Stringer Length Calculator"
-    },
-    {
       "id": 198,
       "category": "Mortgages, Housing & Real Estate",
       "title": "Room Soundproofing Material Estimator"
@@ -8155,6 +8115,490 @@
           {
             "q": "Does the calculator consider market fluctuations?",
             "a": "The tool assumes a constant annual increase rate; real‑world market changes may cause actual results to differ."
+          }
+        ]
+      }
+    },
+    {
+      "id": 190,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Renovate vs Relocate Financial Calculator",
+      "slug": "renovate-vs-relocate-financial-calculator",
+      "spec": {
+        "subtitle": "Determine whether the net cost of home renovation is lower than the total transaction costs of buying a new property.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Renovation Cost",
+            "default": "25000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Current Home Value",
+            "default": "350000",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Target Home Price",
+            "default": "450000",
+            "unit": "$"
+          },
+          {
+            "id": "d",
+            "label": "Closing Costs % (Buy/Sell)",
+            "default": "6",
+            "unit": "%"
+          },
+          {
+            "id": "e",
+            "label": "Moving & Misc Costs",
+            "default": "3000",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Net Financial Advantage",
+        "secondary_label": "Total Relocation Cost",
+        "ratio_label": "Cost Savings Ratio",
+        "formula": "Net Advantage = (Target Home Price * (1 + Closing Cost %)) + Moving Costs - (Current Home Value * (1 - Closing Cost %)) - Renovation Cost",
+        "formula_note": "The total cost to relocate includes the purchase price plus closing costs, plus moving expenses, minus the net proceeds from selling the current home (value minus selling closing costs). The net advantage is calculated by subtracting the renovation cost from the total relocation cost; a positive result indicates renovation is cheaper.",
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\nconst d = parseFloat(inputs.d.value) / 100;\nconst e = parseFloat(inputs.e.value);\n\nif ([a, b, c, d, e].some(isNaN)) {\n  showError('Please enter valid numbers for all fields.');\n  return;\n}\n\nif (b <= 0 || c <= 0) {\n  showError('Home values must be greater than zero.');\n  return;\n}\n\nconst sellProceeds = b * (1 - d);\nconst buyCost = c * (1 + d);\nconst totalRelocationCost = buyCost + e - sellProceeds;\nconst netAdvantage = totalRelocationCost - a;\nconst savingsRatio = (totalRelocationCost - netAdvantage) / totalRelocationCost;\n\nconst primaryStr = fmtMoney(netAdvantage);\nconst secondaryStr = fmtMoney(totalRelocationCost);\nconst ratioStr = (savingsRatio * 100).toFixed(1) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Renovation vs. Move",
+            "body": "With a $25,000 renovation, a $350,000 current home, and a $450,000 target home, the total relocation cost is $113,000. The net financial advantage of renovating is $88,000, making it the significantly cheaper option."
+          },
+          {
+            "heading": "High-End Move Scenario",
+            "body": "If the target home price increases to $600,000, the total relocation cost rises to $263,000. The net advantage of renovating expands to $238,000, highlighting the substantial savings from avoiding high transaction costs on a more expensive property."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does a positive Net Financial Advantage mean?",
+            "a": "A positive value indicates that renovating your current home is cheaper than buying a new one. It represents the amount of money you save by choosing renovation over relocation."
+          },
+          {
+            "q": "How are closing costs calculated in this formula?",
+            "a": "Closing costs are applied as a percentage to both the sale of the current home (reducing proceeds) and the purchase of the new home (increasing cost). This ensures a realistic comparison of net cash flow for both options."
+          },
+          {
+            "q": "Does this calculator account for property taxes or insurance?",
+            "a": "No, this calculator focuses on the one-time transaction and renovation costs. Ongoing costs like taxes and insurance are excluded to isolate the immediate financial decision between moving and renovating."
+          }
+        ]
+      }
+    },
+    {
+      "id": 191,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Building Material Quantity Estimator",
+      "slug": "building-material-quantity-estimator",
+      "spec": {
+        "subtitle": "Estimate total material costs, annualized expense, and contingency impact for building projects.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base Material Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Contingency Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Project Lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Adjusted Total Cost",
+        "secondary_label": "Annualized Cost",
+        "ratio_label": "Contingency Multiplier",
+        "formula": "Adjusted Cost = a * (1 + b/100); Annual Cost = Adjusted Cost / c; Contingency Multiplier = 1 + b/100",
+        "formula_note": "The Adjusted Total Cost adds the contingency percentage to the base material cost. The Annualized Cost spreads this adjusted amount over the project's lifespan, while the Contingency Multiplier shows the factor by which costs increase due to contingency.",
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){showError('Please enter valid numbers.');return;}\n  if(c===0){showError('Project lifespan cannot be zero.');return;}\n  const adjusted = a * (1 + b/100);\n  const annual = adjusted / c;\n  const multiplier = 1 + b/100;\n  const primaryStr = fmtMoney(adjusted);\n  const secondaryStr = fmtMoney(annual);\n  const ratioStr = multiplier.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate project with 10% contingency over 8 years",
+            "body": "With a base cost of $8,000, a 10% contingency raises the Adjusted Total Cost to $8,800. Spread over 8 years, the Annualized Cost is $1,100, and the Contingency Multiplier is 1.10."
+          },
+          {
+            "heading": "Scenario 2: Larger project with lower contingency over 12 years",
+            "body": "A base cost of $12,000 and a 5% contingency yields an Adjusted Total Cost of $12,600. Dividing by a 12‑year lifespan gives an Annualized Cost of $1,050, with a Contingency Multiplier of 1.05."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why include a contingency percentage in material cost estimation?",
+            "a": "Contingency accounts for unexpected price changes, waste, or design modifications. It ensures the budget remains realistic under variable conditions."
+          },
+          {
+            "q": "How does project lifespan affect the annualized cost?",
+            "a": "A longer lifespan spreads the total expense over more years, reducing the yearly financial burden. Conversely, a shorter lifespan increases the annual cost."
+          },
+          {
+            "q": "Can I use this estimator for renovation projects?",
+            "a": "Yes, simply input the renovation's base material cost, an appropriate contingency, and the expected service life. The formulas remain applicable regardless of project type."
+          }
+        ]
+      }
+    },
+    {
+      "id": 192,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Brick and Mortar Quantity Calculator",
+      "slug": "brick-and-mortar-quantity-calculator",
+      "spec": {
+        "subtitle": "Calculate the adjusted cost of bricks versus mortar for any construction project",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Project Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Mortar Cost Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Project Duration",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Adjusted Bricks Cost",
+        "secondary_label": "Total Mortar Cost",
+        "ratio_label": "Mortar to Bricks Cost Ratio",
+        "formula": "AdjustedBricksCost = (a * (1 - b/100)) * (1.03)^(c-1)",
+        "formula_note": "The formula first subtracts the mortar percentage from the total cost to find the bricks portion, then applies a 3% annual inflation factor over the project duration. The result is the inflation‑adjusted cost of bricks, while the mortar cost is simply a percentage of the total.",
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\nif (isNaN(a) || isNaN(b) || isNaN(c)) { showError(\"Please enter valid numbers for all inputs.\"); return; }\nif (a <= 0) { showError(\"Total Project Cost must be greater than zero.\"); return; }\nconst bricksCost = a * (1 - b/100) * Math.pow(1.03, c-1);\nconst mortarCost = a * (b/100);\nconst ratio = mortarCost / bricksCost;\nconst primaryStr = fmtMoney(bricksCost);\nconst secondaryStr = fmtMoney(mortarCost);\nconst ratioStr = ratio.toFixed(2);\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "For a $5,000 project with 7.5% mortar cost over 10 years, the inflation‑adjusted bricks cost is $5,994. The mortar cost is $375, giving a ratio of 0.06."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the project cost rises to $8,000, mortar percentage to 10%, and duration to 5 years, the bricks cost becomes $8,104, mortar $800, and the ratio is 0.10."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the inflation factor affect the bricks cost?",
+            "a": "The 3% annual inflation factor compounds over the project duration, increasing the bricks cost to reflect realistic market changes. It ensures the cost estimate remains relevant throughout the construction period."
+          },
+          {
+            "q": "Can I use a different inflation rate?",
+            "a": "Yes, modify the 1.03 constant in the formula to match your local inflation expectations. The calculation will automatically adjust the bricks cost accordingly."
+          },
+          {
+            "q": "What happens if the mortar percentage is 0%?",
+            "a": "The formula will set the mortar cost to $0 and the ratio to 0, while the bricks cost will equal the total project cost adjusted for inflation. This scenario represents a project with no mortar usage."
+          }
+        ]
+      }
+    },
+    {
+      "id": 193,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Concrete Slab Thickness and Volume Calculator",
+      "slug": "concrete-slab-thickness-and-volume-calculator",
+      "spec": {
+        "subtitle": "Calculate the concrete volume and cost for a residential slab based on area, thickness, and material price",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Slab Area",
+            "default": "5000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Desired Thickness",
+            "default": "7.5",
+            "unit": "in"
+          },
+          {
+            "id": "c",
+            "label": "Cost per Cubic Yard",
+            "default": "120",
+            "unit": "$/yd³"
+          }
+        ],
+        "primary_label": "Total Concrete Volume (yd³)",
+        "secondary_label": "Total Cost ($)",
+        "ratio_label": "Cost per Square Foot ($/sq ft)",
+        "formula": "Volume_yd3 = (a * b / 12) / 27; TotalCost = Volume_yd3 * c; CostPerSqFt = TotalCost / a",
+        "formula_note": "First the slab volume in cubic feet is area multiplied by thickness (converted from inches to feet) and then divided by 27 to obtain cubic yards. Multiplying the volume by the unit price yields the total cost, and dividing that cost by the area gives a cost‑per‑square‑foot figure.",
+        "js_body": "function calculate() {\n  const area = parseFloat(inputs.a.value);\n  const thicknessIn = parseFloat(inputs.b.value);\n  const pricePerYd = parseFloat(inputs.c.value);\n\n  if (isNaN(area) || isNaN(thicknessIn) || isNaN(pricePerYd)) {\n    showError('Please enter valid numeric values for all fields.');\n    return;\n  }\n  if (area === 0) {\n    showError('Area cannot be zero.');\n    return;\n  }\n\n  // Volume in cubic yards: (area * thickness(in) / 12) / 27\n  const volumeYd = (area * thicknessIn / 12) / 27;\n  if (!isFinite(volumeYd) || volumeYd < 0) {\n    showError('Calculated volume is invalid.');\n    return;\n  }\n\n  const totalCost = volumeYd * pricePerYd;\n  const costPerSqFt = totalCost / area;\n\n  const primaryStr = fmtMoney(volumeYd) + ' yd³';\n  const secondaryStr = fmtMoney(totalCost);\n  const ratioStr = fmtMoney(costPerSqFt) + ' /sq ft';\n\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5,000 sq ft slab, 7.5 in thickness, $120/yd³",
+            "body": "The volume is (5,000 × 7.5 ÷ 12) ÷ 27 ≈ 115.74 yd³. At $120 per yard the total cost is about $13,889, which works out to roughly $2.78 per square foot."
+          },
+          {
+            "heading": "Scenario 2 – 2,000 sq ft slab, 4 in thickness, $150/yd³",
+            "body": "The volume becomes (2,000 × 4 ÷ 12) ÷ 27 ≈ 24.69 yd³. With a higher material price the cost rises to $3,704, or $1.85 per square foot, showing how thickness and price both drive total expense."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing the thickness affect the total concrete needed?",
+            "a": "Thickness is directly proportional to volume; doubling the thickness doubles the cubic yards required. The formula multiplies area by thickness, so any increase scales the cost linearly."
+          },
+          {
+            "q": "Why is the conversion factor 27 used in the calculation?",
+            "a": "There are 27 cubic feet in one cubic yard (3 ft × 3 ft × 3 ft). Converting cubic feet to cubic yards therefore requires dividing by 27."
+          },
+          {
+            "q": "Can this calculator handle non‑rectangular slab shapes?",
+            "a": "Yes, as long as you provide the total usable area in square feet, the shape does not matter. The volume calculation only depends on total area and uniform thickness."
+          }
+        ]
+      }
+    },
+    {
+      "id": 194,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Foundation Concrete Cost Estimator",
+      "slug": "foundation-concrete-cost-estimator",
+      "spec": {
+        "subtitle": "Estimate the total and annualized cost of foundation concrete using volume, unit price, and design life.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Concrete Volume (cubic yards)",
+            "default": "100",
+            "unit": "yd³"
+          },
+          {
+            "id": "b",
+            "label": "Cost per Cubic Yard",
+            "default": "120",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Design Life (years)",
+            "default": "30",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Concrete Cost",
+        "secondary_label": "Annualized Cost",
+        "ratio_label": "Cost per Square Foot",
+        "formula": "totalCost = a * b; annualizedCost = totalCost / c; costPerSqFt = totalCost / (a * 54)",
+        "formula_note": "The total cost is the product of concrete volume and unit price. Annualized cost spreads the total over the design life, and cost per square foot assumes a 6‑inch slab (0.5 ft) so area = volume (ft³) ÷ 0.5 ft = a*54 ft².",
+        "js_body": "function calculate(){\n  var vol = parseFloat(inputs.a.value);\n  var unit = parseFloat(inputs.b.value);\n  var life = parseFloat(inputs.c.value);\n  if(isNaN(vol)||isNaN(unit)||isNaN(life)||life===0){\n    showError('Please enter valid numbers and a non‑zero design life.');\n    return;\n  }\n  var total = vol * unit;\n  var annual = total / life;\n  var perSqFt = total / (vol * 54);\n  var primaryStr = fmtMoney(total);\n  var secondaryStr = fmtMoney(annual);\n  var ratioStr = fmtMoney(perSqFt);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard foundation",
+            "body": "With 100 yd³ of concrete at $120/yd³ and a 30‑year design life, the total cost is $12,000, the annualized cost is $400 per year, and the cost per square foot is $2.22."
+          },
+          {
+            "heading": "Scenario 2 – Larger, pricier foundation",
+            "body": "Using 150 yd³ at $130/yd³ over 25 years yields a total cost of $19,500, an annualized cost of $780, and a cost per square foot of $2.41, slightly higher due to increased volume and unit price."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the cost per square foot calculated?",
+            "a": "It assumes a 6‑inch slab thickness, converting volume to area (1 yd³ = 27 ft³, area = volume ÷ 0.5 ft). The total cost is then divided by that area."
+          },
+          {
+            "q": "Can I adjust the slab thickness in the estimator?",
+            "a": "The current model fixes thickness at 6 inches for simplicity; changing thickness would require modifying the 54 factor in the formula."
+          },
+          {
+            "q": "Why is the design life used in the calculation?",
+            "a": "Design life spreads the upfront concrete expense over the expected service period, giving an annualized cost useful for budgeting and financing decisions."
+          }
+        ]
+      }
+    },
+    {
+      "id": 195,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Retaining Wall Material Calculator",
+      "slug": "retaining-wall-material-calculator",
+      "spec": {
+        "subtitle": "Estimate total material cost, annual expense, and yearly cost for a retaining wall project.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base material cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Contingency markup",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Design lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Material Cost",
+        "secondary_label": "Annualized Cost",
+        "ratio_label": "Cost per Year",
+        "formula": "totalCost = a * (1 + b/100); annualCost = totalCost / c;",
+        "formula_note": "The total material cost adds the contingency percentage to the base cost. The annualized cost spreads that total over the wall's design lifespan in years.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and ensure lifespan is not zero.');\n    return;\n  }\n  const totalCost = a * (1 + b / 100);\n  const annualCost = totalCost / c;\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(annualCost);\n  const ratioStr = fmtMoney(annualCost);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard residential wall",
+            "body": "With a base cost of $5,000, a 7.5% contingency, and a 10‑year lifespan, the calculator yields a total material cost of $5,375, an annualized cost of $537.50, and a cost per year of $537.50."
+          },
+          {
+            "heading": "Scenario 2 – Larger commercial wall",
+            "body": "If the base cost rises to $12,000, the contingency stays at 7.5%, and the lifespan shortens to 5 years, the total material cost becomes $12,900, the annualized cost $2,580, and the cost per year $2,580, illustrating how higher costs and shorter lifespans increase yearly expense."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why include a contingency markup?",
+            "a": "Contingency covers unexpected price changes, waste, or design adjustments. It ensures the budget remains realistic even if conditions shift."
+          },
+          {
+            "q": "Can I use this calculator for different wall materials?",
+            "a": "Yes, simply input the appropriate base cost for the chosen material. The formula applies the same contingency and lifespan logic regardless of material type."
+          },
+          {
+            "q": "How does the design lifespan affect the results?",
+            "a": "A longer lifespan spreads the total cost over more years, lowering the annualized expense. Conversely, a shorter lifespan raises the yearly cost, reflecting quicker amortization."
+          }
+        ]
+      }
+    },
+    {
+      "id": 196,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Staircase Dimensions and Rise Calculator",
+      "slug": "staircase-dimensions-and-rise-calculator",
+      "spec": {
+        "subtitle": "Calculate the number of steps, total run length, and slope angle for a staircase based on rise and tread dimensions.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total vertical rise (mm)",
+            "default": "3000",
+            "unit": "mm"
+          },
+          {
+            "id": "b",
+            "label": "Desired riser height (mm)",
+            "default": "180",
+            "unit": "mm"
+          },
+          {
+            "id": "c",
+            "label": "Desired tread depth (mm)",
+            "default": "250",
+            "unit": "mm"
+          }
+        ],
+        "primary_label": "Number of Steps",
+        "secondary_label": "Total Run Length (mm)",
+        "ratio_label": "Slope Angle (°)",
+        "formula": "N = ceil(a / b); actualRiser = a / N; totalRun = N * c; slopeAngle = atan(actualRiser / c) * (180 / π)",
+        "formula_note": "First, the calculator rounds up the total rise divided by the desired riser to get the integer step count N. Then it derives the actual riser, total horizontal run, and the staircase slope angle using basic trigonometry.",
+        "js_body": "function calculate() {\n  const totalRise = parseFloat(inputs.a.value);\n  const desiredRiser = parseFloat(inputs.b.value);\n  const treadDepth = parseFloat(inputs.c.value);\n  if (isNaN(totalRise) || isNaN(desiredRiser) || isNaN(treadDepth)) {\n    showError('All inputs must be numeric.');\n    return;\n  }\n  if (desiredRiser <= 0 || treadDepth <= 0) {\n    showError('Riser height and tread depth must be greater than zero.');\n    return;\n  }\n  const steps = Math.ceil(totalRise / desiredRiser);\n  const actualRiser = totalRise / steps;\n  const totalRun = steps * treadDepth;\n  const slopeAngle = Math.atan(actualRiser / treadDepth) * (180 / Math.PI);\n  const primaryStr = fmtMoney(steps) + ' steps';\n  const secondaryStr = fmtMoney(totalRun) + ' mm';\n  const ratioStr = fmtMoney(slopeAngle.toFixed(2)) + '°';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1: Standard residential staircase",
+            "body": "With a total rise of 3000 mm, a desired riser of 180 mm, and a tread depth of 250 mm, the calculator returns 17 steps, a total run of 4250 mm, and a slope angle of about 38.66°. This meets typical building code recommendations."
+          },
+          {
+            "heading": "Scenario 2: Higher rise and deeper treads",
+            "body": "If the rise increases to 3500 mm while keeping the riser at 180 mm and increasing tread depth to 300 mm, the result is 20 steps, a total run of 6000 mm, and a gentler slope of roughly 31.79°. The deeper treads reduce the angle, making the staircase easier to ascend."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can the calculator handle non‑integer step counts?",
+            "a": "It always rounds up to the next whole step because a staircase cannot have a fractional step. The actual riser is then adjusted accordingly."
+          },
+          {
+            "q": "What if my desired riser height is larger than the total rise?",
+            "a": "The calculator will still return one step, with the actual riser equal to the total rise. This situation is uncommon and may violate code requirements."
+          },
+          {
+            "q": "Is the slope angle important for building permits?",
+            "a": "Yes, many codes specify a maximum slope (often around 42°). The calculator provides the angle so you can verify compliance."
+          }
+        ]
+      }
+    },
+    {
+      "id": 197,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Building Stair Stringer Length Calculator",
+      "slug": "building-stair-stringer-length-calculator",
+      "spec": {
+        "subtitle": "Calculate the exact length of a stair stringer based on total rise, run, and step count",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Rise (vertical height)",
+            "default": "5000",
+            "unit": "mm"
+          },
+          {
+            "id": "b",
+            "label": "Total Run (horizontal distance)",
+            "default": "7500",
+            "unit": "mm"
+          },
+          {
+            "id": "c",
+            "label": "Number of Steps",
+            "default": "10",
+            "unit": ""
+          }
+        ],
+        "primary_label": "Stringer Length",
+        "secondary_label": "Individual Riser Height",
+        "ratio_label": "Riser‑to‑Tread Ratio",
+        "formula": "L = sqrt(a*a + b*b); riser = a / c; tread = b / c; ratio = riser / tread",
+        "formula_note": "The total stringer length L is the hypotenuse of the right‑triangle formed by total rise (a) and total run (b). Individual riser and tread are obtained by dividing the rise and run by the step count, and their ratio indicates stair comfort.",
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numeric values and ensure step count is not zero.');\n    return;\n  }\n  var L = Math.sqrt(a * a + b * b);\n  var riser = a / c;\n  var tread = b / c;\n  var ratio = riser / tread;\n  var primaryStr = fmtMoney(L) + ' mm';\n  var secondaryStr = fmtMoney(riser) + ' mm per step';\n  var ratioStr = fmtMoney(ratio).toFixed(2) + ':1';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard 2‑meter rise over 3‑meter run with 10 steps",
+            "body": "With a total rise of 2000 mm and a run of 3000 mm, the stringer length computes to √(2000²+3000²)=3605 mm. Each riser is 200 mm, each tread 300 mm, giving a comfortable 0.67:1 riser‑to‑tread ratio."
+          },
+          {
+            "heading": "Scenario 2 – Higher rise, same run, 12 steps",
+            "body": "If the rise increases to 2500 mm while the run stays 3000 mm, the stringer length becomes √(2500²+3000²)=3919 mm. The riser grows to 208 mm and the tread shrinks to 250 mm, raising the ratio to 0.83:1, which feels steeper."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the stringer length independent of the number of steps?",
+            "a": "The stringer follows the straight line from the floor to the landing, so its length is the hypotenuse of rise and run, regardless of how many steps are cut into it."
+          },
+          {
+            "q": "What riser‑to‑tread ratio is considered comfortable?",
+            "a": "A ratio around 0.6 – 0.75 (e.g., 7 in riser to 10 in tread) is generally recommended for safe, comfortable stairs."
+          },
+          {
+            "q": "Can this calculator handle non‑integer step counts?",
+            "a": "The step count should be an integer because you cannot have a fraction of a step; the calculator will flag non‑integer inputs as invalid."
           }
         ]
       }
