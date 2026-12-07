@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 182,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Insulation Installation Cost Calculator"
-    },
-    {
-      "id": 183,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Attic Insulation R-Value Calculator"
-    },
-    {
-      "id": 184,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Basement Finishing Cost Calculator"
-    },
-    {
-      "id": 185,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Home Extension Construction Cost Estimator"
-    },
-    {
-      "id": 186,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "New House Construction Cost Calculator"
-    },
-    {
-      "id": 187,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Custom Home Building Budget Calculator"
-    },
-    {
-      "id": 188,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "House Renovation Cost per Square Foot Calculator"
-    },
-    {
-      "id": 189,
-      "category": "Mortgages, Housing & Real Estate",
-      "title": "Home Improvement Return on Investment Calculator"
-    },
-    {
       "id": 190,
       "category": "Mortgages, Housing & Real Estate",
       "title": "Renovate vs Relocate Financial Calculator"
@@ -7723,6 +7683,478 @@
           {
             "q": "What if I expect a one‑time price jump rather than a steady rate?",
             "a": "Replace the annual rate with an equivalent average rate that reflects the expected jump, or run separate scenarios to compare outcomes."
+          }
+        ]
+      }
+    },
+    {
+      "id": 182,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Insulation Installation Cost Calculator",
+      "slug": "insulation-installation-cost-calculator",
+      "spec": {
+        "subtitle": "Estimate your net insulation cost, total energy savings, and payback period in just a few clicks.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Estimated insulation material and labor cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Projected annual energy‑saving percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Expected lifespan of the insulation",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Installation Cost",
+        "secondary_label": "Total Savings Over Lifespan",
+        "ratio_label": "Payback Period (years)",
+        "formula": "netCost = a * (1 - 0.30); annualSavings = a * (b / 100); totalSavings = annualSavings * c; payback = netCost / annualSavings",
+        "formula_note": "The calculator first applies a fixed 30% tax credit to the quoted cost (netCost). It then converts the percentage savings into a dollar amount (annualSavings) and multiplies by the insulation lifespan to get total savings, finally dividing netCost by annualSavings to obtain the payback period.",
+        "js_body": "function calculate(){\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  var taxCreditRate = 0.30;\n  var netCost = a * (1 - taxCreditRate);\n  var annualSavings = a * (b / 100);\n  if(annualSavings===0){ showError('Annual savings cannot be zero.'); return; }\n  var totalSavings = annualSavings * c;\n  var payback = netCost / annualSavings;\n  var primaryStr = fmtMoney(netCost);\n  var secondaryStr = fmtMoney(totalSavings);\n  var ratioStr = payback.toFixed(2) + ' yrs';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate cost and savings",
+            "body": "With a $6,000 installation, an 8% annual energy‑saving rate, and a 12‑year lifespan, the net cost after the 30% credit is $4,200. Annual savings are $480, total lifespan savings reach $5,760, and the payback period is about 8.75 years."
+          },
+          {
+            "heading": "Scenario 2 – Lower cost, lower savings",
+            "body": "If the project costs $4,000, saves 5% of energy each year, and lasts 15 years, the net cost becomes $2,800. Annual savings are $200, total savings amount to $3,000, and the payback stretches to roughly 14.00 years."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the tax credit applied in the calculation?",
+            "a": "A flat 30% federal tax credit is subtracted from the quoted installation cost. This rate reflects the current residential energy efficiency credit."
+          },
+          {
+            "q": "Can I adjust the tax credit rate for state incentives?",
+            "a": "The default calculator uses the federal rate, but you can modify the JavaScript variable taxCreditRate to reflect additional state credits."
+          },
+          {
+            "q": "What does the payback period represent?",
+            "a": "It shows how many years of energy savings are needed to recoup the net out‑of‑pocket cost. A shorter period indicates a quicker return on the insulation investment."
+          }
+        ]
+      }
+    },
+    {
+      "id": 183,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Attic Insulation R-Value Calculator",
+      "slug": "attic-insulation-r-value-calculator",
+      "spec": {
+        "subtitle": "Estimate how much money you’ll save by adding attic insulation based on desired R‑value and material lifespan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current annual heating cost without insulation",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Expected percent reduction in heating cost after insulation",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Insulation material lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Savings Over Lifespan",
+        "secondary_label": "Annual Savings",
+        "ratio_label": "Cumulative Savings Ratio",
+        "formula": "primary = a * (b/100) * c; secondary = a * (b/100); ratio = (b/100) * c",
+        "formula_note": "The calculator multiplies the current heating cost (a) by the expected reduction percentage (b) to get annual savings, then projects that over the material lifespan (c) for total savings. The ratio shows how many years of heating cost are recovered as a multiple of the original cost.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (c === 0) {\n    showError('Lifespan cannot be zero.');\n    return;\n  }\n  const annualSavings = a * (b / 100);\n  const totalSavings = annualSavings * c;\n  const ratio = (b / 100) * c;\n  const primaryStr = fmtMoney(totalSavings) + ' total over ' + c + ' yrs';\n  const secondaryStr = fmtMoney(annualSavings) + ' per year';\n  const ratioStr = ratio.toFixed(2) + '×';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate savings over a 10‑year lifespan",
+            "body": "With a current heating bill of $5,000, a 7.5% reduction yields $375 annual savings. Over 10 years the total saving is $3,750, and the cumulative savings ratio is 0.75×."
+          },
+          {
+            "heading": "Scenario 2 – Higher reduction and longer lifespan",
+            "body": "If the heating cost is $6,000 and the insulation cuts it by 12%, annual savings rise to $720. Over a 15‑year lifespan the total saving becomes $10,800, giving a ratio of 1.80×."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the percent reduction (b) determined?",
+            "a": "The reduction percentage reflects the expected energy‑efficiency gain from the added R‑value, based on manufacturer data or local climate studies. It is an estimate and actual savings may vary."
+          },
+          {
+            "q": "Can I use this calculator for multiple insulation upgrades?",
+            "a": "Yes, simply sum the expected reductions for each upgrade and enter the combined percentage. The formula will still apply to the total projected savings."
+          },
+          {
+            "q": "What if my heating cost changes over time?",
+            "a": "The calculator assumes a constant baseline cost; for variable costs you can recalculate with an updated ‘a’ value each year to see revised savings."
+          }
+        ]
+      }
+    },
+    {
+      "id": 184,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Basement Finishing Cost Calculator",
+      "slug": "basement-finishing-cost-calculator",
+      "spec": {
+        "subtitle": "Estimate the total cost, yearly amortization, and monthly payment for finishing your basement.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base construction cost (excluding finishes)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Contingency & profit margin",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Amortization period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Finished Basement Cost",
+        "secondary_label": "Annualized Cost",
+        "ratio_label": "Monthly Cost",
+        "formula": "total = a * (1 + b/100); annual = total / c; monthly = annual / 12",
+        "formula_note": "First the base cost is increased by the contingency percentage to get the total finished cost. That total is then spread evenly over the chosen amortization period to give an annual cost, which is divided by 12 for a monthly figure.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numeric values and ensure amortization period is not zero.');\n    return;\n  }\n  const total = a * (1 + b / 100);\n  const annual = total / c;\n  const monthly = annual / 12;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(annual) + ' per year';\n  const ratioStr = fmtMoney(monthly) + ' per month';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Modest basement renovation",
+            "body": "With a base cost of $5,000, a 7.5% contingency, and a 10‑year amortization, the total finished cost is $5,375.00. Spread over 10 years this equals $537.50 annually, or about $44.79 each month."
+          },
+          {
+            "heading": "Scenario 2: Larger project with higher margin",
+            "body": "If the base cost rises to $12,000, the margin to 12%, and the amortization remains 10 years, the total cost becomes $13,440.00. The annual cost is $1,344.00 and the monthly payment $112.00, showing how cost scales with both base price and margin."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the contingency percentage applied?",
+            "a": "The percentage is added to the base construction cost to cover unexpected expenses and contractor profit. It is calculated as base × (1 + contingency / 100)."
+          },
+          {
+            "q": "Can I change the amortization period?",
+            "a": "Yes, adjusting the amortization period changes the annual and monthly figures while keeping the total cost unchanged. A shorter period increases yearly and monthly payments."
+          },
+          {
+            "q": "Does this calculator include permits and inspections?",
+            "a": "Only if you include those costs in the base construction amount. The tool does not add separate line items for permits or inspections."
+          }
+        ]
+      }
+    },
+    {
+      "id": 185,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Home Extension Construction Cost Estimator",
+      "slug": "home-extension-construction-cost-estimator",
+      "spec": {
+        "subtitle": "Estimate the total cost, annual cash flow impact, and per‑square‑foot price of a home extension project.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Extension floor area (sq ft)",
+            "default": "500",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Average construction cost per sq ft",
+            "default": "150",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Project duration",
+            "default": "1",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Construction Cost",
+        "secondary_label": "Annualized Cost",
+        "ratio_label": "Cost per Sq Ft",
+        "formula": "totalCost = a * b; annualCost = totalCost / c; costPerSqFt = b",
+        "formula_note": "The total cost is the product of floor area and cost per square foot. Annualized cost spreads the total over the project duration, while cost per square foot remains the unit price.",
+        "js_body": "let area = parseFloat(inputs.a.value);\nlet unitCost = parseFloat(inputs.b.value);\nlet years = parseFloat(inputs.c.value);\nif (isNaN(area) || isNaN(unitCost) || isNaN(years)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\nif (years === 0) {\n  showError('Project duration cannot be zero.');\n  return;\n}\nlet total = area * unitCost;\nlet annual = total / years;\nlet perSqFt = unitCost;\nsetOutputs(fmtMoney(total), fmtMoney(annual), fmtMoney(perSqFt));",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate extension",
+            "body": "A 500 sq ft addition at $150 per sq ft yields a total cost of $75,000. Spread over a 1‑year timeline, the annualized cost is $75,000, and the cost per sq ft remains $150."
+          },
+          {
+            "heading": "Scenario 2 – Larger, longer project",
+            "body": "A 1,200 sq ft extension at $130 per sq ft results in $156,000 total cost. Over a 2‑year construction period, the annualized cost drops to $78,000, while the per‑sq ft price stays $130."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I choose the average construction cost per square foot?",
+            "a": "Use recent local contractor quotes or industry price guides; adjust for material quality and design complexity. The figure should reflect the full build, including labor, permits, and finishes."
+          },
+          {
+            "q": "What if my project spans multiple years?",
+            "a": "Enter the total expected duration in years; the calculator will divide the total cost evenly to show the annual cash‑flow impact. This helps compare financing options."
+          },
+          {
+            "q": "Does the estimator include contingency or design fees?",
+            "a": "The basic estimate covers direct construction costs only. Add a contingency (typically 10‑15 %) to the total cost manually for a more realistic budget."
+          }
+        ]
+      }
+    },
+    {
+      "id": 186,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "New House Construction Cost Calculator",
+      "slug": "new-house-construction-cost-calculator",
+      "spec": {
+        "subtitle": "Estimate the total cost of building a new home, factoring land price and inflation over the construction period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Land Purchase Price",
+            "default": "50000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Construction Cost Inflation Rate",
+            "default": "5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Construction Period",
+            "default": "2",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Total Construction Cost",
+        "secondary_label": "Average Annual Cost",
+        "ratio_label": "Inflation Multiplier",
+        "formula": "TotalCost = a * (1 + b/100) ^ c",
+        "formula_note": "The calculator multiplies the land purchase price by the compound inflation factor (1 + b/100) raised to the number of years c. This yields the projected total cost at the end of the construction period.",
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and ensure the construction period is non‑zero.');\n    return;\n  }\n  const multiplier = Math.pow(1 + b/100, c);\n  const total = a * multiplier;\n  const avgAnnual = total / c;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(avgAnnual);\n  const ratioStr = multiplier.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate land cost and low inflation",
+            "body": "With a land price of $80,000, an inflation rate of 4% and a 3‑year build period, the total projected cost is $89,989.12. The average annual cost works out to $29,996.37, and the inflation multiplier is 1.12."
+          },
+          {
+            "heading": "Scenario 2: Higher land cost and higher inflation",
+            "body": "If the land costs $120,000, the inflation rate is 6% and the construction spans 5 years, the total cost rises to $160,587.07. This translates to an average annual cost of $32,117.41, with an inflation multiplier of 1.34."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the annual construction cost inflation rate represent?",
+            "a": "It estimates the yearly percentage increase in material, labor, and permitting expenses during construction. The rate compounds each year over the build period."
+          },
+          {
+            "q": "Can I include financing or loan interest in this calculator?",
+            "a": "This tool isolates construction cost inflation; financing costs should be calculated separately and added to the total if needed."
+          },
+          {
+            "q": "Why is the construction period measured in years?",
+            "a": "Inflation compounds on an annual basis, so expressing the timeline in years aligns the model with standard economic assumptions. Shorter periods can be approximated by converting months to a fraction of a year."
+          }
+        ]
+      }
+    },
+    {
+      "id": 187,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Custom Home Building Budget Calculator",
+      "slug": "custom-home-building-budget-calculator",
+      "spec": {
+        "subtitle": "Calculate the future value of your land investment and project budget over time",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Estimated Land Cost ($)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Interest Rate (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Construction Duration (yrs)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Project Cost",
+        "secondary_label": "Annualized Cost",
+        "ratio_label": "Cost Growth Factor",
+        "formula": "total = a * (1 + b/100)^c",
+        "formula_note": "The calculator computes the future value of the land cost by applying the annual interest rate over the construction duration. It then derives the annualized cost by dividing the total by the number of years and the growth factor by comparing the total to the initial land cost.",
+        "js_body": "const a = parseFloat(inputs.a.value); const b = parseFloat(inputs.b.value); const c = parseFloat(inputs.c.value); if(isNaN(a)||isNaN(b)||isNaN(c)){showError(\"All inputs must be numeric.\");return;} if(c===0){showError(\"Construction duration cannot be zero.\");return;} const total = a * Math.pow(1 + b/100, c); const annual = total / c; const growth = total / a; const primaryStr = fmtMoney(total); const secondaryStr = fmtMoney(annual); const ratioStr = growth.toFixed(4); setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "For a land cost of $500,000, an annual interest rate of 5%, and a construction duration of 3 years, the total project cost is $578,812.50. The annualized cost is $192,937.50, and the cost growth factor is 1.1576."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the same land cost of $500,000 is financed at an 8% interest rate over 5 years, the total project cost rises to $734,664.00. The annualized cost becomes $146,933.00, and the cost growth factor increases to 1.4693."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the calculator assume about the interest rate?",
+            "a": "The calculator assumes the interest rate is compounded annually on the land cost. It does not account for additional construction costs or financing fees."
+          },
+          {
+            "q": "Can I use this calculator for multiple parcels of land?",
+            "a": "Yes, you can run the calculator separately for each parcel and then sum the results to get a combined budget. The tool does not aggregate inputs automatically."
+          },
+          {
+            "q": "How accurate is the growth factor?",
+            "a": "The growth factor represents the ratio of the future value to the initial land cost, calculated using the exact compound interest formula. It is accurate to four decimal places."
+          }
+        ]
+      }
+    },
+    {
+      "id": 188,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "House Renovation Cost per Square Foot Calculator",
+      "slug": "house-renovation-cost-per-square-foot-calculator",
+      "spec": {
+        "subtitle": "Estimate how inflation and project length affect your renovation cost per square foot.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total renovation budget for 1,000 sq ft",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual cost‑increase rate (inflation)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Project duration",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Adjusted Cost per Sq Ft",
+        "secondary_label": "Total Adjusted Cost (for 1,000 sq ft)",
+        "ratio_label": "Inflation Multiplier",
+        "formula": "primary = (a / 1000) * Math.pow(1 + b/100, c); secondary = a * Math.pow(1 + b/100, c); ratio = Math.pow(1 + b/100, c);",
+        "formula_note": "The calculator first builds an inflation factor (1 + b/100)^c, then scales the base budget per 1,000 sq ft by that factor to get the adjusted cost per square foot. The total adjusted cost for the 1,000 sq ft block and the pure inflation multiplier are also reported.",
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('All inputs must be numeric.'); return; }\n  if (c < 0) { showError('Project duration cannot be negative.'); return; }\n  var factor = Math.pow(1 + b/100, c);\n  if (!isFinite(factor) || factor === 0) { showError('Invalid inflation calculation.'); return; }\n  var primary = (a / 1000) * factor;\n  var secondary = a * factor;\n  var ratio = factor;\n  var primaryStr = fmtMoney(primary) + '/sq ft';\n  var secondaryStr = fmtMoney(secondary);\n  var ratioStr = ratio.toFixed(2) + '×';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate inflation over a decade",
+            "body": "With a $5,000 budget for 1,000 sq ft, a 7.5 % annual inflation rate and a 10‑year horizon, the inflation factor is (1 + 0.075)^10 ≈ 2.06. The adjusted cost per sq ft becomes $10.30, the total adjusted cost for the 1,000 sq ft block is about $10,300, and the inflation multiplier is 2.06×."
+          },
+          {
+            "heading": "Scenario 2 – Lower inflation over a shorter period",
+            "body": "If the budget rises to $8,000, the annual increase is 5 % and the project lasts 5 years, the factor is (1 + 0.05)^5 ≈ 1.28. The adjusted cost per sq ft is $10.21, the total adjusted cost for 1,000 sq ft is $10,208, and the multiplier is 1.28×, showing a smaller impact than the first scenario."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator treat the renovation budget?",
+            "a": "The budget you enter is assumed to cover exactly 1,000 sq ft of renovation work. The tool scales that amount by inflation to give a per‑square‑foot figure."
+          },
+          {
+            "q": "Can I use this for a house larger than 1,000 sq ft?",
+            "a": "Yes. Multiply the \"Adjusted Cost per Sq Ft\" by your actual square‑footage to estimate the total cost for the whole house."
+          },
+          {
+            "q": "What if my project spans multiple years with varying inflation rates?",
+            "a": "The calculator uses a single constant annual rate. For varying rates, compute an average or run the calculator multiple times with different inputs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 189,
+      "category": "Mortgages, Housing & Real Estate",
+      "title": "Home Improvement Return on Investment Calculator",
+      "slug": "home-improvement-return-on-investment-calculator",
+      "spec": {
+        "subtitle": "Estimate how much a home improvement will boost your property's value over time.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Estimated Improvement Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Value Increase Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Holding Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Projected Future Added Value",
+        "secondary_label": "Total Gain Over Cost",
+        "ratio_label": "Return on Investment (ROI)",
+        "formula": "futureValue = a * ((1 + b/100) ^ c); gain = futureValue - a; roi = (gain / a) * 100",
+        "formula_note": "The future added value compounds the improvement cost at the given annual increase rate for the selected number of years. ROI is the percentage gain relative to the original improvement cost.",
+        "js_body": "let cost = parseFloat(inputs.a.value);\nlet rate = parseFloat(inputs.b.value) / 100;\nlet years = parseFloat(inputs.c.value);\nif (isNaN(cost) || isNaN(rate) || isNaN(years) || cost === 0) {\n  showError('Please enter valid numbers and a non‑zero cost.');\n  return;\n}\nlet futureValue = cost * Math.pow(1 + rate, years);\nlet gain = futureValue - cost;\nlet roi = (gain / cost) * 100;\nlet primaryStr = fmtMoney(futureValue);\nlet secondaryStr = fmtMoney(gain);\nlet ratioStr = roi.toFixed(2) + '%';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate cost, high appreciation",
+            "body": "With a $5,000 improvement, a 7.5% annual increase, and a 10‑year holding period, the projected added value is about $10,330, yielding a gain of $5,330 and an ROI of roughly 106.6%."
+          },
+          {
+            "heading": "Scenario 2: Higher cost, lower appreciation",
+            "body": "If you spend $8,000, expect a 5% annual increase, and hold for 5 years, the future added value reaches about $10,208, a gain of $2,208 and an ROI of approximately 27.6%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the ROI percentage represent in this calculator?",
+            "a": "ROI shows the total percentage return you earn on the money spent on the improvement, based on the projected increase in home value."
+          },
+          {
+            "q": "Can I use this calculator for multiple improvements combined?",
+            "a": "Yes, simply sum the total cost of all improvements into the cost field and use an average expected annual increase rate."
+          },
+          {
+            "q": "Does the calculator consider market fluctuations?",
+            "a": "The tool assumes a constant annual increase rate; real‑world market changes may cause actual results to differ."
           }
         ]
       }
