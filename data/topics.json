@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 214,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Monthly Recurring Revenue Growth Calculator"
-    },
-    {
-      "id": 215,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "SaaS Revenue Churn Calculator"
-    },
-    {
-      "id": 216,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "SaaS Net Revenue Retention Calculator"
-    },
-    {
-      "id": 217,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "SaaS Gross Revenue Retention Calculator"
-    },
-    {
-      "id": 218,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "SaaS Rule of 40 Calculator"
-    },
-    {
-      "id": 219,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "SaaS Customer Payback Period Calculator"
-    },
-    {
-      "id": 220,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "SaaS Gross Margin Calculator"
-    },
-    {
-      "id": 221,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Business Break-Even Point Calculator"
-    },
-    {
       "id": 222,
       "category": "Business, Freelance & Ecommerce",
       "title": "Business Profit Margin Calculator"
@@ -9463,6 +9423,478 @@
           {
             "q": "Why does the retention factor sometimes become zero?",
             "a": "If you enter a 100% churn rate, the retention factor is zero, meaning all revenue is lost after the first year. The calculator flags this as an error because projected ARR would be zero."
+          }
+        ]
+      }
+    },
+    {
+      "id": 214,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Monthly Recurring Revenue Growth Calculator",
+      "slug": "monthly-recurring-revenue-growth-calculator",
+      "spec": {
+        "subtitle": "Estimate how your monthly recurring revenue will compound over years with a given growth rate.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Monthly Recurring Revenue",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Expected Monthly Growth Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Projected MRR",
+        "secondary_label": "Total New MRR",
+        "ratio_label": "Growth Multiple",
+        "formula": "futureMRR = a * (1 + b/100)^(c * 12)",
+        "formula_note": "The future MRR is calculated by compounding the current MRR (a) at the monthly growth rate (b) for the total number of months (c × 12). The growth multiple is the ratio of future MRR to the starting MRR, showing how many times larger the revenue becomes.",
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  if (a === 0) { showError('Starting MRR cannot be zero.'); return; }\n  const months = c * 12;\n  const future = a * Math.pow(1 + b/100, months);\n  const newMRR = future - a;\n  const multiple = future / a;\n  const primaryStr = fmtMoney(future);\n  const secondaryStr = fmtMoney(newMRR);\n  const ratioStr = multiple.toFixed(2) + 'x';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate starting MRR with high monthly growth",
+            "body": "With a current MRR of $5,000, a 7.5% monthly growth rate, and a 10‑year horizon, the projected MRR reaches about $30,300,000. That represents roughly $30,295,000 in new MRR and a growth multiple of 6,058×."
+          },
+          {
+            "heading": "Scenario 2: Larger base MRR with modest growth",
+            "body": "If the starting MRR is $8,000, the monthly growth rate is 3%, and the period is 5 years, the future MRR is approximately $47,120. This adds $39,120 of new MRR and yields a growth multiple of about 5.89×."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can I use an annual growth rate instead of a monthly rate?",
+            "a": "Yes, convert the annual rate to a monthly rate by dividing by 12 before entering it. The calculator always compounds monthly."
+          },
+          {
+            "q": "What happens if I enter a zero or negative growth rate?",
+            "a": "A zero rate will keep MRR constant, while a negative rate will decrease MRR over time. The formula still works, but the projected MRR will be lower than the current value."
+          },
+          {
+            "q": "Is the calculator suitable for churned customers?",
+            "a": "The model assumes a steady growth rate and does not account for churn separately. To include churn, adjust the growth rate to reflect net growth after churn losses."
+          }
+        ]
+      }
+    },
+    {
+      "id": 215,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "SaaS Revenue Churn Calculator",
+      "slug": "saas-revenue-churn-calculator",
+      "spec": {
+        "subtitle": "Calculate the total revenue lost due to churn over a contract period for your SaaS business",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Recurring Revenue (MRR)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Monthly Churn Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Contract Length",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Revenue Lost",
+        "secondary_label": "Monthly Churned MRR",
+        "ratio_label": "Churn Rate %",
+        "formula": "primary = a * (b/100) * c * 12; secondary = a * (b/100); ratio = b;",
+        "formula_note": "The total revenue lost is calculated by multiplying the MRR by the churn rate (converted to a decimal), then by the contract length in years and 12 months. The monthly churned MRR is the MRR times the churn rate as a decimal, and the churn rate % is simply the input churn rate.",
+        "js_body": "function calculate(inputs){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a) || isNaN(b) || isNaN(c)){\n    showError('All inputs must be numeric.');\n    return;\n  }\n  if(c === 0){\n    showError('Contract length cannot be zero.');\n    return;\n  }\n  const monthlyChurned = a * (b/100);\n  const totalLost = monthlyChurned * c * 12;\n  const primaryStr = fmtMoney(totalLost);\n  const secondaryStr = fmtMoney(monthlyChurned);\n  const ratioStr = b.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "With an MRR of $5,000, a monthly churn rate of 7.5%, and a 10‑year contract, the monthly churned MRR is $375. Over the 10‑year period the total revenue lost amounts to $45,000."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the MRR rises to $8,000, the churn rate drops to 3%, and the contract is 5 years, the monthly churned MRR is $240. The total revenue lost over five years is $14,400, a significant reduction compared to the first scenario."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the Total Revenue Lost metric represent?",
+            "a": "It shows the cumulative revenue you will lose over the contract period due to customers canceling each month. This helps forecast long‑term revenue impact."
+          },
+          {
+            "q": "Why is the contract length multiplied by 12 in the formula?",
+            "a": "Because the churn rate is monthly, we convert the contract length from years to months to match the time scale of churned revenue."
+          },
+          {
+            "q": "Can I use a different churn rate unit, like annual?",
+            "a": "Yes, but you would need to adjust the formula: divide the annual churn rate by 12 to convert it to a monthly rate before applying the calculation."
+          }
+        ]
+      }
+    },
+    {
+      "id": 216,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "SaaS Net Revenue Retention Calculator",
+      "slug": "saas-net-revenue-retention-calculator",
+      "spec": {
+        "subtitle": "Measure how much revenue you keep and grow from existing customers.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Starting Annual Recurring Revenue (ARR)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Churn Rate (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Annual Expansion Rate (%)",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Net Revenue Retention (%)",
+        "secondary_label": "Churned Revenue ($)",
+        "ratio_label": "Expansion-to-Churn Ratio",
+        "formula": "((a * (1 - b/100) + a * c/100) / a) * 100",
+        "formula_note": "The NRR is calculated by taking the revenue remaining after churn, adding any expansion revenue, dividing by the starting revenue, and converting to a percentage. It shows whether your existing customers are generating more revenue than they are leaving.",
+        "js_body": "const aVal = parseFloat(inputs.a.value);\nconst bVal = parseFloat(inputs.b.value);\nconst cVal = parseFloat(inputs.c.value);\nif (isNaN(aVal) || isNaN(bVal) || isNaN(cVal)) {\n  showError('All inputs must be numeric.');\n  return;\n}\nif (aVal === 0) {\n  showError('Starting revenue cannot be zero.');\n  return;\n}\nconst churnRevenue = aVal * bVal / 100;\nconst expansionRevenue = aVal * cVal / 100;\nconst nrr = ((aVal - churnRevenue + expansionRevenue) / aVal) * 100;\nconst ratio = churnRevenue === 0 ? 0 : expansionRevenue / churnRevenue;\nconst primaryStr = nrr.toFixed(2) + '%';\nconst secondaryStr = fmtMoney(churnRevenue);\nconst ratioStr = ratio.toFixed(2);\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "With a starting ARR of $5,000, a churn rate of 7.5%, and an expansion rate of 10%, the churned revenue is $375, the expansion revenue is $500, and the Net Revenue Retention is 102.5%."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the starting ARR rises to $8,000, churn drops to 5%, and expansion climbs to 15%, the churned revenue is $400, expansion revenue is $1,200, and the NRR jumps to 110%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does Net Revenue Retention measure for a SaaS business?",
+            "a": "NRR measures the percentage of recurring revenue retained from existing customers after accounting for churn and expansion, indicating growth or contraction within the existing customer base."
+          },
+          {
+            "q": "How is churned revenue calculated in the NRR formula?",
+            "a": "Churned revenue is the product of the starting ARR and the churn rate percentage, representing revenue lost due to customer cancellations."
+          },
+          {
+            "q": "Why is the expansion rate important in NRR?",
+            "a": "The expansion rate captures upsells, cross-sells, and price increases, offsetting churn and showing how much additional revenue is generated from existing customers."
+          }
+        ]
+      }
+    },
+    {
+      "id": 217,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "SaaS Gross Revenue Retention Calculator",
+      "slug": "saas-gross-revenue-retention-calculator",
+      "spec": {
+        "subtitle": "Calculate how much recurring revenue you keep year‑over‑year after accounting for churn.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Starting Annual Recurring Revenue (ARR)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Revenue Churn Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of Years",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Gross Revenue Retention (GRR)",
+        "secondary_label": "Revenue Retained",
+        "ratio_label": "Revenue Churn",
+        "formula": "GRR = Math.pow(1 - b/100, c) * 100",
+        "formula_note": "The calculator compounds the annual churn rate over the chosen number of years, yielding the percentage of original ARR that remains. Multiplying the starting ARR by (1‑churnRate)ⁿ gives the absolute retained revenue.",
+        "js_body": "function calculate() {\n  const start = parseFloat(inputs.a.value);\n  const churn = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n\n  if (isNaN(start) || isNaN(churn) || isNaN(years)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (start === 0) {\n    showError('Starting ARR cannot be zero.');\n    return;\n  }\n  if (years < 0) {\n    showError('Number of years must be non‑negative.');\n    return;\n  }\n\n  const retained = start * Math.pow(1 - churn / 100, years);\n  const grr = (retained / start) * 100;\n  const churnPct = 100 - grr;\n\n  const primaryStr = grr.toFixed(2) + \"%\";\n  const secondaryStr = fmtMoney(retained);\n  const ratioStr = churnPct.toFixed(2) + \"%\";\n\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate churn over a decade",
+            "body": "With a starting ARR of $5,000, an annual churn of 7.5% and a 10‑year horizon, the retained revenue is $1,306.56, giving a GRR of 26.13% and a revenue churn of 73.87%."
+          },
+          {
+            "heading": "Scenario 2 – Low churn over five years",
+            "body": "If the same $5,000 ARR faces only 3% churn for 5 years, retained revenue rises to $4,310.12, GRR becomes 86.20% and revenue churn drops to 13.80%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the calculator use compound churn instead of a simple subtraction?",
+            "a": "Revenue churn compounds each year because the base shrinks after each period. Using a compound formula reflects the realistic decay of ARR over time."
+          },
+          {
+            "q": "Can I use monthly churn rates with this calculator?",
+            "a": "Yes, convert the monthly churn to an annual equivalent (1‑(1‑monthly)¹²) before entering it. The calculator assumes the rate is annual."
+          },
+          {
+            "q": "What does a GRR above 100% indicate?",
+            "a": "A GRR over 100% means expansion revenue (upsells, cross‑sells) exceeds churn, resulting in net growth of the original ARR."
+          }
+        ]
+      }
+    },
+    {
+      "id": 218,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "SaaS Rule of 40 Calculator",
+      "slug": "saas-rule-of-40-calculator",
+      "spec": {
+        "subtitle": "Evaluate your SaaS company's balance between growth velocity and profitability using the industry-standard Rule of 40 metric.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Recurring Revenue (ARR) Growth Rate",
+            "default": "30",
+            "unit": "%"
+          },
+          {
+            "id": "b",
+            "label": "Free Cash Flow Margin",
+            "default": "15",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Current ARR (for context)",
+            "default": "1000000",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Rule of 40 Score",
+        "secondary_label": "Growth Component",
+        "ratio_label": "Profitability Component",
+        "formula": "Rule of 40 Score = ARR Growth Rate (%) + Free Cash Flow Margin (%)",
+        "formula_note": "The Rule of 40 is a benchmark metric that sums the annual revenue growth rate and the free cash flow margin. A score of 40 or higher indicates a healthy balance where the company is either growing rapidly or generating strong cash flow, or a combination of both.",
+        "js_body": "const g = parseFloat(inputs.a.value);\nconst m = parseFloat(inputs.b.value);\nconst arr = parseFloat(inputs.c.value);\n\nif (isNaN(g) || isNaN(m) || isNaN(arr)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (g < 0 || m < 0) {\n  showError('Growth rate and margin cannot be negative in this context.');\n  return;\n}\n\nconst score = g + m;\nconst growthStr = g.toFixed(1) + '%';\nconst marginStr = m.toFixed(1) + '%';\nconst scoreStr = score.toFixed(1);\n\nsetOutputs(scoreStr, growthStr, marginStr);",
+        "examples": [
+          {
+            "heading": "High-Growth Startup",
+            "body": "A startup with 50% ARR growth and a -10% free cash flow margin achieves a Rule of 40 score of 40. This indicates the company is prioritizing growth over immediate profitability, which is typical for early-stage SaaS."
+          },
+          {
+            "heading": "Mature SaaS Company",
+            "body": "A mature company with 20% ARR growth and a 25% free cash flow margin also achieves a score of 45. This demonstrates a strong balance of sustainable growth and high profitability, often signaling a stable, cash-generative business."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is a good Rule of 40 score?",
+            "a": "A score of 40 or higher is generally considered healthy for a SaaS company. Scores significantly above 40 indicate exceptional performance in either growth, profitability, or both."
+          },
+          {
+            "q": "Can a company have a negative margin and still pass the Rule of 40?",
+            "a": "Yes, if the ARR growth rate is sufficiently high to offset the negative margin. For example, 50% growth with a -10% margin results in a score of 40."
+          },
+          {
+            "q": "Does the Rule of 40 apply to all SaaS companies?",
+            "a": "It is most relevant for SaaS companies with recurring revenue models. It may not be as applicable to one-time sale software or non-SaaS businesses with different revenue structures."
+          }
+        ]
+      }
+    },
+    {
+      "id": 219,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "SaaS Customer Payback Period Calculator",
+      "slug": "saas-customer-payback-period-calculator",
+      "spec": {
+        "subtitle": "Calculate how many months it takes to recoup a SaaS customer's acquisition cost using gross margin and ARPU.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Customer Acquisition Cost (CAC)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Gross Margin",
+            "default": "75",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Average Monthly Recurring Revenue (ARPU)",
+            "default": "100",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Payback Period (months)",
+        "secondary_label": "Monthly Gross Profit per Customer",
+        "ratio_label": "Payback in Years",
+        "formula": "Payback Period = CAC / (ARPU × GrossMargin/100)",
+        "formula_note": "The calculator divides the acquisition cost by the monthly gross profit (ARPU multiplied by the gross‑margin percentage). The result is the number of months required for the customer to generate enough profit to cover the CAC.",
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  if (b === 0) { showError('Gross Margin cannot be zero.'); return; }\n  const grossProfit = c * (b / 100);\n  if (grossProfit === 0) { showError('Gross profit per customer is zero, cannot compute payback.'); return; }\n  const paybackMonths = a / grossProfit;\n  const primaryStr = paybackMonths.toFixed(1) + ' months';\n  const secondaryStr = fmtMoney(grossProfit.toFixed(2)) + '/mo';\n  const ratioStr = (paybackMonths / 12).toFixed(2) + ' years';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical SaaS startup",
+            "body": "With a CAC of $5,000, a gross margin of 75 % and an ARPU of $100, the monthly gross profit is $75. The payback period is 5,000 / 75 ≈ 66.7 months, or about 5.6 years."
+          },
+          {
+            "heading": "Scenario 2 – Higher margin, lower CAC",
+            "body": "If the CAC drops to $3,000, gross margin is 60 % and ARPU is $80, the monthly gross profit becomes $48. The payback period shortens to 3,000 / 48 ≈ 62.5 months, roughly 5.2 years."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is gross margin used instead of total revenue?",
+            "a": "Gross margin reflects the portion of revenue that contributes to covering acquisition costs after variable costs are deducted. Using it ensures the payback period measures actual profit recovery."
+          },
+          {
+            "q": "Can the calculator handle annual ARPU values?",
+            "a": "Yes, convert annual ARPU to a monthly figure before entering it. The formula assumes the ARPU input is a monthly amount."
+          },
+          {
+            "q": "What does a shorter payback period indicate?",
+            "a": "A shorter payback period means the business recoups its acquisition spend faster, improving cash flow and reducing financial risk."
+          }
+        ]
+      }
+    },
+    {
+      "id": 220,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "SaaS Gross Margin Calculator",
+      "slug": "saas-gross-margin-calculator",
+      "spec": {
+        "subtitle": "Calculate your SaaS gross margin and profit over a chosen forecast period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Recurring Revenue (MRR)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "COGS as % of revenue",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Forecast period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Gross Margin %",
+        "secondary_label": "Total Gross Profit",
+        "ratio_label": "Gross Margin Ratio",
+        "formula": "GrossMargin% = (1 - b/100) * 100; TotalRevenue = a * 12 * c; GrossProfit = TotalRevenue * (1 - b/100); GrossMarginRatio = GrossProfit / TotalRevenue",
+        "formula_note": "The gross margin percent is the complement of the COGS percentage, expressed as a percentage of revenue. Gross profit is calculated by applying this margin to the total revenue over the forecast period.",
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  if (b === 100) { showError('COGS cannot be 100% as it leads to zero margin.'); return; }\n  const grossMargin = (1 - b / 100) * 100;\n  const totalRevenue = a * 12 * c;\n  const grossProfit = totalRevenue * (1 - b / 100);\n  const ratio = grossProfit / totalRevenue;\n  const primaryStr = grossMargin.toFixed(2) + '%';\n  const secondaryStr = fmtMoney(grossProfit);\n  const ratioStr = ratio.toFixed(4);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "With an MRR of $5,000, a COGS of 7.5% and a 10‑year horizon, total revenue equals $600,000. The calculator shows a gross margin of 92.50%, a total gross profit of $555,000, and a margin ratio of 0.9250."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the MRR rises to $12,000, COGS climbs to 15% and the forecast is 5 years, total revenue is $720,000. The result is an 85.00% gross margin, $612,000 gross profit, and a ratio of 0.8500."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the COGS percentage represent for a SaaS business?",
+            "a": "It reflects the portion of revenue spent on hosting, support, and third‑party services required to deliver the software. A lower COGS percentage yields a higher gross margin."
+          },
+          {
+            "q": "Can I use this calculator for one‑time SaaS implementation fees?",
+            "a": "The model assumes recurring revenue; one‑time fees should be added to the MRR figure or excluded from the calculation for accurate margins."
+          },
+          {
+            "q": "Why does the calculator warn against a 100% COGS value?",
+            "a": "A COGS of 100% would leave no profit, causing division by zero in the margin ratio and making the gross margin undefined."
+          }
+        ]
+      }
+    },
+    {
+      "id": 221,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Business Break-Even Point Calculator",
+      "slug": "business-break-even-point-calculator",
+      "spec": {
+        "subtitle": "Calculate the revenue needed to cover all costs and start making profit.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Fixed Costs",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Variable Cost Percentage of Sales",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Planning Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Break‑Even Revenue",
+        "secondary_label": "Required Annual Revenue",
+        "ratio_label": "Contribution Margin Ratio",
+        "formula": "BreakEvenRevenue = FixedCosts / (1 - VariableCostPct/100)",
+        "formula_note": "The break‑even revenue is the fixed cost divided by the contribution margin (1 minus the variable‑cost‑percentage). Dividing this revenue by the planning horizon yields the annual revenue needed to break even each year.",
+        "js_body": "function calculate(){\n  const FixedCosts = parseFloat(inputs.a.value);\n  const VarPct = parseFloat(inputs.b.value);\n  const Years = parseFloat(inputs.c.value);\n  if(isNaN(FixedCosts)||isNaN(VarPct)||isNaN(Years)||Years===0){\n    showError('Please enter valid numbers and ensure years is not zero.');\n    return;\n  }\n  const contribMargin = 1 - VarPct/100;\n  if(contribMargin===0){\n    showError('Variable cost percentage cannot be 100%.');\n    return;\n  }\n  const breakEvenRev = FixedCosts / contribMargin;\n  const annualRev = breakEvenRev / Years;\n  const primaryStr = fmtMoney(breakEvenRev);\n  const secondaryStr = fmtMoney(annualRev);\n  const ratioStr = (contribMargin*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Small freelance studio",
+            "body": "With $5,000 fixed costs, a 7.5% variable cost rate, and a 10‑year horizon, the break‑even revenue is $5,405.41 and the required annual revenue is $540.54. The contribution margin ratio is 92.50%."
+          },
+          {
+            "heading": "Scenario 2 – Growing e‑commerce shop",
+            "body": "If fixed costs rise to $12,000 while the variable cost stays at 12% and the horizon shortens to 5 years, break‑even revenue becomes $13,636.36 and annual revenue needed is $2,727.27. The contribution margin drops to 88.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the variable cost percentage represent?",
+            "a": "It is the proportion of each sale that goes toward variable expenses such as materials or transaction fees. Subtracting it from 100% gives the contribution margin."
+          },
+          {
+            "q": "Why divide by the planning horizon?",
+            "a": "Dividing spreads the total break‑even revenue over the number of years you plan to operate, showing the yearly sales target needed to stay profitable."
+          },
+          {
+            "q": "Can this calculator handle a variable cost of 100%?",
+            "a": "No. A 100% variable cost leaves no contribution margin, making the denominator zero and the break‑even point undefined."
           }
         ]
       }
