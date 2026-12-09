@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 206,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Agency Service Pricing Calculator"
-    },
-    {
-      "id": 207,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Retainer Contract Profitability Calculator"
-    },
-    {
-      "id": 208,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Client Acquisition Cost Calculator"
-    },
-    {
-      "id": 209,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Customer Lifetime Value Calculator"
-    },
-    {
-      "id": 210,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "LTV to CAC Ratio Calculator"
-    },
-    {
-      "id": 211,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Customer Churn Rate Calculator"
-    },
-    {
-      "id": 212,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Monthly Recurring Revenue Calculator"
-    },
-    {
-      "id": 213,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Annual Recurring Revenue Calculator"
-    },
-    {
       "id": 214,
       "category": "Business, Freelance & Ecommerce",
       "title": "Monthly Recurring Revenue Growth Calculator"
@@ -9031,6 +8991,478 @@
           {
             "q": "Can I adjust the base number of billable days?",
             "a": "Yes, you can modify the 220‑day baseline in the formula to match your own work‑year assumptions; the calculator will recalculate accordingly."
+          }
+        ]
+      }
+    },
+    {
+      "id": 206,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Agency Service Pricing Calculator",
+      "slug": "agency-service-pricing-calculator",
+      "spec": {
+        "subtitle": "Estimate your agency's total contract value, annual revenue, and monthly retainer based on budget, margin, and contract length.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base Project Budget",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Agency Margin",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Contract Duration",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Contract Value",
+        "secondary_label": "Annual Revenue",
+        "ratio_label": "Monthly Retainer",
+        "formula": "Total = a * (1 + b/100); Annual = Total / c; Monthly = Annual / 12",
+        "formula_note": "First, the base budget is increased by the agency margin to get the total contract value. Then this total is spread over the contract years for annual revenue, and finally divided by 12 to obtain the monthly retainer.",
+        "js_body": "function calculate(){\n  const A = parseFloat(inputs.a.value);\n  const B = parseFloat(inputs.b.value);\n  const C = parseFloat(inputs.c.value);\n  if (isNaN(A) || isNaN(B) || isNaN(C) || C === 0) {\n    showError('Please enter valid numbers and ensure the duration is non‑zero.');\n    return;\n  }\n  const total = A * (1 + B / 100);\n  const annual = total / C;\n  const monthly = annual / 12;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(annual);\n  const ratioStr = fmtMoney(monthly);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Small project with modest margin",
+            "body": "With a $5,000 budget, a 7.5% margin, and a 10‑year contract, the total contract value is $5,375.00, the annual revenue is $537.50, and the monthly retainer works out to $44.79."
+          },
+          {
+            "heading": "Scenario 2: Larger project with higher margin and short term",
+            "body": "Using a $20,000 budget, a 12% margin, and a 2‑year contract yields a total contract value of $22,400.00, an annual revenue of $11,200.00, and a monthly retainer of $933.33."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the agency margin represent?",
+            "a": "The margin is the percentage added to the base project budget to cover the agency's profit and overhead. It is applied before spreading the amount over the contract term."
+          },
+          {
+            "q": "Can I use the calculator for contracts shorter than a year?",
+            "a": "Yes, enter the duration in years as a decimal (e.g., 0.5 for six months). The formula will correctly compute annual and monthly figures."
+          },
+          {
+            "q": "Why is division by zero checked?",
+            "a": "A contract duration of zero years would make the annual revenue undefined, causing a division‑by‑zero error. The validator prevents this and prompts the user to correct the input."
+          }
+        ]
+      }
+    },
+    {
+      "id": 207,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Retainer Contract Profitability Calculator",
+      "slug": "retainer-contract-profitability-calculator",
+      "spec": {
+        "subtitle": "Estimate the net profit, total cost, and profit margin of a multi‑year retainer agreement.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Retainer Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Target Profit Margin",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Contract Duration",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Profit",
+        "secondary_label": "Total Cost",
+        "ratio_label": "Profit Margin",
+        "formula": "NetProfit = a * 12 * c * (b/100); TotalCost = a * 12 * c - NetProfit; ProfitMargin = (NetProfit / (a * 12 * c)) * 100",
+        "formula_note": "First, calculate gross revenue as monthly retainer × 12 months × contract years. Then apply the target profit margin to obtain net profit, subtract it from gross to get total cost, and finally express profit as a percentage of gross revenue.",
+        "js_body": "let retainer = parseFloat(inputs.a.value);\nlet marginPct = parseFloat(inputs.b.value);\nlet years = parseFloat(inputs.c.value);\n\nif (isNaN(retainer) || isNaN(marginPct) || isNaN(years) || years === 0) {\n  showError('Please enter valid numbers and ensure the contract duration is greater than zero.');\n  return;\n}\n\nlet gross = retainer * 12 * years;\nlet profit = gross * (marginPct / 100);\nlet cost = gross - profit;\nlet profitMargin = gross === 0 ? 0 : (profit / gross) * 100;\n\nsetOutputs(fmtMoney(profit), fmtMoney(cost), profitMargin.toFixed(2) + '%');",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate Retainer, Standard Margin",
+            "body": "With a $5,000 monthly retainer, a 20% profit margin, and a 2‑year contract, gross revenue is $120,000. Net profit equals $24,000, total cost $96,000, and the profit margin stays at 20%."
+          },
+          {
+            "heading": "Scenario 2 – Higher Retainer, Lower Margin",
+            "body": "If the monthly retainer rises to $8,000, the profit margin drops to 15%, and the contract runs 3 years, gross revenue becomes $288,000. Net profit is $43,200, total cost $244,800, and the margin remains 15%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator treat months versus years?",
+            "a": "It multiplies the monthly retainer by 12 to convert it to an annual figure, then by the contract length in years to obtain total gross revenue."
+          },
+          {
+            "q": "Can I use a profit margin above 100%?",
+            "a": "Mathematically you can, but a margin above 100% would imply profit exceeding revenue, which is unrealistic for a retainer contract."
+          },
+          {
+            "q": "What if my contract includes variable fees?",
+            "a": "This calculator assumes a fixed monthly retainer; for variable components you would need to adjust the inputs manually or use a more detailed financial model."
+          }
+        ]
+      }
+    },
+    {
+      "id": 208,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Client Acquisition Cost Calculator",
+      "slug": "client-acquisition-cost-calculator",
+      "spec": {
+        "subtitle": "Determine the average expense required to secure a new customer by analyzing total sales and marketing investments against new client volume.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Marketing & Sales Spend",
+            "default": "50000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Number of New Clients Acquired",
+            "default": "250",
+            "unit": "clients"
+          },
+          {
+            "id": "c",
+            "label": "Average Revenue Per Client",
+            "default": "1500",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Client Acquisition Cost (CAC)",
+        "secondary_label": "Customer Lifetime Value (LTV)",
+        "ratio_label": "LTV to CAC Ratio",
+        "formula": "CAC = Total Spend / New Clients; LTV = Avg Revenue * 1; Ratio = LTV / CAC",
+        "formula_note": "The Client Acquisition Cost is calculated by dividing the total marketing and sales expenditure by the number of new clients gained during the period. The LTV to CAC ratio is derived by dividing the average revenue per client by the calculated CAC to assess profitability.",
+        "js_body": "const spend = parseFloat(inputs.a.value);\nconst clients = parseFloat(inputs.b.value);\nconst revPerClient = parseFloat(inputs.c.value);\n\nif (isNaN(spend) || isNaN(clients) || isNaN(revPerClient)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (clients <= 0) {\n  showError('Number of new clients must be greater than zero.');\n  return;\n}\n\nconst cac = spend / clients;\nconst ltv = revPerClient;\nconst ratio = ltv / cac;\n\nconst primaryStr = fmtMoney(cac);\nconst secondaryStr = fmtMoney(ltv);\nconst ratioStr = ratio.toFixed(2) + ':1';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard SaaS Agency Scenario",
+            "body": "With a total spend of $50,000 and 250 new clients, the CAC is $200. If the average revenue per client is $1,500, the LTV to CAC ratio is 7.5:1, indicating a highly efficient acquisition channel."
+          },
+          {
+            "heading": "High-Cost Paid Advertising Scenario",
+            "body": "If the spend increases to $100,000 but only 100 clients are acquired, the CAC rises to $1,000. With the same $1,500 revenue per client, the ratio drops to 1.5:1, suggesting the marketing strategy is less profitable and may need optimization."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is a healthy LTV to CAC ratio?",
+            "body": "A generally accepted healthy ratio is 3:1 or higher, meaning the customer lifetime value is at least three times the cost to acquire them. Ratios below 1:1 indicate that the business is losing money on each new client."
+          },
+          {
+            "q": "Which costs should be included in the CAC calculation?",
+            "body": "Include all direct costs associated with acquiring new customers, such as advertising spend, sales team salaries, and marketing tools. Exclude general overhead costs like office rent or utilities that are not directly tied to acquisition efforts."
+          },
+          {
+            "q": "How often should I recalculate my CAC?",
+            "body": "It is recommended to recalculate CAC monthly or quarterly to track the effectiveness of marketing campaigns. Regular monitoring allows businesses to adjust budgets and strategies in response to changing acquisition costs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 209,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Customer Lifetime Value Calculator",
+      "slug": "customer-lifetime-value-calculator",
+      "spec": {
+        "subtitle": "Estimate the total profit a customer generates over their relationship with your business.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Annual Revenue per Customer",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Gross Margin",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Customer Lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Customer Lifetime Value",
+        "secondary_label": "Annual Gross Profit",
+        "ratio_label": "Profit Margin Ratio",
+        "formula": "CLV = (a * (b / 100)) * c",
+        "formula_note": "First the annual gross profit is calculated by multiplying average revenue (a) by the gross margin percentage (b/100). The CLV is then this annual profit multiplied by the expected customer lifespan (c).",
+        "js_body": "let avgRev = parseFloat(inputs.a.value);\nlet marginPct = parseFloat(inputs.b.value);\nlet lifespan = parseFloat(inputs.c.value);\nif (isNaN(avgRev) || isNaN(marginPct) || isNaN(lifespan)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\nif (lifespan === 0) {\n  showError('Customer lifespan cannot be zero.');\n  return;\n}\nlet annualProfit = avgRev * (marginPct / 100);\nlet clv = annualProfit * lifespan;\nlet profitRatio = marginPct / 100;\nsetOutputs(fmtMoney(clv), fmtMoney(annualProfit), (profitRatio * 100).toFixed(2) + '%');",
+        "examples": [
+          {
+            "heading": "Scenario 1: High‑value client",
+            "body": "With an average annual revenue of $8,000, a gross margin of 20%, and a 5‑year lifespan, the annual gross profit is $1,600 and the CLV equals $8,000. The profit margin ratio remains 20%."
+          },
+          {
+            "heading": "Scenario 2: Long‑term low‑margin client",
+            "body": "If a customer generates $3,000 per year, the margin is 10%, and they stay for 12 years, the annual gross profit is $300 and the CLV is $3,600. The profit margin ratio is still 10%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the gross margin expressed as a percentage?",
+            "a": "The percentage isolates the portion of revenue that contributes to profit, allowing the CLV to reflect only the profitable earnings from a customer."
+          },
+          {
+            "q": "Can I use monthly revenue instead of annual revenue?",
+            "a": "Yes, just ensure all time units match; multiply the monthly profit by 12 before applying the lifespan in years."
+          },
+          {
+            "q": "What if my customers have varying lifespans?",
+            "a": "Use the average or weighted average lifespan across your customer base; the formula remains the same but the input c should represent that average."
+          }
+        ]
+      }
+    },
+    {
+      "id": 210,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "LTV to CAC Ratio Calculator",
+      "slug": "ltv-to-cac-ratio-calculator",
+      "spec": {
+        "subtitle": "Calculate how many times your customer lifetime value exceeds your acquisition cost in one simple step",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Revenue per Customer",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Customer Acquisition Cost",
+            "default": "7.5",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Customer Lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Lifetime Value (LTV)",
+        "secondary_label": "Customer Acquisition Cost (CAC)",
+        "ratio_label": "LTV to CAC Ratio",
+        "formula": "(a * c) / b",
+        "formula_note": "The calculator multiplies the average revenue per customer by the number of years the customer stays active to get the Lifetime Value. It then divides that LTV by the acquisition cost to produce the LTV to CAC ratio, indicating how many dollars of value a customer brings per dollar spent acquiring them.",
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('All inputs must be numeric values.');\n  return;\n}\nif (b === 0) {\n  showError('Customer Acquisition Cost cannot be zero.');\n  return;\n}\nconst ltv = a * c;\nconst ratio = ltv / b;\nconst primaryStr = fmtMoney(ltv);\nconst secondaryStr = fmtMoney(b);\nconst ratioStr = ratio.toFixed(2);\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "If a business earns an average of $5,000 per customer, spends $7.50 to acquire each customer, and keeps them for 10 years, the Lifetime Value is $50,000. The LTV to CAC ratio is 6,666.67, meaning each dollar spent on acquisition yields $6,666.67 in customer value."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "With an average revenue of $3,000 per customer, an acquisition cost of $1,200, and a lifespan of 5 years, the LTV becomes $15,000. The resulting LTV to CAC ratio is 12.50, indicating a more modest return on acquisition spend."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does a high LTV to CAC ratio indicate?",
+            "a": "A high ratio means the business earns significantly more from a customer than it spends to acquire them, suggesting efficient marketing and strong customer value. It typically signals healthy growth potential."
+          },
+          {
+            "q": "How can I improve my LTV to CAC ratio?",
+            "a": "Increase LTV by boosting customer retention, upselling, or raising average spend, and lower CAC by optimizing marketing channels, improving conversion rates, or reducing ad spend. Balancing both sides improves the ratio."
+          },
+          {
+            "q": "Is a ratio of 1 considered acceptable?",
+            "a": "A ratio of 1 means the company earns back exactly what it spends on acquisition, which is break-even. Generally, a ratio above 3 is preferred for sustainable profitability."
+          }
+        ]
+      }
+    },
+    {
+      "id": 211,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Customer Churn Rate Calculator",
+      "slug": "customer-churn-rate-calculator",
+      "spec": {
+        "subtitle": "Calculate monthly churn revenue, annual loss, and customer lifetime in months based on your MRR, churn rate, and average lifespan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Recurring Revenue (MRR)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Monthly Churn Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Average Customer Lifetime",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Monthly Churn Revenue",
+        "secondary_label": "Annual Churn Revenue",
+        "ratio_label": "Lifetime (Months)",
+        "formula": "monthlyChurn = a * (b/100); annualChurn = monthlyChurn * 12; lifetimeMonths = c * 12",
+        "formula_note": "The monthly churn revenue is the MRR multiplied by the churn percentage (converted to a decimal). Annual churn revenue scales the monthly figure by 12, and the customer lifetime is expressed in months by multiplying years by 12.",
+        "js_body": "let a = parseFloat(inputs.a.value); let b = parseFloat(inputs.b.value); let c = parseFloat(inputs.c.value); if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) { showError('Please enter valid numeric values.'); return; } let monthlyChurn = a * (b / 100); let annualChurn = monthlyChurn * 12; let lifetimeMonths = c * 12; let primaryStr = fmtMoney(monthlyChurn); let secondaryStr = fmtMoney(annualChurn); let ratioStr = lifetimeMonths + ' months'; setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1: Small SaaS startup",
+            "body": "With an MRR of $5,000, a 7.5% monthly churn, and a 10‑year average lifetime, the calculator shows a monthly churn revenue of $375, an annual loss of $4,500, and a lifetime of 120 months."
+          },
+          {
+            "heading": "Scenario 2: Growing platform with higher churn",
+            "body": "If the MRR rises to $12,000 but churn jumps to 12% and the average lifetime drops to 5 years, monthly churn revenue becomes $1,440, annual churn revenue $17,280, and the lifetime shortens to 60 months."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is churn expressed as a percentage of MRR rather than customer count?",
+            "a": "Revenue churn reflects the actual financial impact of lost customers, which is more relevant for budgeting than raw headcount. It captures variations in contract size."
+          },
+          {
+            "q": "Can I use this calculator for annual churn rates?",
+            "a": "Yes; simply input the annual churn percentage and treat the MRR as annual recurring revenue. The formula will still compute monthly and annual loss correctly."
+          },
+          {
+            "q": "What does the 'Lifetime (Months)' metric tell me?",
+            "a": "It converts the average customer lifespan from years to months, helping you align churn loss with monthly revenue cycles for better forecasting."
+          }
+        ]
+      }
+    },
+    {
+      "id": 212,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Monthly Recurring Revenue Calculator",
+      "slug": "monthly-recurring-revenue-calculator",
+      "spec": {
+        "subtitle": "Estimate future monthly recurring revenue based on current MRR, growth rate, and time horizon.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Monthly Recurring Revenue",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Monthly Growth Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Projected MRR",
+        "secondary_label": "Projected ARR",
+        "ratio_label": "Growth Multiple",
+        "formula": "Projected MRR = a * (1 + b/100)^(12 * c)",
+        "formula_note": "The calculator compounds the monthly growth rate over the total number of months (years × 12). Multiplying the resulting MRR by 12 yields the annual recurring revenue, and dividing by the initial MRR gives the growth multiple.",
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  if (b === -100) { showError('Growth rate cannot be -100%.'); return; }\n  const growthFactor = 1 + b/100;\n  const months = 12 * c;\n  const projectedMRR = a * Math.pow(growthFactor, months);\n  const projectedARR = projectedMRR * 12;\n  const growthMultiple = projectedMRR / a;\n  const primaryStr = fmtMoney(projectedMRR);\n  const secondaryStr = fmtMoney(projectedARR);\n  const ratioStr = growthMultiple.toFixed(2) + 'x';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario: Small SaaS startup",
+            "body": "With a current MRR of $5,000, a monthly growth rate of 7.5%, and a 10‑year horizon, the projected MRR is $5,000 × (1.075)¹²⁰ ≈ $1,274,000, the ARR ≈ $15,288,000, and the growth multiple ≈ 255×."
+          },
+          {
+            "heading": "Scenario: Mature platform with slower growth",
+            "body": "If the current MRR is $5,000, the monthly growth rate drops to 3%, and the horizon remains 10 years, the projected MRR becomes $5,000 × (1.03)¹²⁰ ≈ $53,000, the ARR ≈ $636,000, and the growth multiple ≈ 10.6×."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does MRR represent in this calculator?",
+            "a": "MRR stands for Monthly Recurring Revenue, the predictable revenue earned each month from subscription customers. It excludes one‑time fees or variable usage charges."
+          },
+          {
+            "q": "Can I use a negative growth rate?",
+            "a": "Yes, a negative rate models churn or contraction, but it cannot be -100% because that would cause division by zero in the growth factor. The calculator will show an error for -100%."
+          },
+          {
+            "q": "Why is the projection period expressed in years?",
+            "a": "The period is in years for user convenience; the formula internally converts it to months (years × 12) to apply the monthly growth rate correctly."
+          }
+        ]
+      }
+    },
+    {
+      "id": 213,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Annual Recurring Revenue Calculator",
+      "slug": "annual-recurring-revenue-calculator",
+      "spec": {
+        "subtitle": "Estimate your future annual recurring revenue based on current MRR, churn rate, and projection horizon.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Monthly Recurring Revenue (MRR)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Churn Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Projected ARR",
+        "secondary_label": "Cumulative Churned Revenue",
+        "ratio_label": "Retention Factor",
+        "formula": "ARR = a * 12 * (1 - b/100) ^ c",
+        "formula_note": "The calculator multiplies the current MRR by 12 to annualize it, then applies the retention factor (1‑churn) raised to the number of years. This yields the ARR expected after the chosen horizon, while the churned revenue is the difference between the initial ARR and the projected ARR.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('All inputs must be numeric.');\n    return;\n  }\n  if (b < 0 || b > 100) {\n    showError('Churn rate must be between 0 and 100.');\n    return;\n  }\n  const retention = 1 - b / 100;\n  // Avoid division by zero; retention can be zero only when churn is 100%.\n  if (retention === 0 && c > 0) {\n    showError('Churn rate of 100% results in zero ARR after the first year.');\n    return;\n  }\n  const projectedARR = a * 12 * Math.pow(retention, c);\n  const initialARR = a * 12;\n  const churnedRevenue = initialARR - projectedARR;\n  const primaryStr = fmtMoney(projectedARR);\n  const secondaryStr = fmtMoney(churnedRevenue);\n  const ratioStr = (retention === 0) ? '0' : retention.toFixed(4);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate churn over a decade",
+            "body": "With an MRR of $5,000, a 7.5% annual churn, and a 10‑year horizon, the projected ARR is $31,845. The cumulative churned revenue over that period is $28,155, and the retention factor is 0.6375."
+          },
+          {
+            "heading": "Scenario 2 – Low churn, longer horizon",
+            "body": "If the MRR is $8,000, churn drops to 3%, and you look 15 years ahead, the projected ARR rises to $115,200. Only $24,800 is lost to churn, and the retention factor improves to 0.6375^? (actually 0.97^15 ≈ 0.623)."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the churn rate represent in this calculator?",
+            "a": "Churn rate is the percentage of recurring revenue lost each year due to customer cancellations. It is applied annually to the ARR to estimate future revenue."
+          },
+          {
+            "q": "Can I use this calculator for monthly churn instead of annual?",
+            "a": "Yes, convert the monthly churn to an equivalent annual rate (approximately 1‑(1‑monthly)¹²) before entering it. The formula assumes an annual churn input."
+          },
+          {
+            "q": "Why does the retention factor sometimes become zero?",
+            "a": "If you enter a 100% churn rate, the retention factor is zero, meaning all revenue is lost after the first year. The calculator flags this as an error because projected ARR would be zero."
           }
         ]
       }
