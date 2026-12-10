@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 222,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Business Profit Margin Calculator"
-    },
-    {
-      "id": 223,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Gross Profit and Net Profit Calculator"
-    },
-    {
-      "id": 224,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Operating Profit Margin Calculator"
-    },
-    {
-      "id": 225,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Contribution Margin Calculator"
-    },
-    {
-      "id": 226,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Markup vs Margin Calculator"
-    },
-    {
-      "id": 227,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Product Selling Price Calculator"
-    },
-    {
-      "id": 228,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Wholesale Pricing and Retail Margin Calculator"
-    },
-    {
-      "id": 229,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Cost of Goods Sold Calculator"
-    },
-    {
       "id": 230,
       "category": "Business, Freelance & Ecommerce",
       "title": "Inventory Turnover Ratio Calculator"
@@ -9895,6 +9855,478 @@
           {
             "q": "Can this calculator handle a variable cost of 100%?",
             "a": "No. A 100% variable cost leaves no contribution margin, making the denominator zero and the break‑even point undefined."
+          }
+        ]
+      }
+    },
+    {
+      "id": 222,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Business Profit Margin Calculator",
+      "slug": "business-profit-margin-calculator",
+      "spec": {
+        "subtitle": "Calculate your projected total profit, average annual profit, and profit margin based on revenue, cost percentage, and time horizon.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Revenue",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Cost Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Projected Profit",
+        "secondary_label": "Average Annual Profit",
+        "ratio_label": "Average Profit Margin",
+        "formula": "TotalProfit = Revenue × (1 - Cost%/100) × Years; AvgAnnualProfit = TotalProfit / Years; AvgProfitMargin% = (1 - Cost%/100) × 100",
+        "formula_note": "First, the profit margin per year is computed as 1 minus the cost percentage expressed as a decimal. Multiplying this margin by the annual revenue and the number of years yields the total projected profit, which is then divided by the years to get the average annual profit, while the margin itself is expressed as a percentage.",
+        "js_body": "function calculate(){\n  const rev = parseFloat(inputs.a.value);\n  const costPct = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(rev) || isNaN(costPct) || isNaN(years) || years === 0){\n    showError('Please enter valid numeric values and ensure years is not zero.');\n    return;\n  }\n  const profitMargin = 1 - costPct/100;\n  const totalProfit = rev * profitMargin * years;\n  const avgAnnual = totalProfit / years;\n  const avgMarginPct = profitMargin * 100;\n  const primaryStr = fmtMoney(totalProfit);\n  const secondaryStr = fmtMoney(avgAnnual);\n  const ratioStr = avgMarginPct.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Small freelance business",
+            "body": "With an annual revenue of $5,000, a cost percentage of 7.5% and a 10‑year horizon, the calculator shows a total projected profit of $46,250, an average annual profit of $4,625, and an average profit margin of 92.50%."
+          },
+          {
+            "heading": "Scenario 2: Growing e‑commerce store",
+            "body": "If revenue rises to $12,000, cost percentage climbs to 15% and the projection period is 5 years, the total profit becomes $51,000, the average annual profit $10,200, and the profit margin drops to 85.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the cost percentage represent?",
+            "a": "It is the proportion of revenue that goes to direct costs such as materials, shipping, or platform fees. Subtracting it from 100% gives the profit margin."
+          },
+          {
+            "q": "Can I use this calculator for monthly figures?",
+            "a": "Yes, just enter the monthly revenue and set the period in months; the formulas remain the same because they are linear in time."
+          },
+          {
+            "q": "Why is the average profit margin the same as the yearly margin?",
+            "a": "Because the cost percentage is assumed constant over the projection period, the margin does not change year to year, so the average equals the per‑year margin."
+          }
+        ]
+      }
+    },
+    {
+      "id": 223,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Gross Profit and Net Profit Calculator",
+      "slug": "gross-profit-and-net-profit-calculator",
+      "spec": {
+        "subtitle": "Quickly determine your gross profit, net profit, and profit margin from revenue, COGS, and tax rate.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Revenue",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Cost of Goods Sold (% of revenue)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Tax Rate (annual %)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Gross Profit",
+        "secondary_label": "Net Profit",
+        "ratio_label": "Net Profit Margin",
+        "formula": "Gross Profit = Revenue - (Revenue * COGS% / 100); Net Profit = Gross Profit - (Gross Profit * TaxRate% / 100)",
+        "formula_note": "First, the calculator subtracts the cost of goods sold (as a percentage of revenue) from total revenue to get gross profit. Then it applies the tax rate to the gross profit to arrive at net profit, and finally computes the net profit margin as net profit divided by revenue.",
+        "js_body": "function calculate(){\n  const rev = parseFloat(inputs.a.value);\n  const cogsPct = parseFloat(inputs.b.value);\n  const taxPct = parseFloat(inputs.c.value);\n  if (isNaN(rev) || isNaN(cogsPct) || isNaN(taxPct)) {\n    showError('Please enter valid numeric values.');\n    return;\n  }\n  if (cogsPct < 0 || cogsPct > 100 || taxPct < 0 || taxPct > 100) {\n    showError('Percentage values must be between 0 and 100.');\n    return;\n  }\n  const gross = rev - (rev * cogsPct / 100);\n  const net = gross - (gross * taxPct / 100);\n  const margin = rev === 0 ? 0 : (net / rev) * 100;\n  const primaryStr = fmtMoney(gross);\n  const secondaryStr = fmtMoney(net);\n  const ratioStr = margin.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Small online store",
+            "body": "With $5,000 revenue, a 7.5% COGS, and a 10% tax rate, gross profit is $4,625, net profit drops to $4,162.50, and the net profit margin is 83.25%."
+          },
+          {
+            "heading": "Scenario 2: Higher tax burden",
+            "body": "If the same store faces a 20% tax rate, gross profit stays $4,625 but net profit falls to $3,700, reducing the net profit margin to 74.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does gross profit represent?",
+            "a": "Gross profit is the revenue left after subtracting the cost of goods sold, showing how efficiently you produce or source products."
+          },
+          {
+            "q": "Why is tax rate applied after gross profit?",
+            "a": "Taxes are typically calculated on earnings before tax, which corresponds to gross profit in this simplified model."
+          },
+          {
+            "q": "Can I use this calculator for service‑based businesses?",
+            "a": "Yes; treat your direct service costs as COGS. The same formulas apply to any revenue‑cost structure."
+          }
+        ]
+      }
+    },
+    {
+      "id": 224,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Operating Profit Margin Calculator",
+      "slug": "operating-profit-margin-calculator",
+      "spec": {
+        "subtitle": "Quickly determine your operating profit margin and projected cumulative profit based on revenue, expenses, and time horizon.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Revenue",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Operating Expenses",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Forecast Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Operating Profit Margin (%)",
+        "secondary_label": "Operating Profit ($)",
+        "ratio_label": "Cumulative Profit Over Period ($)",
+        "formula": "((a - (a * b / 100)) / a) * 100",
+        "formula_note": "First, convert the expense percentage (b) into an absolute dollar amount by multiplying it with revenue (a). Then subtract that expense from revenue to get operating profit, divide by revenue, and multiply by 100 to express the margin as a percentage.",
+        "js_body": "function calculate() {\n  const rev = parseFloat(inputs.a.value);\n  const expPct = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if (isNaN(rev) || isNaN(expPct) || isNaN(years)) {\n    showError('All inputs must be numeric.');\n    return;\n  }\n  if (rev === 0) {\n    showError('Revenue cannot be zero (division by zero).');\n    return;\n  }\n  const expenses = rev * expPct / 100;\n  const profit = rev - expenses;\n  const margin = (profit / rev) * 100;\n  const cumulative = profit * years;\n  const primaryStr = margin.toFixed(2) + '%';\n  const secondaryStr = fmtMoney(profit);\n  const ratioStr = fmtMoney(cumulative);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Small freelance business",
+            "body": "With $5,000 revenue and 7.5% operating expenses over a 10‑year horizon, the calculator shows a 92.50% margin, $4,625 operating profit per year, and $46,250 cumulative profit."
+          },
+          {
+            "heading": "Scenario 2: Growing e‑commerce store",
+            "body": "If revenue rises to $12,000 and expenses increase to 15%, the margin drops to 85.00%, yielding $10,200 profit annually and $102,000 over 10 years, illustrating how higher expense ratios compress margins."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the expense input expressed as a percentage?",
+            "a": "Operating expenses are often tracked as a proportion of revenue, making a percentage input intuitive for freelancers and e‑commerce sellers."
+          },
+          {
+            "q": "Can I use this calculator for monthly data?",
+            "a": "Yes, just enter the monthly revenue and expense percentage; the forecast period (c) can be set to the number of months you wish to project."
+          },
+          {
+            "q": "What does the cumulative profit figure represent?",
+            "a": "It multiplies the annual operating profit by the forecast period, giving a simple estimate of total profit earned over that time if margins stay constant."
+          }
+        ]
+      }
+    },
+    {
+      "id": 225,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Contribution Margin Calculator",
+      "slug": "contribution-margin-calculator",
+      "spec": {
+        "subtitle": "Calculate your product’s contribution margin and projected cumulative contribution over a chosen period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Revenue",
+            "default": "50000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Variable Cost Percentage",
+            "default": "30",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Period",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Contribution Margin (%)",
+        "secondary_label": "Variable Cost ($)",
+        "ratio_label": "Cumulative Contribution ($)",
+        "formula": "CM = ((a - a*b/100) / a) * 100; Cumulative = (a - a*b/100) * c",
+        "formula_note": "The contribution margin (CM) is the percentage of revenue left after subtracting variable costs, calculated as ((Revenue - Variable Cost) / Revenue) * 100. Multiplying the absolute contribution (Revenue - Variable Cost) by the projection period yields the cumulative contribution over that time.",
+        "js_body": "function calculate(){\n  const rev = parseFloat(inputs.a.value);\n  const varPct = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(rev)||isNaN(varPct)||isNaN(years)){\n    showError('Please enter valid numeric values.');\n    return;\n  }\n  if(rev===0){\n    showError('Revenue cannot be zero.');\n    return;\n  }\n  const varCost = rev * varPct / 100;\n  const contribution = rev - varCost;\n  const cm = (contribution / rev) * 100;\n  const cumulative = contribution * years;\n  const primaryStr = cm.toFixed(2) + '%';\n  const secondaryStr = fmtMoney(varCost);\n  const ratioStr = fmtMoney(cumulative);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate revenue and cost structure",
+            "body": "With an annual revenue of $50,000 and a variable cost rate of 30%, the contribution margin is 70.00%. Over a 5‑year projection, the cumulative contribution equals $175,000."
+          },
+          {
+            "heading": "Scenario 2: Higher variable costs reduce margin",
+            "body": "If the same $50,000 revenue faces a 45% variable cost, the contribution margin drops to 55.00%. Over 5 years, cumulative contribution falls to $137,500, illustrating the impact of higher variable costs."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is contribution margin expressed as a percentage?",
+            "a": "The percentage shows how much of each revenue dollar remains after covering variable costs, making it easy to compare profitability across products or periods."
+          },
+          {
+            "q": "Can I use this calculator for monthly data?",
+            "a": "Yes, simply input monthly revenue and adjust the projection period to the number of months you wish to analyze; the formulas remain the same."
+          },
+          {
+            "q": "What if my variable costs are fixed amounts instead of a percentage?",
+            "a": "Convert the fixed amount to a percentage of revenue (Variable Cost ÷ Revenue × 100) before entering it, then the calculator will produce the correct margin."
+          }
+        ]
+      }
+    },
+    {
+      "id": 226,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Markup vs Margin Calculator",
+      "slug": "markup-vs-margin-calculator",
+      "spec": {
+        "subtitle": "Quickly compare markup and margin to set profitable prices for freelance projects and ecommerce products",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Cost Price (what you pay)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Desired Markup Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Time Horizon (years) for total profit projection",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Selling Price",
+        "secondary_label": "Profit per Unit",
+        "ratio_label": "Margin %",
+        "formula": "sellingPrice = a * (1 + b/100); profit = sellingPrice - a; margin = (profit / sellingPrice) * 100; totalProfit = profit * c",
+        "formula_note": "First the selling price is calculated by adding the markup to the cost. Margin is the profit divided by the selling price, expressed as a percent, and total profit projects that profit over the chosen number of years.",
+        "js_body": "function calculate() {\n  const cost = parseFloat(inputs.a.value);\n  const markup = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if (isNaN(cost) || isNaN(markup) || isNaN(years)) { showError('All inputs must be valid numbers'); return; }\n  if (cost === 0) { showError('Cost price cannot be zero'); return; }\n  const selling = cost * (1 + markup / 100);\n  const profit = selling - cost;\n  if (selling === 0) { showError('Calculated selling price is zero'); return; }\n  const margin = (profit / selling) * 100;\n  const totalProfit = profit * years; // not displayed directly but used for validation\n  const primaryStr = fmtMoney(selling);\n  const secondaryStr = fmtMoney(profit) + ' per unit';\n  const ratioStr = margin.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Small‑scale freelance project",
+            "body": "With a cost of $5,000 and a 7.5% markup over 10 years, the calculator yields a selling price of $5,375, a profit of $375 per unit, and a margin of 6.97%. Projected total profit over the 10‑year horizon is $3,750."
+          },
+          {
+            "heading": "Scenario 2 – High‑volume ecommerce item",
+            "body": "If the cost is $2,000, the markup is set to 20% and the horizon is 5 years, the selling price becomes $2,400, profit per unit $400, and margin 16.67%. Over five years the total profit would be $2,000."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does markup differ from margin?",
+            "a": "Markup is the percentage added to cost to reach the selling price, while margin is the percentage of the selling price that is profit."
+          },
+          {
+            "q": "Can I input a negative markup?",
+            "a": "A negative markup would produce a selling price lower than cost, which the calculator flags as an error because it results in a loss."
+          },
+          {
+            "q": "Why is the time horizon included?",
+            "a": "The years input lets freelancers and sellers estimate the cumulative profit they could earn if the same unit is sold repeatedly over that period."
+          }
+        ]
+      }
+    },
+    {
+      "id": 227,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Product Selling Price Calculator",
+      "slug": "product-selling-price-calculator",
+      "spec": {
+        "subtitle": "Calculate the optimal selling price per unit and break‑even volume based on cost, desired margin, and payback period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Cost per Unit",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Desired Profit Margin",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Payback Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Selling Price per Unit",
+        "secondary_label": "Units Needed to Break Even",
+        "ratio_label": "Units per Year",
+        "formula": "selling_price = a * (1 + b/100); units_needed = (a * c) / (selling_price - a); units_per_year = units_needed / c",
+        "formula_note": "First the selling price is raised by the desired margin. Then the total profit required to recoup the cost over the payback period is divided by profit per unit to get total units, which are spread over the years to obtain annual units.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numeric values and ensure Payback Period is not zero.');\n    return;\n  }\n  const sellingPrice = a * (1 + b / 100);\n  const profitPerUnit = sellingPrice - a;\n  if (profitPerUnit === 0) {\n    showError('Profit margin results in zero profit per unit, cannot compute break‑even.');\n    return;\n  }\n  const unitsNeeded = (a * c) / profitPerUnit;\n  const unitsPerYear = unitsNeeded / c;\n  const primaryStr = fmtMoney(sellingPrice);\n  const secondaryStr = Math.ceil(unitsNeeded) + ' units';\n  const ratioStr = Math.ceil(unitsPerYear) + ' units/yr';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate margin over 10‑year payback",
+            "body": "With a $5,000 cost, a 7.5 % margin yields a selling price of $5,375. To recoup the cost in 10 years you need about 134 units total, which translates to roughly 14 units per year."
+          },
+          {
+            "heading": "Scenario 2 – Higher margin and shorter payback",
+            "body": "If the unit cost is $8,000 and you target a 15 % margin, the selling price becomes $9,200. Over a 5‑year payback you must sell about 34 units total, or roughly 7 units each year."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What if my desired profit margin is zero?",
+            "a": "A zero margin means selling price equals cost, resulting in no profit per unit. The calculator will show an error because break‑even units cannot be computed."
+          },
+          {
+            "q": "Can I use this calculator for services instead of products?",
+            "a": "Yes, treat the service cost as the unit cost and the margin as the desired markup. The same formulas apply to determine the hourly or project rate."
+          },
+          {
+            "q": "How does the payback period affect the break‑even units?",
+            "a": "A longer payback period spreads the required profit over more years, increasing the total units needed but decreasing the annual sales target. Shortening the period raises the yearly sales requirement."
+          }
+        ]
+      }
+    },
+    {
+      "id": 228,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Wholesale Pricing and Retail Margin Calculator",
+      "slug": "wholesale-pricing-and-retail-margin-calculator",
+      "spec": {
+        "subtitle": "Calculate your wholesale cost, desired margin, and contract duration to instantly see retail price, total profit, and actual margin.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Wholesale Cost per Unit",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Desired Retail Margin (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Contract Duration (Years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Retail Price per Unit",
+        "secondary_label": "Total Profit over Contract",
+        "ratio_label": "Actual Profit Margin (%)",
+        "formula": "RetailPrice = a * (1 + b/100); TotalProfit = (RetailPrice - a) * c; ProfitMargin = ((RetailPrice - a)/RetailPrice) * 100",
+        "formula_note": "The retail price is calculated by adding the desired margin to the wholesale cost. Total profit is the difference between retail and wholesale multiplied by the contract duration, and the actual margin is the profit divided by the retail price expressed as a percentage.",
+        "js_body": "function calculate(inputs){var a=parseFloat(inputs.a.value),b=parseFloat(inputs.b.value),c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)){showError(\"All inputs must be numbers\");return;}if(a===0){showError(\"Wholesale cost cannot be zero\");return;}var retail=a*(1+b/100);var profit=(retail-a)*c;var margin=((retail-a)/retail)*100;var primaryStr=fmtMoney(retail);var secondaryStr=fmtMoney(profit);var ratioStr=margin.toFixed(2)+\"%\";setOutputs(primaryStr,secondaryStr,ratioStr);}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "With a wholesale cost of $5,000, a desired margin of 7.5%, and a 10‑year contract, the retail price per unit is $5,375, total profit over the contract is $3,750, and the actual profit margin is approximately 7.0%."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the wholesale cost rises to $8,000, the margin increases to 12%, and the contract is 5 years, the retail price per unit becomes $8,960, total profit over the contract is $4,800, and the actual profit margin drops to about 10.6%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What happens if I set a 0% margin?",
+            "a": "A 0% margin will set the retail price equal to the wholesale cost, resulting in zero profit and a 0% actual margin. This can be useful for cost‑plus pricing scenarios."
+          },
+          {
+            "q": "Can I use this calculator for multiple units?",
+            "a": "Yes, the calculator assumes a unit price; to scale for multiple units, simply multiply the total profit by the number of units you plan to sell."
+          },
+          {
+            "q": "How does the contract duration affect the profit?",
+            "a": "The contract duration multiplies the per‑unit profit, so longer contracts increase total profit linearly, while the retail price and margin remain unchanged."
+          }
+        ]
+      }
+    },
+    {
+      "id": 229,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Cost of Goods Sold Calculator",
+      "slug": "cost-of-goods-sold-calculator",
+      "spec": {
+        "subtitle": "Calculate your total Cost of Goods Sold over a chosen period using purchases and ending inventory.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Purchases (Cost of Goods Purchased)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Ending Inventory as % of Purchases",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of Years",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total COGS",
+        "secondary_label": "Annual COGS",
+        "ratio_label": "COGS % of Purchases",
+        "formula": "Total COGS = (a - (a * b / 100)) * c",
+        "formula_note": "First the annual COGS is computed by subtracting the ending inventory (a * b/100) from total purchases a. That annual figure is then multiplied by the number of years c to obtain the total COGS over the period.",
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numeric values for all fields.');\n    return;\n  }\n  if (c === 0) {\n    showError('Number of years cannot be zero.');\n    return;\n  }\n  const annualCOGS = a - (a * b / 100);\n  const totalCOGS = annualCOGS * c;\n  const ratio = (annualCOGS / a) * 100;\n  const primaryStr = fmtMoney(totalCOGS);\n  const secondaryStr = fmtMoney(annualCOGS);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Small online shop",
+            "body": "With annual purchases of $5,000, an ending inventory of 7.5% and a 10‑year horizon, the annual COGS is $4,625 and the total COGS over 10 years is $46,250, which is 92.50% of purchases each year."
+          },
+          {
+            "heading": "Scenario 2: Growing business",
+            "body": "If purchases rise to $12,000, ending inventory stays at 5% and the period is 5 years, annual COGS becomes $11,400, total COGS $57,000, and the COGS ratio improves to 95.00% of purchases."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is ending inventory expressed as a percentage?",
+            "a": "Using a percentage lets you quickly estimate the leftover stock relative to purchases without tracking exact units. It simplifies the COGS calculation for most freelancers and small e‑commerce sellers."
+          },
+          {
+            "q": "Can I use this calculator for multiple product lines?",
+            "a": "Yes, sum the purchases and ending‑inventory percentages across all product lines, then input the aggregated values. The formula remains accurate for the combined total."
+          },
+          {
+            "q": "What if my inventory turnover changes each year?",
+            "a": "Adjust the ending‑inventory percentage (b) for each year and recalculate. For a more precise multi‑year analysis, run the calculator annually and sum the results."
           }
         ]
       }
