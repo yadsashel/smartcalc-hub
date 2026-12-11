@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 230,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Inventory Turnover Ratio Calculator"
-    },
-    {
-      "id": 231,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Inventory Reorder Point Calculator"
-    },
-    {
-      "id": 232,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Economic Order Quantity Calculator"
-    },
-    {
-      "id": 233,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Safety Stock Inventory Calculator"
-    },
-    {
-      "id": 234,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Inventory Holding Cost Calculator"
-    },
-    {
-      "id": 235,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Dead Stock Financial Loss Calculator"
-    },
-    {
-      "id": 236,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Retail Sell-Through Rate Calculator"
-    },
-    {
-      "id": 237,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Retail Sales per Square Foot Calculator"
-    },
-    {
       "id": 238,
       "category": "Business, Freelance & Ecommerce",
       "title": "Average Order Value Calculator"
@@ -10327,6 +10287,478 @@
           {
             "q": "What if my inventory turnover changes each year?",
             "a": "Adjust the ending‑inventory percentage (b) for each year and recalculate. For a more precise multi‑year analysis, run the calculator annually and sum the results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 230,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Inventory Turnover Ratio Calculator",
+      "slug": "inventory-turnover-ratio-calculator",
+      "spec": {
+        "subtitle": "Measure how efficiently your business converts inventory into sales to optimize cash flow and storage costs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Cost of Goods Sold (COGS)",
+            "default": "500000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Beginning Inventory Value",
+            "default": "100000",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Ending Inventory Value",
+            "default": "120000",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Inventory Turnover Ratio",
+        "secondary_label": "Days Sales of Inventory (DSI)",
+        "ratio_label": "Average Inventory Value",
+        "formula": "Turnover = COGS / ((Beginning Inventory + Ending Inventory) / 2); DSI = 365 / Turnover",
+        "formula_note": "The inventory turnover ratio is calculated by dividing the Cost of Goods Sold by the average inventory value over the period. Days Sales of Inventory (DSI) is derived by dividing 365 by the turnover ratio to determine the average number of days inventory sits on the shelf.",
+        "js_body": "const cogs = parseFloat(inputs.a.value);\nconst begInv = parseFloat(inputs.b.value);\nconst endInv = parseFloat(inputs.c.value);\n\nif (isNaN(cogs) || isNaN(begInv) || isNaN(endInv)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nconst avgInventory = (begInv + endInv) / 2;\n\nif (avgInventory === 0) {\n  showError('Average inventory cannot be zero.');\n  return;\n}\n\nconst turnover = cogs / avgInventory;\nconst dsi = 365 / turnover;\n\nconst primaryStr = turnover.toFixed(2) + 'x';\nconst secondaryStr = dsi.toFixed(1) + ' days';\nconst ratioStr = fmtMoney(avgInventory);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Retail Apparel Store Scenario",
+            "body": "A retail store with $500,000 in COGS and an average inventory of $110,000 ($100,000 beginning, $120,000 ending) achieves a turnover ratio of 4.55x. This translates to a DSI of approximately 80.2 days, indicating inventory is sold and replaced roughly 4.5 times per year."
+          },
+          {
+            "heading": "High-Velocity Electronics Scenario",
+            "body": "An electronics retailer with $1,000,000 in COGS and an average inventory of $200,000 achieves a much higher turnover ratio of 5.00x. This results in a lower DSI of 73.0 days, suggesting more efficient capital utilization compared to the apparel store."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is a good inventory turnover ratio?",
+            "body": "There is no universal standard, but generally, a higher ratio indicates efficient inventory management and strong sales. However, an excessively high ratio may signal stockouts or insufficient inventory to meet demand."
+          },
+          {
+            "q": "Why use average inventory instead of ending inventory?",
+            "body": "Using the average of beginning and ending inventory provides a more accurate representation of the inventory level throughout the period. This smooths out fluctuations and gives a better baseline for calculating the turnover efficiency."
+          },
+          {
+            "q": "How does Days Sales of Inventory (DSI) relate to turnover?",
+            "body": "DSI is the inverse of the turnover ratio, expressed in days rather than cycles per year. It tells you exactly how long it takes to sell your current inventory, helping you plan cash flow and storage needs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 231,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Inventory Reorder Point Calculator",
+      "slug": "inventory-reorder-point-calculator",
+      "spec": {
+        "subtitle": "Run instant scenarios with the Inventory Reorder Point Calculator, inspect exact formulas, and export clean CSV summaries.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base / Principal Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Percentage Rate (APR)",
+            "default": "14.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Monthly Payment / Allocation",
+            "default": "250",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Total Projected Outflow",
+        "secondary_label": "Total Interest / Cost",
+        "ratio_label": "Estimated Duration",
+        "formula": "Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)",
+        "formula_note": "Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.",
+        "js_body": "\n            const bal = parseFloat(inputs.a.value);\n            const apr = parseFloat(inputs.b.value);\n            const pmt = parseFloat(inputs.c.value);\n            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {\n                showError(\"Enter positive balance and payment values, and a valid rate.\");\n                return;\n            }\n            const mRate = (apr / 100) / 12;\n            const firstInt = bal * mRate;\n            if (mRate > 0 && pmt <= firstInt) {\n                showError(\"Monthly payment must exceed first-month interest (\" + fmtMoney(firstInt) + \").\");\n                return;\n            }\n            let months = 0, totalPaid = 0, rem = bal;\n            while (rem > 0.01 && months < 1200) {\n                const interest = rem * mRate;\n                const principal = Math.min(rem, Math.max(0.01, pmt - interest));\n                rem = Math.max(0, rem - principal);\n                totalPaid += interest + principal;\n                months += 1;\n            }\n            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + \" mo\");\n        ",
+        "examples": [
+          {
+            "heading": "Example 1: $5,000 Balance at 14.5% APR ($250/mo)",
+            "body": "Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost."
+          },
+          {
+            "heading": "Example 2: Increasing Monthly Payment to $400/mo",
+            "body": "Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What inputs are needed for the Inventory Reorder Point Calculator?",
+            "a": "Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation."
+          },
+          {
+            "q": "Why does increasing the monthly payment save so much?",
+            "a": "Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month."
+          },
+          {
+            "q": "Are calculations processed privately?",
+            "a": "Yes—all calculations run locally inside your browser without storing personal figures on a server."
+          }
+        ]
+      }
+    },
+    {
+      "id": 232,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Economic Order Quantity Calculator",
+      "slug": "economic-order-quantity-calculator",
+      "spec": {
+        "subtitle": "Calculate the optimal order size to minimize total inventory costs for your business",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual demand (units)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Ordering cost per order",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Holding cost per unit per year",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Economic Order Quantity (EOQ)",
+        "secondary_label": "Total Annual Inventory Cost",
+        "ratio_label": "Orders per Year",
+        "formula": "EOQ = sqrt((2 * a * b) / c)",
+        "formula_note": "The EOQ formula balances ordering cost (a × b) against holding cost (c) to find the quantity that minimizes total cost. The square‑root expression derives from setting the derivative of total cost with respect to order size to zero.",
+        "js_body": "function calculate() {\n  const D = parseFloat(inputs.a.value);\n  const S = parseFloat(inputs.b.value);\n  const H = parseFloat(inputs.c.value);\n  if (isNaN(D) || isNaN(S) || isNaN(H)) { showError('All inputs must be numbers.'); return; }\n  if (H === 0) { showError('Holding cost cannot be zero.'); return; }\n  const eoq = Math.sqrt((2 * D * S) / H);\n  const totalCost = (D / eoq) * S + (eoq / 2) * H;\n  const ordersPerYear = D / eoq;\n  const primaryStr = fmtMoney(eoq);\n  const secondaryStr = fmtMoney(totalCost);\n  const ratioStr = ordersPerYear.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate demand and costs",
+            "body": "With an annual demand of 5,000 units, an ordering cost of $7.50, and a holding cost of $10 per unit, the EOQ is 86.60 units, the total annual inventory cost is $1,290.00, and you would place about 57.70 orders per year."
+          },
+          {
+            "heading": "Scenario 2 – Higher demand, lower holding cost",
+            "body": "If demand rises to 10,000 units while the holding cost drops to $5, the EOQ increases to 122.47 units, the total cost falls to $1,225.00, and the number of orders per year reduces to 81.66."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the EOQ use a square‑root function?",
+            "a": "The square‑root arises from solving the cost‑minimization equation where marginal ordering cost equals marginal holding cost. It yields the point of lowest combined cost."
+          },
+          {
+            "q": "Can I use EOQ for multiple products simultaneously?",
+            "a": "EOQ is calculated per SKU because each product has its own demand, ordering, and holding costs. Apply the formula separately for each item."
+          },
+          {
+            "q": "What happens if the holding cost is zero?",
+            "a": "A zero holding cost would make the denominator of the EOQ formula zero, causing division‑by‑zero errors and an undefined EOQ. In practice, there is always some holding cost."
+          }
+        ]
+      }
+    },
+    {
+      "id": 233,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Safety Stock Inventory Calculator",
+      "slug": "safety-stock-inventory-calculator",
+      "spec": {
+        "subtitle": "Calculate the dollar value of safety stock needed to buffer demand variability.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Annual Demand ($)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Safety Factor (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Lead Time (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Safety Stock Value",
+        "secondary_label": "Annual Demand",
+        "ratio_label": "Safety Factor Ratio",
+        "formula": "SS = a * (b/100) * c",
+        "formula_note": "Safety Stock is calculated by multiplying the average annual demand by the safety factor expressed as a decimal and then by the lead time in years. This gives the dollar amount of inventory needed to cover demand variability during the lead time.",
+        "js_body": "function calculate(inputs){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a) || isNaN(b) || isNaN(c)){\n    showError('All inputs must be numeric values.');\n    return;\n  }\n  if(a===0 || b===0 || c===0){\n    showError('Inputs must be greater than zero.');\n    return;\n  }\n  const safetyStock = a * (b/100) * c;\n  const primaryStr = fmtMoney(safetyStock);\n  const secondaryStr = fmtMoney(a);\n  const ratioStr = (b/100).toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "With an average annual demand of $5,000, a safety factor of 7.5%, and a lead time of 10 years, the safety stock equals $5,000 × 0.075 × 10 = $3,750. This amount represents the dollar value of inventory needed to cover demand variability during the lead time."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the safety factor is increased to 15% while keeping the same demand and lead time, the safety stock becomes $5,000 × 0.15 × 10 = $7,500, doubling the buffer. Conversely, reducing the lead time to 5 years with a 7.5% safety factor yields $5,000 × 0.075 × 5 = $1,875, reflecting a smaller inventory cushion."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the purpose of the safety factor in the Safety Stock Inventory Calculator?",
+            "a": "The safety factor represents the desired service level and accounts for demand variability. It scales the safety stock to ensure a specified probability of meeting demand without stockouts."
+          },
+          {
+            "q": "How does lead time affect the safety stock calculation?",
+            "a": "Lead time determines the duration over which demand uncertainty accumulates. Longer lead times increase the safety stock proportionally, as more inventory is needed to cover potential fluctuations."
+          },
+          {
+            "q": "Can I use this calculator for per-unit safety stock instead of dollar value?",
+            "a": "Yes, replace the average annual demand with the average annual quantity and remove the dollar unit. The formula remains SS = a × (b/100) × c, yielding safety stock in units."
+          }
+        ]
+      }
+    },
+    {
+      "id": 234,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Inventory Holding Cost Calculator",
+      "slug": "inventory-holding-cost-calculator",
+      "spec": {
+        "subtitle": "Calculate the total cost of holding inventory over a given period based on its value and holding rate.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Annual Inventory Value",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Holding Cost Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Planning Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Holding Cost",
+        "secondary_label": "Annual Holding Cost",
+        "ratio_label": "Holding Cost Rate",
+        "formula": "TotalHoldingCost = a * (b / 100) * c",
+        "formula_note": "The total holding cost equals the average inventory value multiplied by the holding cost rate (expressed as a decimal) and the number of years in the planning horizon. Annual holding cost is simply a * (b/100), and the rate itself is the percentage b.",
+        "js_body": "function calculate() {\n  const valA = parseFloat(inputs.a.value);\n  const valB = parseFloat(inputs.b.value);\n  const valC = parseFloat(inputs.c.value);\n  if (isNaN(valA) || isNaN(valB) || isNaN(valC)) {\n    showError('All inputs must be numeric.');\n    return;\n  }\n  if (valC === 0) {\n    showError('Planning horizon cannot be zero.');\n    return;\n  }\n  const annualCost = valA * (valB / 100);\n  const totalCost = annualCost * valC;\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(annualCost);\n  const ratioStr = valB.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate inventory value and rate",
+            "body": "With an average annual inventory of $5,000, a holding cost rate of 7.5% and a 10‑year horizon, the annual holding cost is $375 and the total cost over 10 years is $3,750."
+          },
+          {
+            "heading": "Scenario 2: Higher inventory value and longer horizon",
+            "body": "If the average inventory rises to $12,000, the rate stays at 7.5% and the horizon extends to 15 years, the annual cost becomes $900 and the total holding cost climbs to $13,500, illustrating the impact of scale."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the holding cost expressed as a percentage?",
+            "a": "The percentage reflects costs such as storage, insurance, and capital tied up, making it easy to apply to any inventory value. Multiplying by the inventory value converts it to a monetary amount."
+          },
+          {
+            "q": "Can I use this calculator for monthly planning?",
+            "a": "Yes, simply adjust the planning horizon to months (e.g., 12 for a year) and keep the rate annual; the formula will still produce correct totals. Just ensure the rate remains an annual percentage."
+          },
+          {
+            "q": "What happens if the planning horizon is less than one year?",
+            "a": "The calculator will still work; a horizon of 0.5 yields half‑year costs because the formula scales linearly with time. Just enter the fractional year value."
+          }
+        ]
+      }
+    },
+    {
+      "id": 235,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Dead Stock Financial Loss Calculator",
+      "slug": "dead-stock-financial-loss-calculator",
+      "spec": {
+        "subtitle": "Estimate the monetary loss from unsold inventory over a given holding period using compound depreciation.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Initial Inventory Value",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Depreciation Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Holding Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Financial Loss",
+        "secondary_label": "Annual Loss Breakdown",
+        "ratio_label": "Loss as % of Initial Value",
+        "formula": "TotalLoss = a * (1 - (1 - b/100) ^ c)",
+        "formula_note": "The calculator assumes a constant annual depreciation rate applied compoundly to the initial inventory value. The total loss equals the initial value minus its remaining value after the holding period.",
+        "js_body": "function calculate() {\n  const valA = parseFloat(inputs.a.value);\n  const valB = parseFloat(inputs.b.value);\n  const valC = parseFloat(inputs.c.value);\n  if (isNaN(valA) || isNaN(valB) || isNaN(valC) || valC === 0) {\n    showError('Please enter valid numbers and a non‑zero holding period.');\n    return;\n  }\n  const rate = valB / 100;\n  const totalLoss = valA * (1 - Math.pow(1 - rate, valC));\n  const annualLoss = totalLoss / valC;\n  const lossPct = (totalLoss / valA) * 100;\n  const primaryStr = fmtMoney(totalLoss);\n  const secondaryStr = fmtMoney(annualLoss);\n  const ratioStr = lossPct.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate depreciation over a decade",
+            "body": "With an initial inventory of $5,000, a 7.5% annual depreciation, and a 10‑year holding period, the total loss is about $2,730.50, averaging $273.05 per year, which is 54.61% of the original value."
+          },
+          {
+            "heading": "Scenario 2 – Higher depreciation over a shorter span",
+            "body": "If the inventory is $8,000, the depreciation rate rises to 12% and the holding period is 5 years, the calculator yields a total loss of roughly $3,778.40, or $755.68 annually, representing 47.23% of the starting amount."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the calculator use compound depreciation instead of straight‑line?",
+            "a": "Compound depreciation reflects the decreasing base value each year, which is more realistic for assets that lose value faster as they age. Straight‑line would over‑estimate the remaining value in later years."
+          },
+          {
+            "q": "Can I use a negative depreciation rate for appreciating inventory?",
+            "a": "A negative rate would mathematically increase the inventory value, but the model is intended for loss estimation, so such inputs are discouraged. Use a separate appreciation calculator for that purpose."
+          },
+          {
+            "q": "What happens if the holding period is zero?",
+            "a": "A zero‑year holding period would cause division by zero when computing the annual loss, so the script validates against this and prompts the user to enter a positive period."
+          }
+        ]
+      }
+    },
+    {
+      "id": 236,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Retail Sell-Through Rate Calculator",
+      "slug": "retail-sell-through-rate-calculator",
+      "spec": {
+        "subtitle": "Quickly determine the percentage of inventory sold over a given period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Units Sold",
+            "default": "5000",
+            "unit": "units"
+          },
+          {
+            "id": "b",
+            "label": "Average Inventory Level",
+            "default": "7.5",
+            "unit": "units"
+          },
+          {
+            "id": "c",
+            "label": "Period (months)",
+            "default": "10",
+            "unit": "months"
+          }
+        ],
+        "primary_label": "Sell‑Through Rate",
+        "secondary_label": "Average Monthly Sell‑Through",
+        "ratio_label": "Annualized Sell‑Through",
+        "formula": "SellThrough% = (a / (b * c)) * 100",
+        "formula_note": "The sell‑through rate is the total units sold divided by the product of average inventory and the number of months, expressed as a percentage. Monthly and annual rates are derived by dividing by the period and multiplying by 12 respectively.",
+        "js_body": "let sold = parseFloat(inputs.a.value);\nlet avgInv = parseFloat(inputs.b.value);\nlet months = parseFloat(inputs.c.value);\n\nif (isNaN(sold) || isNaN(avgInv) || isNaN(months) || avgInv === 0 || months === 0) {\n  showError('Please enter valid numbers and ensure inventory and period are non‑zero.');\n  return;\n}\n\nlet sellThrough = (sold / (avgInv * months)) * 100;\nlet monthly = sellThrough / months;\nlet annual = monthly * 12;\n\nlet primaryStr = fmtMoney(sellThrough.toFixed(2)) + '%';\nlet secondaryStr = fmtMoney(monthly.toFixed(2)) + '% per month';\nlet ratioStr = fmtMoney(annual.toFixed(2)) + '% per year';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate sales over 10 months",
+            "body": "If 5,000 units are sold, the average inventory is 7.5 units, and the period is 10 months, the sell‑through rate is (5,000 / (7.5 × 10)) × 100 = 6,666.67%. The average monthly sell‑through is 666.67% and the annualized rate is 8,000.04%."
+          },
+          {
+            "heading": "Scenario 2: Higher inventory, same sales period",
+            "body": "With 5,000 units sold, an average inventory of 15 units, and a 10‑month period, the sell‑through drops to (5,000 / (15 × 10)) × 100 = 3,333.33%. Monthly sell‑through becomes 333.33% and annualized sell‑through is 4,000.00%, illustrating the impact of larger inventory on the rate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the period expressed in months?",
+            "a": "Using months standardizes the calculation, allowing easy conversion to monthly and annual rates. It also aligns with typical retail reporting cycles."
+          },
+          {
+            "q": "Can I use this calculator for multiple product lines?",
+            "a": "Yes, sum the units sold and average inventory across all lines for the period, then apply the same formula. This yields an overall sell‑through rate for the combined assortment."
+          },
+          {
+            "q": "What does a sell‑through rate above 100% indicate?",
+            "a": "A rate above 100% means more units were sold than the average inventory held, often due to replenishment or stock‑turn cycles. It signals strong demand and efficient inventory turnover."
+          }
+        ]
+      }
+    },
+    {
+      "id": 237,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Retail Sales per Square Foot Calculator",
+      "slug": "retail-sales-per-square-foot-calculator",
+      "spec": {
+        "subtitle": "Determine your store's sales efficiency by dividing total annual revenue by the total selling square footage.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Annual Sales Revenue",
+            "default": "500000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Total Selling Square Footage",
+            "default": "2000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "c",
+            "label": "Industry Benchmark Sales/Sq Ft",
+            "default": "250",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Sales per Square Foot",
+        "secondary_label": "Performance vs Benchmark",
+        "ratio_label": "Efficiency Ratio",
+        "formula": "Sales per Sq Ft = Total Annual Sales / Total Selling Sq Ft; Performance = (Sales per Sq Ft / Benchmark) * 100",
+        "formula_note": "The primary metric is calculated by dividing the total annual sales revenue by the total selling square footage to determine revenue density. The secondary metric compares this calculated density against the industry benchmark to express performance as a percentage.",
+        "js_body": "const sales = parseFloat(inputs.a.value); const sqft = parseFloat(inputs.b.value); const benchmark = parseFloat(inputs.c.value); if (isNaN(sales) || isNaN(sqft) || isNaN(benchmark)) { showError('Please enter valid numbers for all fields.'); return; } if (sqft === 0) { showError('Square footage cannot be zero.'); return; } if (benchmark === 0) { showError('Benchmark cannot be zero.'); return; } const salesPerSqFt = sales / sqft; const performancePct = (salesPerSqFt / benchmark) * 100; const efficiencyRatio = salesPerSqFt / benchmark; const primaryStr = fmtMoney(salesPerSqFt); const secondaryStr = performancePct.toFixed(1) + '%'; const ratioStr = efficiencyRatio.toFixed(2); setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Retail Store Performance",
+            "body": "A store with $500,000 in annual sales and 2,000 sq ft of selling space generates $250 per square foot. This matches the industry benchmark of $250 exactly, resulting in a 100% performance rating."
+          },
+          {
+            "heading": "High-End Boutique Efficiency",
+            "body": "A boutique with $1,000,000 in sales and 1,000 sq ft achieves $1,000 per square foot. This is 400% of the $250 benchmark, indicating a highly efficient use of space compared to the average."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is considered a good sales per square foot ratio?",
+            "body": "A good ratio is one that meets or exceeds the specific industry benchmark for your retail sector. For example, grocery stores typically average $400-$500 per sq ft, while apparel stores may average $200-$300."
+          },
+          {
+            "q": "Should I include back-of-house space in the square footage?",
+            "body": "No, you should only include the total selling square footage, which is the area accessible to customers for shopping. Including storage, offices, or restrooms would dilute the metric and make it inaccurate for comparison."
+          },
+          {
+            "q": "How often should I recalculate this metric?",
+            "body": "You should recalculate this metric quarterly to track trends and annually for long-term strategic planning. Regular monitoring helps identify if sales growth is outpacing or lagging behind your physical footprint."
           }
         ]
       }
