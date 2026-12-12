@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 254,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Influencer Campaign ROI Calculator"
-    },
-    {
-      "id": 255,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Sponsored Content Rate Calculator"
-    },
-    {
-      "id": 256,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Social Media Engagement Rate Calculator"
-    },
-    {
-      "id": 257,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Cost per Lead Advertising Calculator"
-    },
-    {
-      "id": 258,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Cost per Acquisition Advertising Calculator"
-    },
-    {
-      "id": 259,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Return on Ad Spend Calculator"
-    },
-    {
-      "id": 260,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Marketing Budget Allocation Calculator"
-    },
-    {
-      "id": 261,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Google Ads CPC and Conversion Profit Calculator"
-    },
-    {
       "id": 262,
       "category": "Business, Freelance & Ecommerce",
       "title": "Facebook Ads Break-Even ROAS Calculator"
@@ -11679,6 +11639,534 @@
           {
             "q": "How does changing the commission rate affect the result?",
             "a": "A higher commission rate increases yearly earnings, reducing the break-even time. Conversely, a lower rate lengthens the time needed to recoup costs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 254,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Influencer Campaign ROI Calculator",
+      "slug": "influencer-campaign-roi-calculator",
+      "spec": {
+        "seo_title": "Influencer Campaign ROI Calculator: Measure 2026 Marketing Returns",
+        "meta_description": "Calculate the true ROI of your influencer marketing campaigns. Input costs, revenue, and engagement to determine net profit and break-even points instantly.",
+        "subtitle": "Determine the financial efficiency of your influencer partnerships by analyzing total investment against generated revenue.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Campaign Investment ($)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Attributed Revenue ($)",
+            "default": "12000",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Average Order Value ($)",
+            "default": "50",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Net Profit",
+        "secondary_label": "ROI Percentage",
+        "ratio_label": "Break-Even Orders",
+        "formula": "Net Profit = Attributed Revenue - Total Campaign Investment; ROI % = (Net Profit / Total Campaign Investment) * 100; Break-Even Orders = Total Campaign Investment / Average Order Value",
+        "formula_note": "Net profit is calculated by subtracting the total cost of the influencer campaign from the revenue directly attributed to that campaign. The ROI percentage expresses the return relative to the initial investment, while break-even orders indicate the minimum sales needed to cover costs.",
+        "key_factors": [
+          "Accuracy of revenue attribution methods (e.g., unique links vs. promo codes)",
+          "Negotiated fee structure (flat fee vs. performance-based commissions)",
+          "Influencer engagement rate and audience purchase intent"
+        ],
+        "js_body": "const inv = parseFloat(inputs.a.value);\nconst rev = parseFloat(inputs.b.value);\nconst aov = parseFloat(inputs.c.value);\n\nif (isNaN(inv) || isNaN(rev) || isNaN(aov)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (inv <= 0) {\n  showError('Total Campaign Investment must be greater than zero.');\n  return;\n}\n\nif (aov <= 0) {\n  showError('Average Order Value must be greater than zero.');\n  return;\n}\n\nconst netProfit = rev - inv;\nconst roiPercent = (netProfit / inv) * 100;\nconst breakEvenOrders = inv / aov;\n\nconst primaryStr = fmtMoney(netProfit);\nconst secondaryStr = roiPercent.toFixed(2) + '%';\nconst ratioStr = breakEvenOrders.toFixed(2);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Micro-Influencer Campaign",
+            "body": "With a $5,000 investment and $12,000 in attributed revenue, the net profit is $7,000. This results in a 140% ROI, requiring only 100 orders at a $50 AOV to break even."
+          },
+          {
+            "heading": "High-Cost Macro-Influencer Deal",
+            "body": "If the investment rises to $20,000 but revenue only reaches $25,000, the net profit drops to $5,000. The ROI falls to 25%, and the break-even point increases to 400 orders, highlighting the risk of high fixed costs."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I calculate attributed revenue for influencer campaigns?",
+            "a": "Use unique tracking links, dedicated promo codes, or UTM parameters to isolate sales generated by the influencer. This ensures that only direct conversions are counted in the ROI calculation."
+          },
+          {
+            "q": "What is a good ROI for influencer marketing?",
+            "a": "A generally accepted benchmark is an ROI of 100% or higher, meaning the campaign generates at least double the investment. However, this varies by industry, with luxury goods often accepting lower ROIs for brand awareness."
+          },
+          {
+            "q": "Should I include production costs in the campaign investment?",
+            "a": "Yes, include all direct costs such as creator fees, product gifting, shipping, and any paid amplification of the content. Excluding these costs will artificially inflate your ROI and misrepresent the campaign's true efficiency."
+          }
+        ]
+      }
+    },
+    {
+      "id": 255,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Sponsored Content Rate Calculator",
+      "slug": "sponsored-content-rate-calculator",
+      "spec": {
+        "seo_title": "2026 Sponsored Content Rate Calculator – Quick Pricing",
+        "meta_description": "Calculate the monthly sponsored content earnings, total contract revenue, and commission rate instantly using audience size, fee % and contract length.",
+        "subtitle": "Estimate your sponsored post income and contract value in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Monthly Audience Size",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Sponsor Fee Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Contract Duration",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Monthly Sponsored Earnings",
+        "secondary_label": "Total Contract Revenue",
+        "ratio_label": "Commission Rate",
+        "formula": "primary = a * (b/100); secondary = primary * 12 * c; ratio = b/100",
+        "formula_note": "The calculator multiplies the audience size by the sponsor fee percentage to get monthly earnings. It then annualises this figure and multiplies by the contract length for total revenue, while the commission rate is simply the fee percentage expressed as a decimal.",
+        "key_factors": [
+          "Audience size directly scales earnings.",
+          "Higher sponsor fee percentages increase monthly revenue.",
+          "Longer contract durations boost total contract value."
+        ],
+        "js_body": "const valA = parseFloat(inputs.a.value);\nconst valB = parseFloat(inputs.b.value);\nconst valC = parseFloat(inputs.c.value);\nif (isNaN(valA) || isNaN(valB) || isNaN(valC) || valC === 0) {\n  showError('Please enter valid numbers and a non‑zero contract duration.');\n  return;\n}\nconst primary = valA * (valB / 100);\nconst secondary = primary * 12 * valC;\nconst ratio = valB / 100;\nconst primaryStr = fmtMoney(primary);\nconst secondaryStr = fmtMoney(secondary);\nconst ratioStr = (ratio * 100).toFixed(2) + '%';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑size audience, standard fee",
+            "body": "With an audience of 8,000, a 10% sponsor fee and a 2‑year contract, monthly earnings are $800, total contract revenue reaches $19,200, and the commission rate is 10%."
+          },
+          {
+            "heading": "Scenario 2: Larger audience, lower fee",
+            "body": "If the audience grows to 12,000 but the sponsor fee drops to 6% over a 3‑year term, monthly earnings become $720, total revenue climbs to $25,920, and the commission rate is 6%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing the sponsor fee percentage affect the calculation?",
+            "a": "The fee percentage is applied directly to the audience size, so a higher % linearly increases monthly earnings. The total contract revenue scales accordingly."
+          },
+          {
+            "q": "Can I use this calculator for contracts shorter than a year?",
+            "a": "Yes, input the contract duration in years (e.g., 0.5 for six months). The formula will proportionally adjust the total revenue."
+          },
+          {
+            "q": "What units should I use for the audience size?",
+            "a": "Enter the total number of audience members or impressions you expect per month; the calculator treats the value as a monetary base for the fee percentage."
+          }
+        ]
+      }
+    },
+    {
+      "id": 256,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Social Media Engagement Rate Calculator",
+      "slug": "social-media-engagement-rate-calculator",
+      "spec": {
+        "seo_title": "2026 Social Media Engagement Rate Calculator – Boost Your ROI",
+        "meta_description": "Calculate your social media engagement rate instantly by entering total followers, likes, comments, and shares to gauge content performance.",
+        "subtitle": "Instantly compute your engagement rate to compare post performance across platforms.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Followers",
+            "default": "5000",
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Total Engagements (likes + comments + shares)",
+            "default": "750",
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Time Period (days)",
+            "default": "30",
+            "unit": "days"
+          }
+        ],
+        "primary_label": "Engagement Rate (%)",
+        "secondary_label": "Average Daily Engagements",
+        "ratio_label": "Engagements per Follower",
+        "formula": "Engagement Rate = (b / a) * 100",
+        "formula_note": "The calculator divides total engagements by total followers to find the proportion of engaged audience, then multiplies by 100 to express it as a percentage. It also derives average daily engagements and the raw engagements‑per‑follower ratio for deeper insight.",
+        "key_factors": [
+          "Audience size influences the denominator of the rate.",
+          "Content relevance drives the number of engagements.",
+          "Posting frequency and timing affect daily engagement totals."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||a===0||c===0){\n    showError('Enter valid numbers and ensure followers and period are greater than zero.');\n    return;\n  }\n  const rate = (b/a)*100;\n  const daily = b/c;\n  const ratio = b/a;\n  const primaryStr = rate.toFixed(2)+'%';\n  const secondaryStr = fmtMoney(daily)+' per day';\n  const ratioStr = fmtMoney(ratio);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Small brand launch",
+            "body": "With 5,000 followers, 750 total engagements over 30 days yield an engagement rate of 15.00%. The average daily engagements are 25, and the raw engagements‑per‑follower ratio is 0.15."
+          },
+          {
+            "heading": "Scenario 2 – Established influencer",
+            "body": "If an influencer has 120,000 followers and records 9,600 engagements in a 15‑day window, the rate climbs to 8.00%. Daily engagements rise to 640, while the engagements‑per‑follower ratio is 0.08, showing a larger audience but proportionally lower interaction."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does a higher follower count sometimes lower the engagement rate?",
+            "a": "Engagement rate measures proportion, so adding followers without matching engagement dilutes the percentage. Focus on quality interactions to keep the rate healthy."
+          },
+          {
+            "q": "Should I include video views in total engagements?",
+            "a": "Only count actions that reflect active participation—likes, comments, shares, and saves. Views are passive and can skew the metric."
+          },
+          {
+            "q": "How often should I recalculate the engagement rate?",
+            "a": "Recalculate after each major campaign or at least monthly to track trends. Frequent updates help spot content performance shifts early."
+          }
+        ]
+      }
+    },
+    {
+      "id": 257,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Cost per Lead Advertising Calculator",
+      "slug": "cost-per-lead-advertising-calculator",
+      "spec": {
+        "seo_title": "2026 Cost per Lead Advertising Calculator – Quick ROI Insight",
+        "meta_description": "Calculate your advertising cost per lead instantly using total spend, average CPC, and conversion rate. Optimize budgets and improve ROI in seconds.",
+        "subtitle": "Determine the exact cost of each lead based on spend, CPC, and conversion efficiency.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Advertising Spend",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average Cost per Click (CPC)",
+            "default": "7.5",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Lead Conversion Rate",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Cost per Lead",
+        "secondary_label": "Estimated Leads",
+        "ratio_label": "Clicks per Lead",
+        "formula": "Cost per Lead = a / ((a / b) * (c / 100))",
+        "formula_note": "The calculator first derives total clicks by dividing spend by CPC, then multiplies clicks by the conversion rate to estimate leads. Finally, total spend is divided by estimated leads to produce the cost per lead.",
+        "key_factors": [
+          "Total ad spend directly scales both clicks and cost per lead.",
+          "Higher CPC reduces the number of clicks for a given budget.",
+          "Improving conversion rate lowers the cost per lead dramatically."
+        ],
+        "js_body": "function calculate(){\n  const spend = parseFloat(inputs.a.value);\n  const cpc = parseFloat(inputs.b.value);\n  const conv = parseFloat(inputs.c.value);\n  if(isNaN(spend)||isNaN(cpc)||isNaN(conv)||cpc===0||conv===0){\n    showError('Please enter valid numbers and ensure CPC and conversion rate are non‑zero.');\n    return;\n  }\n  const clicks = spend / cpc;\n  const leads = clicks * (conv/100);\n  const costPerLead = spend / leads;\n  const primaryStr = fmtMoney(costPerLead);\n  const secondaryStr = Math.round(leads).toString();\n  const ratioStr = fmtMoney(clicks / leads);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: $5,000 spend, $7.5 CPC, 10% conversion",
+            "body": "With $5,000 budget and a $7.5 CPC you get about 667 clicks. At a 10% conversion rate this yields roughly 67 leads, resulting in a cost per lead of $75.00."
+          },
+          {
+            "heading": "Scenario 2: $10,000 spend, $5 CPC, 5% conversion",
+            "body": "A $10,000 spend at $5 per click generates 2,000 clicks. With a 5% conversion rate you acquire about 100 leads, so each lead costs $100.00, higher than Scenario 1 due to the lower conversion rate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing the CPC affect the cost per lead?",
+            "a": "A higher CPC reduces the number of clicks you can buy with a fixed budget, which lowers the total leads and raises the cost per lead. Conversely, a lower CPC increases clicks and can lower the cost per lead if conversion stays constant."
+          },
+          {
+            "q": "Can I use this calculator for monthly budgeting?",
+            "a": "Yes, simply input your expected monthly spend, average CPC, and expected conversion rate to see the monthly cost per lead. Adjust the numbers to model different budget scenarios."
+          },
+          {
+            "q": "What if my conversion rate is expressed as a decimal?",
+            "a": "Enter the conversion rate as a percentage (e.g., 12.5 for 12.5%). The calculator automatically divides it by 100 in the formula."
+          }
+        ]
+      }
+    },
+    {
+      "id": 258,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Cost per Acquisition Advertising Calculator",
+      "slug": "cost-per-acquisition-advertising-calculator",
+      "spec": {
+        "seo_title": "2026 CPA Calculator: Boost Ad ROI in Minutes",
+        "meta_description": "Calculate your Cost per Acquisition instantly, see how ad spend translates to revenue, and optimize campaigns for maximum ROI.",
+        "subtitle": "Instantly compute your CPA to gauge ad effectiveness and refine spend.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Ad Spend",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Conversion Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Customer Lifetime Value",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Cost per Acquisition",
+        "secondary_label": "Total Revenue",
+        "ratio_label": "ROI",
+        "formula": "CPA = Total Ad Spend / (Conversion Rate / 100)",
+        "formula_note": "The CPA is calculated by dividing the total ad spend by the number of conversions, which is the conversion rate expressed as a decimal. This gives the average cost spent to acquire one customer.",
+        "key_factors": [
+          "Ad spend efficiency",
+          "Conversion rate accuracy",
+          "Customer lifetime value estimation"
+        ],
+        "js_body": "var a = parseFloat(inputs.a.value); var b = parseFloat(inputs.b.value); var c = parseFloat(inputs.c.value); if(isNaN(a)||isNaN(b)||isNaN(c)){ showError('All inputs must be numbers'); return;} if(b===0){ showError('Conversion rate cannot be zero'); return;} var cpa = a / (b/100); var revenue = (b/100) * c; var roi = revenue / a; var primaryStr = fmtMoney(cpa); var secondaryStr = fmtMoney(revenue); var ratioStr = (roi*100).toFixed(2)+'%'; setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "With a $5,000 ad spend and a 7.5% conversion rate, the CPA is $66.67. If the customer lifetime value is 10 years, the total revenue is $750, and the ROI is 15.00%."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "Increasing the ad spend to $10,000 while keeping the same conversion rate halves the CPA to $33.33. The higher spend yields $1,500 in revenue, raising the ROI to 15.00% as well."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the conversion rate affect CPA?",
+            "a": "A higher conversion rate reduces the number of conversions needed per dollar spent, lowering the CPA. Conversely, a lower rate increases CPA, indicating less efficient spend."
+          },
+          {
+            "q": "What if the customer lifetime value is zero?",
+            "a": "If the lifetime value is zero, the total revenue will be zero, resulting in a 0% ROI regardless of ad spend. This signals that the campaign may not be generating profitable customers."
+          },
+          {
+            "q": "Can I use this calculator for multiple campaigns?",
+            "a": "Yes, input each campaign's ad spend and conversion rate separately to compare CPAs and ROIs. This helps identify which campaigns deliver the best cost efficiency."
+          }
+        ]
+      }
+    },
+    {
+      "id": 259,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Return on Ad Spend Calculator",
+      "slug": "return-on-ad-spend-calculator",
+      "spec": {
+        "seo_title": "ROAS Calculator 2026: Calculate Ad Spend ROI Instantly",
+        "meta_description": "Calculate your Return on Ad Spend (ROAS) instantly. Input revenue and ad costs to determine profitability and optimize your marketing budget.",
+        "subtitle": "Determine the efficiency of your advertising campaigns by calculating revenue generated per dollar spent.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Ad Revenue ($)",
+            "default": "10000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Total Ad Spend ($)",
+            "default": "2500",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Break-Even ROAS Ratio",
+            "default": "1.5",
+            "unit": "x"
+          }
+        ],
+        "primary_label": "ROAS Ratio",
+        "secondary_label": "Net Profit from Ads",
+        "ratio_label": "Profit Margin %",
+        "formula": "ROAS = (Total Ad Revenue / Total Ad Spend); Net Profit = (Total Ad Revenue - Total Ad Spend); Profit Margin = ((Total Ad Revenue - Total Ad Spend) / Total Ad Revenue) * 100",
+        "formula_note": "ROAS is calculated by dividing the total revenue attributed to ads by the total cost of those ads. The net profit subtracts ad spend from revenue, while the margin percentage shows the portion of revenue retained as profit.",
+        "key_factors": [
+          "Accuracy of attribution models in tracking ad-driven sales",
+          "Average order value and customer lifetime value",
+          "Creative performance and audience targeting precision"
+        ],
+        "js_body": "const rev = parseFloat(inputs.a.value);\nconst spend = parseFloat(inputs.b.value);\nconst breakeven = parseFloat(inputs.c.value);\n\nif (isNaN(rev) || isNaN(spend) || isNaN(breakeven)) {\n  showError('Please enter valid numbers for all fields.');\n  return;\n}\n\nif (spend <= 0) {\n  showError('Ad Spend must be greater than zero.');\n  return;\n}\n\nconst roas = rev / spend;\nconst netProfit = rev - spend;\nconst margin = (netProfit / rev) * 100;\n\nconst primaryStr = roas.toFixed(2) + 'x';\nconst secondaryStr = fmtMoney(netProfit);\nconst ratioStr = margin.toFixed(2) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Ecommerce Campaign",
+            "body": "With $10,000 in ad revenue and $2,500 in spend, the ROAS is 4.0x. This generates a net profit of $7,500, indicating a highly efficient campaign."
+          },
+          {
+            "heading": "Low-Performance Scenario",
+            "body": "If revenue drops to $3,000 while spend remains at $2,500, the ROAS falls to 1.2x. The net profit shrinks to $500, signaling the need for immediate optimization."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is a good ROAS ratio for 2026?",
+            "a": "A generally accepted benchmark is 4:1, meaning $4 in revenue for every $1 spent. However, this varies significantly by industry and profit margins."
+          },
+          {
+            "q": "How does ROAS differ from ROI?",
+            "a": "ROAS measures revenue generated per dollar spent on ads, while ROI calculates the net profit relative to the total investment. ROAS does not account for product costs, whereas ROI does."
+          },
+          {
+            "q": "Can ROAS be negative?",
+            "a": "No, ROAS is a ratio of revenue to spend, so it is always positive if both values are positive. However, a low ROAS can still result in a negative net profit if it falls below the break-even point."
+          }
+        ]
+      }
+    },
+    {
+      "id": 260,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Marketing Budget Allocation Calculator",
+      "slug": "marketing-budget-allocation-calculator",
+      "spec": {
+        "seo_title": "2026 Marketing Budget Allocation Calculator – Optimize Spend",
+        "meta_description": "Calculate the ideal annual marketing budget, monthly spend, and ROI projection based on revenue, desired spend percentage, and planning horizon.",
+        "subtitle": "Determine how much to allocate to marketing each year, month, and over a multi‑year horizon.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Annual Revenue",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Desired Marketing Spend %",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Marketing Budget",
+        "secondary_label": "Monthly Allocation",
+        "ratio_label": "ROI Projection Ratio",
+        "formula": "primary = a * (b/100); secondary = primary / 12; ratio = (primary * c) / a",
+        "formula_note": "The annual budget equals total revenue multiplied by the chosen spend percentage. The ratio shows the cumulative budget over the horizon relative to the original revenue.",
+        "key_factors": [
+          "Revenue growth expectations",
+          "Industry‑standard spend percentages",
+          "Length of the planning horizon"
+        ],
+        "js_body": "function calculate(){\n  const rev = parseFloat(inputs.a.value);\n  const pct = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(rev)||isNaN(pct)||isNaN(years)||rev===0){\n    showError('Please enter valid numbers and ensure revenue is non‑zero.');\n    return;\n  }\n  const primary = rev * (pct/100);\n  if(isNaN(primary)){\n    showError('Calculation resulted in an invalid budget.');\n    return;\n  }\n  const secondary = primary / 12;\n  const ratio = (primary * years) / rev; // equals (pct/100)*years\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary) + '/mo';\n  const ratioStr = ratio.toFixed(2) + '×';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑size SaaS company",
+            "body": "With $5,000 k revenue, a 7.5% spend target, and a 10‑year horizon, the calculator yields an annual budget of $375,000, a monthly allocation of $31,250, and an ROI projection ratio of 0.75×."
+          },
+          {
+            "heading": "Scenario 2 – Fast‑growing startup",
+            "body": "If revenue rises to $12,000 k, the spend % stays at 7.5%, and the horizon shortens to 5 years, the annual budget becomes $900,000, monthly $75,000, and the ratio climbs to 0.38×, reflecting a shorter cumulative spend period."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing the spend % affect the budget?",
+            "a": "The budget scales linearly with the percentage; doubling the % doubles both annual and monthly allocations while the ratio adjusts proportionally."
+          },
+          {
+            "q": "Can I use this calculator for non‑USD currencies?",
+            "a": "Yes, replace the $ unit with your currency symbol; the math remains identical as long as revenue is expressed in the same currency."
+          },
+          {
+            "q": "What does the ROI Projection Ratio represent?",
+            "a": "It shows how many times the cumulative marketing spend over the chosen horizon equals the initial revenue, helping assess long‑term investment intensity."
+          }
+        ]
+      }
+    },
+    {
+      "id": 261,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Google Ads CPC and Conversion Profit Calculator",
+      "slug": "google-ads-cpc-and-conversion-profit-calculator",
+      "spec": {
+        "seo_title": "2026 Google Ads CPC & Conversion Profit Calculator – Maximize ROI",
+        "meta_description": "Quickly estimate profit, revenue per conversion, and profit margin from your Google Ads spend, conversion rate, and order value.",
+        "subtitle": "Calculate net profit, revenue per conversion, and profit margin for Google Ads campaigns in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Ad Spend",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Conversion Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Average Order Value",
+            "default": "10",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Estimated Net Profit",
+        "secondary_label": "Revenue per Conversion",
+        "ratio_label": "Profit Margin %",
+        "formula": "((a * (b/100) * c) - a)",
+        "formula_note": "Revenue is ad spend multiplied by conversion rate and average order value. Net profit subtracts the original ad spend from that revenue, and profit margin is profit divided by revenue.",
+        "key_factors": [
+          "Higher conversion rates increase revenue faster than spend.",
+          "Larger average order values boost profit per conversion.",
+          "Reducing ad spend while maintaining conversions improves margin."
+        ],
+        "js_body": "function calculate(){\n  const spend = parseFloat(inputs.a.value);\n  const convRate = parseFloat(inputs.b.value);\n  const orderVal = parseFloat(inputs.c.value);\n  if(isNaN(spend)||isNaN(convRate)||isNaN(orderVal)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  const revenue = spend * (convRate/100) * orderVal;\n  const profit = revenue - spend;\n  const margin = revenue===0 ? 0 : (profit / revenue) * 100;\n  const primaryStr = fmtMoney(profit);\n  const secondaryStr = fmtMoney(orderVal);\n  const ratioStr = margin.toFixed(2) + \"%\";\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate spend and conversion",
+            "body": "With $5,000 ad spend, a 7.5% conversion rate and $10 order value, revenue equals $3,750, net profit is -$1,250, and profit margin is -33.33%."
+          },
+          {
+            "heading": "Scenario 2 – Higher order value",
+            "body": "If the average order value rises to $25 while spend and conversion stay the same, revenue becomes $9,375, net profit $4,375, and profit margin improves to 46.67%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the conversion rate represent?",
+            "a": "It is the percentage of ad clicks that result in a sale. A higher rate means more of your traffic converts into revenue."
+          },
+          {
+            "q": "Can I use this calculator for daily budgets?",
+            "a": "Yes, just input the daily spend as the ad spend value. The formula scales linearly with the amount you enter."
+          },
+          {
+            "q": "Why might the profit be negative?",
+            "a": "If the revenue generated (spend × conversion × order value) is less than the ad spend, the calculator shows a loss, indicating the campaign isn’t profitable."
           }
         ]
       }
