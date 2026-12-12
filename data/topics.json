@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 246,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Subscription Box Profitability Calculator"
-    },
-    {
-      "id": 247,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Ecommerce Shipping Cost and Profit Calculator"
-    },
-    {
-      "id": 248,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Free Shipping Threshold Profit Calculator"
-    },
-    {
-      "id": 249,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Product Bundle Pricing Calculator"
-    },
-    {
-      "id": 250,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Discount Campaign Profit Impact Calculator"
-    },
-    {
-      "id": 251,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Coupon Code Profitability Calculator"
-    },
-    {
-      "id": 252,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Affiliate Commission Income Calculator"
-    },
-    {
-      "id": 253,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Affiliate Marketing Break-Even Calculator"
-    },
-    {
       "id": 254,
       "category": "Business, Freelance & Ecommerce",
       "title": "Influencer Campaign ROI Calculator"
@@ -11191,6 +11151,534 @@
           {
             "q": "What if my projection period isn’t a whole number of years?",
             "a": "Enter the period as a decimal (e.g., 3.5 for three and a half years). The formula will scale the annual profit proportionally."
+          }
+        ]
+      }
+    },
+    {
+      "id": 246,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Subscription Box Profitability Calculator",
+      "slug": "subscription-box-profitability-calculator",
+      "spec": {
+        "seo_title": "Subscription Box Profitability Calculator 2026: LTV & CAC",
+        "meta_description": "Calculate your subscription box unit economics. Analyze LTV, CAC, and monthly profit margins to ensure sustainable growth in 2026.",
+        "subtitle": "Determine the true profitability of your subscription box model by analyzing customer lifetime value against acquisition costs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Revenue Per Subscriber ($)",
+            "default": "25.00",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average Customer Lifetime (Months)",
+            "default": "8",
+            "unit": "mo"
+          },
+          {
+            "id": "c",
+            "label": "Customer Acquisition Cost ($)",
+            "default": "45.00",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Customer Lifetime Value (LTV)",
+        "secondary_label": "LTV to CAC Ratio",
+        "ratio_label": "Break-Even Months",
+        "formula": "LTV = (Revenue * Lifetime); Ratio = LTV / CAC; BreakEven = CAC / Revenue",
+        "formula_note": "LTV is calculated by multiplying the monthly revenue per subscriber by the average lifetime in months. The LTV:CAC ratio divides this total value by the acquisition cost to determine efficiency.",
+        "key_factors": [
+          "Churn rate directly reduces the average customer lifetime",
+          "Marketing spend efficiency impacts the Customer Acquisition Cost",
+          "Product margin determines the actual revenue contribution per box"
+        ],
+        "js_body": "const rev = parseFloat(inputs.a.value);\nconst life = parseFloat(inputs.b.value);\nconst cac = parseFloat(inputs.c.value);\n\nif (isNaN(rev) || isNaN(life) || isNaN(cac)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (rev <= 0 || cac <= 0) {\n  showError('Revenue and CAC must be greater than zero.');\n  return;\n}\n\nconst ltv = rev * life;\nconst ratio = cac === 0 ? 0 : ltv / cac;\nconst breakEven = rev === 0 ? 0 : cac / rev;\n\nconst primaryStr = fmtMoney(ltv);\nconst secondaryStr = ratio.toFixed(2) + ':1';\nconst ratioStr = breakEven.toFixed(1) + ' months';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Beauty Box Scenario",
+            "body": "With a $25 monthly price point and an 8-month average lifetime, the LTV is $200. If your CAC is $45, your LTV:CAC ratio is 4.44:1, indicating a healthy and scalable business model."
+          },
+          {
+            "heading": "High-Cost Niche Box Scenario",
+            "body": "For a premium $50 box with a shorter 6-month lifetime, the LTV drops to $300. With a higher CAC of $120 due to targeted ads, the ratio is 2.5:1, which is still profitable but leaves less room for error compared to the standard model."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is a good LTV to CAC ratio for subscription boxes?",
+            "a": "A ratio of 3:1 or higher is generally considered healthy for subscription businesses. Ratios below 1:1 indicate that you are losing money on every new customer acquired."
+          },
+          {
+            "q": "How does churn affect this calculation?",
+            "a": "Churn directly reduces the Average Customer Lifetime (ACL) input. A higher churn rate lowers the LTV, which can significantly impact the LTV:CAC ratio and overall profitability."
+          },
+          {
+            "q": "Should I include shipping costs in the revenue input?",
+            "a": "Ideally, the 'Monthly Revenue' input should represent the gross revenue per subscriber. However, for a more accurate profitability view, you should subtract variable costs like shipping and product costs from this figure before calculating LTV."
+          }
+        ]
+      }
+    },
+    {
+      "id": 247,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Ecommerce Shipping Cost and Profit Calculator",
+      "slug": "ecommerce-shipping-cost-and-profit-calculator",
+      "spec": {
+        "seo_title": "2026 Ecommerce Shipping & Profit Calculator – Quick Estimate",
+        "meta_description": "Calculate total shipping costs, net profit, and profit margin for your ecommerce store using order value, shipping rate, and order volume in seconds.",
+        "subtitle": "Instantly see how shipping fees affect your bottom line.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average order value",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Shipping cost % of order value",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Orders per month",
+            "default": "10",
+            "unit": "orders"
+          }
+        ],
+        "primary_label": "Total Shipping Cost",
+        "secondary_label": "Net Profit",
+        "ratio_label": "Profit Margin",
+        "formula": "primary = a * c * (b/100); secondary = a * c - primary; ratio = (secondary / (a * c)) * 100",
+        "formula_note": "First, the total shipping cost equals average order value times order count times the shipping‑percentage. Then net profit subtracts that shipping cost from total revenue, and profit margin is profit divided by revenue expressed as a percent.",
+        "key_factors": [
+          "Average order value determines revenue per sale.",
+          "Shipping percentage reflects carrier rates or free‑shipping thresholds.",
+          "Order volume drives the scale of both revenue and shipping expense."
+        ],
+        "js_body": "function calculate(){\n  const av = parseFloat(inputs.a.value);\n  const sp = parseFloat(inputs.b.value);\n  const vol = parseFloat(inputs.c.value);\n  if(isNaN(av)||isNaN(sp)||isNaN(vol)||vol===0){\n    showError('Please enter valid numbers and ensure orders per month is not zero.');\n    return;\n  }\n  const totalRevenue = av * vol;\n  const totalShipping = totalRevenue * (sp/100);\n  const netProfit = totalRevenue - totalShipping;\n  const profitMargin = (netProfit/totalRevenue)*100;\n  const primaryStr = fmtMoney(totalShipping);\n  const secondaryStr = fmtMoney(netProfit);\n  const ratioStr = profitMargin.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate volume",
+            "body": "With an average order of $5,000, a 7.5% shipping rate, and 10 orders per month, total shipping costs are $3,750, net profit $46,250, and profit margin 93.5%."
+          },
+          {
+            "heading": "Scenario 2 – Higher volume, lower shipping rate",
+            "body": "If the order value stays $5,000, shipping drops to 5%, and orders rise to 30 per month, shipping costs become $7,500, net profit $142,500, and profit margin 95.0%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator treat free‑shipping promotions?",
+            "a": "Adjust the shipping % input to reflect the effective rate after discounts. The formula always uses the percentage you provide."
+          },
+          {
+            "q": "Can I use this for multiple product lines?",
+            "a": "Yes, calculate a weighted average order value across lines and input that figure. The result will represent the combined portfolio."
+          },
+          {
+            "q": "What if my shipping costs include fixed fees per order?",
+            "a": "Add those fixed fees to the average order value before applying the percentage, or include them as an extra input in a custom version of the calculator."
+          }
+        ]
+      }
+    },
+    {
+      "id": 248,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Free Shipping Threshold Profit Calculator",
+      "slug": "free-shipping-threshold-profit-calculator",
+      "spec": {
+        "seo_title": "Free Shipping Threshold Profit Calculator – Boost Margin 2026",
+        "meta_description": "Calculate how much profit you gain by setting a free‑shipping threshold, factoring order value, margin % and customer lifespan.",
+        "subtitle": "Determine the incremental profit from offering free shipping based on average order size, margin rate, and customer lifespan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Order Value",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Gross Margin",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Average Customer Lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Profit Increase",
+        "secondary_label": "Profit per Order",
+        "ratio_label": "ROI Ratio",
+        "formula": "primary = a * (b/100) * c * 0.10",
+        "formula_note": "The calculator assumes a 10% uplift in order frequency once free shipping is offered. It multiplies average order value, margin fraction, lifespan and the uplift factor to estimate yearly profit gain.",
+        "key_factors": [
+          "Average order value determines baseline revenue per sale.",
+          "Gross margin percentage converts revenue into profit.",
+          "Customer lifespan scales the effect over the relationship duration."
+        ],
+        "js_body": "function calculate(){\n  const av = parseFloat(inputs.a.value);\n  const mr = parseFloat(inputs.b.value);\n  const ls = parseFloat(inputs.c.value);\n  if(isNaN(av)||isNaN(mr)||isNaN(ls)||ls===0){\n    showError('Please enter valid numbers and ensure lifespan is not zero.');\n    return;\n  }\n  const profitPerOrder = av * (mr/100);\n  const annualIncrease = profitPerOrder * ls * 0.10;\n  const roi = annualIncrease / (av * ls);\n  const primaryStr = fmtMoney(annualIncrease);\n  const secondaryStr = fmtMoney(profitPerOrder);\n  const ratioStr = (roi*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Default values",
+            "body": "With an average order value of $5,000, a 7.5% margin and a 10‑year customer lifespan, the calculator shows an annual profit increase of $375, a profit per order of $375, and an ROI ratio of 0.75%."
+          },
+          {
+            "heading": "Scenario 2 – Higher sales and margin",
+            "body": "If the average order rises to $8,000, margin to 12% and lifespan drops to 5 years, profit per order becomes $960, annual profit increase $480, and ROI ratio climbs to 1.20%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the 10% uplift factor affect the result?",
+            "a": "It represents the estimated increase in order frequency when free shipping is offered. Adjust the factor if your data suggests a different uplift."
+          },
+          {
+            "q": "Can I use this calculator for multiple product categories?",
+            "a": "Yes, input the weighted average order value and margin for the combined categories. The result reflects the overall profit impact."
+          },
+          {
+            "q": "What if my customers have a lifespan shorter than a year?",
+            "a": "Enter the lifespan in years (e.g., 0.5 for six months). The formula scales proportionally, so the profit increase will be reduced accordingly."
+          }
+        ]
+      }
+    },
+    {
+      "id": 249,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Product Bundle Pricing Calculator",
+      "slug": "product-bundle-pricing-calculator",
+      "spec": {
+        "seo_title": "Free Product Bundle Pricing Calculator – Quick Quote 2026",
+        "meta_description": "Calculate the total cost, annual savings, and ROI of product bundles instantly by entering base price, discount rate, and bundle duration.",
+        "subtitle": "Instantly compute bundle cost, savings, and yearly ROI for any product mix.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base product price per unit",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Discount rate per unit",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Bundle duration",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Bundle Cost",
+        "secondary_label": "Discounted Annual Cost",
+        "ratio_label": "Cost per Year",
+        "formula": "totalCost = a * (1 - b/100) * c",
+        "formula_note": "The calculator first reduces the base price by the discount percentage, then multiplies by the number of years to get the total bundle cost. Secondary outputs are derived by dividing the total cost by the duration for annual cost and comparing discounted vs original price.",
+        "key_factors": [
+          "Base price of individual product",
+          "Discount percentage applied to each unit",
+          "Length of the bundle in years"
+        ],
+        "js_body": "function calculate(){ const a = parseFloat(inputs.a.value); const b = parseFloat(inputs.b.value); const c = parseFloat(inputs.c.value); if(isNaN(a)||isNaN(b)||isNaN(c)){ showError('Please enter valid numbers.'); return; } if(c===0){ showError('Bundle duration cannot be zero.'); return; } const discounted = a * (1 - b/100); const total = discounted * c; const annual = discounted; const costPerYear = total / c; setOutputs(fmtMoney(total), fmtMoney(annual), fmtMoney(costPerYear)); }",
+        "examples": [
+          {
+            "heading": "Scenario 1: Standard bundle",
+            "body": "With a base price of $5,000, a 7.5% discount, and a 10‑year duration, the discounted annual cost is $4,625. The total bundle cost equals $46,250 and the cost per year remains $4,625."
+          },
+          {
+            "heading": "Scenario 2: Higher discount, shorter term",
+            "body": "If the base price rises to $8,000, the discount increases to 15%, and the bundle lasts 5 years, the discounted annual cost becomes $6,800. The total cost is $34,000, yielding the same $6,800 cost per year."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the discount affect the total bundle price?",
+            "a": "The discount reduces the base price before any multiplication by the bundle duration. A higher discount directly lowers both the annual and total costs."
+          },
+          {
+            "q": "Can I use this calculator for monthly subscriptions?",
+            "a": "Yes, just enter the monthly price as the base price and set the duration to the number of months. The outputs will reflect monthly totals."
+          },
+          {
+            "q": "What if my bundle duration is less than one year?",
+            "a": "Enter the duration in years as a decimal (e.g., 0.5 for six months). The calculator will correctly compute proportional costs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 250,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Discount Campaign Profit Impact Calculator",
+      "slug": "discount-campaign-profit-impact-calculator",
+      "spec": {
+        "seo_title": "2026 Discount Campaign Profit Impact Calculator – Boost",
+        "meta_description": "Calculate how a discount campaign affects your profit over time, using discount rate, baseline revenue, and campaign duration for data‑driven decisions.",
+        "subtitle": "Estimate the net profit change from running a discount campaign over a set period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Monthly Revenue (pre‑discount)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Discount Percentage Applied",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Campaign Duration",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Profit Change",
+        "secondary_label": "Adjusted Revenue",
+        "ratio_label": "Profit Impact Ratio",
+        "formula": "primary = -a * (b/100) * 12 * c; secondary = a * (1 - b/100); ratio = (secondary - a) / a;",
+        "formula_note": "The primary metric computes the total revenue loss by applying the discount percentage to the monthly revenue, scaling it to yearly figures and the campaign length. The secondary metric shows the revenue after discount, and the ratio expresses this change as a proportion of the original revenue.",
+        "key_factors": [
+          "Discount percentage directly reduces per‑sale revenue.",
+          "Campaign length amplifies the cumulative impact.",
+          "Higher baseline revenue magnifies absolute profit loss."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and ensure duration is not zero.');\n    return;\n  }\n  const primary = -a * (b/100) * 12 * c;\n  const secondary = a * (1 - b/100);\n  const ratio = (secondary - a) / a;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = (ratio * 100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Modest discount over a decade",
+            "body": "With a $5,000 monthly revenue, a 7.5% discount for 10 years, the calculator shows a net profit loss of $45,000, adjusted revenue of $4,625, and a profit impact ratio of -7.50%."
+          },
+          {
+            "heading": "Scenario 2: Higher discount for a shorter period",
+            "body": "If the discount rises to 15% but the campaign lasts only 3 years, the net profit loss drops to $27,000, adjusted revenue becomes $4,250, and the ratio remains -15.00%, illustrating the stronger per‑sale effect despite a shorter duration."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does a negative Net Profit Change indicate?",
+            "a": "It represents revenue lost due to the discount. A larger negative value means a greater impact on profit."
+          },
+          {
+            "q": "Can I use weekly revenue instead of monthly?",
+            "a": "Yes, replace the monthly figure with weekly revenue and adjust the formula multiplier from 12 to 52 for accurate yearly scaling."
+          },
+          {
+            "q": "Does the calculator consider increased sales volume from discounts?",
+            "a": "No, this model assumes revenue per period stays constant. To factor volume lift, modify the baseline revenue accordingly before using the calculator."
+          }
+        ]
+      }
+    },
+    {
+      "id": 251,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Coupon Code Profitability Calculator",
+      "slug": "coupon-code-profitability-calculator",
+      "spec": {
+        "seo_title": "2026 Coupon Code Profitability Calculator – Maximize Savings",
+        "meta_description": "Calculate the net profit impact of offering coupon codes by inputting average order value, discount rate, and redemption period. Quick, accurate insights for freelancers and e‑commerce sellers.",
+        "subtitle": "Estimate how discount coupons affect your bottom line over time.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Order Value",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Discount Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Redemption Period (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Profit After Discounts",
+        "secondary_label": "Total Discount Cost",
+        "ratio_label": "Profitability Ratio",
+        "formula": "primary = a * c * (1 - b/100); secondary = a * c * (b/100); ratio = primary / secondary",
+        "formula_note": "The calculator multiplies the average order value (a) by the number of years (c) to get total sales, then applies the discount rate (b) to separate net profit and discount cost. The profitability ratio compares net profit to discount cost, showing how many dollars of profit are earned per dollar discounted.",
+        "key_factors": [
+          "Average order value determines the revenue base affected by coupons.",
+          "Discount percentage directly reduces revenue per transaction.",
+          "Redemption period length scales the total impact over time."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  const discountRate = b/100;\n  const primary = a * c * (1 - discountRate);\n  const secondary = a * c * discountRate;\n  if(secondary===0){\n    showError('Discount cost cannot be zero for ratio calculation.');\n    return;\n  }\n  const ratio = primary / secondary;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2) + ':1';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate discount over 10 years",
+            "body": "With an average order value of $5,000, a 7.5% discount, and a 10‑year redemption period, net profit after discounts is $46,250, total discount cost is $3,750, yielding a profitability ratio of 12.33:1."
+          },
+          {
+            "heading": "Scenario 2 – Higher discount over 5 years",
+            "body": "If the discount rises to 15% while the period shortens to 5 years, net profit becomes $21,250, discount cost $5,000, and the ratio drops to 4.25:1, showing reduced efficiency."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator treat seasonal spikes in coupon usage?",
+            "a": "It assumes a constant redemption rate over the chosen period. Seasonal spikes can be modeled by adjusting the average order value or redemption period accordingly."
+          },
+          {
+            "q": "Can I use the tool for one‑time promotions?",
+            "a": "Yes—set the redemption period to 1 year (or less) and input the expected average order value for that promotion to see the immediate profit impact."
+          },
+          {
+            "q": "What does a profitability ratio below 1 mean?",
+            "a": "A ratio below 1 indicates that the discount cost exceeds the net profit generated, suggesting the coupon strategy is financially detrimental."
+          }
+        ]
+      }
+    },
+    {
+      "id": 252,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Affiliate Commission Income Calculator",
+      "slug": "affiliate-commission-income-calculator",
+      "spec": {
+        "seo_title": "Affiliate Commission Income Calculator – Quick 2026 Earnings",
+        "meta_description": "Calculate your affiliate marketing earnings by entering average monthly sales, commission rate, and years active. Get total, annual and growth insights instantly.",
+        "subtitle": "Estimate total affiliate commissions over time with simple inputs for sales, rate, and duration.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Monthly Sales Revenue",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Commission Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Active Years",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Commission Earned",
+        "secondary_label": "Annual Commission",
+        "ratio_label": "Effective Commission %",
+        "formula": "TotalCommission = a * (b/100) * 12 * c",
+        "formula_note": "The calculator multiplies average monthly sales (a) by the commission rate (b) expressed as a decimal, then by 12 months and the number of active years (c). This yields the cumulative commission earned over the specified period.",
+        "key_factors": [
+          "Average monthly sales volume",
+          "Affiliate commission percentage",
+          "Length of time the program is active"
+        ],
+        "js_body": "let sales = parseFloat(inputs.a.value);\nlet rate = parseFloat(inputs.b.value);\nlet years = parseFloat(inputs.c.value);\nif (isNaN(sales) || isNaN(rate) || isNaN(years)) { showError('Please enter valid numbers.'); return; }\nif (years === 0) { showError('Years must be greater than zero.'); return; }\nlet total = sales * (rate/100) * 12 * years;\nlet annual = total / years;\nlet effectiveRate = (total / (sales * 12 * years)) * 100;\nlet primaryStr = fmtMoney(total);\nlet secondaryStr = fmtMoney(annual) + '/yr';\nlet ratioStr = effectiveRate.toFixed(2) + '%';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1: Steady $5,000 monthly sales, 7.5% rate, 10 years",
+            "body": "With $5,000 average monthly sales and a 7.5% commission over 10 years, the calculator shows a total commission of $45,000, an annual average of $4,500, and an effective commission of 7.50%."
+          },
+          {
+            "heading": "Scenario 2: Higher sales $8,000, lower rate 5%, 5 years",
+            "body": "Increasing monthly sales to $8,000 but lowering the commission to 5% for 5 years results in $24,000 total commission, $4,800 per year, and the same effective commission of 5.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can I use the calculator for variable monthly sales?",
+            "a": "The tool assumes constant monthly sales; for fluctuating figures, calculate an average and input that value."
+          },
+          {
+            "q": "Does the calculator account for taxes or fees?",
+            "a": "No, it provides gross commission earnings only; you should subtract taxes or platform fees separately."
+          },
+          {
+            "q": "What if my affiliate program has tiered commission rates?",
+            "a": "Enter the most representative rate or run multiple scenarios to see how each tier impacts total earnings."
+          }
+        ]
+      }
+    },
+    {
+      "id": 253,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Affiliate Marketing Break-Even Calculator",
+      "slug": "affiliate-marketing-break-even-calculator",
+      "spec": {
+        "seo_title": "2026 Affiliate Marketing Break-Even Calculator – Find ROI Fast",
+        "meta_description": "Calculate how many years you need to recoup affiliate marketing costs based on investment, commission rate, and projected sales.",
+        "subtitle": "Estimate the years to break even on your affiliate marketing spend.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Initial Affiliate Program Setup Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average Commission Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projected Annual Sales Revenue",
+            "default": "100000",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Break-Even Time (years)",
+        "secondary_label": "Total Commission Earned at Break-Even",
+        "ratio_label": "Annual Commission Earned",
+        "formula": "(a) / ((b/100) * c)",
+        "formula_note": "The break-even time is calculated by dividing the initial investment (a) by the yearly commission earnings, which are the product of the commission rate (b) and projected sales (c). This yields the number of years required for commissions to equal the upfront cost.",
+        "key_factors": [
+          "Initial setup cost of the affiliate program",
+          "Average commission percentage earned per sale",
+          "Projected annual sales volume generated through affiliates"
+        ],
+        "js_body": "function calculate() {\n  const inputs = {\n    a: document.getElementById('a'),\n    b: document.getElementById('b'),\n    c: document.getElementById('c')\n  };\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numeric values for all fields.');\n    return;\n  }\n  if (b === 0) {\n    showError('Commission rate cannot be zero.');\n    return;\n  }\n  const breakEvenYears = a / ((b / 100) * c);\n  if (!isFinite(breakEvenYears) || breakEvenYears < 0) {\n    showError('Calculation resulted in an invalid break-even time.');\n    return;\n  }\n  const totalCommission = a; // by definition at break-even\n  const annualCommission = (b / 100) * c;\n  const primaryStr = breakEvenYears.toFixed(2) + ' years';\n  const secondaryStr = fmtMoney(totalCommission);\n  const ratioStr = fmtMoney(annualCommission) + '/yr';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate Investment",
+            "body": "With a $5,000 setup cost, a 7.5% commission rate, and $100,000 projected annual sales, the calculator shows a break-even time of 0.67 years (about 8 months). Total commission earned at break-even equals $5,000, and annual commission is $7,500."
+          },
+          {
+            "heading": "Scenario 2: Higher Sales Target",
+            "body": "If the projected annual sales increase to $250,000 while keeping the same cost and commission rate, break-even drops to 0.27 years (roughly 3 months). The higher sales accelerate earnings, raising annual commission to $18,750."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the break-even time represent?",
+            "a": "It shows how many years of affiliate commissions are needed to recover the initial program investment. A shorter time indicates a more profitable affiliate setup."
+          },
+          {
+            "q": "Can I use monthly sales figures?",
+            "a": "Yes, convert monthly sales to an annual figure before entering it. Multiply monthly revenue by 12 to get the annual sales value used in the formula."
+          },
+          {
+            "q": "How does changing the commission rate affect the result?",
+            "a": "A higher commission rate increases yearly earnings, reducing the break-even time. Conversely, a lower rate lengthens the time needed to recoup costs."
           }
         ]
       }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rent Increase Impact Calculator &mdash; MetricBench</title>
+    <title>Rent Increase Impact Calculator (2026 Estimate) — MetricBench</title>
     <meta name="description" content="Estimate how much extra rent you’ll pay over time as your lease renewals increase.">
     <link rel="canonical" href="https://metricbench.vercel.app/rent-increase-impact-calculator.html">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -133,6 +133,12 @@
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
                     total = a * 12 * ((1 + b/100) ** c - 1) / (b/100)   (if b ≠ 0); otherwise total = a * 12 * c
                 </div>
+                <h3 class="text-base font-bold text-white mt-5 mb-2">Key Factors to Watch</h3>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li class="text-sm text-zinc-300 leading-relaxed">Rate, fee, or unit price variations across providers and regions.</li>
+<li class="text-sm text-zinc-300 leading-relaxed">Time horizon, volume, or recurring adjustments over the period.</li>
+<li class="text-sm text-zinc-300 leading-relaxed">Taxes, buffers, and edge-case assumptions in your inputs.</li>
+                </ul>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -156,10 +162,12 @@
         
         <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
             <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
-            <div class="grid sm:grid-cols-3 gap-3.5">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 <a href="/mortgage-monthly-payment-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Mortgages, Housing &amp; Real Estate</div><div class="text-sm font-bold text-white leading-snug">Mortgage Monthly Payment Calculator</div></a>
 <a href="/mortgage-affordability-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Mortgages, Housing &amp; Real Estate</div><div class="text-sm font-bold text-white leading-snug">Mortgage Affordability Calculator</div></a>
 <a href="/mortgage-qualification-income-estimator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Mortgages, Housing &amp; Real Estate</div><div class="text-sm font-bold text-white leading-snug">Mortgage Qualification Income Estimator</div></a>
+<a href="/mortgage-amortization-schedule-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Mortgages, Housing &amp; Real Estate</div><div class="text-sm font-bold text-white leading-snug">Mortgage Amortization Schedule Calculator</div></a>
+<a href="/mortgage-early-payoff-and-interest-savings-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Mortgages, Housing &amp; Real Estate</div><div class="text-sm font-bold text-white leading-snug">Mortgage Early Payoff and Interest Savings Calculator</div></a>
             </div>
         </section>
     
