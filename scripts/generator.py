@@ -131,7 +131,7 @@ def call_groq_json(model_name: str, system_prompt: str, user_prompt: str) -> dic
     payload = {
         "model": model_name,
         "temperature": 0.3,
-        "max_tokens": 2200,
+        "max_tokens": 2400,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
@@ -198,6 +198,8 @@ def fallback_spec(title: str) -> dict:
     title_low = title.lower()
     if any(k in title_low for k in ("compound", "interest", "growth", "investment", "return", "roi", "cagr", "401", "ira", "savings")):
         return {
+            "seo_title": f"{title} (2026 Instant Estimate) — {SITE_NAME}",
+            "meta_description": f"Calculate {title.lower()} with instant 2026 scenarios, formula breakdown, worked examples, and CSV export.",
             "subtitle": f"Model {title.lower()} scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.",
             "inputs": [
                 {"id": "a", "label": "Starting Principal / Balance", "default": "10000", "unit": "$"},
@@ -209,6 +211,11 @@ def fallback_spec(title: str) -> dict:
             "ratio_label": "Cumulative Return",
             "formula": "Future Value = P × (1 + r)^t",
             "formula_note": "Compounds the initial principal annually at rate r across t full periods.",
+            "key_factors": [
+                "Compounding frequency, fees, and annual yield rate assumptions.",
+                "Total time horizon—longer durations amplify compounding growth.",
+                "Taxes, inflation, and cash-flow additions or withdrawals over time.",
+            ],
             "js_body": """
                 const p = parseFloat(inputs.a.value);
                 const r = parseFloat(inputs.b.value) / 100;
@@ -249,6 +256,8 @@ def fallback_spec(title: str) -> dict:
         }
 
     return {
+        "seo_title": f"{title} (2026 Instant Estimate) — {SITE_NAME}",
+        "meta_description": f"Run instant {title.lower()} calculations with 2026 scenarios, transparent math, worked examples, and CSV export.",
         "subtitle": f"Run instant scenarios with the {title}, inspect exact formulas, and export clean CSV summaries.",
         "inputs": [
             {"id": "a", "label": "Base / Principal Amount", "default": "5000", "unit": "$"},
@@ -260,6 +269,11 @@ def fallback_spec(title: str) -> dict:
         "ratio_label": "Estimated Duration",
         "formula": "Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)",
         "formula_note": "Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.",
+        "key_factors": [
+            "Interest rate or APR and how frequently charges accrue.",
+            "Monthly payment or allocation size above minimum required charges.",
+            "One-time fees, taxes, or mid-period balance changes.",
+        ],
         "js_body": """
             const bal = parseFloat(inputs.a.value);
             const apr = parseFloat(inputs.b.value);
@@ -323,6 +337,8 @@ Create a unique, topic-specific calculator specification in JSON for:
 
 Return ONLY a valid JSON object with this exact structure:
 {{
+  "seo_title": "Click-worthy 2026 search title under 62 chars for {title}",
+  "meta_description": "Clear, specific meta description under 155 chars for {title}",
   "subtitle": "1 concise sentence tailored specifically to {title}",
   "inputs": [
     {{"id": "a", "label": "Specific Input 1 Label", "default": "5000", "unit": "$"}},
@@ -334,6 +350,11 @@ Return ONLY a valid JSON object with this exact structure:
   "ratio_label": "Third Key Metric Name",
   "formula": "Exact mathematical formula for {title}",
   "formula_note": "2 sentences explaining the exact math behind {title}",
+  "key_factors": [
+    "Concise factor 1 affecting {title}",
+    "Concise factor 2 affecting {title}",
+    "Concise factor 3 affecting {title}"
+  ],
   "js_body": "Vanilla JS body using inputs.a.value, inputs.b.value, inputs.c.value, fmtMoney(n), showError(msg), and ending with setOutputs(primaryStr, secondaryStr, ratioStr). Validate against NaN and division by zero.",
   "examples": [
     {{"heading": "Realistic Scenario 1 with exact numbers", "body": "2-3 sentences with exact calculated figures for {title}."}},
@@ -421,7 +442,7 @@ def render_footer(year: int) -> str:
 def render_related_section(current_slug: str, category: str, published_pages: list) -> str:
     same_cat = [p for p in published_pages if p.get("slug") != current_slug and p.get("category") == category]
     others = [p for p in published_pages if p.get("slug") != current_slug and p.get("category") != category]
-    picks = (same_cat + others)[:3]
+    picks = (same_cat + others)[:5]
     if not picks:
         return ""
 
@@ -436,7 +457,7 @@ def render_related_section(current_slug: str, category: str, published_pages: li
     return f"""
         <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
             <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
-            <div class="grid sm:grid-cols-3 gap-3.5">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {items_html}
             </div>
         </section>
@@ -445,11 +466,27 @@ def render_related_section(current_slug: str, category: str, published_pages: li
 
 def build_page_from_spec(title: str, category: str, slug: str, canonical_url: str, spec: dict, published_pages: list) -> str:
     esc_title = escape(title)
+    raw_seo_title = str(spec.get("seo_title") or f"{title} (2026 Estimate) — {SITE_NAME}")
+    esc_seo_title = escape(raw_seo_title[:75])
+    raw_meta_desc = str(spec.get("meta_description") or spec.get("subtitle") or title)
+    esc_meta_desc = escape(raw_meta_desc[:160])
     esc_category = escape(category)
     esc_url = escape(canonical_url)
     year = datetime.now(timezone.utc).year
     related_html = render_related_section(slug, category, published_pages)
     popunder_html = render_popunder_script()
+
+    factors = spec.get("key_factors")
+    if not isinstance(factors, list) or not factors:
+        factors = [
+            "Rate, fee, or unit price variations across providers and regions.",
+            "Time horizon, volume, or recurring adjustments over the period.",
+            "Taxes, buffers, and edge-case assumptions in your inputs.",
+        ]
+    factors_html = "\n".join([
+        f'<li class="text-sm text-zinc-300 leading-relaxed">{escape(str(f))}</li>'
+        for f in factors[:4]
+    ])
 
     inputs_list = spec["inputs"][:4]
     inputs_html_parts = []
@@ -497,8 +534,8 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{esc_title} &mdash; {SITE_NAME}</title>
-    <meta name="description" content="{escape(str(spec.get('subtitle', title)))}">
+    <title>{esc_seo_title}</title>
+    <meta name="description" content="{esc_meta_desc}">
     <link rel="canonical" href="{esc_url}">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -602,6 +639,10 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
                     {escape(str(spec.get("formula", "")))}
                 </div>
+                <h3 class="text-base font-bold text-white mt-5 mb-2">Key Factors to Watch</h3>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    {factors_html}
+                </ul>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
@@ -915,14 +956,14 @@ Sitemap: {SITE_URL}/sitemap.xml
             f.write(INDEXNOW_KEY)
 
 
-def ping_indexnow(new_urls: list[str]) -> None:
-    if not INDEXNOW_KEY or not new_urls:
+def ping_indexnow(target_urls: list[str]) -> None:
+    if not INDEXNOW_KEY or not target_urls:
         return
     payload = {
         "host": SITE_URL.replace("https://", "").replace("http://", ""),
         "key": INDEXNOW_KEY,
         "keyLocation": f"{SITE_URL}/{INDEXNOW_KEY}.txt",
-        "urlList": new_urls,
+        "urlList": target_urls[:100],
     }
     req = urllib.request.Request(
         "https://api.indexnow.org/indexnow",
@@ -932,7 +973,7 @@ def ping_indexnow(new_urls: list[str]) -> None:
     )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            print(f"   -> IndexNow ping status: {resp.status} ({len(new_urls)} URLs)", flush=True)
+            print(f"   -> IndexNow ping status: {resp.status} ({len(payload['urlList'])} URLs)", flush=True)
     except Exception as e:
         print(f"   -> IndexNow ping notice: {e}", flush=True)
 
@@ -1091,6 +1132,10 @@ def main() -> None:
 
     if not pending:
         rebuild_index_and_sitemap(published)
+        recent_urls = [f"{SITE_URL}/"] + [
+            f"{SITE_URL}/{p['slug']}.html" for p in published[-25:] if p.get("slug")
+        ]
+        ping_indexnow(recent_urls)
         print("No more pending topics! Index and sitemap are up to date.", flush=True)
         return
 
@@ -1129,7 +1174,10 @@ def main() -> None:
             save_state(data)
 
     rebuild_index_and_sitemap(published)
-    ping_indexnow(newly_published_urls)
+    ping_urls = newly_published_urls + [
+        f"{SITE_URL}/{p['slug']}.html" for p in published[-15:] if p.get("slug")
+    ]
+    ping_indexnow(list(dict.fromkeys(ping_urls)))
     print(f"Done! Published total: {len(published)} | Remaining pending: {len(remaining)}", flush=True)
 
 
