@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 318,
-      "category": "Tax, Payroll & Employment",
-      "title": "Dividend Tax Calculator"
-    },
-    {
-      "id": 319,
-      "category": "Tax, Payroll & Employment",
-      "title": "Rental Income Tax Estimator"
-    },
-    {
-      "id": 320,
-      "category": "Tax, Payroll & Employment",
-      "title": "Small Business Tax Liability Calculator"
-    },
-    {
-      "id": 321,
-      "category": "Tax, Payroll & Employment",
-      "title": "Corporate Income Tax Estimator"
-    },
-    {
-      "id": 322,
-      "category": "Tax, Payroll & Employment",
-      "title": "Value Added Tax Calculator"
-    },
-    {
-      "id": 323,
-      "category": "Tax, Payroll & Employment",
-      "title": "VAT Inclusive and Exclusive Price Converter"
-    },
-    {
-      "id": 324,
-      "category": "Tax, Payroll & Employment",
-      "title": "Sales Tax Calculator"
-    },
-    {
-      "id": 325,
-      "category": "Tax, Payroll & Employment",
-      "title": "Sales Tax Reverse Calculator"
-    },
-    {
       "id": 326,
       "category": "Tax, Payroll & Employment",
       "title": "Tax-Inclusive Invoice Calculator"
@@ -15589,6 +15549,534 @@
           {
             "q": "Why does the calculator show a ratio?",
             "a": "The ratio lets you quickly compare the after‑tax outcomes of short‑term versus long‑term treatment, highlighting the tax impact of holding periods."
+          }
+        ]
+      }
+    },
+    {
+      "id": 318,
+      "category": "Tax, Payroll & Employment",
+      "title": "Dividend Tax Calculator",
+      "slug": "dividend-tax-calculator",
+      "spec": {
+        "seo_title": "2026 Dividend Tax Calculator – Quick Tax Owed Estimate",
+        "meta_description": "Calculate your dividend tax liability instantly. Enter dividend amount, tax rate, and years to see annual and total tax, after‑tax income, and effective rate.",
+        "subtitle": "Estimate your dividend tax and net earnings over any holding period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Dividend Income",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Holding Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Tax Owed",
+        "secondary_label": "After‑Tax Income",
+        "ratio_label": "Effective Tax Rate",
+        "formula": "totalTax = a * (b/100) * c",
+        "formula_note": "The calculator multiplies the dividend amount (a) by the tax rate (b) to get annual tax, then scales it by the holding period (c) for total tax. After‑tax income is the total dividends received minus total tax, and the effective rate is the annual tax expressed as a percentage of the dividend.",
+        "key_factors": [
+          "Dividend amount determines the base for tax calculation.",
+          "Applicable tax rate varies by jurisdiction and dividend type.",
+          "Holding period scales the tax and income over multiple years."
+        ],
+        "js_body": "const div = parseFloat(inputs.a.value);\nconst rate = parseFloat(inputs.b.value);\nconst years = parseFloat(inputs.c.value);\nif (isNaN(div) || isNaN(rate) || isNaN(years)) { showError('Please enter valid numbers.'); return; }\nif (div === 0) { showError('Dividend amount cannot be zero.'); return; }\nif (rate < 0) { showError('Tax rate cannot be negative.'); return; }\nconst annualTax = div * (rate / 100);\nconst totalTax = annualTax * years;\nconst afterTax = (div * years) - totalTax;\nconst effectiveRate = (annualTax / div) * 100;\nconst primaryStr = fmtMoney(totalTax);\nconst secondaryStr = fmtMoney(afterTax);\nconst ratioStr = effectiveRate.toFixed(2) + '%';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate dividend and standard rate",
+            "body": "With a $5,000 dividend, a 7.5% tax rate, and a 10‑year holding period, the total tax owed is $3,750 and after‑tax income totals $46,250. The effective tax rate remains 7.5%."
+          },
+          {
+            "heading": "Scenario 2: Higher dividend and lower rate",
+            "body": "If the dividend rises to $12,000, the tax rate drops to 5%, and the period stays 10 years, total tax is $6,000 and after‑tax income reaches $114,000. The effective rate is now 5%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does the calculator account for different dividend tax brackets?",
+            "a": "It uses a single flat rate you provide. For bracketed rates, calculate each portion separately and sum the results."
+          },
+          {
+            "q": "Can I use the tool for foreign dividend income?",
+            "a": "Yes, as long as you input the appropriate tax rate for the foreign jurisdiction. Currency conversion must be done beforehand."
+          },
+          {
+            "q": "What if I hold the dividend for less than a year?",
+            "a": "Enter the actual holding period in years (e.g., 0.5 for six months). The calculator will proportionally adjust tax and income."
+          }
+        ]
+      }
+    },
+    {
+      "id": 319,
+      "category": "Tax, Payroll & Employment",
+      "title": "Rental Income Tax Estimator",
+      "slug": "rental-income-tax-estimator",
+      "spec": {
+        "seo_title": "2026 Rental Income Tax Estimator – Quick Tax Forecast",
+        "meta_description": "Estimate your annual rental tax, after‑tax income, and cumulative tax over years in seconds with our precise Rental Income Tax Estimator.",
+        "subtitle": "Calculate yearly and multi‑year tax impacts for any rental property instantly.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Rental Income",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Effective Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Tax Owed",
+        "secondary_label": "After‑Tax Rental Income",
+        "ratio_label": "Cumulative Tax Over Period",
+        "formula": "annualTax = a * (b/100); afterTax = a - annualTax; cumulativeTax = annualTax * c;",
+        "formula_note": "The calculator multiplies the annual rental income by the tax rate to get the yearly tax liability. It then subtracts that tax from the income for after‑tax cash flow and multiplies the yearly tax by the ownership period for total tax paid.",
+        "key_factors": [
+          "The declared annual rental income (a).",
+          "The applicable tax rate expressed as a percentage (b).",
+          "The number of years you plan to hold the property (c)."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers for all fields and ensure years > 0.');\n    return;\n  }\n  const annualTax = a * (b / 100);\n  const afterTax = a - annualTax;\n  const cumulativeTax = annualTax * c;\n  const primaryStr = fmtMoney(annualTax);\n  const secondaryStr = fmtMoney(afterTax);\n  const ratioStr = fmtMoney(cumulativeTax);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate Income, Standard Rate",
+            "body": "With $5,000 annual rent and a 7.5% tax rate over 10 years, the estimator shows an annual tax of $375, after‑tax income of $4,625, and a cumulative tax of $3,750."
+          },
+          {
+            "heading": "Scenario 2 – Higher Income, Higher Rate",
+            "body": "If the rent rises to $12,000 and the tax rate to 12% for the same 10‑year span, annual tax jumps to $1,440, after‑tax income becomes $10,560, and total tax paid over the period reaches $14,400."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does the estimator account for deductible expenses?",
+            "a": "No, it uses the gross rental income and a flat tax rate; you can manually adjust the tax rate to reflect deductions."
+          },
+          {
+            "q": "Can I use this tool for short‑term rentals?",
+            "a": "Yes, just enter the annualized income and the appropriate tax rate for short‑term rentals."
+          },
+          {
+            "q": "What if my ownership period changes?",
+            "a": "Update the \"Ownership Period\" input; the calculator will instantly recalculate the cumulative tax for the new horizon."
+          }
+        ]
+      }
+    },
+    {
+      "id": 320,
+      "category": "Tax, Payroll & Employment",
+      "title": "Small Business Tax Liability Calculator",
+      "slug": "small-business-tax-liability-calculator",
+      "spec": {
+        "seo_title": "2026 Small Business Tax Liability Calculator – Quick Estimate",
+        "meta_description": "Calculate your small business's annual tax liability and multi‑year total using revenue, tax rate, and depreciation assumptions in seconds.",
+        "subtitle": "Instantly estimate yearly and cumulative tax costs for your small business.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Revenue",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Effective Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Depreciation Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Tax Liability",
+        "secondary_label": "Cumulative Tax Over Period",
+        "ratio_label": "Effective Tax Rate",
+        "formula": "primary = a * 0.8 * (b/100); secondary = primary * c; ratio = b + '%'",
+        "formula_note": "The calculator assumes straight‑line depreciation of 20% of revenue, reducing taxable income to 80% of gross revenue. Annual tax is then the taxable amount multiplied by the effective tax rate, and cumulative tax is simply annual tax times the depreciation period.",
+        "key_factors": [
+          "Gross revenue determines the base taxable amount.",
+          "The effective tax rate directly scales the liability.",
+          "Depreciation period multiplies the annual liability to show long‑term impact."
+        ],
+        "js_body": "let revenue = parseFloat(inputs.a.value);\nlet rate = parseFloat(inputs.b.value);\nlet years = parseFloat(inputs.c.value);\nif (isNaN(revenue) || isNaN(rate) || isNaN(years) || rate === 0) { showError('Please enter valid numbers.'); return; }\nlet taxable = revenue * 0.8;\nlet annualTax = taxable * (rate / 100);\nlet cumulative = annualTax * years;\nsetOutputs(fmtMoney(annualTax), fmtMoney(cumulative), rate.toFixed(2) + '%');",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Modest Revenue",
+            "body": "With $5,000 revenue, a 7.5% tax rate and a 10‑year depreciation period, the annual tax liability is $300 and the cumulative tax over 10 years is $3,000."
+          },
+          {
+            "heading": "Scenario 2 – Higher Revenue & Rate",
+            "body": "If revenue rises to $12,000, the tax rate to 9% and the period shortens to 5 years, annual tax becomes $864 and cumulative tax over 5 years reaches $4,320, showing the sensitivity to revenue and rate changes."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does depreciation affect the tax calculation?",
+            "a": "Depreciation reduces the taxable portion of revenue to 80%, reflecting a standard 20% straight‑line deduction each year."
+          },
+          {
+            "q": "Can I use this calculator for corporations?",
+            "a": "Yes, but adjust the depreciation assumption and tax rate to match corporate accounting rules for more accurate results."
+          },
+          {
+            "q": "What if my tax rate is zero?",
+            "a": "A zero rate would produce no tax liability; the calculator flags this as an invalid input because it defeats the purpose of the estimate."
+          }
+        ]
+      }
+    },
+    {
+      "id": 321,
+      "category": "Tax, Payroll & Employment",
+      "title": "Corporate Income Tax Estimator",
+      "slug": "corporate-income-tax-estimator",
+      "spec": {
+        "seo_title": "2026 Corporate Income Tax Estimator: Calculate Effective Rate",
+        "meta_description": "Estimate your 2026 corporate income tax liability, effective tax rate, and net profit using federal brackets and state adjustments.",
+        "subtitle": "Calculate your estimated federal and state corporate tax liability and effective tax rate for the upcoming fiscal year.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Taxable Income",
+            "default": "500000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "State Tax Rate",
+            "default": "5.0",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Federal Deductions",
+            "default": "50000",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Total Tax Liability",
+        "secondary_label": "Net Profit After Tax",
+        "ratio_label": "Effective Tax Rate",
+        "formula": "Taxable = max(0, a - c); FedTax = 21% * Taxable; StateTax = (b/100) * Taxable; TotalTax = FedTax + StateTax; NetProfit = a - TotalTax; EffRate = (TotalTax / a) * 100",
+        "formula_note": "The calculation first determines taxable income by subtracting federal deductions from gross income, then applies the flat 21% federal rate and the variable state rate. The effective tax rate is derived by dividing the total tax liability by the original gross income to reflect the true tax burden.",
+        "key_factors": [
+          "Federal flat tax rate of 21% on taxable income",
+          "State-specific corporate income tax rates",
+          "Deductible business expenses and credits"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values');\n  return;\n}\n\nif (a <= 0) {\n  showError('Gross income must be positive');\n  return;\n}\n\nconst taxableIncome = Math.max(0, a - c);\nconst federalTax = 0.21 * taxableIncome;\nconst stateTax = (b / 100) * taxableIncome;\nconst totalTax = federalTax + stateTax;\nconst netProfit = a - totalTax;\nconst effectiveRate = (totalTax / a) * 100;\n\nconst primaryStr = fmtMoney(totalTax);\nconst secondaryStr = fmtMoney(netProfit);\nconst ratioStr = effectiveRate.toFixed(2) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Small Business with $500k Revenue",
+            "body": "With $500,000 gross income, $50,000 deductions, and a 5% state rate, the taxable income is $450,000. The total tax liability is $112,500 ($94,500 federal + $22,500 state), resulting in a net profit of $387,500."
+          },
+          {
+            "heading": "High-Deduction Scenario",
+            "body": "If deductions increase to $200,000, taxable income drops to $300,000. The total tax liability decreases to $75,000, and the effective tax rate falls from 22.5% to 15.0%, significantly improving net profit."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Is the federal corporate tax rate still 21% in 2026?",
+            "a": "Yes, the current federal corporate income tax rate remains a flat 21% under the Tax Cuts and Jobs Act. This rate applies to all C-corporations regardless of income level."
+          },
+          {
+            "q": "How do state taxes affect the effective rate?",
+            "a": "State taxes are additive to the federal tax, increasing the total liability. The effective rate is the sum of the federal and state rates applied to taxable income, divided by gross income."
+          },
+          {
+            "q": "Can I deduct all business expenses?",
+            "a": "Only ordinary and necessary business expenses are deductible. Personal expenses and certain non-deductible items like entertainment or fines cannot be subtracted from gross income."
+          }
+        ]
+      }
+    },
+    {
+      "id": 322,
+      "category": "Tax, Payroll & Employment",
+      "title": "Value Added Tax Calculator",
+      "slug": "value-added-tax-calculator",
+      "spec": {
+        "seo_title": "2026 VAT Calculator – Quick Tax on Sales & Services",
+        "meta_description": "Easily compute VAT, total price including tax, and cumulative tax over multiple years with our 2026 Value Added Tax Calculator. Accurate results in seconds.",
+        "subtitle": "Calculate the VAT amount, total cost, and multi‑year tax impact in one click.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Net price before tax",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "VAT rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of years (recurring)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "VAT Amount",
+        "secondary_label": "Total Including VAT",
+        "ratio_label": "Cumulative VAT Over Years",
+        "formula": "VAT = a * (b/100); Total = a + VAT; CumulativeVAT = VAT * c",
+        "formula_note": "First, the VAT is calculated by multiplying the net price by the VAT rate divided by 100. Then the total price adds this VAT, and the cumulative VAT multiplies the single‑transaction VAT by the number of years.",
+        "key_factors": [
+          "Net price before tax determines the base for VAT.",
+          "The statutory VAT rate directly scales the tax amount.",
+          "The duration of recurring transactions compounds the total tax paid."
+        ],
+        "js_body": "const net = parseFloat(inputs.a.value);\nconst rate = parseFloat(inputs.b.value);\nconst years = parseFloat(inputs.c.value);\nif (isNaN(net) || isNaN(rate) || isNaN(years) || years === 0) {\n  showError('Please enter valid numbers and a non‑zero year count.');\n  return;\n}\nconst vat = net * (rate / 100);\nconst total = net + vat;\nconst cumulative = vat * years;\nconst primaryStr = fmtMoney(vat);\nconst secondaryStr = fmtMoney(total);\nconst ratioStr = fmtMoney(cumulative);\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard business purchase",
+            "body": "A net price of $5,000 with a 7.5% VAT yields $375 VAT and a total of $5,375. Over 10 years of recurring purchases, the cumulative VAT equals $3,750."
+          },
+          {
+            "heading": "Scenario 2 – Higher‑rate luxury item",
+            "body": "With a $12,000 net price and a 20% VAT, the tax is $2,400 and the total $14,400. If bought yearly for 5 years, cumulative VAT rises to $12,000, illustrating the impact of a higher rate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the VAT amount calculated?",
+            "a": "VAT is the net price multiplied by the VAT rate divided by 100. This gives the exact tax payable on the transaction."
+          },
+          {
+            "q": "Can I use the calculator for different VAT rates?",
+            "a": "Yes, simply change the VAT rate input to match the applicable percentage for your jurisdiction."
+          },
+          {
+            "q": "What does the cumulative VAT figure represent?",
+            "a": "It shows the total tax you would pay if the same transaction repeats each year for the entered number of years."
+          }
+        ]
+      }
+    },
+    {
+      "id": 323,
+      "category": "Tax, Payroll & Employment",
+      "title": "VAT Inclusive and Exclusive Price Converter",
+      "slug": "vat-inclusive-and-exclusive-price-converter",
+      "spec": {
+        "seo_title": "2026 VAT Inclusive & Exclusive Price Converter – Quick Calc",
+        "meta_description": "Easily convert between VAT‑exclusive and VAT‑inclusive prices, calculate the tax amount and per‑period cost with our 2026 tax calculator.",
+        "subtitle": "Instantly compute VAT‑inclusive price, tax amount, and per‑period cost from a base price and rate.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base price (exclusive of VAT)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "VAT rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of periods",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Price Including VAT",
+        "secondary_label": "VAT Amount",
+        "ratio_label": "Price per Period",
+        "formula": "inclusive = a * (1 + b/100); vat = inclusive - a; perPeriod = inclusive / c",
+        "formula_note": "First, the exclusive price is multiplied by (1 + VAT rate/100) to obtain the inclusive price. Then the VAT amount is the difference, and the inclusive price is divided by the period count for a per‑period figure.",
+        "key_factors": [
+          "Base price before tax",
+          "Applicable VAT percentage",
+          "Number of periods over which the total is spread"
+        ],
+        "js_body": "function calculate(){\n  const base = parseFloat(inputs.a.value);\n  const rate = parseFloat(inputs.b.value);\n  const periods = parseFloat(inputs.c.value);\n  if(isNaN(base)||isNaN(rate)||isNaN(periods)) {showError('Please enter valid numbers.');return;}\n  if(periods===0){showError('Number of periods cannot be zero.');return;}\n  const inclusive = base * (1 + rate/100);\n  const vat = inclusive - base;\n  const perPeriod = inclusive / periods;\n  const primaryStr = fmtMoney(inclusive);\n  const secondaryStr = fmtMoney(vat);\n  const ratioStr = fmtMoney(perPeriod);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Standard VAT calculation",
+            "body": "With a base price of $5,000 and a 7.5% VAT over 10 years, the inclusive price is $5,375, the VAT amount is $375, and the price per year is $537.50."
+          },
+          {
+            "heading": "Scenario 2: Higher VAT and fewer periods",
+            "body": "If the base price is $8,000, VAT is 20%, and the term is 5 years, the inclusive price becomes $9,600, the VAT amount $1,600, and the annual cost $1,920."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I convert a VAT‑exclusive price to an inclusive price?",
+            "a": "Multiply the exclusive amount by (1 + VAT rate ÷ 100). The result includes the tax."
+          },
+          {
+            "q": "Can this calculator handle zero or negative VAT rates?",
+            "a": "Yes, a zero rate returns the same price, while a negative rate will subtract the amount, useful for discounts."
+          },
+          {
+            "q": "What if the number of periods is set to zero?",
+            "a": "The calculator will display an error because division by zero is undefined; enter at least one period."
+          }
+        ]
+      }
+    },
+    {
+      "id": 324,
+      "category": "Tax, Payroll & Employment",
+      "title": "Sales Tax Calculator",
+      "slug": "sales-tax-calculator",
+      "spec": {
+        "seo_title": "2026 Sales Tax Calculator – Instantly Compute Total Tax",
+        "meta_description": "Calculate total sales tax over multiple years instantly by entering purchase amount, tax rate, and duration. Fast, accurate results for businesses and consumers.",
+        "subtitle": "Enter your purchase amount, tax rate, and years to see total tax liability.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Purchase Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Sales Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of Years",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Tax Paid",
+        "secondary_label": "Annual Tax",
+        "ratio_label": "Tax Rate",
+        "formula": "totalTax = a * (b/100) * c",
+        "formula_note": "The calculator multiplies the purchase amount by the tax rate (converted to a decimal) to find the annual tax. This annual tax is then multiplied by the number of years to give the cumulative tax paid.",
+        "key_factors": [
+          "Purchase amount determines the base for tax calculation.",
+          "The sales tax rate directly scales the tax liability.",
+          "Duration (years) compounds the annual tax over time."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) {showError('Please enter valid numbers.');return;}\n  if(c===0){showError('Number of years cannot be zero.');return;}\n  const annual = a * (b/100);\n  const total = annual * c;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(annual);\n  const ratioStr = b.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario: $5,000 purchase at 7.5% for 10 years",
+            "body": "The annual tax is $375 (5,000 × 7.5%). Over 10 years the total tax paid is $3,750. The calculator shows $3,750 as total tax and $375 as annual tax."
+          },
+          {
+            "heading": "Scenario: $12,000 purchase at 6% for 5 years",
+            "body": "Annual tax equals $720 (12,000 × 6%). Over 5 years the cumulative tax is $3,600. Compared to the first example, the higher purchase amount raises both annual and total tax despite a lower rate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does the calculator account for tax rate changes over time?",
+            "a": "No, it assumes a constant tax rate for the entire period. Adjust the rate manually if you expect changes."
+          },
+          {
+            "q": "Can I use the calculator for one-time purchases only?",
+            "a": "Yes, set the number of years to 1 to see the tax for a single transaction. The formula still applies."
+          },
+          {
+            "q": "Is the result inclusive of any exemptions or deductions?",
+            "a": "The tool calculates gross tax without exemptions. Subtract any applicable deductions after obtaining the result."
+          }
+        ]
+      }
+    },
+    {
+      "id": 325,
+      "category": "Tax, Payroll & Employment",
+      "title": "Sales Tax Reverse Calculator",
+      "slug": "sales-tax-reverse-calculator",
+      "spec": {
+        "seo_title": "2026 Sales Tax Reverse Calculator – Find Pre‑Tax Amount Fast",
+        "meta_description": "Enter the total sale amount and tax rate to instantly calculate the pre‑tax revenue, tax collected, and effective tax rate per year.",
+        "subtitle": "Reverse‑engineer your sales tax to see the underlying pre‑tax revenue and yearly tax impact.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Sale Amount (incl. tax)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Sales Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of Years",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Pre‑Tax Revenue per Year",
+        "secondary_label": "Tax Collected per Year",
+        "ratio_label": "Effective Tax Rate (%)",
+        "formula": "preTax = total / (1 + taxRate/100); tax = total - preTax; annualPreTax = preTax / years; annualTax = tax / years; effectiveRate = (tax / preTax) * 100",
+        "formula_note": "First, the pre‑tax amount is derived by dividing the total by (1 + tax rate/100). Then the tax collected and its annual share are calculated, and the effective tax rate is expressed as a percentage of the pre‑tax base.",
+        "key_factors": [
+          "Accurate total sale amount including tax",
+          "Exact sales tax percentage applied",
+          "Correct time horizon (years) for annualization"
+        ],
+        "js_body": "function calculate(){\n  const total = parseFloat(inputs.a.value);\n  const rate = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(total)||isNaN(rate)||isNaN(years)||years===0){\n    showError('Please enter valid numbers and ensure years is not zero.');\n    return;\n  }\n  const preTax = total / (1 + rate/100);\n  const tax = total - preTax;\n  const annualPreTax = preTax / years;\n  const annualTax = tax / years;\n  const effectiveRate = (tax / preTax) * 100;\n  const primaryStr = fmtMoney(annualPreTax);\n  const secondaryStr = fmtMoney(annualTax);\n  const ratioStr = effectiveRate.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: $5,000 total with 7.5% tax over 10 years",
+            "body": "The pre‑tax revenue totals $4,651.16, yielding $348.84 in tax. Spread over 10 years, that’s $465.12 pre‑tax and $34.88 tax per year, with an effective tax rate of 7.50%."
+          },
+          {
+            "heading": "Scenario 2: $12,000 total with 9% tax over 5 years",
+            "body": "Here the pre‑tax amount is $11,009.17 and tax collected $990.83. Annually this equals $2,201.83 pre‑tax and $198.17 tax, while the effective tax rate remains 9.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the calculator reverse‑engineer?",
+            "a": "It takes the gross amount (including sales tax) and the tax rate to compute the underlying net (pre‑tax) amount and the tax portion."
+          },
+          {
+            "q": "Can I use a fractional tax rate?",
+            "a": "Yes, enter any decimal percentage (e.g., 7.25%). The formula handles fractional rates precisely."
+          },
+          {
+            "q": "Why is the number of years needed?",
+            "a": "The years input annualizes the results, showing how much pre‑tax revenue and tax are generated each year over the chosen period."
           }
         ]
       }
