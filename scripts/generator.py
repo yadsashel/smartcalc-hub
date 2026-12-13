@@ -2,6 +2,7 @@ import json
 import os
 import re
 import time
+import glob
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -1100,6 +1101,16 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
 
     write_seo_and_monetization_files(published_pages, support_files)
 
+
+adsense_code = (os.environ.get("ADSENSE_HEAD_CODE") or "").strip()
+if adsense_code:
+    for html_path in glob.glob(f"{PUBLIC_DIR}/**/*.html", recursive=True):
+        with open(html_path, "r", encoding="utf-8") as f:
+            content = f.read()
+        if "adsbygoogle.js" not in content and "</head>" in content:
+            content = content.replace("</head>", f"  {adsense_code}\n</head>", 1)
+            with open(html_path, "w", encoding="utf-8") as f:
+                f.write(content)
 
 def save_state(data: dict) -> None:
     with open(DATA_FILE, "w", encoding="utf-8") as f:
