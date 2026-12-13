@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 286,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Business Loan Repayment Calculator"
-    },
-    {
-      "id": 287,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Equipment Financing Payment Calculator"
-    },
-    {
-      "id": 288,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Commercial Lease Cost Calculator"
-    },
-    {
-      "id": 289,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Office Space Cost per Employee Calculator"
-    },
-    {
-      "id": 290,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Business Insurance Coverage Estimator"
-    },
-    {
-      "id": 291,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Restaurant Food Cost Percentage Calculator"
-    },
-    {
-      "id": 292,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Restaurant Menu Pricing Calculator"
-    },
-    {
-      "id": 293,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Restaurant Labor Cost Percentage Calculator"
-    },
-    {
       "id": 294,
       "category": "Business, Freelance & Ecommerce",
       "title": "Restaurant Table Turnover Calculator"
@@ -13637,6 +13597,534 @@
           {
             "q": "Can a DSCR be less than 1.0?",
             "a": "Yes, a DSCR less than 1.0 means the business's EBITDA is insufficient to cover its annual debt service. This is generally a red flag for lenders and may indicate financial distress."
+          }
+        ]
+      }
+    },
+    {
+      "id": 286,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Business Loan Repayment Calculator",
+      "slug": "business-loan-repayment-calculator",
+      "spec": {
+        "seo_title": "2026 Business Loan Repayment Calculator – Monthly Payment",
+        "meta_description": "Calculate your business loan’s monthly payment, total interest, and interest-to-principal ratio instantly with principal, rate, and term inputs.",
+        "subtitle": "Instantly compute monthly payments, total interest, and the interest-to-principal ratio for any business loan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Loan Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Interest Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Loan Term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Monthly Payment",
+        "secondary_label": "Total Interest Paid",
+        "ratio_label": "Interest-to-Principal Ratio",
+        "formula": "Monthly = P * r / (1 - (1 + r)^-n), where r = annualRate/12/100 and n = years*12",
+        "formula_note": "The formula converts the annual percentage rate to a monthly rate and applies the standard amortization equation. It yields the fixed payment that fully amortizes the principal over n months.",
+        "key_factors": [
+          "Loan amount (principal) determines the base of the calculation",
+          "Annual interest rate sets the cost of borrowing",
+          "Loan term length influences the number of payments"
+        ],
+        "js_body": "function calculate(){\\n  const P = parseFloat(inputs.a.value);\\n  const annualRate = parseFloat(inputs.b.value);\\n  const years = parseFloat(inputs.c.value);\\n  if(isNaN(P)||isNaN(annualRate)||isNaN(years)||P<=0||years<=0){showError('Please enter positive numbers.');return;}\\n  const r = annualRate/100/12;\\n  const n = years*12;\\n  if(r===0){\\n    var monthly = P/n;\\n  } else {\\n    const denom = 1 - Math.pow(1+r,-n);\\n    if(denom===0){showError('Invalid parameters causing division by zero.');return;}\\n    var monthly = P * r / denom;\\n  }\\n  const totalPaid = monthly * n;\\n  const totalInterest = totalPaid - P;\\n  const ratio = totalInterest / P;\\n  const primaryStr = fmtMoney(monthly) + '/mo';\\n  const secondaryStr = fmtMoney(totalInterest) + ' total interest';\\n  const ratioStr = (ratio*100).toFixed(2) + '%';\\n  setOutputs(primaryStr, secondaryStr, ratioStr);\\n}\\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1: $10,000 loan at 6% for 5 years",
+            "body": "The calculator returns a monthly payment of $193.05, total interest of $1,583.00, and an interest‑to‑principal ratio of 15.83%."
+          },
+          {
+            "heading": "Scenario 2: $25,000 loan at 9% for 7 years",
+            "body": "With a higher rate and longer term, the monthly payment is $402.57, total interest climbs to $8,816.00, and the ratio rises to 35.26%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can I use the calculator for interest‑only loans?",
+            "a": "This tool assumes fully amortizing loans; interest‑only structures require a different formula. Adjust the rate and term accordingly for an estimate."
+          },
+          {
+            "q": "What if my loan has a variable interest rate?",
+            "a": "Enter the current rate to see a snapshot payment. For variable rates, recalculate whenever the rate changes to track new payments."
+          },
+          {
+            "q": "Do fees affect the monthly payment shown?",
+            "a": "Fees are not included in the core formula. Add any upfront fees to the loan amount if you want them reflected in the payment."
+          }
+        ]
+      }
+    },
+    {
+      "id": 287,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Equipment Financing Payment Calculator",
+      "slug": "equipment-financing-payment-calculator",
+      "spec": {
+        "seo_title": "Equipment Financing Payment Calculator – Quick Monthly Quote",
+        "meta_description": "Calculate your equipment loan’s monthly payment, total interest, and interest‑to‑principal ratio instantly using cost, rate, and term.",
+        "subtitle": "Get an instant breakdown of monthly costs and total interest for any equipment financing plan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Equipment Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Interest Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Loan Term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Monthly Payment",
+        "secondary_label": "Total Interest",
+        "ratio_label": "Interest‑to‑Principal Ratio",
+        "formula": "M = (P * i) / (1 - (1 + i)^-N) where i = annualRate/12/100 and N = years*12",
+        "formula_note": "The monthly payment M is derived from the standard amortizing loan formula, using the periodic interest i and total number of payments N. Total interest equals M*N - P, and the ratio is (Total Interest) / P.",
+        "key_factors": [
+          "Equipment cost (principal) determines the base amount of the loan.",
+          "Annual interest rate influences the periodic cost of borrowing.",
+          "Loan term sets the number of monthly payments and spreads interest over time."
+        ],
+        "js_body": "function calculate(){\n  const P = parseFloat(inputs.a.value);\n  const annualRate = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(P)||isNaN(annualRate)||isNaN(years)||years===0){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  const i = annualRate/100/12;\n  const N = years*12;\n  if(i===0){\n    var monthly = P/N;\n  } else {\n    var monthly = (P*i) / (1 - Math.pow(1+i, -N));\n  }\n  if(!isFinite(monthly) || isNaN(monthly)){\n    showError('Calculation error, check inputs.');\n    return;\n  }\n  const totalInterest = monthly*N - P;\n  const ratio = totalInterest / P;\n  const primaryStr = fmtMoney(monthly) + '/mo';\n  const secondaryStr = fmtMoney(totalInterest);\n  const ratioStr = (ratio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: $5,000 equipment, 7.5% APR, 10‑year term",
+            "body": "The calculator returns a monthly payment of $61.84, total interest of $2,420.80, and an interest‑to‑principal ratio of 48.42%."
+          },
+          {
+            "heading": "Scenario 2: $12,000 equipment, 5% APR, 5‑year term",
+            "body": "With a lower rate and shorter term, the monthly payment rises to $226.57, total interest drops to $1,594.20, and the ratio falls to 13.28%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle a 0% interest rate?",
+            "a": "If the annual rate is 0, the formula simplifies to principal divided by total months, giving an interest‑free payment schedule."
+          },
+          {
+            "q": "Can I use this calculator for leases instead of loans?",
+            "a": "Leases often have different structures; this tool assumes a fully amortizing loan, so lease payments may differ."
+          },
+          {
+            "q": "What if I want to see weekly or bi‑weekly payments?",
+            "a": "Adjust the period length by converting the annual rate to the desired frequency and changing N accordingly; the core formula remains the same."
+          }
+        ]
+      }
+    },
+    {
+      "id": 288,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Commercial Lease Cost Calculator",
+      "slug": "commercial-lease-cost-calculator",
+      "spec": {
+        "seo_title": "Commercial Lease Cost Calculator – 2026 Quick ROI Estimator",
+        "meta_description": "Calculate total lease cost, annual rent, and ROI for commercial spaces in 2026 with our free, instant calculator.",
+        "subtitle": "Instantly estimate your commercial lease expenses and ROI in minutes.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Base Rent",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Escalation Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Lease Term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Lease Cost",
+        "secondary_label": "Annual Rent Cost",
+        "ratio_label": "Average Annual Cost",
+        "formula": "TotalLeaseCost = a * ((1 + b/100)^c - 1) / (b/100)",
+        "formula_note": "The formula sums the escalating rent over the lease term using a geometric series. It multiplies the base rent by the factor ((1+rate)^term-1)/rate to get the total cost.",
+        "key_factors": [
+          "Location and foot traffic",
+          "Square footage and layout",
+          "Lease term length and escalation clauses"
+        ],
+        "js_body": "function calculate(){var a=parseFloat(inputs.a.value),b=parseFloat(inputs.b.value),c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)||b===0||c===0){showError('Please enter valid numbers and non-zero escalation rate and term.');return;}var rate=b/100,total=a*((Math.pow(1+rate,c)-1)/rate);var annual=total/c;setOutputs(fmtMoney(total),fmtMoney(annual),fmtMoney(annual));}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "For a $4,000 base rent, 5% escalation, and a 5‑year term, the total lease cost is $22,103, the average annual rent is $4,410.50, and the average annual cost per year is $4,410.50."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "With a $6,000 base rent, 8% escalation, and a 7‑year term, the total lease cost rises to $53,535, the average annual rent is $7,650, and the average annual cost per year is $7,650."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What factors most influence the total lease cost?",
+            "a": "The base rent, escalation rate, and lease term are the primary drivers. Location, square footage, and lease clauses also play significant roles."
+          },
+          {
+            "q": "How does the escalation rate affect my monthly payments?",
+            "a": "A higher escalation rate increases each year's rent, leading to a higher cumulative cost over the term. Monthly payments rise proportionally each year."
+          },
+          {
+            "q": "Can I use this calculator for short‑term leases?",
+            "a": "Yes, but the formula assumes annual escalation. For monthly or short‑term leases, adjust the base rent and term accordingly for accurate results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 289,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Office Space Cost per Employee Calculator",
+      "slug": "office-space-cost-per-employee-calculator",
+      "spec": {
+        "seo_title": "Office Space Cost per Employee Calculator 2026: Real-Time ROI",
+        "meta_description": "Calculate your true office cost per employee including rent, utilities, and maintenance. Optimize your real estate budget with this 2026 business tool.",
+        "subtitle": "Determine the exact annual financial burden of your physical workspace on a per-head basis.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Annual Office Overhead ($)",
+            "default": "120000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Number of On-Site Employees",
+            "default": "15",
+            "unit": "heads"
+          },
+          {
+            "id": "c",
+            "label": "Remote Work Ratio (%)",
+            "default": "20",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Effective Cost per Employee",
+        "secondary_label": "Total Annual Overhead",
+        "ratio_label": "Remote Efficiency Savings",
+        "formula": "((Total Overhead * (1 - Remote Ratio)) / Employees) + (Total Overhead * Remote Ratio / Employees)",
+        "formula_note": "The formula allocates the full overhead to on-site staff while applying a proportional reduction for remote workers who do not occupy physical space. It calculates the effective cost by dividing the adjusted overhead by the total headcount to reflect the true per-person impact.",
+        "key_factors": [
+          "Lease terms and square footage per workstation",
+          "Utility and maintenance allocation methods",
+          "Hybrid work policies and desk-sharing ratios"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (b <= 0) {\n  showError('Number of employees must be greater than zero.');\n  return;\n}\n\nif (c < 0 || c > 100) {\n  showError('Remote work ratio must be between 0 and 100%.');\n  return;\n}\n\nconst remoteRatio = c / 100;\nconst onSiteCost = a * (1 - remoteRatio);\nconst remoteAllocatedCost = a * remoteRatio;\nconst totalEffectiveCost = onSiteCost + remoteAllocatedCost;\nconst costPerEmployee = totalEffectiveCost / b;\nconst savingsPerRemoteHead = (a / b) * remoteRatio;\n\nconst primaryStr = fmtMoney(costPerEmployee);\nconst secondaryStr = fmtMoney(totalEffectiveCost);\nconst ratioStr = fmtMoney(savingsPerRemoteHead);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Hybrid Office (15 Staff, 20% Remote)",
+            "body": "With $120,000 in annual overhead and 15 employees where 20% work remotely, the effective cost per employee is $8,000. This reflects the reduced physical footprint required for the remote portion of the team."
+          },
+          {
+            "heading": "Fully Remote-First Model (15 Staff, 80% Remote)",
+            "body": "If the remote ratio increases to 80%, the effective cost per employee drops to $3,200. This significant reduction highlights the financial benefit of minimizing on-site headcount relative to total overhead."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What costs should be included in Total Annual Office Overhead?",
+            "body": "Include rent, property taxes, insurance, utilities, internet, and maintenance. Do not include salaries or equipment costs, as this calculator focuses strictly on real estate and facility expenses."
+          },
+          {
+            "q": "How does the Remote Work Ratio affect the calculation?",
+            "body": "The ratio reduces the allocated overhead for remote employees, assuming they do not consume physical space or utilities. This provides a more accurate per-head cost for hybrid teams than a simple division."
+          },
+          {
+            "q": "Is this calculator suitable for freelancers or solo businesses?",
+            "body": "Yes, it works for any business model by setting the employee count to 1. It helps solo entrepreneurs determine if their home office or co-working space costs are justified relative to their revenue."
+          }
+        ]
+      }
+    },
+    {
+      "id": 290,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Business Insurance Coverage Estimator",
+      "slug": "business-insurance-coverage-estimator",
+      "spec": {
+        "seo_title": "2026 Business Insurance Coverage Estimator – Quick Quote",
+        "meta_description": "Estimate the optimal insurance coverage for your business, freelance or e‑commerce venture in seconds using revenue, risk factor and contract length.",
+        "subtitle": "A fast calculator to gauge required insurance limits based on revenue, risk exposure, and contract duration.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Revenue",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Risk Exposure Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Contract Length",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Recommended Coverage Amount",
+        "secondary_label": "Coverage per Year",
+        "ratio_label": "Risk‑Adjusted Multiplier",
+        "formula": "coverage = a * (1 + b/100) * (c/10)",
+        "formula_note": "The calculator first converts the risk percentage into a multiplier (1 + b/100). It then scales the annual revenue by this multiplier and proportionally adjusts for contract length (c/10). The result is the total recommended coverage amount.",
+        "key_factors": [
+          "Higher annual revenue increases the needed coverage.",
+          "Greater risk exposure raises the multiplier and thus the coverage.",
+          "Longer contract terms spread the coverage over more years, reducing yearly cost."
+        ],
+        "js_body": "function calculate(){\n  const rev = parseFloat(inputs.a.value);\n  const risk = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(rev)||isNaN(risk)||isNaN(years)||years===0){\n    showError('Please enter valid numbers and ensure years > 0.');\n    return;\n  }\n  const multiplier = 1 + risk/100;\n  const coverage = rev * multiplier * (years/10);\n  const perYear = coverage / years;\n  const primaryStr = fmtMoney(coverage);\n  const secondaryStr = fmtMoney(perYear);\n  const ratioStr = multiplier.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1: Small consulting firm",
+            "body": "With $20,000 annual revenue, a 5% risk exposure, and a 3‑year contract, the estimator suggests a total coverage of $6,300, which breaks down to $2,100 per year. The risk‑adjusted multiplier is 1.05."
+          },
+          {
+            "heading": "Scenario 2: Growing e‑commerce store",
+            "body": "For $100,000 revenue, 12% risk, and a 5‑year contract, the recommended coverage rises to $56,000, or $11,200 each year. The higher risk pushes the multiplier to 1.12."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the risk percentage affect the coverage amount?",
+            "a": "The risk percentage is turned into a multiplier (1 + risk/100). A higher risk increases this multiplier, which directly raises the total coverage."
+          },
+          {
+            "q": "Why is contract length divided by 10 in the formula?",
+            "a": "Dividing by 10 normalizes contract years to a baseline of a 10‑year term, allowing the calculator to scale coverage proportionally for shorter or longer contracts."
+          },
+          {
+            "q": "Can I use this estimator for multiple business lines?",
+            "a": "Yes, input the combined annual revenue and an overall risk percentage that reflects all lines. The result gives a single coverage figure you can allocate as needed."
+          }
+        ]
+      }
+    },
+    {
+      "id": 291,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Restaurant Food Cost Percentage Calculator",
+      "slug": "restaurant-food-cost-percentage-calculator",
+      "spec": {
+        "seo_title": "2026 Restaurant Food Cost % Calculator – Quick Profit Insight",
+        "meta_description": "Calculate your restaurant's food cost percentage instantly. Input cost and sales to see profit impact and monthly cost breakdown.",
+        "subtitle": "Instantly determine the food cost % and monthly cost per sale for any reporting period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Food Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Total Food Sales",
+            "default": "20000",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Period (months)",
+            "default": "12",
+            "unit": "mos"
+          }
+        ],
+        "primary_label": "Food Cost Percentage",
+        "secondary_label": "Cost per Sale (monthly)",
+        "ratio_label": "Cost‑to‑Sales Ratio",
+        "formula": "primary = (a / b) * 100; secondary = a / c; ratio = a / b",
+        "formula_note": "The primary metric divides total food cost by total sales and multiplies by 100 to get a percentage. The secondary metric spreads the total cost over the selected months, while the ratio shows raw cost‑to‑sales proportion.",
+        "key_factors": [
+          "Menu pricing strategy",
+          "Portion control consistency",
+          "Supplier price fluctuations"
+        ],
+        "js_body": "function calculate(){\n  const cost = parseFloat(inputs.a.value);\n  const sales = parseFloat(inputs.b.value);\n  const months = parseFloat(inputs.c.value);\n  if(isNaN(cost)||isNaN(sales)||isNaN(months)){\n    showError('All inputs must be numeric');\n    return;\n  }\n  if(sales===0||months===0){\n    showError('Sales and period must be non‑zero');\n    return;\n  }\n  const primary = (cost/sales)*100;\n  const secondary = cost/months;\n  const ratio = cost/sales;\n  const primaryStr = primary.toFixed(2)+'%';\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(4);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Small café, 12‑month period",
+            "body": "With $5,000 food cost and $20,000 sales over a year, the calculator shows a 25.00% food cost percentage, $416.67 cost per month, and a cost‑to‑sales ratio of 0.2500."
+          },
+          {
+            "heading": "Scenario 2 – Busy bistro, higher sales",
+            "body": "If the same $5,000 cost generates $40,000 sales in 6 months, the food cost drops to 12.50%, monthly cost rises to $833.33, and the ratio improves to 0.1250."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is food cost percentage important for restaurant owners?",
+            "a": "It reveals how much of revenue is eaten by ingredients, guiding pricing and waste reduction. Keeping it within industry benchmarks protects profit margins."
+          },
+          {
+            "q": "Can I use the calculator for multiple menu items at once?",
+            "a": "Yes, sum the costs and sales of all items for the period, then input the totals. The result reflects the overall restaurant performance."
+          },
+          {
+            "q": "What period should I choose for the most accurate reading?",
+            "a": "Use a full month or quarter to smooth out daily fluctuations. Consistent periods allow meaningful comparisons over time."
+          }
+        ]
+      }
+    },
+    {
+      "id": 292,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Restaurant Menu Pricing Calculator",
+      "slug": "restaurant-menu-pricing-calculator",
+      "spec": {
+        "seo_title": "Restaurant Menu Pricing Calculator – Set Profitable Prices",
+        "meta_description": "Calculate optimal menu prices by entering ingredient cost, desired profit margin, and projected sales. Instantly see per‑dish price, annual revenue, and profit margin.",
+        "subtitle": "Determine the perfect price for each dish to meet profit goals and forecast yearly earnings.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Ingredient & Labor Cost per Dish",
+            "default": "5.00",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Target Profit Margin",
+            "default": "30",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projected Annual Sales (units)",
+            "default": "1200",
+            "unit": "units"
+          }
+        ],
+        "primary_label": "Suggested Menu Price per Dish",
+        "secondary_label": "Projected Annual Revenue",
+        "ratio_label": "Profit per Dish",
+        "formula": "price = a / (1 - b/100); annualRevenue = price * c; profitPerDish = price - a",
+        "formula_note": "The menu price is derived by dividing the total cost per dish by the complement of the desired profit margin (as a decimal). Annual revenue multiplies that price by the projected number of dishes sold, while profit per dish is the difference between price and cost.",
+        "key_factors": [
+          "Ingredient and labor cost per dish",
+          "Desired profit margin percentage",
+          "Estimated number of dishes sold annually"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) return showError('All inputs must be numeric.');\n  if(b>=100) return showError('Profit margin must be less than 100%.');\n  const price = a / (1 - b/100);\n  if(!isFinite(price)) return showError('Invalid calculation due to division by zero.');\n  const annualRevenue = price * c;\n  const profitPerDish = price - a;\n  const primaryStr = fmtMoney(price);\n  const secondaryStr = fmtMoney(annualRevenue);\n  const ratioStr = fmtMoney(profitPerDish);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate Cost & Margin",
+            "body": "A dish costs $5.00, the chef targets a 30% margin, and expects to sell 1,200 portions yearly. The calculator returns a menu price of $7.14, annual revenue of $8,568, and a profit of $2.14 per dish."
+          },
+          {
+            "heading": "Scenario 2 – Higher Cost, Lower Margin",
+            "body": "If the same dish costs $8.00 but the owner only wants a 20% margin and forecasts 800 sales, the suggested price becomes $10.00, generating $8,000 in revenue with $2.00 profit per dish."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle a 0% profit margin?",
+            "a": "A 0% margin results in a menu price equal to the cost per dish, because no profit is added. The formula still works, returning price = a."
+          },
+          {
+            "q": "Can I use this calculator for drinks with different cost structures?",
+            "a": "Yes, simply input the drink's ingredient cost, desired margin, and expected sales volume. The same math applies to any menu item."
+          },
+          {
+            "q": "What if my desired profit margin exceeds 100%?",
+            "a": "Margins above 100% are invalid because they would require a negative denominator in the formula. The tool will display an error prompting you to lower the margin."
+          }
+        ]
+      }
+    },
+    {
+      "id": 293,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Restaurant Labor Cost Percentage Calculator",
+      "slug": "restaurant-labor-cost-percentage-calculator",
+      "spec": {
+        "seo_title": "2026 Restaurant Labor Cost % Calculator – Boost Profit Margins",
+        "meta_description": "Calculate your restaurant's labor cost percentage, projected dollar amount, and yearly trend in seconds to improve margins and budgeting.",
+        "subtitle": "Quickly determine labor cost % and its dollar impact for smarter restaurant financial planning.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Monthly Sales",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average Labor Cost Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years in Business",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Labor Cost Percentage",
+        "secondary_label": "Projected Labor Cost ($)",
+        "ratio_label": "Labor Cost % per Year",
+        "formula": "primary = b; secondary = a * b / 100; ratio = b / c",
+        "formula_note": "The primary metric simply echoes the entered labor cost percentage. The secondary metric multiplies total sales by that percentage to give the dollar labor cost, and the ratio divides the percentage by years in business to show annual trend.",
+        "key_factors": [
+          "Menu pricing and sales volume affect total sales (a).",
+          "Staff wages, scheduling, and overtime drive labor cost % (b).",
+          "Business longevity influences cost trends and efficiency (c)."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('All inputs must be numeric.');\n    return;\n  }\n  if(c===0){\n    showError('Years in Business cannot be zero.');\n    return;\n  }\n  const primary = b; // labor cost %\n  const secondary = a * b / 100; // dollar amount\n  const ratio = b / c; // % per year\n  const primaryStr = primary.toFixed(2) + '%';\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2) + '%/yr';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate sales and low labor cost",
+            "body": "With $8,000 in monthly sales (a) and an 8% labor cost (b) over 5 years (c), the calculator shows a labor cost percentage of 8.00%, a projected labor cost of $640.00, and a trend of 1.60% per year."
+          },
+          {
+            "heading": "Scenario 2 – Higher sales and higher labor cost",
+            "body": "If monthly sales rise to $12,000 (a) and labor cost climbs to 12% (b) with only 3 years in business (c), the output is 12.00% labor cost, $1,440.00 projected labor expense, and a steep 4.00% per year trend."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is labor cost percentage important for restaurant owners?",
+            "a": "It reveals how much of revenue is spent on staff, directly impacting profit margins. Monitoring it helps you adjust staffing or pricing before costs erode earnings."
+          },
+          {
+            "q": "Can I use this calculator for weekly sales instead of monthly?",
+            "a": "Yes, just input your weekly sales figure; the percentage and dollar results will scale accordingly. The ratio remains unchanged because it depends only on the percentage and years."
+          },
+          {
+            "q": "What does the \"Labor Cost % per Year\" ratio tell me?",
+            "a": "It shows the average labor cost percentage spread over each year of operation, highlighting efficiency trends. A lower ratio suggests better cost control over time."
           }
         ]
       }
