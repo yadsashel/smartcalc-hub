@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 302,
-      "category": "Tax, Payroll & Employment",
-      "title": "Federal Income Tax Bracket Calculator"
-    },
-    {
-      "id": 303,
-      "category": "Tax, Payroll & Employment",
-      "title": "Effective Tax Rate Calculator"
-    },
-    {
-      "id": 304,
-      "category": "Tax, Payroll & Employment",
-      "title": "Marginal Tax Rate Calculator"
-    },
-    {
-      "id": 305,
-      "category": "Tax, Payroll & Employment",
-      "title": "Post-Tax Salary Calculator"
-    },
-    {
-      "id": 306,
-      "category": "Tax, Payroll & Employment",
-      "title": "Pre-Tax Salary from Take-Home Pay Calculator"
-    },
-    {
-      "id": 307,
-      "category": "Tax, Payroll & Employment",
-      "title": "Self-Employment Tax Estimator"
-    },
-    {
-      "id": 308,
-      "category": "Tax, Payroll & Employment",
-      "title": "Quarterly Estimated Tax Payment Calculator"
-    },
-    {
-      "id": 309,
-      "category": "Tax, Payroll & Employment",
-      "title": "Freelancer Tax Reserve Calculator"
-    },
-    {
       "id": 310,
       "category": "Tax, Payroll & Employment",
       "title": "Independent Contractor Tax Calculator"
@@ -14613,6 +14573,534 @@
           {
             "q": "Is the result annual or monthly?",
             "a": "All figures are calculated on an annual basis. Divide the outputs by 12 for monthly estimates."
+          }
+        ]
+      }
+    },
+    {
+      "id": 302,
+      "category": "Tax, Payroll & Employment",
+      "title": "Federal Income Tax Bracket Calculator",
+      "slug": "federal-income-tax-bracket-calculator",
+      "spec": {
+        "seo_title": "2026 Federal Income Tax Bracket Calculator – Quick Estimate",
+        "meta_description": "Calculate your 2026 federal income tax liability instantly using current brackets, include Medicare surtax, and see your effective tax rate.",
+        "subtitle": "Instantly estimate federal tax owed, effective rate, and yearly tax burden based on your income and surtax.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Income",
+            "default": "50000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Additional Medicare Surtax",
+            "default": "0.9",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Planning Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Federal Tax Owed",
+        "secondary_label": "Effective Tax Rate",
+        "ratio_label": "Tax per Year",
+        "formula": "tax = Σ_i (min(a, upper_i) - lower_i) * rate_i + a * (b/100); where brackets i are: [0,11000]@10%, [11001,44725]@12%, [44726,95375]@22%, [95376,182100]@24%, [182101,231250]@32%, [231251,578125]@35%, [578126,∞]@37%; primary = tax; secondary = (tax / a) * 100; ratio = tax / c",
+        "formula_note": "The formula sums taxable income across each progressive bracket, applying the bracket's marginal rate, then adds the Medicare surtax as a percentage of total income. The effective tax rate is tax divided by income, and the yearly tax is total tax spread over the planning horizon.",
+        "key_factors": [
+          "Total taxable income determines which brackets apply.",
+          "Filing status can shift bracket thresholds (assumed single here).",
+          "Additional Medicare surtax adds a flat percentage on top of regular tax."
+        ],
+        "js_body": "function calculate() {\n  const inc = parseFloat(inputs.a.value);\n  const surtaxPct = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if (isNaN(inc) || isNaN(surtaxPct) || isNaN(years) || years === 0) {\n    showError('Please enter valid numbers and ensure years is not zero.');\n    return;\n  }\n  const brackets = [\n    {limit: 11000, rate: 0.10},\n    {limit: 44725, rate: 0.12},\n    {limit: 95375, rate: 0.22},\n    {limit: 182100, rate: 0.24},\n    {limit: 231250, rate: 0.32},\n    {limit: 578125, rate: 0.35},\n    {limit: Infinity, rate: 0.37}\n  ];\n  let tax = 0;\n  let lower = 0;\n  for (let i = 0; i < brackets.length; i++) {\n    const upper = brackets[i].limit;\n    if (inc > lower) {\n      const taxable = Math.min(inc, upper) - lower;\n      tax += taxable * brackets[i].rate;\n    }\n    lower = upper;\n    if (inc <= upper) break;\n  }\n  tax += inc * (surtaxPct / 100);\n  const effectiveRate = (tax / inc) * 100;\n  const taxPerYear = tax / years;\n  const primaryStr = fmtMoney(tax);\n  const secondaryStr = effectiveRate.toFixed(2) + '%';\n  const ratioStr = fmtMoney(taxPerYear) + '/yr';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1: $80,000 income, 0.9% surtax, 10‑year horizon",
+            "body": "With an $80,000 annual income, the calculator yields a federal tax of $13,560, an effective tax rate of 16.95%, and a yearly tax burden of $1,356."
+          },
+          {
+            "heading": "Scenario 2: $150,000 income, 1.45% surtax, 5‑year horizon",
+            "body": "For a $150,000 salary, tax rises to $32,845, the effective rate climbs to 21.90%, and spreading over 5 years gives $6,569 per year, illustrating the impact of higher income and surtax."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does filing status affect the calculator?",
+            "a": "This version assumes single filers; different statuses shift bracket thresholds, so adjust the brackets accordingly for married or head‑of‑household filings."
+          },
+          {
+            "q": "What is the Medicare surtax and why is it included?",
+            "a": "The additional Medicare surtax is a flat percentage on high earners; it’s added after regular tax to reflect the total federal liability."
+          },
+          {
+            "q": "Can I use this tool for future years?",
+            "a": "Bracket limits change annually; update the bracket array in the JavaScript to match the tax year you’re analyzing."
+          }
+        ]
+      }
+    },
+    {
+      "id": 303,
+      "category": "Tax, Payroll & Employment",
+      "title": "Effective Tax Rate Calculator",
+      "slug": "effective-tax-rate-calculator",
+      "spec": {
+        "seo_title": "2026 Effective Tax Rate Calculator – Quick Payroll Tax Insight",
+        "meta_description": "Calculate your effective tax rate instantly by entering total tax paid, taxable income, and years employed. See annual tax and ratio breakdowns.",
+        "subtitle": "Determine the percentage of your earnings that go to taxes and view yearly tax averages.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Tax Paid",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Total Taxable Income",
+            "default": "75000",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Years Employed",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Effective Tax Rate",
+        "secondary_label": "Average Annual Tax",
+        "ratio_label": "Tax‑to‑Income Ratio",
+        "formula": "(Total Tax Paid ÷ Total Taxable Income) × 100",
+        "formula_note": "The calculator divides the total tax you’ve paid by your total taxable income to get a raw proportion, then multiplies by 100 to express it as a percentage. It also spreads the tax over the number of years to show average annual tax and the same proportion as a ratio.",
+        "key_factors": [
+          "Total tax paid during the period",
+          "Overall taxable income earned",
+          "Length of employment affecting annual averages"
+        ],
+        "js_body": "const tax = parseFloat(inputs.a.value);\nconst income = parseFloat(inputs.b.value);\nconst years = parseFloat(inputs.c.value);\nif (isNaN(tax) || isNaN(income) || isNaN(years) || income === 0 || years === 0) {\n  showError('Please enter valid numbers and ensure income and years are non‑zero.');\n  return;\n}\nconst effectiveRate = (tax / income) * 100;\nconst averageAnnualTax = tax / years;\nconst ratio = tax / income;\nconst primaryStr = effectiveRate.toFixed(2) + '%';\nconst secondaryStr = fmtMoney(averageAnnualTax);\nconst ratioStr = ratio.toFixed(4);\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Employee earning $75,000 with $5,000 tax over 10 years",
+            "body": "With $5,000 total tax and $75,000 income, the effective tax rate is 6.67%. The average annual tax is $500, and the tax‑to‑income ratio is 0.0667."
+          },
+          {
+            "heading": "Higher income, lower tax scenario",
+            "body": "If the same $5,000 tax is spread over $150,000 income, the effective rate drops to 3.33%, average annual tax remains $500, and the ratio falls to 0.0333."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the effective tax rate represent?",
+            "a": "It shows the proportion of your total taxable earnings that go toward taxes, expressed as a percentage. A lower rate indicates you keep more of your earnings."
+          },
+          {
+            "q": "Why is the years employed input needed?",
+            "a": "Years employed lets the calculator break the total tax into an average annual amount, helping you compare tax burden year‑by‑year."
+          },
+          {
+            "q": "Can I use this calculator for multiple tax years?",
+            "a": "Yes, just sum the taxes paid and taxable income across the years you want to analyze, then enter the combined totals and the total number of years."
+          }
+        ]
+      }
+    },
+    {
+      "id": 304,
+      "category": "Tax, Payroll & Employment",
+      "title": "Marginal Tax Rate Calculator",
+      "slug": "marginal-tax-rate-calculator",
+      "spec": {
+        "seo_title": "2026 Marginal Tax Rate Calculator: Instant Effective Rate Analysis",
+        "meta_description": "Calculate your exact marginal and effective tax rates for 2026. Input your income and deductions to see how much extra tax you pay on the next dollar.",
+        "subtitle": "Determine the precise tax bracket and effective rate applied to your taxable income.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Gross Annual Income",
+            "default": "85000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Standard Deduction",
+            "default": "14600",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Additional Itemized Deductions",
+            "default": "0",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Marginal Tax Rate",
+        "secondary_label": "Effective Tax Rate",
+        "ratio_label": "Taxable Income",
+        "formula": "Let TI = max(0, A - B - C). Let T = sum of (bracket_rate * min(TI, bracket_upper) - min(TI, bracket_lower)) for all brackets. Marginal Rate = rate of the highest bracket where TI > lower bound. Effective Rate = (T / A) * 100.",
+        "formula_note": "The marginal rate is the percentage applied to the last dollar of taxable income, determined by the highest tax bracket reached. The effective rate is the total tax liability divided by gross income, representing the average tax burden.",
+        "key_factors": [
+          "Filing status determines specific bracket thresholds and rates",
+          "Standard vs. itemized deductions alter the taxable income base",
+          "Income level dictates which tax bracket is triggered"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c) || a < 0 || b < 0 || c < 0) {\n  showError(\"Please enter valid non-negative numbers.\");\n  return;\n}\n\nconst taxableIncome = Math.max(0, a - b - c);\n\n// 2026 Single Filer Brackets (Estimated/Standard Structure)\nconst brackets = [\n  { rate: 0.10, min: 0, max: 11600 },\n  { rate: 0.12, min: 11600, max: 47150 },\n  { rate: 0.22, min: 47150, max: 100525 },\n  { rate: 0.24, min: 100525, max: 191950 },\n  { rate: 0.32, min: 191950, max: 243725 },\n  { rate: 0.35, min: 243725, max: 609350 },\n  { rate: 0.37, min: 609350, max: Infinity }\n];\n\nlet totalTax = 0;\nlet marginalRate = 0;\n\nfor (const bracket of brackets) {\n  if (taxableIncome > bracket.min) {\n    const amountInBracket = Math.min(taxableIncome, bracket.max) - bracket.min;\n    totalTax += amountInBracket * bracket.rate;\n    marginalRate = bracket.rate;\n  } else {\n    break;\n  }\n}\n\nif (a === 0) {\n  showError(\"Gross income cannot be zero for effective rate calculation.\");\n  return;\n}\n\nconst effectiveRate = (totalTax / a) * 100;\n\nconst primaryStr = (marginalRate * 100).toFixed(1) + \"%\";\nconst secondaryStr = effectiveRate.toFixed(2) + \"%\";\nconst ratioStr = fmtMoney(taxableIncome);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Mid-Level Professional",
+            "body": "With a gross income of $85,000 and a standard deduction of $14,600, the taxable income is $70,400. This places the taxpayer in the 22% marginal bracket, resulting in an effective tax rate of approximately 16.8%."
+          },
+          {
+            "heading": "High-Income Earner",
+            "body": "For a gross income of $250,000 with the same deductions, the taxable income is $235,400. This triggers the 32% marginal rate, significantly raising the effective tax rate to approximately 24.5% compared to the mid-level scenario."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the difference between marginal and effective tax rate?",
+            "a": "The marginal rate is the tax percentage applied to your last dollar of income, while the effective rate is the average tax rate paid across your entire income. The marginal rate is always higher than or equal to the effective rate."
+          },
+          {
+            "q": "How do deductions affect my marginal tax rate?",
+            "a": "Deductions reduce your taxable income, which may lower the tax bracket you fall into. This can reduce your marginal rate if you drop below a bracket threshold, though it primarily lowers your total tax liability."
+          },
+          {
+            "q": "Does this calculator account for state taxes?",
+            "a": "No, this calculator focuses on federal income tax brackets and rates. State taxes vary significantly by location and are not included in this federal-specific calculation."
+          }
+        ]
+      }
+    },
+    {
+      "id": 305,
+      "category": "Tax, Payroll & Employment",
+      "title": "Post-Tax Salary Calculator",
+      "slug": "post-tax-salary-calculator",
+      "spec": {
+        "seo_title": "2026 Post-Tax Salary Calculator – See Your Net Pay Instantly",
+        "meta_description": "Calculate your net monthly and annual salary after tax in seconds. Input gross pay, tax rate, and years of service for precise results.",
+        "subtitle": "Quickly determine how much of your salary stays in your pocket after taxes.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Gross Monthly Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Estimated Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Monthly Salary",
+        "secondary_label": "Annual Net Salary",
+        "ratio_label": "Effective Tax Savings Rate",
+        "formula": "primary = a * (1 - b/100); secondary = primary * 12; ratio = ((a - primary) / a) * 100",
+        "formula_note": "The net monthly salary is the gross amount reduced by the tax percentage. The annual net multiplies the monthly net by 12, and the effective tax savings rate shows the proportion of gross taken by tax.",
+        "key_factors": [
+          "Gross salary amount before deductions",
+          "Applicable tax percentage for the jurisdiction",
+          "Any tax credits or adjustments tied to years of service"
+        ],
+        "js_body": "function calculate() {\n  var gross = parseFloat(inputs.a.value);\n  var taxRate = parseFloat(inputs.b.value);\n  var years = parseFloat(inputs.c.value);\n  if (isNaN(gross) || isNaN(taxRate) || isNaN(years)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (gross === 0) {\n    showError('Gross salary cannot be zero.');\n    return;\n  }\n  var netMonthly = gross * (1 - taxRate / 100);\n  var netAnnual = netMonthly * 12;\n  var taxSavingsRate = ((gross - netMonthly) / gross) * 100;\n  var primaryStr = fmtMoney(netMonthly);\n  var secondaryStr = fmtMoney(netAnnual);\n  var ratioStr = taxSavingsRate.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range salary",
+            "body": "With a $5,000 gross monthly salary and a 7.5% tax rate, the net monthly salary is $4,625. Annually this equals $55,500, and the effective tax savings rate is 7.50%."
+          },
+          {
+            "heading": "Scenario 2 – Higher salary, lower tax",
+            "body": "If the gross rises to $8,000 and the tax rate drops to 5%, net monthly becomes $7,600, annual net $91,200, and the tax savings rate falls to 5.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does the calculator account for federal and state taxes separately?",
+            "a": "It uses a single combined tax rate you provide. To include multiple layers, add them together before entering the rate."
+          },
+          {
+            "q": "Can I use the calculator for hourly wages?",
+            "a": "Yes—multiply your hourly rate by expected monthly hours to get the gross monthly salary, then input that value."
+          },
+          {
+            "q": "What if my tax rate changes during the year?",
+            "a": "Enter the average effective tax rate for the period you’re evaluating. Re‑run the calculator if the rate changes."
+          }
+        ]
+      }
+    },
+    {
+      "id": 306,
+      "category": "Tax, Payroll & Employment",
+      "title": "Pre-Tax Salary from Take-Home Pay Calculator",
+      "slug": "pre-tax-salary-from-take-home-pay-calculator",
+      "spec": {
+        "seo_title": "Pre‑Tax Salary from Take‑Home Pay Calculator 2026",
+        "meta_description": "Enter your monthly take‑home pay, tax rate, and years of employment to instantly compute the total pre‑tax salary you’d need to earn.",
+        "subtitle": "Find the gross earnings required to achieve a desired net paycheck over a chosen time span.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Take‑Home Pay",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Effective Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Employment",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Pre‑Tax Salary",
+        "secondary_label": "Annual Pre‑Tax Salary",
+        "ratio_label": "Net‑to‑Gross Ratio",
+        "formula": "totalPreTax = (a * 12) / (1 - b/100) * c",
+        "formula_note": "First, the monthly take‑home amount is annualized (a × 12). Dividing that by (1 − tax rate) yields the gross annual salary, which is then multiplied by the number of years (c) to get the total pre‑tax earnings.",
+        "key_factors": [
+          "Effective tax rate applied to gross earnings",
+          "Frequency of pay (monthly vs. annual conversion)",
+          "Length of employment period considered"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    return showError('Please enter valid numbers for all fields.');\n  }\n  if (b >= 100) {\n    return showError('Tax rate must be less than 100%.');\n  }\n  const netAnnual = a * 12;\n  const grossAnnual = netAnnual / (1 - b / 100);\n  const totalGross = grossAnnual * c;\n  const ratio = netAnnual / grossAnnual;\n  const primaryStr = fmtMoney(totalGross);\n  const secondaryStr = fmtMoney(grossAnnual);\n  const ratioStr = (ratio * 100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario: $5,000 take‑home, 7.5% tax, 10 years",
+            "body": "With a $5,000 monthly net pay and a 7.5% tax rate, the annual gross salary is about $64,865. Over 10 years the total pre‑tax earnings equal roughly $648,650."
+          },
+          {
+            "heading": "Higher tax rate example: $5,000 take‑home, 30% tax, 5 years",
+            "body": "A 30% tax rate raises the required gross annual salary to $85,714. Over a 5‑year span the total pre‑tax salary needed is approximately $428,570."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What if my tax rate changes over time?",
+            "a": "This calculator assumes a constant effective tax rate. For variable rates, recalculate each period with the new rate and sum the results."
+          },
+          {
+            "q": "Can I use a weekly take‑home amount instead of monthly?",
+            "a": "Yes. Convert the weekly net pay to a monthly figure (multiply by 52/12) before entering it, or adjust the formula accordingly."
+          },
+          {
+            "q": "Does the calculator include other deductions like retirement contributions?",
+            "a": "Only the effective tax rate is considered. Additional deductions should be factored into the net pay you input."
+          }
+        ]
+      }
+    },
+    {
+      "id": 307,
+      "category": "Tax, Payroll & Employment",
+      "title": "Self-Employment Tax Estimator",
+      "slug": "self-employment-tax-estimator",
+      "spec": {
+        "seo_title": "2026 Self-Employment Tax Estimator – Quick Annual SE Tax Calc",
+        "meta_description": "Estimate your annual self‑employment tax quickly using net earnings, tax rate, and years of work. Get primary tax, deductible half, and effective rate.",
+        "subtitle": "Calculate your yearly self‑employment tax, deductible portion, and effective rate in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Net Earnings (before tax)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Combined SE Tax Rate",
+            "default": "15.3",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years in Business",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual SE Tax",
+        "secondary_label": "Deductible Half",
+        "ratio_label": "Effective Tax Rate (%)",
+        "formula": "primary = a * (b/100); secondary = primary * 0.5; ratio = (primary / a) * 100",
+        "formula_note": "The estimator multiplies net earnings by the combined self‑employment tax rate to get the annual tax. Half of that tax is deductible, and the effective rate is the tax divided by earnings expressed as a percentage.",
+        "key_factors": [
+          "Net earnings level directly scales the tax amount.",
+          "The combined SE tax rate (Social Security + Medicare) determines the percentage applied.",
+          "Years in business affect cumulative tax planning but not the per‑year calculation."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {\n    showError('Please enter valid numbers and ensure earnings are non‑zero.');\n    return;\n  }\n  const primary = a * (b / 100);\n  const secondary = primary * 0.5;\n  const ratio = (primary / a) * 100;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Freelance Designer earning $8,000 annually at 15.3% rate for 5 years",
+            "body": "The annual SE tax is $8,000 × 15.3% = $1,224.00. Half of that ($612.00) is deductible, and the effective tax rate remains 15.30%."
+          },
+          {
+            "heading": "Consultant with $20,000 net earnings at 12% rate over 12 years",
+            "body": "Annual SE tax equals $20,000 × 12% = $2,400.00. The deductible portion is $1,200.00, yielding an effective tax rate of 12.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is only half of the self‑employment tax deductible?",
+            "a": "The IRS allows you to deduct the employer‑equivalent portion (50%) of the SE tax when calculating adjusted gross income. This reduces your overall taxable income."
+          },
+          {
+            "q": "Does the estimator account for the Social Security wage base limit?",
+            "a": "This simple estimator applies a flat combined rate to all earnings. For precise calculations above the wage base, you’d need a more detailed model."
+          },
+          {
+            "q": "Can I use this tool for quarterly estimated taxes?",
+            "a": "Yes. Divide the annual SE tax result by four to approximate each quarterly payment, then add any income‑tax liability you expect."
+          }
+        ]
+      }
+    },
+    {
+      "id": 308,
+      "category": "Tax, Payroll & Employment",
+      "title": "Quarterly Estimated Tax Payment Calculator",
+      "slug": "quarterly-estimated-tax-payment-calculator",
+      "spec": {
+        "seo_title": "2026 Quarterly Tax Payment Calculator – Fast & Accurate",
+        "meta_description": "Calculate your quarterly estimated tax payments quickly using projected income, tax rate, and payment schedule. Accurate results help avoid penalties in 2026.",
+        "subtitle": "Estimate each quarterly tax installment based on projected earnings, tax rate, and payment schedule.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Projected Annual Income",
+            "default": "50000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Estimated Effective Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of Quarters to Pay",
+            "default": "4",
+            "unit": "qtrs"
+          }
+        ],
+        "primary_label": "Quarterly Tax Payment",
+        "secondary_label": "Annual Tax Liability",
+        "ratio_label": "Effective Quarterly Rate",
+        "formula": "(((inputs.a.value * inputs.b.value) / 100) / inputs.c.value)",
+        "formula_note": "First, the annual tax liability is calculated by multiplying projected income by the tax rate and dividing by 100. That liability is then split evenly across the specified number of quarters to produce the quarterly payment.",
+        "key_factors": [
+          "Accuracy of projected annual income",
+          "Correctness of the effective tax rate applied",
+          "Number of quarters chosen for payment distribution"
+        ],
+        "js_body": "function calculate() {\n  const income = parseFloat(inputs.a.value);\n  const rate = parseFloat(inputs.b.value);\n  const quarters = parseFloat(inputs.c.value);\n  if (isNaN(income) || isNaN(rate) || isNaN(quarters)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (quarters === 0) {\n    showError('Number of quarters cannot be zero.');\n    return;\n  }\n  const annualTax = (income * rate) / 100;\n  const quarterlyPayment = annualTax / quarters;\n  const primaryStr = fmtMoney(quarterlyPayment);\n  const secondaryStr = fmtMoney(annualTax);\n  const ratioStr = (rate / quarters).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate Income, Standard Rate",
+            "body": "With a projected annual income of $80,000 and an estimated tax rate of 7.5%, the annual liability is $6,000. Dividing by 4 quarters yields a $1,500 quarterly payment."
+          },
+          {
+            "heading": "Scenario 2: Higher Income, Higher Rate",
+            "body": "If the projected income rises to $120,000 and the tax rate to 9%, the annual liability becomes $10,800. Over 4 quarters, each payment is $2,700, illustrating the impact of higher earnings and rates."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How often should I make estimated tax payments?",
+            "a": "Estimated taxes are typically due quarterly—April, June, September, and January. Paying on schedule helps avoid underpayment penalties."
+          },
+          {
+            "q": "Can I adjust the tax rate later?",
+            "a": "Yes, you can recalculate the quarterly amount anytime your expected income or tax rate changes. Updating the inputs will provide a new payment figure."
+          },
+          {
+            "q": "What if I have uneven income throughout the year?",
+            "a": "For uneven earnings, consider using the annualized income method or adjusting each quarter’s payment based on actual earnings. This reduces the risk of over- or underpaying."
+          }
+        ]
+      }
+    },
+    {
+      "id": 309,
+      "category": "Tax, Payroll & Employment",
+      "title": "Freelancer Tax Reserve Calculator",
+      "slug": "freelancer-tax-reserve-calculator",
+      "spec": {
+        "seo_title": "Freelancer Tax Reserve Calculator 2026: Estimate Quarterly Payments",
+        "meta_description": "Calculate your ideal quarterly tax reserve based on annual income, effective tax rate, and business expenses. Avoid underpayment penalties with this precise tool.",
+        "subtitle": "Determine the exact amount to set aside quarterly to cover your self-employment and income tax obligations.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Income",
+            "default": "85000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Effective Tax Rate",
+            "default": "22",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Deductible Business Expenses",
+            "default": "12000",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Quarterly Tax Reserve",
+        "secondary_label": "Annual Net Tax Liability",
+        "ratio_label": "Reserve-to-Income Ratio",
+        "formula": "Quarterly = ((Income - Expenses) * (TaxRate / 100)) / 4",
+        "formula_note": "The formula subtracts deductible expenses from gross income to find taxable net income, then applies the effective tax rate to determine total annual liability. This total is divided by four to establish the required quarterly payment amount.",
+        "key_factors": [
+          "The difference between gross revenue and allowable business deductions directly reduces the taxable base.",
+          "The effective tax rate accounts for both federal/state income tax and the 15.3% self-employment tax.",
+          "Quarterly payment frequency ensures cash flow alignment and prevents year-end lump-sum penalties."
+        ],
+        "js_body": "const income = parseFloat(inputs.a.value);\nconst rate = parseFloat(inputs.b.value);\nconst expenses = parseFloat(inputs.c.value);\n\nif (isNaN(income) || isNaN(rate) || isNaN(expenses)) {\n  showError('Please enter valid numbers for all fields.');\n  return;\n}\n\nif (income < 0 || expenses < 0 || rate < 0 || rate > 100) {\n  showError('Ensure income/expenses are non-negative and rate is between 0-100%.');\n  return;\n}\n\nconst taxableIncome = income - expenses;\nif (taxableIncome < 0) {\n  showError('Expenses cannot exceed gross income for this calculation.');\n  return;\n}\n\nconst annualTax = taxableIncome * (rate / 100);\nconst quarterlyTax = annualTax / 4;\nconst ratio = income > 0 ? (quarterlyTax / income) * 100 : 0;\n\nconst primaryStr = fmtMoney(quarterlyTax);\nconst secondaryStr = fmtMoney(annualTax);\nconst ratioStr = ratio.toFixed(2) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Web Developer Scenario",
+            "body": "With $85,000 in gross income, $12,000 in software and hardware expenses, and a 22% effective tax rate, the taxable income is $73,000. The annual tax liability is $16,060, resulting in a quarterly reserve of $4,015."
+          },
+          {
+            "heading": "High-Expense Creative Consultant",
+            "body": "A consultant earning $120,000 with $40,000 in travel and client costs has a taxable base of $80,000. At a 24% rate, the annual tax is $19,200, requiring a quarterly payment of $4,800, which is a 4.00% reserve-to-income ratio."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the effective tax rate different from the marginal rate?",
+            "a": "The effective tax rate represents the average percentage of your income paid in taxes, including self-employment tax. It is typically lower than your highest marginal bracket because lower income portions are taxed at lower rates."
+          },
+          {
+            "q": "Should I include state taxes in the effective rate?",
+            "a": "Yes, you should include both federal and state income taxes in the effective rate for accuracy. This ensures your quarterly reserve covers all potential income tax obligations in your jurisdiction."
+          },
+          {
+            "q": "What happens if I underpay my quarterly reserves?",
+            "a": "The IRS may charge underpayment penalties and interest if your total payments are less than 90% of the current year's tax or 100% of the prior year's tax. Using this calculator helps you estimate the correct amount to avoid these fees."
           }
         ]
       }
