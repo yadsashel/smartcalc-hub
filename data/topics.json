@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 310,
-      "category": "Tax, Payroll & Employment",
-      "title": "Independent Contractor Tax Calculator"
-    },
-    {
-      "id": 311,
-      "category": "Tax, Payroll & Employment",
-      "title": "1099 vs W-2 Employment Income Calculator"
-    },
-    {
-      "id": 312,
-      "category": "Tax, Payroll & Employment",
-      "title": "Employee vs Contractor Cost Calculator"
-    },
-    {
-      "id": 313,
-      "category": "Tax, Payroll & Employment",
-      "title": "Taxable Income Calculator"
-    },
-    {
-      "id": 314,
-      "category": "Tax, Payroll & Employment",
-      "title": "Standard vs Itemized Deduction Calculator"
-    },
-    {
-      "id": 315,
-      "category": "Tax, Payroll & Employment",
-      "title": "Tax Refund or Amount Owed Estimator"
-    },
-    {
-      "id": 316,
-      "category": "Tax, Payroll & Employment",
-      "title": "Capital Gains Tax Estimator"
-    },
-    {
-      "id": 317,
-      "category": "Tax, Payroll & Employment",
-      "title": "Short-Term vs Long-Term Capital Gains Calculator"
-    },
-    {
       "id": 318,
       "category": "Tax, Payroll & Employment",
       "title": "Dividend Tax Calculator"
@@ -15101,6 +15061,534 @@
           {
             "q": "What happens if I underpay my quarterly reserves?",
             "a": "The IRS may charge underpayment penalties and interest if your total payments are less than 90% of the current year's tax or 100% of the prior year's tax. Using this calculator helps you estimate the correct amount to avoid these fees."
+          }
+        ]
+      }
+    },
+    {
+      "id": 310,
+      "category": "Tax, Payroll & Employment",
+      "title": "Independent Contractor Tax Calculator",
+      "slug": "independent-contractor-tax-calculator",
+      "spec": {
+        "seo_title": "2026 Independent Contractor Tax Calculator – Save More",
+        "meta_description": "Calculate your estimated quarterly taxes, self‑employment tax, and net income as an independent contractor using earnings, tax rate, and years in business.",
+        "subtitle": "Estimate your quarterly tax liability and net earnings as an independent contractor.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Income",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Self‑Employment Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years in Business",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Quarterly Tax",
+        "secondary_label": "Annual Net Income",
+        "ratio_label": "Effective Tax Rate",
+        "formula": "Quarterly Tax = ((a - a*0.02*c) * (b/100)) / 4",
+        "formula_note": "First, the calculator reduces gross income by a 2% depreciation per year of operation (a*0.02*c) to get adjusted income. Then it applies the self‑employment tax rate (b) to that adjusted income and divides by four for the quarterly amount.",
+        "key_factors": [
+          "Gross earnings before deductions",
+          "Self‑employment tax percentage you owe",
+          "Depreciation based on years in business"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) return showError('Please enter valid numbers.');\n  const adjusted = a - a*0.02*c;\n  if(adjusted<=0) return showError('Adjusted income must be positive.');\n  const quarterly = (adjusted * (b/100)) / 4;\n  const annualNet = adjusted - (quarterly*4);\n  const effectiveRate = ((quarterly*4) / adjusted) * 100;\n  const primaryStr = fmtMoney(quarterly);\n  const secondaryStr = fmtMoney(annualNet);\n  const ratioStr = effectiveRate.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – New contractor earning $8,000",
+            "body": "With $8,000 gross income, a 7.5% tax rate, and 2 years in business, adjusted income is $7,680. Quarterly tax works out to $144, annual net income $7,104, and the effective tax rate is 9.38%."
+          },
+          {
+            "heading": "Scenario 2 – Veteran contractor earning $20,000",
+            "body": "For $20,000 gross, 7.5% tax, and 15 years in business, adjusted income drops to $14,000. Quarterly tax is $262.50, annual net income $10,450, and the effective tax rate rises to 18.75%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the years‑in‑business factor affect my tax?",
+            "a": "Each year reduces taxable income by 2% to reflect equipment depreciation. Longer tenure means a larger deduction before the tax rate is applied."
+          },
+          {
+            "q": "Can I use a different self‑employment tax rate?",
+            "a": "Yes, replace the default 7.5% with your actual rate (e.g., 15.3% for standard SE tax). The calculator will adjust the results accordingly."
+          },
+          {
+            "q": "What if my adjusted income becomes negative?",
+            "a": "The tool will display an error because a negative taxable base is invalid. Reduce the years‑in‑business or increase gross income to get a positive adjusted amount."
+          }
+        ]
+      }
+    },
+    {
+      "id": 311,
+      "category": "Tax, Payroll & Employment",
+      "title": "1099 vs W-2 Employment Income Calculator",
+      "slug": "1099-vs-w-2-employment-income-calculator",
+      "spec": {
+        "seo_title": "2026 1099 vs W-2 Income Calculator – Compare Take‑Home Pay",
+        "meta_description": "Quickly compare net annual earnings for W‑2 employees and 1099 contractors using tax rates and years of service.",
+        "subtitle": "Calculate and contrast your take‑home pay as a W‑2 employee versus a 1099 contractor.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Salary (W‑2 or 1099)",
+            "default": "60000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Self‑Employment Tax Rate",
+            "default": "15.3",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Annual Take‑Home (W‑2)",
+        "secondary_label": "Net Annual Take‑Home (1099)",
+        "ratio_label": "1099/W‑2 Take‑Home Ratio",
+        "formula": "primary = a * (1 - 0.0765); secondary = a * (1 - (b/100) * 0.9235); ratio = secondary / primary;",
+        "formula_note": "The W‑2 net uses the employee portion of FICA (7.65%). The 1099 net applies self‑employment tax on 92.35% of gross income, using the user‑provided rate.",
+        "key_factors": [
+          "FICA employee portion (7.65%) reduces W‑2 take‑home.",
+          "Self‑employment tax is applied to 92.35% of 1099 earnings.",
+          "Higher self‑employment tax rates widen the gap between W‑2 and 1099 pay."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  const primary = a * (1 - 0.0765);\n  const secondary = a * (1 - (b/100) * 0.9235);\n  if(primary===0){\n    showError('W‑2 net income cannot be zero.');\n    return;\n  }\n  const ratio = secondary / primary;\n  const primaryStr = fmtMoney(primary) + ' per year';\n  const secondaryStr = fmtMoney(secondary) + ' per year';\n  const ratioStr = (ratio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – $60,000 salary, 15.3% SE tax, 5 years",
+            "body": "A $60,000 W‑2 employee keeps $55,410 after payroll tax. A 1099 contractor with the same gross keeps $49,452, giving a ratio of 89.27%."
+          },
+          {
+            "heading": "Scenario 2 – $80,000 salary, 12% SE tax, 10 years",
+            "body": "With an $80,000 gross, W‑2 net is $73,880. Using a lower 12% self‑employment tax, the 1099 net rises to $71,040, a ratio of 96.15%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the 1099 net calculated on 92.35% of gross income?",
+            "a": "The IRS allows 7.65% of self‑employment earnings to be deducted before applying the self‑employment tax, effectively reducing the taxable base to 92.35%."
+          },
+          {
+            "q": "Can I adjust the employee FICA rate in the calculator?",
+            "a": "The calculator uses the standard 7.65% employee portion of FICA for 2026; variations can be accounted for by modifying the formula manually."
+          },
+          {
+            "q": "Does the calculator consider state income tax?",
+            "a": "No, it focuses on federal payroll taxes only. Add state tax effects separately for a more complete comparison."
+          }
+        ]
+      }
+    },
+    {
+      "id": 312,
+      "category": "Tax, Payroll & Employment",
+      "title": "Employee vs Contractor Cost Calculator",
+      "slug": "employee-vs-contractor-cost-calculator",
+      "spec": {
+        "seo_title": "2026 Employee vs Contractor Cost Calculator – Compare Savings",
+        "meta_description": "Easily compare total annual employee cost with contractor fees using salary, payroll tax rate, and contract length to see potential savings.",
+        "subtitle": "Calculate and contrast the true cost of hiring an employee versus engaging a contractor.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Employee Salary (gross)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Employer Payroll Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Contract Duration",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Employee Cost",
+        "secondary_label": "Total Contractor Cost",
+        "ratio_label": "Savings Ratio (%)",
+        "formula": "EmployeeCost = a + (a * b/100); ContractorCost = a * (1 - b/100) * c; SavingsRatio = ((EmployeeCost - ContractorCost) / EmployeeCost) * 100",
+        "formula_note": "The employee cost adds the payroll tax (b% of salary) to the gross salary (a). Contractor cost assumes a discount equal to the tax rate and multiplies by the contract length (c years).",
+        "key_factors": [
+          "Salary level determines the base cost for both options.",
+          "Payroll tax rate changes the employee's overhead.",
+          "Contract length amplifies contractor expenses over time."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) return showError('All inputs must be numbers.');\n  const employeeCost = a + (a * b/100);\n  const contractorCost = a * (1 - b/100) * c;\n  if(employeeCost===0) return showError('Employee cost cannot be zero.');\n  const savingsRatio = ((employeeCost - contractorCost)/employeeCost) * 100;\n  const primaryStr = fmtMoney(employeeCost);\n  const secondaryStr = fmtMoney(contractorCost);\n  const ratioStr = savingsRatio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range salary, standard tax, 10‑year contract",
+            "body": "With a $5,000 salary, 7.5% tax and a 10‑year contract, employee cost is $5,375, contractor cost is $46,250, yielding a 89.38% savings ratio."
+          },
+          {
+            "heading": "Scenario 2 – Higher salary, lower tax, 5‑year contract",
+            "body": "If salary rises to $8,000, tax drops to 5%, and the contract lasts 5 years, employee cost becomes $8,400, contractor cost $38,000, and the savings ratio falls to 78.57%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the contractor cost include the tax rate?",
+            "a": "The tax rate is used as a proxy for the typical discount a contractor offers versus full employee overhead. It reflects lower benefits and tax obligations."
+          },
+          {
+            "q": "Can I adjust the formula for hourly contractors?",
+            "a": "Yes, replace the annual salary (a) with an estimated annual contractor fee and adjust the discount factor accordingly."
+          },
+          {
+            "q": "What if the contract duration is less than a year?",
+            "a": "Enter the duration as a fraction of a year (e.g., 0.5 for six months). The calculator will scale the contractor cost proportionally."
+          }
+        ]
+      }
+    },
+    {
+      "id": 313,
+      "category": "Tax, Payroll & Employment",
+      "title": "Taxable Income Calculator",
+      "slug": "taxable-income-calculator",
+      "spec": {
+        "seo_title": "Calculate Your Taxable Income Quickly – 2026 Guide",
+        "meta_description": "Compute taxable income instantly by entering wages, deductions, and employment years. See how each factor changes your tax bill.",
+        "subtitle": "Quickly determine your taxable income to plan taxes and savings.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Gross Annual Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Standard Deduction %",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Employment",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Taxable Income",
+        "secondary_label": "Taxable Income Breakdown",
+        "ratio_label": "Effective Tax Rate",
+        "formula": "Taxable Income = Gross Salary × (1 – min(Deduction% + 0.5×Years, 10) ÷ 100)",
+        "formula_note": "The deduction rate increases by 0.5% per year of employment, capped at 10%. The taxable income is the gross salary reduced by this effective deduction percentage.",
+        "key_factors": [
+          "Gross salary level",
+          "Deduction rate and its yearly increase",
+          "Years of employment influencing deduction cap"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value); const b = parseFloat(inputs.b.value); const c = parseFloat(inputs.c.value); if(isNaN(a)||isNaN(b)||isNaN(c)){showError('All inputs must be numeric.');return;} if(a===0){showError('Gross salary cannot be zero.');return;} const effectiveDeduction = Math.min(b + 0.5*c, 10); const deductionAmount = a * effectiveDeduction/100; const taxableIncome = a - deductionAmount; const effectiveTaxRate = taxableIncome / a * 100; const primaryStr = fmtMoney(taxableIncome); const secondaryStr = fmtMoney(deductionAmount); const ratioStr = effectiveTaxRate.toFixed(2)+'%'; setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "For a $80,000 salary, a 7.5% deduction, and 10 years of employment, the effective deduction is 10%. The taxable income is $72,000, the deduction amount $8,000, and the effective tax rate 90%."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "With a $120,000 salary, a 5% deduction, and 2 years of employment, the effective deduction is 6%. The taxable income is $112,800, the deduction amount $7,200, and the effective tax rate 93.33%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does years of employment affect my taxable income?",
+            "a": "Each year of employment increases the deduction rate by 0.5%, up to a maximum of 10%. This reduces the taxable portion of your salary."
+          },
+          {
+            "q": "What happens if my deduction percentage is already at 10%?",
+            "a": "The deduction rate will stay at 10% regardless of additional years, as the cap prevents further increases."
+          },
+          {
+            "q": "Can I use this calculator for part‑time workers?",
+            "a": "Yes, simply enter your gross annual earnings and the applicable deduction rate. The calculator will adjust for years of employment as described."
+          }
+        ]
+      }
+    },
+    {
+      "id": 314,
+      "category": "Tax, Payroll & Employment",
+      "title": "Standard vs Itemized Deduction Calculator",
+      "slug": "standard-vs-itemized-deduction-calculator",
+      "spec": {
+        "seo_title": "2026 Standard vs Itemized Deduction Calculator: Maximize Tax Savings",
+        "meta_description": "Compare 2026 standard vs itemized deductions instantly. Input mortgage interest, state taxes, and charity to see which strategy saves you more.",
+        "subtitle": "Determine whether itemizing deductions or taking the standard deduction yields a lower taxable income for your 2026 tax return.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Itemized Deductions (Mortgage, State Tax, Charity)",
+            "default": "25000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Filing Status Standard Deduction Amount",
+            "default": "15000",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Marginal Tax Rate",
+            "default": "22",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Optimal Deduction Amount",
+        "secondary_label": "Tax Savings Difference",
+        "ratio_label": "Itemization Advantage %",
+        "formula": "optimal = max(a, b); savings = (optimal - min(a, b)) * (c / 100); advantage = ((a - b) / b) * 100",
+        "formula_note": "The optimal deduction is the greater of the total itemized deductions or the standard deduction amount. The tax savings difference is calculated by multiplying the difference between the two deduction amounts by the marginal tax rate.",
+        "key_factors": [
+          "High state and local taxes (SALT) often push taxpayers over the standard deduction threshold.",
+          "Mortgage interest deductions are only beneficial if the total itemized amount exceeds the standard deduction.",
+          "Marginal tax rate determines the actual dollar value of each additional dollar of deduction."
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numbers for all fields.');\n  return;\n}\n\nif (c <= 0 || c > 100) {\n  showError('Marginal tax rate must be between 0 and 100.');\n  return;\n}\n\nconst optimal = Math.max(a, b);\nconst minDeduction = Math.min(a, b);\nconst savings = (optimal - minDeduction) * (c / 100);\nconst advantage = b === 0 ? 0 : ((a - b) / b) * 100;\n\nconst primaryStr = fmtMoney(optimal);\nconst secondaryStr = fmtMoney(savings);\nconst ratioStr = advantage.toFixed(2) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "High SALT Taxpayer",
+            "body": "A taxpayer with $30,000 in itemized deductions and a $15,000 standard deduction at a 24% rate should itemize. This results in an optimal deduction of $30,000 and saves $3,600 compared to taking the standard deduction."
+          },
+          {
+            "heading": "Low Deduction Taxpayer",
+            "body": "A taxpayer with $12,000 in itemized deductions and a $15,000 standard deduction at a 22% rate should take the standard deduction. The optimal deduction is $15,000, saving $660 in taxes compared to itemizing."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the 2026 standard deduction amount?",
+            "a": "The standard deduction amount varies by filing status and is adjusted annually for inflation. For 2026, it is expected to be slightly higher than the 2025 figures, so always check the latest IRS guidelines."
+          },
+          {
+            "q": "When should I itemize deductions?",
+            "a": "You should itemize when your total allowable itemized deductions exceed the standard deduction for your filing status. This is common for high earners with significant state taxes, mortgage interest, or charitable contributions."
+          },
+          {
+            "q": "Does the marginal tax rate affect the decision?",
+            "a": "The marginal tax rate does not change which deduction is larger, but it determines the dollar value of the savings. A higher marginal rate means a larger tax benefit from choosing the higher deduction amount."
+          }
+        ]
+      }
+    },
+    {
+      "id": 315,
+      "category": "Tax, Payroll & Employment",
+      "title": "Tax Refund or Amount Owed Estimator",
+      "slug": "tax-refund-or-amount-owed-estimator",
+      "spec": {
+        "seo_title": "2026 Tax Refund or Amount Owed Estimator – Quick Calculator",
+        "meta_description": "Estimate whether you'll receive a tax refund or owe money by entering your withheld amount, tax rate, and filing years. Fast, accurate results for 2026.",
+        "subtitle": "Calculate your expected 2026 tax refund or balance due in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Tax Withheld",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Effective Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years Since Last Filing",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Refund or Owed Amount",
+        "secondary_label": "Tax Liability",
+        "ratio_label": "Refund Percentage",
+        "formula": "refund = a - (a * b/100); ratio = (refund / a) * 100",
+        "formula_note": "First, the tax liability is calculated by applying the effective tax rate (b) to the total withheld amount (a). The refund (or amount owed) is the difference between what was withheld and the liability, and the ratio shows that difference as a percentage of the withheld amount.",
+        "key_factors": [
+          "Total tax withheld during the year",
+          "Effective tax rate based on filing status and deductions",
+          "Changes in income or credits since the last filing year"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  if (a === 0) { showError('Withheld amount cannot be zero.'); return; }\n  const liability = a * (b / 100);\n  const refund = a - liability;\n  const ratio = (refund / a) * 100;\n  const primaryStr = fmtMoney(refund);\n  const secondaryStr = fmtMoney(liability);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate withholding and rate",
+            "body": "With $5,000 withheld and a 7.5% tax rate, liability is $375. The estimator shows a $4,625 refund, which is 92.50% of the withheld amount."
+          },
+          {
+            "heading": "Scenario 2: Higher tax rate reduces refund",
+            "body": "If the tax rate rises to 12% while withholding stays at $5,000, liability becomes $600. The calculator now returns a $4,400 refund (88.00% of withheld), illustrating the impact of a higher rate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What if my actual tax liability is higher than the amount withheld?",
+            "a": "The estimator will display a negative refund, indicating an amount owed. You would then need to pay the difference when filing."
+          },
+          {
+            "q": "Does the calculator consider tax credits or deductions?",
+            "a": "No, it uses a simple effective tax rate. For precise results, adjust the rate to reflect credits and deductions before using the tool."
+          },
+          {
+            "q": "Can I use this estimator for multiple tax years?",
+            "a": "Yes, simply change the 'Years Since Last Filing' input to reflect the period you’re analyzing; the calculation itself remains year‑agnostic."
+          }
+        ]
+      }
+    },
+    {
+      "id": 316,
+      "category": "Tax, Payroll & Employment",
+      "title": "Capital Gains Tax Estimator",
+      "slug": "capital-gains-tax-estimator",
+      "spec": {
+        "seo_title": "2026 Capital Gains Tax Estimator – Quick Tax Owed Calc",
+        "meta_description": "Estimate your capital gains tax instantly by entering gain amount, tax rate, and holding period. Get tax owed, net proceeds, and effective rate.",
+        "subtitle": "Instantly compute tax owed, net proceeds, and effective rate for any capital gain.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Capital Gain Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Applicable Tax Rate",
+            "default": "15",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Holding Period",
+            "default": "2",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Tax Owed",
+        "secondary_label": "Net Proceeds",
+        "ratio_label": "Effective Tax Rate",
+        "formula": "tax = a * (b / 100); net = a - tax; effective_rate = (tax / a) * 100",
+        "formula_note": "The calculator multiplies the capital gain (a) by the tax rate (b) to find the tax owed. It then subtracts this tax from the gain to get net proceeds and divides tax by gain to express the effective rate as a percentage.",
+        "key_factors": [
+          "Size of the capital gain",
+          "Applicable tax rate based on filing status",
+          "Holding period influencing long‑term vs short‑term rates"
+        ],
+        "js_body": "function calculate(){\\n  const a = parseFloat(inputs.a.value);\\n  const b = parseFloat(inputs.b.value);\\n  const c = parseFloat(inputs.c.value);\\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\\n  if (a <= 0) { showError('Gain must be greater than zero.'); return; }\\n  const tax = a * (b / 100);\\n  const net = a - tax;\\n  if (a === 0) { showError('Division by zero error.'); return; }\\n  const effectiveRate = (tax / a) * 100;\\n  const primaryStr = fmtMoney(tax);\\n  const secondaryStr = fmtMoney(net);\\n  const ratioStr = effectiveRate.toFixed(2) + '%';\\n  setOutputs(primaryStr, secondaryStr, ratioStr);\\n}\\n",
+        "examples": [
+          {
+            "heading": "Selling a $10,000 asset with 15% tax rate after 2 years",
+            "body": "A $10,000 gain taxed at 15% yields $1,500 tax, $8,500 net proceeds, and an effective tax rate of 15%."
+          },
+          {
+            "heading": "Short‑term sale of $7,500 gain with 25% tax rate",
+            "body": "With a $7,500 gain taxed at 25%, tax owed is $1,875, net proceeds $5,625, and effective tax rate 25%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the tax rate applied to the capital gain?",
+            "a": "The entered percentage is multiplied by the total gain to calculate the tax owed. The same rate is used for both short‑ and long‑term gains in this estimator."
+          },
+          {
+            "q": "Does the holding period affect the calculation?",
+            "a": "In this simple model the holding period is displayed for reference only; it does not change the tax rate. Real‑world rates may differ for periods under one year."
+          },
+          {
+            "q": "Can I use this estimator for losses?",
+            "a": "The calculator assumes a positive gain; entering a negative amount will trigger a validation error. Losses require a different tax treatment."
+          }
+        ]
+      }
+    },
+    {
+      "id": 317,
+      "category": "Tax, Payroll & Employment",
+      "title": "Short-Term vs Long-Term Capital Gains Calculator",
+      "slug": "short-term-vs-long-term-capital-gains-calculator",
+      "spec": {
+        "seo_title": "2026 Short-Term vs Long-Term Capital Gains Calculator",
+        "meta_description": "Calculate your net short‑term and long‑term capital gains instantly. Compare tax impacts using your sale amount, short‑term rate and holding period.",
+        "subtitle": "Instantly see how holding period and tax rates affect your short‑term versus long‑term capital gains.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Sale Proceeds",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Short-Term Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Holding Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Short-Term Gain",
+        "secondary_label": "Net Long-Term Gain",
+        "ratio_label": "Gain Ratio (Short/Long)",
+        "formula": "primary = a * (1 - b/100); secondary = a * (1 - 0.15); ratio = primary / secondary",
+        "formula_note": "The short‑term net gain is the sale amount reduced by the user‑provided short‑term tax rate. The long‑term net gain assumes the statutory 15% long‑term rate, and the ratio compares the two net amounts.",
+        "key_factors": [
+          "Short‑term tax rate entered by the user.",
+          "Statutory long‑term capital gains rate (15% in this model).",
+          "Holding period determines which rate actually applies to the transaction."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  // Net short‑term gain after tax\n  const primary = a * (1 - b / 100);\n  // Net long‑term gain after tax (fixed 15% rate)\n  const secondary = a * (1 - 0.15);\n  if (secondary === 0) {\n    showError('Long‑term net gain cannot be zero.');\n    return;\n  }\n  const ratio = primary / secondary;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2) + ':1';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: $5,000 sale, 7.5% short‑term rate, 10‑year hold",
+            "body": "Short‑term net gain = $5,000 × (1‑0.075) = $4,625. Long‑term net gain = $5,000 × (1‑0.15) = $4,250. Ratio = 4,625 / 4,250 ≈ 1.09:1, meaning short‑term gain is about 9% higher after tax."
+          },
+          {
+            "heading": "Scenario 2: $12,000 sale, 22% short‑term rate, 0‑year hold",
+            "body": "Short‑term net gain = $12,000 × (1‑0.22) = $9,360. Long‑term net gain (still 15%) = $12,000 × (1‑0.15) = $10,200. Ratio = 9,360 / 10,200 ≈ 0.92:1, so the short‑term tax reduces the after‑tax amount below the long‑term result."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What holding period qualifies as short‑term?",
+            "a": "Any asset sold after being held for one year or less is taxed at ordinary income rates, which is considered short‑term."
+          },
+          {
+            "q": "Can I change the long‑term tax rate in the calculator?",
+            "a": "The current model uses the common 15% long‑term rate, but you can adjust the formula in the code to reflect your specific rate."
+          },
+          {
+            "q": "Why does the calculator show a ratio?",
+            "a": "The ratio lets you quickly compare the after‑tax outcomes of short‑term versus long‑term treatment, highlighting the tax impact of holding periods."
           }
         ]
       }
