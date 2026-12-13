@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 262,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Facebook Ads Break-Even ROAS Calculator"
-    },
-    {
-      "id": 263,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Email Marketing Revenue per Subscriber Calculator"
-    },
-    {
-      "id": 264,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Email Campaign ROI Calculator"
-    },
-    {
-      "id": 265,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Sales Funnel Conversion Calculator"
-    },
-    {
-      "id": 266,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Lead-to-Customer Conversion Calculator"
-    },
-    {
-      "id": 267,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Sales Commission Calculator"
-    },
-    {
-      "id": 268,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Sales Quota Attainment Calculator"
-    },
-    {
-      "id": 269,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Sales Pipeline Coverage Calculator"
-    },
-    {
       "id": 270,
       "category": "Business, Freelance & Ecommerce",
       "title": "Average Sales Cycle Length Calculator"
@@ -12167,6 +12127,540 @@
           {
             "q": "Why might the profit be negative?",
             "a": "If the revenue generated (spend × conversion × order value) is less than the ad spend, the calculator shows a loss, indicating the campaign isn’t profitable."
+          }
+        ]
+      }
+    },
+    {
+      "id": 262,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Facebook Ads Break-Even ROAS Calculator",
+      "slug": "facebook-ads-break-even-roas-calculator",
+      "spec": {
+        "seo_title": "Facebook Ads Break-Even ROAS Calculator: Find Your Target",
+        "meta_description": "Calculate your exact break-even ROAS for Facebook Ads. Input your AOV, margin, and ad spend to determine the minimum return needed to profit.",
+        "subtitle": "Determine the minimum Return on Ad Spend required to cover your ad costs and maintain profitability.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Order Value (AOV)",
+            "default": "50",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Gross Profit Margin (%)",
+            "default": "40",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Monthly Ad Spend",
+            "default": "1000",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Break-Even ROAS",
+        "secondary_label": "Required Monthly Revenue",
+        "ratio_label": "Ad Spend to Revenue Ratio",
+        "formula": "Break-Even ROAS = 1 / (Gross Profit Margin / 100)",
+        "formula_note": "The break-even ROAS is the inverse of the gross profit margin percentage expressed as a decimal. This metric indicates the minimum revenue generated per dollar of ad spend required to cover the cost of goods sold and ad expenses.",
+        "key_factors": [
+          "Gross Profit Margin: Higher margins lower the required break-even ROAS.",
+          "Average Order Value: While not in the ROAS formula, it impacts the volume of orders needed to reach break-even revenue.",
+          "Ad Spend Efficiency: Actual ROAS must exceed the break-even threshold to generate net profit."
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (b <= 0 || b >= 100) {\n  showError('Gross Profit Margin must be between 0 and 100.');\n  return;\n}\n\nif (c < 0) {\n  showError('Ad Spend cannot be negative.');\n  return;\n}\n\nconst marginDecimal = b / 100;\nconst breakEvenROAS = 1 / marginDecimal;\nconst requiredRevenue = c * breakEvenROAS;\nconst spendToRevenueRatio = c / requiredRevenue;\n\nconst primaryStr = breakEvenROAS.toFixed(2) + 'x';\nconst secondaryStr = fmtMoney(requiredRevenue);\nconst ratioStr = (spendToRevenueRatio * 100).toFixed(2) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "High-Margin Digital Product",
+            "body": "With a $50 AOV and 80% margin, the break-even ROAS is 1.25x. If you spend $1,000 on ads, you need $800 in revenue to break even, leaving any revenue above that as profit."
+          },
+          {
+            "heading": "Low-Margin Physical Goods",
+            "body": "With a $50 AOV and 20% margin, the break-even ROAS is 5.00x. Spending $1,000 on ads requires $5,000 in revenue just to cover costs, making ad efficiency critical for profitability."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does Average Order Value affect the Break-Even ROAS?",
+            "a": "No, the break-even ROAS is determined solely by your gross profit margin. AOV affects the number of orders needed to reach the required revenue, but not the ROAS ratio itself."
+          },
+          {
+            "q": "What is a good break-even ROAS for Facebook Ads?",
+            "a": "A break-even ROAS of 2.0x to 3.0x is common for many e-commerce businesses. Lower margins require higher break-even ROAS targets to ensure profitability."
+          },
+          {
+            "q": "How does this differ from actual ROAS?",
+            "a": "Break-even ROAS is the minimum threshold to avoid losing money. Actual ROAS is the real performance metric; if actual ROAS is higher than break-even ROAS, you are making a profit."
+          }
+        ]
+      }
+    },
+    {
+      "id": 263,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Email Marketing Revenue per Subscriber Calculator",
+      "slug": "email-marketing-revenue-per-subscriber-calculator",
+      "spec": {
+        "seo_title": "2026 Email Marketing Revenue per Subscriber Calculator",
+        "meta_description": "Calculate how much revenue each email subscriber generates over their lifetime using your annual email revenue, conversion rate, and subscriber lifespan.",
+        "subtitle": "Estimate the average lifetime value of each email list member with three key inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Email Revenue",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average Conversion Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Average Subscriber Lifetime",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Revenue per Subscriber",
+        "secondary_label": "Annual Revenue per Active Subscriber",
+        "ratio_label": "Lifetime Value Ratio",
+        "formula": "(a * (b/100)) / c",
+        "formula_note": "First, multiply the annual email revenue (a) by the conversion rate expressed as a decimal (b/100) to isolate revenue generated from conversions. Then divide that amount by the average subscriber lifetime (c) to obtain the average revenue contributed by each subscriber over their lifespan.",
+        "key_factors": [
+          "Total annual email revenue influences the revenue pool.",
+          "Conversion rate determines how much of that revenue is attributable to subscriber actions.",
+          "Subscriber lifetime spreads the revenue across the expected relationship duration."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (c === 0) {\n    showError('Subscriber lifetime cannot be zero.');\n    return;\n  }\n  const primary = (a * (b / 100)) / c;\n  const secondary = (a * (b / 100));\n  const ratio = c > 0 ? primary / secondary : 0;\n  const primaryStr = fmtMoney(primary) + ' per subscriber';\n  const secondaryStr = fmtMoney(secondary) + ' total conversion revenue';\n  const ratioStr = ratio.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Small newsletter",
+            "body": "With $5,000 annual email revenue, a 7.5% conversion rate, and a 10‑year subscriber lifespan, each subscriber contributes about $37.50 over their lifetime. The total conversion revenue equals $375."
+          },
+          {
+            "heading": "Scenario 2: High‑performing campaign",
+            "body": "If the annual revenue rises to $12,000 while the conversion rate stays at 7.5% and the lifespan remains 10 years, revenue per subscriber jumps to $90, illustrating how scaling revenue boosts individual subscriber value."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the conversion rate expressed as a percentage?",
+            "a": "The conversion rate reflects the proportion of email recipients who make a purchase, so it’s naturally reported as a percent of total opens or clicks."
+          },
+          {
+            "q": "Can I use this calculator for monthly data?",
+            "a": "Yes, just input the monthly revenue as ‘a’ and adjust the subscriber lifetime accordingly (e.g., 0.83 years for a month)."
+          },
+          {
+            "q": "What does the Lifetime Value Ratio indicate?",
+            "a": "It compares the average revenue per subscriber to the total conversion revenue, helping you gauge the efficiency of each subscriber’s contribution over time."
+          }
+        ]
+      }
+    },
+    {
+      "id": 264,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Email Campaign ROI Calculator",
+      "slug": "email-campaign-roi-calculator",
+      "spec": {
+        "seo_title": "Email Campaign ROI Calculator | Measure ESP Profitability",
+        "meta_description": "Calculate your email marketing ROI, net campaign profit, and revenue per email sent. Optimize conversions and marketing spend with accurate metrics.",
+        "subtitle": "Accurately measure campaign profitability, net revenue, and revenue per recipient.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Campaign Cost",
+            "default": "1200",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Total Emails Sent",
+            "default": "25000",
+            "unit": "emails"
+          },
+          {
+            "id": "c",
+            "label": "Attributed Orders / Conversions",
+            "default": "200",
+            "unit": "orders"
+          },
+          {
+            "id": "d",
+            "label": "Average Order Value (AOV)",
+            "default": "65",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Campaign Return on Investment (ROI)",
+        "secondary_label": "Net Campaign Profit",
+        "ratio_label": "Revenue Per Email Sent (RPE)",
+        "formula": "ROI = [((Orders × AOV) - Cost) / Cost] × 100% | Net Profit = (Orders × AOV) - Cost | RPE = (Orders × AOV) / Sends",
+        "formula_note": "Calculates net campaign profitability by multiplying total attributed conversions by average order value to find gross revenue, then subtracting total marketing expenditures. Return on investment expresses net profit as a percentage of overall campaign costs, alongside per-email efficiency.",
+        "key_factors": [
+          "Conversion Rate & Deliverability: Inbox placement and click-to-purchase ratios directly scale total order volume.",
+          "Average Order Value (AOV): Post-click cross-sells, bundles, and product tiers amplify revenue without increasing send costs.",
+          "Fully-Loaded Campaign Overhead: Factoring copywriter fees, designer hours, and ESP platform tiers prevents ROI inflation."
+        ],
+        "js_body": "var cost = parseFloat(inputs.a.value);\nvar sends = parseFloat(inputs.b.value);\nvar orders = parseFloat(inputs.c.value);\nvar aov = parseFloat(inputs.d.value);\n\nif (isNaN(cost) || isNaN(sends) || isNaN(orders) || isNaN(aov)) {\n    showError('Please enter valid numerical values for all fields.');\n    return;\n}\nif (cost <= 0) {\n    showError('Campaign cost must be greater than zero.');\n    return;\n}\nif (sends <= 0) {\n    showError('Total emails sent must be greater than zero.');\n    return;\n}\nif (orders < 0 || aov < 0) {\n    showError('Orders and Average Order Value cannot be negative.');\n    return;\n}\n\nvar grossRevenue = orders * aov;\nvar netProfit = grossRevenue - cost;\nvar roi = (netProfit / cost) * 100;\nvar rpe = grossRevenue / sends;\n\nvar roiPrefix = roi > 0 ? '+' : '';\nvar primaryStr = roiPrefix + roi.toFixed(1) + '%';\nvar secondaryStr = fmtMoney(netProfit);\nvar ratioStr = fmtMoney(rpe) + ' / send';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "E-commerce Seasonal Flash Sale",
+            "body": "A fashion retailer spends $1,200 creating and broadcasting a sale to 25,000 subscribers, driving 200 orders at a $65 average order value. The broadcast produces $13,000 in gross revenue, delivering a +983.3% ROI, $11,800 net profit, and an RPE of $0.52 per send."
+          },
+          {
+            "heading": "High-Ticket B2B Product Launch",
+            "body": "A software agency spends $3,000 on strategy, design, and send overhead for a targeted 10,000-subscriber segment, securing 15 sales at an $800 AOV. This generates $12,000 in revenue, returning +300.0% ROI, $9,000 net profit, and a high-yield RPE of $1.20 per send."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is considered a strong ROI benchmark for email marketing?",
+            "a": "Industry aggregates consistently place average email marketing returns between 3,600% and 4,200% ($36 to $42 returned per $1 invested). However, actual returns fluctuate heavily based on segment warmness, promotional discounts, and whether overhead is fully loaded."
+          },
+          {
+            "q": "How does Revenue Per Email (RPE) differ from Campaign ROI?",
+            "a": "Campaign ROI evaluates financial efficiency relative to your production, tooling, and labor expenses as a percentage. In contrast, RPE quantifies list yield by showing how much gross revenue each delivered inbox message produces regardless of spend."
+          },
+          {
+            "q": "What expenses should be included in Total Campaign Cost?",
+            "a": "You should include email service provider (ESP) delivery fees, copywriting, design asset production, and attributed promo discounts. Accounting for both tooling fees and contractor hours guarantees an uninflated net profit margin."
+          }
+        ]
+      }
+    },
+    {
+      "id": 265,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Sales Funnel Conversion Calculator",
+      "slug": "sales-funnel-conversion-calculator",
+      "spec": {
+        "seo_title": "2026 Sales Funnel Conversion Calculator – Boost Your ROI",
+        "meta_description": "Easily compute projected revenue, annual earnings, and conversion efficiency from ad spend, conversion rate, and customer lifetime.",
+        "subtitle": "Turn raw traffic numbers into actionable revenue forecasts with a single click.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Ad Spend",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average Conversion Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Customer Lifetime",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Projected Total Revenue",
+        "secondary_label": "Projected Annual Revenue",
+        "ratio_label": "Conversion Efficiency",
+        "formula": "primary = a * (b/100) * c; secondary = a * (b/100); ratio = b",
+        "formula_note": "The calculator multiplies ad spend by the conversion percentage to get annual revenue, then scales it by the customer lifetime for total revenue. The conversion efficiency simply mirrors the input conversion rate as a percentage.",
+        "key_factors": [
+          "Ad spend magnitude directly scales revenue.",
+          "Higher conversion rates increase both annual and total earnings.",
+          "Longer customer lifetimes amplify total projected revenue."
+        ],
+        "js_body": "function calculate(){\\n  const a = parseFloat(inputs.a.value);\\n  const b = parseFloat(inputs.b.value);\\n  const c = parseFloat(inputs.c.value);\\n  if(isNaN(a)||isNaN(b)||isNaN(c)){showError('Please enter valid numbers');return;}\\n  if(a===0){showError('Ad spend cannot be zero');return;}\\n  const secondary = a * (b/100);\\n  const primary = secondary * c;\\n  const ratio = b;\\n  const primaryStr = fmtMoney(primary);\\n  const secondaryStr = fmtMoney(secondary);\\n  const ratioStr = ratio.toFixed(2) + '%';\\n  setOutputs(primaryStr, secondaryStr, ratioStr);\\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate spend, solid conversion",
+            "body": "With $5,000 ad spend and a 7.5% conversion rate, annual revenue is $375. Over a 10‑year customer lifetime this projects $3,750 total revenue, and the conversion efficiency stays at 7.5%."
+          },
+          {
+            "heading": "Scenario 2: Higher spend, lower conversion",
+            "body": "If you spend $8,000 and the conversion drops to 5% with an 8‑year lifetime, annual revenue becomes $400 and total projected revenue $3,200. The lower conversion efficiency (5%) reduces overall profitability despite higher spend."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can I use this calculator for one‑time purchases?",
+            "a": "Yes, treat the purchase as a single‑year revenue and set the customer lifetime to 1 year. The formula will then output the one‑time total revenue."
+          },
+          {
+            "q": "What if my conversion rate is expressed as a decimal?",
+            "a": "Enter it as a percentage (e.g., 0.075 becomes 7.5). The calculator automatically divides by 100 to convert it back to a decimal for calculations."
+          },
+          {
+            "q": "Does the calculator account for churn or repeat purchases?",
+            "a": "It assumes a constant revenue per converted customer over the stated lifetime. To model churn or repeat sales, adjust the customer lifetime or ad spend accordingly."
+          }
+        ]
+      }
+    },
+    {
+      "id": 266,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Lead-to-Customer Conversion Calculator",
+      "slug": "lead-to-customer-conversion-calculator",
+      "spec": {
+        "seo_title": "2026 Lead-to-Customer Conversion Calculator – Boost Sales",
+        "meta_description": "Calculate how many of your leads become qualified prospects and customers over time, using lead volume, qualification rate, and sales cycle length.",
+        "subtitle": "Estimate qualified leads, annual customers, and overall conversion rate from your lead funnel.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Leads Generated",
+            "default": "5000",
+            "unit": "leads"
+          },
+          {
+            "id": "b",
+            "label": "Lead Qualification Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Average Sales Cycle Length",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Qualified Leads",
+        "secondary_label": "Customers per Year",
+        "ratio_label": "Overall Conversion %",
+        "formula": "qualified = a * (b/100); customers = qualified / c; conversionRate = (customers / a) * 100",
+        "formula_note": "First, the calculator multiplies total leads by the qualification rate to get qualified leads. Then it divides qualified leads by the sales‑cycle length to estimate yearly customers and finally expresses customers as a percentage of total leads.",
+        "key_factors": [
+          "Lead quality directly influences the qualification rate.",
+          "Longer sales cycles lower the number of customers you can close each year.",
+          "Higher lead volume increases the pool of potential conversions."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure sales cycle length is not zero.');\n    return;\n  }\n  const qualified = a * (b/100);\n  const customers = qualified / c;\n  const conversionRate = (customers / a) * 100;\n  const primaryStr = fmtMoney(qualified) + ' leads';\n  const secondaryStr = fmtMoney(customers) + ' customers/yr';\n  const ratioStr = conversionRate.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: 5,000 leads, 7.5% qualification, 10‑year cycle",
+            "body": "With 5,000 leads and a 7.5% qualification rate, you get 375 qualified leads. Dividing by a 10‑year sales cycle yields 37.5 customers per year, which is a 0.75% overall conversion rate."
+          },
+          {
+            "heading": "Scenario 2: 8,000 leads, 12% qualification, 5‑year cycle",
+            "body": "Increasing leads to 8,000 and raising the qualification rate to 12% produces 960 qualified leads. A shorter 5‑year cycle results in 192 customers per year and an overall conversion of 2.40%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the qualification rate affect the results?",
+            "a": "The qualification rate determines what fraction of total leads become viable prospects. A higher rate directly raises both qualified leads and downstream customers."
+          },
+          {
+            "q": "Why is the sales cycle length expressed in years?",
+            "a": "Using years standardizes the output to customers per year, making it easy to compare performance across different business models."
+          },
+          {
+            "q": "Can I use this calculator for monthly sales cycles?",
+            "a": "Yes—just convert the cycle length to years (e.g., 6 months = 0.5 years) before entering the value."
+          }
+        ]
+      }
+    },
+    {
+      "id": 267,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Sales Commission Calculator",
+      "slug": "sales-commission-calculator",
+      "spec": {
+        "seo_title": "2026 Sales Commission Calculator – Compute Earnings Fast",
+        "meta_description": "Input total sales, commission rate, and years with the company to instantly see annual commission, monthly payout, and earnings per service year.",
+        "subtitle": "Instantly determine your commission earnings based on sales volume, rate, and tenure.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Sales Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Commission Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years with Company",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Commission Earned",
+        "secondary_label": "Monthly Payout",
+        "ratio_label": "Commission per Year of Service",
+        "formula": "primary = a * (b/100); secondary = primary / 12; ratio = primary / c",
+        "formula_note": "The calculator multiplies total sales by the commission rate (as a decimal) to get the annual commission. It then divides that amount by 12 for a monthly payout and by the years of service to show earnings per year of tenure.",
+        "key_factors": [
+          "Total sales volume directly scales commission.",
+          "Higher commission rates increase earnings proportionally.",
+          "Longer tenure spreads the same commission over more years in the ratio metric."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a) || isNaN(b) || isNaN(c) || c === 0){\n    showError('Please enter valid numbers and ensure years is not zero.');\n    return;\n  }\n  const primary = a * (b/100);\n  const secondary = primary / 12;\n  const ratio = primary / c;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = fmtMoney(ratio);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑range sales",
+            "body": "With $5,000 in sales and a 7.5% rate over 10 years, the annual commission is $375.00, the monthly payout is $31.25, and the commission per year of service is $37.50."
+          },
+          {
+            "heading": "Scenario 2: High sales volume",
+            "body": "If sales rise to $20,000 at the same 7.5% rate for 5 years, annual commission jumps to $1,500.00, monthly payout to $125.00, and commission per year of service to $300.00, illustrating the impact of higher sales and shorter tenure."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can I use the calculator for multiple commission tiers?",
+            "a": "This version handles a single flat rate. For tiered structures, calculate each tier separately and sum the results."
+          },
+          {
+            "q": "Does the calculator account for taxes?",
+            "a": "No, it provides gross commission figures only. Apply your local tax rates after obtaining the results."
+          },
+          {
+            "q": "What if my commission rate changes over time?",
+            "a": "Enter the current rate for a snapshot. For variable rates, run separate calculations for each period and aggregate the outcomes."
+          }
+        ]
+      }
+    },
+    {
+      "id": 268,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Sales Quota Attainment Calculator",
+      "slug": "sales-quota-attainment-calculator",
+      "spec": {
+        "seo_title": "2026 Sales Quota Attainment Calculator – Quick, Accurate",
+        "meta_description": "Calculate your sales quota attainment, projected revenue, and deal velocity instantly using target, average deal size, and sales cycle length.",
+        "subtitle": "Instantly see if your sales targets are realistic based on deal size and cycle length.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Sales Target",
+            "default": "50000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average Deal Size",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Sales Cycle Length",
+            "default": "3",
+            "unit": "mos"
+          }
+        ],
+        "primary_label": "Quota Attainment %",
+        "secondary_label": "Projected Monthly Revenue",
+        "ratio_label": "Deal Velocity ($/mo)",
+        "formula": "(12 * b) / (c * a) * 100",
+        "formula_note": "The calculator divides the number of deals you can close each month (12 / c) by the total deals needed to hit your target (a / b) and multiplies by 100 to get a percentage. It also derives projected monthly revenue and the revenue per month per deal for deeper insight.",
+        "key_factors": [
+          "Higher average deal size boosts attainment.",
+          "Shorter sales cycles increase deal volume.",
+          "Larger sales targets require more deals to meet."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0||a===0){\n    showError('Please enter valid numbers and ensure cycle length is not zero.');\n    return;\n  }\n  const attainment = (12 * b) / (c * a) * 100;\n  const projected = (12 / c) * b;\n  const velocity = b / c;\n  const primaryStr = attainment.toFixed(2) + '%';\n  const secondaryStr = fmtMoney(projected);\n  const ratioStr = fmtMoney(velocity) + '/mo';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate target, average deal size",
+            "body": "With a $50,000 target, $5,000 average deals and a 3‑month cycle, the calculator shows a 40.00% quota attainment, $20,000 projected monthly revenue, and $1,666.67/mo deal velocity."
+          },
+          {
+            "heading": "Scenario 2: Higher target, faster cycle",
+            "body": "If the target rises to $80,000 but the cycle shortens to 2 months, attainment climbs to 75.00%, projected revenue jumps to $30,000 per month, and velocity improves to $2,500/mo."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the close rate affect the attainment percentage?",
+            "a": "Close rate isn’t a direct input; it’s reflected in the average deal size. Larger deals effectively raise the close rate needed to meet the quota."
+          },
+          {
+            "q": "Can I use weekly sales cycles instead of months?",
+            "a": "Yes, just convert the cycle length to months (e.g., 4 weeks ≈ 1 month) before entering the value."
+          },
+          {
+            "q": "What if my sales target changes mid‑year?",
+            "a": "Re‑enter the new target in the calculator; all metrics update instantly, showing the revised attainment outlook."
+          }
+        ]
+      }
+    },
+    {
+      "id": 269,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Sales Pipeline Coverage Calculator",
+      "slug": "sales-pipeline-coverage-calculator",
+      "spec": {
+        "seo_title": "Calculate Sales Pipeline Coverage – Fast, Accurate & Free",
+        "meta_description": "Determine the exact pipeline value needed to hit your sales targets using win rate and sales cycle length. Quick calculator for freelancers and e‑commerce sellers.",
+        "subtitle": "Estimate the pipeline amount required to meet your revenue goals based on win rate and sales cycle.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Sales Target",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average Deal Win Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Sales Cycle Length",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Required Pipeline Value",
+        "secondary_label": "Target Over Cycle",
+        "ratio_label": "Coverage Ratio",
+        "formula": "primary = (a * c) / (b / 100); secondary = a * c; ratio = primary / secondary",
+        "formula_note": "The calculator multiplies the monthly target (a) by the sales‑cycle length (c) to get the total revenue needed during one cycle, then divides by the win‑rate (b) expressed as a decimal. The ratio simply shows how many times the target must be covered, which equals 100 / b.",
+        "key_factors": [
+          "Higher win rates lower the required pipeline.",
+          "Longer sales cycles increase the amount of pipeline needed at any moment.",
+          "Larger monthly targets raise the absolute pipeline value."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){\n    showError('Please enter valid numbers and a non‑zero win rate.');\n    return;\n  }\n  const winDecimal = b/100;\n  const primary = (a * c) / winDecimal;\n  const secondary = a * c;\n  const ratio = primary / secondary; // equals 100/b\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2) + '×';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Modest Target, Average Win Rate",
+            "body": "With a $5,000 monthly target, a 7.5% win rate and a 10‑year sales cycle, the required pipeline is $666,667, the target over the cycle is $60,000, and the coverage ratio is 11.11×."
+          },
+          {
+            "heading": "Scenario 2 – Higher Target, Better Win Rate",
+            "body": "If the monthly target rises to $8,000 but the win rate improves to 12% (same 10‑year cycle), the required pipeline drops to $666,667, the target over the cycle becomes $96,000, and the coverage ratio falls to 6.67×."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does a higher win rate reduce the required pipeline?",
+            "a": "A higher win rate means each deal is more likely to close, so you need fewer opportunities in the pipeline to achieve the same revenue."
+          },
+          {
+            "q": "Can I use a quarterly target instead of a monthly one?",
+            "a": "Yes, just replace the monthly target (a) with your quarterly figure; the formula works with any consistent time unit."
+          },
+          {
+            "q": "What if my sales cycle is measured in months, not years?",
+            "a": "Convert months to years (months ÷ 12) before entering the value for c, or adjust the formula accordingly."
           }
         ]
       }
