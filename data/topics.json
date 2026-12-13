@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 270,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Average Sales Cycle Length Calculator"
-    },
-    {
-      "id": 271,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Business Startup Cost Estimator"
-    },
-    {
-      "id": 272,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Startup Runway and Cash Burn Calculator"
-    },
-    {
-      "id": 273,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Monthly Burn Rate Calculator"
-    },
-    {
-      "id": 274,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Startup Funding Dilution Calculator"
-    },
-    {
-      "id": 275,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Startup Equity Split Calculator"
-    },
-    {
-      "id": 276,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Company Valuation Using Revenue Multiple Calculator"
-    },
-    {
-      "id": 277,
-      "category": "Business, Freelance & Ecommerce",
-      "title": "Discounted Cash Flow Business Valuation Calculator"
-    },
-    {
       "id": 278,
       "category": "Business, Freelance & Ecommerce",
       "title": "Business Acquisition ROI Calculator"
@@ -12661,6 +12621,534 @@
           {
             "q": "What if my sales cycle is measured in months, not years?",
             "a": "Convert months to years (months ÷ 12) before entering the value for c, or adjust the formula accordingly."
+          }
+        ]
+      }
+    },
+    {
+      "id": 270,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Average Sales Cycle Length Calculator",
+      "slug": "average-sales-cycle-length-calculator",
+      "spec": {
+        "seo_title": "Calculate Average Sales Cycle Length – Quick 2026 Tool",
+        "meta_description": "Enter total deals, days observed, and revenue to instantly see your average sales cycle length, average deal value, and daily revenue.",
+        "subtitle": "Measure how many days each sale takes and uncover related revenue insights.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Deals Closed",
+            "default": "50",
+            "unit": "deals"
+          },
+          {
+            "id": "b",
+            "label": "Observation Period (days)",
+            "default": "180",
+            "unit": "days"
+          },
+          {
+            "id": "c",
+            "label": "Total Revenue Generated",
+            "default": "250000",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Average Sales Cycle Length (days per deal)",
+        "secondary_label": "Average Deal Value",
+        "ratio_label": "Revenue per Day",
+        "formula": "Average Cycle = b / a; Avg Deal Value = c / a; Revenue per Day = c / b",
+        "formula_note": "The average sales cycle length is calculated by dividing the observation period (b) by the number of deals closed (a). The secondary metrics use the same inputs: average deal value divides total revenue (c) by deals closed, and revenue per day divides total revenue by the observation period.",
+        "key_factors": [
+          "Number of deals closed influences cycle length directly.",
+          "Longer observation periods can dilute the average if deals are few.",
+          "Higher total revenue boosts average deal value and daily revenue."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0 || b === 0) {\n    showError('Please enter valid non‑zero numbers for all fields.');\n    return;\n  }\n  const avgCycle = b / a; // days per deal\n  const avgDealValue = c / a; // $ per deal\n  const revenuePerDay = c / b; // $ per day\n  const primaryStr = avgCycle.toFixed(2) + ' days';\n  const secondaryStr = fmtMoney(avgDealValue);\n  const ratioStr = fmtMoney(revenuePerDay) + '/day';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Small startup tracking 30 deals over 90 days with $120,000 revenue",
+            "body": "With a=30, b=90, c=120000 the calculator shows an average cycle of 3.00 days per deal, an average deal value of $4,000, and revenue of $1,333.33 per day."
+          },
+          {
+            "heading": "Scenario 2: Established firm closing 80 deals in 200 days generating $500,000",
+            "body": "Using a=80, b=200, c=500000 yields an average cycle of 2.50 days per deal, a higher average deal value of $6,250, and daily revenue of $2,500."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does a higher number of deals shorten the average sales cycle?",
+            "a": "The formula divides the fixed observation period by the deal count, so more deals spread across the same days reduce the days‑per‑deal figure."
+          },
+          {
+            "q": "Can I use weeks instead of days for the observation period?",
+            "a": "Yes, just enter the total number of days (weeks × 7). The calculator always returns the cycle length in days."
+          },
+          {
+            "q": "What if my revenue includes refunds or discounts?",
+            "a": "Include net revenue after refunds and discounts; the average deal value and revenue per day will reflect the true earnings."
+          }
+        ]
+      }
+    },
+    {
+      "id": 271,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Business Startup Cost Estimator",
+      "slug": "business-startup-cost-estimator",
+      "spec": {
+        "seo_title": "Business Startup Cost Estimator 2026: Calculate Total Capital",
+        "meta_description": "Estimate your total startup capital needs, break-even point, and monthly burn rate. Input your costs and timeline to see exactly how much you need to raise.",
+        "subtitle": "Calculate your total initial investment, monthly burn rate, and break-even timeline for your new venture.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "One-Time Startup Costs",
+            "default": "15000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Monthly Operating Expenses",
+            "default": "3500",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Projected Monthly Revenue",
+            "default": "5000",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Total Initial Capital Required",
+        "secondary_label": "Monthly Burn Rate",
+        "ratio_label": "Break-Even Months",
+        "formula": "Total Capital = One-Time Costs + (Monthly Expenses * 6); Burn Rate = Monthly Expenses; Break-Even = One-Time Costs / (Monthly Revenue - Monthly Expenses)",
+        "formula_note": "The total capital includes one-time setup fees plus a 6-month cash buffer for operating expenses. The break-even period is calculated by dividing one-time costs by the net monthly profit margin.",
+        "key_factors": [
+          "One-time costs include legal fees, equipment, and initial inventory.",
+          "Monthly operating expenses cover rent, salaries, and utilities.",
+          "Projected revenue determines how quickly you recoup initial investments."
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numbers for all fields.');\n  return;\n}\n\nif (c <= b) {\n  showError('Projected revenue must be greater than monthly expenses to calculate break-even.');\n  return;\n}\n\nconst totalCapital = a + (b * 6);\nconst burnRate = b;\nconst breakEvenMonths = a / (c - b);\n\nconst primaryStr = fmtMoney(totalCapital);\nconst secondaryStr = fmtMoney(burnRate);\nconst ratioStr = breakEvenMonths.toFixed(1) + ' months';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard E-commerce Startup",
+            "body": "With $15,000 in one-time costs and $3,500 monthly expenses, you need $36,000 in total capital. This covers setup plus a 6-month runway. At $5,000 monthly revenue, you break even in 10.0 months."
+          },
+          {
+            "heading": "High-Burn SaaS Model",
+            "body": "If one-time costs rise to $50,000 and monthly expenses are $10,000, total capital jumps to $110,000. With $15,000 monthly revenue, the break-even point extends to 10.0 months, but the initial cash requirement is significantly higher."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is a 6-month buffer included in the total capital?",
+            "a": "Most startups take 3-6 months to reach profitability. This buffer ensures you have enough cash to cover operating expenses while ramping up revenue."
+          },
+          {
+            "q": "What should be included in one-time startup costs?",
+            "a": "Include legal incorporation fees, initial equipment purchases, website development, and first inventory orders. These are costs you pay only once at the beginning."
+          },
+          {
+            "q": "How does the break-even calculation work?",
+            "a": "It divides your one-time costs by your net monthly profit (revenue minus expenses). This tells you how many months of net profit are needed to recover your initial investment."
+          }
+        ]
+      }
+    },
+    {
+      "id": 272,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Startup Runway and Cash Burn Calculator",
+      "slug": "startup-runway-and-cash-burn-calculator",
+      "spec": {
+        "seo_title": "2026 Startup Runway Calculator – Cash Burn & Longevity",
+        "meta_description": "Quickly compute how many months your startup can operate with current cash, monthly burn rate, and growth-adjusted expenses. Ideal for founders and freelancers.",
+        "subtitle": "Determine your runway in months and see how growth impacts cash burn.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Cash Balance",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Monthly Burn Rate",
+            "default": "7.5",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Projected Growth Duration",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Runway (Months)",
+        "secondary_label": "Adjusted Monthly Burn",
+        "ratio_label": "Burn‑to‑Cash Ratio",
+        "formula": "RunwayMonths = a / (b * (1 + c/12))",
+        "formula_note": "The calculator first inflates the monthly burn by the growth factor (c years expressed as months). Then runway is simply cash divided by this adjusted burn, while the ratio shows burn as a percent of cash.",
+        "key_factors": [
+          "Current cash reserves",
+          "Baseline monthly burn",
+          "Expected growth or cost inflation over time"
+        ],
+        "js_body": "function calculate(){\\n  const cash = parseFloat(inputs.a.value);\\n  const burn = parseFloat(inputs.b.value);\\n  const growthYears = parseFloat(inputs.c.value);\\n  if(isNaN(cash)||isNaN(burn)||isNaN(growthYears)) return showError('Please enter valid numbers');\\n  const growthFactor = 1 + (growthYears/12);\\n  const adjustedBurn = burn * growthFactor;\\n  if(adjustedBurn===0) return showError('Burn rate cannot be zero');\\n  const runway = cash / adjustedBurn;\\n  const ratio = burn / cash;\\n  const primaryStr = runway.toFixed(1) + ' months';\\n  const secondaryStr = fmtMoney(adjustedBurn) + '/mo';\\n  const ratioStr = (ratio*100).toFixed(2) + '%';\\n  setOutputs(primaryStr, secondaryStr, ratioStr);\\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: $10,000 cash, $5,000 burn, 2‑year growth",
+            "body": "With $10,000 on hand and a $5,000 monthly burn, a 2‑year growth (≈0.167 factor) raises burn to $5,835. Runway ≈1.7 months, and the burn‑to‑cash ratio is 50%."
+          },
+          {
+            "heading": "Scenario 2: $25,000 cash, $3,000 burn, 5‑year growth",
+            "body": "Higher cash and slower growth extend runway: adjusted burn = $3,000 × (1+5/12)= $4,250, giving a runway of about 5.9 months. The ratio drops to 12%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the growth duration affect the runway?",
+            "a": "Longer growth periods increase the monthly burn by the factor (1 + c/12), shortening the runway. The calculator applies this linear growth assumption."
+          },
+          {
+            "q": "Can I use weekly or daily burn rates?",
+            "a": "Yes, convert them to a monthly equivalent before entering the value. The formula expects a monthly burn figure."
+          },
+          {
+            "q": "What if my burn rate is zero?",
+            "a": "A zero burn rate would cause division by zero; the tool will display an error prompting you to enter a positive burn amount."
+          }
+        ]
+      }
+    },
+    {
+      "id": 273,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Monthly Burn Rate Calculator",
+      "slug": "monthly-burn-rate-calculator",
+      "spec": {
+        "seo_title": "2026 Monthly Burn Rate Calculator – Track Cash Flow Fast",
+        "meta_description": "Calculate your monthly burn rate instantly by entering cash reserves, expense growth rate, and forecast years to see how long your business can survive.",
+        "subtitle": "Determine how many months your cash will last based on current spending, growth, and time horizon.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Cash Reserves",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Monthly Expense Growth Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Forecast Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Average Monthly Burn Rate",
+        "secondary_label": "Adjusted Monthly Expenses",
+        "ratio_label": "Estimated Runway (months)",
+        "formula": "burnRate = (a / (c * 12)) * (1 + b/100)",
+        "formula_note": "The burn rate is the cash reserve divided by the total months in the forecast horizon, then increased by the expense growth factor. This yields the average amount you can spend each month while still lasting the chosen number of years.",
+        "key_factors": [
+          "Current cash reserves available for operations",
+          "Projected monthly expense increase percentage",
+          "Length of the planning horizon in years"
+        ],
+        "js_body": "const cash = parseFloat(inputs.a.value);\nconst growth = parseFloat(inputs.b.value);\nconst years = parseFloat(inputs.c.value);\nif (isNaN(cash) || isNaN(growth) || isNaN(years) || years === 0) {\n  showError('Please enter valid numbers and a non‑zero horizon.');\n  return;\n}\nconst months = years * 12;\nconst burnRate = (cash / months) * (1 + growth / 100);\nconst adjustedExpenses = burnRate * (1 + growth / 100);\nconst runwayMonths = Math.floor(cash / burnRate);\nsetOutputs(fmtMoney(burnRate), fmtMoney(adjustedExpenses), runwayMonths + ' months');",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Modest growth, 5‑year horizon",
+            "body": "With $5,000 cash, a 5% monthly expense growth and a 5‑year forecast, the calculator shows an average burn rate of $83.33, adjusted expenses of $87.50, and an estimated runway of 60 months."
+          },
+          {
+            "heading": "Scenario 2 – Higher growth, 3‑year horizon",
+            "body": "If cash reserves stay at $5,000 but expense growth rises to 10% and the horizon shortens to 3 years, the burn rate climbs to $138.89, adjusted expenses to $152.78, and runway drops to 36 months."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the burn rate represent?",
+            "a": "Burn rate is the average amount of cash a business spends each month. It helps you understand how quickly your reserves are depleting."
+          },
+          {
+            "q": "Why include an expense growth rate?",
+            "a": "Expenses often increase over time; the growth rate adjusts the burn rate to reflect realistic future spending. Ignoring growth can underestimate cash needs."
+          },
+          {
+            "q": "Can I use this calculator for annual budgeting?",
+            "a": "Yes, set the horizon to 1 year (12 months) and input your expected growth. The outputs will then reflect monthly and yearly cash requirements."
+          }
+        ]
+      }
+    },
+    {
+      "id": 274,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Startup Funding Dilution Calculator",
+      "slug": "startup-funding-dilution-calculator",
+      "spec": {
+        "seo_title": "Startup Funding Dilution Calculator – See Founder Ownership Impact",
+        "meta_description": "Calculate how each funding round dilutes founder equity, investor stakes, and valuation multiples with our Startup Funding Dilution Calculator.",
+        "subtitle": "Instantly gauge founder ownership loss across multiple funding rounds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Pre‑money valuation",
+            "default": "5000000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Equity offered per round",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of funding rounds",
+            "default": "3",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Founder ownership after rounds (%)",
+        "secondary_label": "Investor cumulative ownership (%)",
+        "ratio_label": "Valuation multiple (post‑money / pre‑money)",
+        "formula": "founderPct = (1 - b/100) ^ c * 100; investorPct = 100 - founderPct; valuationMultiple = (1 + b/100) ^ c",
+        "formula_note": "Each round reduces founder equity by the offered percentage, so founder ownership is (1‑equity) raised to the number of rounds. Investor ownership is the complement, and the valuation multiple compounds the same equity factor on the pre‑money valuation.",
+        "key_factors": [
+          "Size of equity offered per round",
+          "Total number of funding rounds",
+          "Initial pre‑money valuation"
+        ],
+        "js_body": "function calculate(){\n  const val = parseFloat(inputs.a.value);\n  const equity = parseFloat(inputs.b.value) / 100;\n  const rounds = parseInt(inputs.c.value, 10);\n  if(isNaN(val)||isNaN(equity)||isNaN(rounds)||rounds<0){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(equity>=1){\n    showError('Equity per round must be less than 100%.');\n    return;\n  }\n  const founderPct = Math.pow(1 - equity, rounds) * 100;\n  const investorPct = 100 - founderPct;\n  const valuationMultiple = Math.pow(1 + equity, rounds);\n  const primaryStr = founderPct.toFixed(2) + '%';\n  const secondaryStr = investorPct.toFixed(2) + '%';\n  const ratioStr = valuationMultiple.toFixed(2) + '×';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – $5 M pre‑money, 7.5% equity, 3 rounds",
+            "body": "After three 7.5% rounds, founder ownership falls to 78.70%, investors own 21.30%, and the company’s valuation is 1.24 × the original $5 M."
+          },
+          {
+            "heading": "Scenario 2 – $2 M pre‑money, 15% equity, 2 rounds",
+            "body": "With a larger 15% stake per round, founders keep only 72.25% after two rounds, investors hold 27.75%, and the valuation multiple rises to 1.32×."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator treat equity percentages above 50%?",
+            "a": "Equity above 50% per round quickly erodes founder ownership; the formula still works mathematically but results in very low founder percentages."
+          },
+          {
+            "q": "Can I use the tool for non‑dollar valuations?",
+            "a": "Yes, the valuation unit is arbitrary; only the relative percentages matter for dilution and multiple calculations."
+          },
+          {
+            "q": "Does the calculator consider anti‑dilution provisions?",
+            "a": "No, it assumes straight‑forward equity issuance without protective clauses; those would require a more complex model."
+          }
+        ]
+      }
+    },
+    {
+      "id": 275,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Startup Equity Split Calculator",
+      "slug": "startup-equity-split-calculator",
+      "spec": {
+        "seo_title": "2026 Startup Equity Split Calculator – Founder Share Forecast",
+        "meta_description": "Calculate each founder's equity after investment and vesting using valuation, contribution % and vesting years. Instant results for startups.",
+        "subtitle": "Determine founder equity distribution based on valuation, contribution percentage, and vesting schedule.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Pre‑money valuation",
+            "default": "5000000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Founder contribution % of total equity",
+            "default": "20",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Vesting period",
+            "default": "4",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Fully Vested Founder Equity (%)",
+        "secondary_label": "Annual Vested Equity (%)",
+        "ratio_label": "Founder to Investor Equity Ratio",
+        "formula": "primary = b; secondary = b / c; ratio = b / (100 - b)",
+        "formula_note": "The fully vested equity equals the founder's contribution percentage (b). Annual vested equity spreads that percentage evenly over the vesting period (c). The ratio compares founder equity to the remaining investor pool (100 % – b).",
+        "key_factors": [
+          "Pre‑money valuation sets the overall equity pool value.",
+          "Founder contribution percentage determines the slice of equity before investment.",
+          "Vesting period spreads the founder's equity over time, affecting annual ownership."
+        ],
+        "js_body": "function calculate() {\n  const val = parseFloat(inputs.a.value);\n  const contrib = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if (isNaN(val) || isNaN(contrib) || isNaN(years)) {\n    showError('All inputs must be numeric.');\n    return;\n  }\n  if (years === 0) {\n    showError('Vesting period cannot be zero.');\n    return;\n  }\n  if (contrib >= 100) {\n    showError('Founder contribution must be less than 100%.');\n    return;\n  }\n  const primary = contrib; // fully vested %\n  const secondary = contrib / years; // annual vested %\n  const ratio = contrib / (100 - contrib);\n  const primaryStr = primary.toFixed(2) + '%';\n  const secondaryStr = secondary.toFixed(2) + '% per year';\n  const ratioStr = ratio.toFixed(2) + ':1';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – $5M valuation, 20% founder contribution, 4‑year vesting",
+            "body": "The founder ends up with 20.00% fully vested equity. Spread over four years, that's 5.00% per year. The founder‑to‑investor equity ratio is 0.25:1."
+          },
+          {
+            "heading": "Scenario 2 – $10M valuation, 35% founder contribution, 5‑year vesting",
+            "body": "With a higher contribution, the founder holds 35.00% fully vested equity, vesting at 7.00% annually. The ratio improves to 0.54:1, showing a larger founder stake relative to investors."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What if the founder contribution percentage exceeds 100%?",
+            "a": "The calculator will flag an error because equity cannot exceed the total 100% pool. Adjust the percentage to a realistic value."
+          },
+          {
+            "q": "Does the pre‑money valuation affect the equity percentages?",
+            "a": "In this simple model, valuation only provides context; the percentages are derived solely from the contribution input."
+          },
+          {
+            "q": "Can I use the tool for multiple founders?",
+            "a": "Yes, run the calculator for each founder’s contribution percentage and sum the results to ensure the total does not exceed 100%."
+          }
+        ]
+      }
+    },
+    {
+      "id": 276,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Company Valuation Using Revenue Multiple Calculator",
+      "slug": "company-valuation-using-revenue-multiple-calculator",
+      "spec": {
+        "seo_title": "2026 Company Valuation Calculator: Revenue Multiple Method",
+        "meta_description": "Calculate your business worth by projecting revenue growth and applying a standard revenue multiple. Fast, accurate, and free.",
+        "subtitle": "Estimate your company's future value using current revenue, growth rate, and a typical revenue multiple.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Annual Revenue",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Expected Annual Growth Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Projected Revenue",
+        "secondary_label": "Estimated Company Value",
+        "ratio_label": "Applied Revenue Multiple",
+        "formula": "Estimated Value = a * (1 + b/100)^c * 5",
+        "formula_note": "First, the calculator compounds the current revenue (a) by the annual growth rate (b) over c years, giving projected revenue. Then it multiplies that figure by a standard 5× revenue multiple to estimate company value.",
+        "key_factors": [
+          "Current revenue level sets the base for valuation.",
+          "Growth rate determines how quickly revenue expands.",
+          "The industry‑standard revenue multiple (here fixed at 5×) scales the projected revenue into a valuation."
+        ],
+        "js_body": "function calculate(){\n  const rev = parseFloat(inputs.a.value);\n  const growth = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(rev)||isNaN(growth)||isNaN(years)||years===0){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  const projected = rev * Math.pow(1 + growth/100, years);\n  const multiple = 5; // fixed revenue multiple\n  const estimated = projected * multiple;\n  const primaryStr = fmtMoney(projected);\n  const secondaryStr = fmtMoney(estimated);\n  const ratioStr = multiple + \"×\";\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑size SaaS firm",
+            "body": "A SaaS company earning $5,000k annually, growing at 7.5% per year for 10 years, projects $10,300k in revenue. Applying a 5× multiple yields an estimated value of $51,500k."
+          },
+          {
+            "heading": "Scenario 2: Faster growth startup",
+            "body": "If the same firm expects a 12% growth rate, projected revenue after 10 years rises to $15,800k, and the valuation climbs to $79,000k, illustrating the impact of a higher growth assumption."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why use a fixed 5× revenue multiple?",
+            "a": "A 5× multiple is a common benchmark for stable, recurring‑revenue businesses. Adjust the multiple if your industry uses a different standard."
+          },
+          {
+            "q": "Can I change the revenue multiple in the calculator?",
+            "a": "The current version uses a fixed multiple for simplicity, but you can modify the JavaScript constant \"multiple\" to suit your needs."
+          },
+          {
+            "q": "What if my growth rate changes over time?",
+            "a": "The calculator assumes a constant annual growth rate. For variable rates, recalculate using the average or run multiple scenarios."
+          }
+        ]
+      }
+    },
+    {
+      "id": 277,
+      "category": "Business, Freelance & Ecommerce",
+      "title": "Discounted Cash Flow Business Valuation Calculator",
+      "slug": "discounted-cash-flow-business-valuation-calculator",
+      "spec": {
+        "seo_title": "2026 DCF Business Valuation Calculator – Quick Free Estimate",
+        "meta_description": "Calculate your company's enterprise value using discounted cash flow with free cash flow, discount rate, and projection period inputs.",
+        "subtitle": "Estimate a business's worth instantly by discounting projected cash flows to present value.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Free Cash Flow",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Discount Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Enterprise Value (EV)",
+        "secondary_label": "Present Value of Cash Flows",
+        "ratio_label": "Terminal Value",
+        "formula": "PV = a * (1 - (1 + b/100) ^ -c) / (b/100)",
+        "formula_note": "The formula discounts a constant annual free cash flow (a) over c years using the discount rate (b). It treats the cash flows as an ordinary annuity and sums their present values.",
+        "key_factors": [
+          "Accuracy of the projected free cash flow amount.",
+          "Chosen discount rate reflecting risk and cost of capital.",
+          "Length of the projection period influencing total discounted value."
+        ],
+        "js_body": "function calculate(){\\n  const a = parseFloat(inputs.a.value);\\n  const b = parseFloat(inputs.b.value);\\n  const c = parseFloat(inputs.c.value);\\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){\\n    showError('Please enter valid numbers and a non‑zero discount rate.');\\n    return;\\n  }\\n  const r = b/100;\\n  const pv = a * (1 - Math.pow(1 + r, -c)) / r;\\n  const primaryStr = fmtMoney(pv);\\n  const secondaryStr = fmtMoney(pv);\\n  const ratioStr = 'N/A';\\n  setOutputs(primaryStr, secondaryStr, ratioStr);\\n}\\n",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate cash flow and discount rate",
+            "body": "With an annual free cash flow of $5,000, a 7.5% discount rate, and a 10‑year horizon, the calculator returns an enterprise value of approximately $34,400."
+          },
+          {
+            "heading": "Scenario 2: Higher cash flow, higher discount rate, shorter horizon",
+            "body": "Using $8,000 annual cash flow, a 10% discount rate, and 5 years, the resulting enterprise value is about $30,320, showing how a higher rate can offset larger cash flows."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the discount rate represent in a DCF valuation?",
+            "a": "It reflects the required return or cost of capital for the business, accounting for risk and opportunity cost. A higher rate reduces the present value of future cash flows."
+          },
+          {
+            "q": "Can I use a growth rate in this calculator?",
+            "a": "This simple version assumes constant cash flows; for growth, you would need a more advanced DCF model that incorporates a growth factor in the terminal value calculation."
+          },
+          {
+            "q": "Why is the terminal value shown as N/A?",
+            "a": "The basic formula treats cash flows as an annuity without a separate terminal value. Advanced models add a terminal value based on perpetual growth, which this calculator omits for simplicity."
           }
         ]
       }
