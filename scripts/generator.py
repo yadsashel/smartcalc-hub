@@ -400,28 +400,11 @@ Return ONLY a valid JSON object with this exact structure:
 
 
 def render_ad_slot(slot_id: str, custom_code: str = "", occurrence: int = 1) -> str:
-    code = (custom_code or "").strip()
-    if not code and slot_id == "ad-top":
-        code = DEFAULT_ADSTERRA_CODE
-
-    if not code:
-        return ""
-
-    return (
-        f'<div id="{slot_id}" class="my-7 flex justify-center min-h-[90px] items-center '
-        f'rounded-xl border border-dashed border-zinc-700 bg-[#111115] text-xs text-zinc-400 overflow-hidden">'
-        f"{code}</div>"
-    )
+    return ""
 
 
 def render_popunder_script() -> str:
-    pop_code = (AD_POPUNDER_CODE or "").strip()
-    if not pop_code:
-        return ""
-    return f"""
-    <div id="ad-popunder" class="hidden">
-        {pop_code}
-    </div>"""
+    return ""
 
 
 def render_footer(year: int) -> str:
