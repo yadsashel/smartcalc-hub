@@ -8,6 +8,7 @@ import urllib.request
 from datetime import datetime, timezone
 from html import escape
 from google import genai
+from pathlib import Path
 from google.genai import types
 
 DATA_FILE = "data/topics.json"
@@ -60,9 +61,31 @@ GEMINI_FALLBACK_MODELS = [
 os.makedirs(PUBLIC_DIR, exist_ok=True)
 _CACHED_GROQ_MODELS: list[str] | None = None
 
-os.makedirs(OUT_DIR, exist_ok=True)
-with open(os.path.join(OUT_DIR, "ads.txt"), "w", encoding="utf-8") as f:
-    f.write("google.com, pub-7242792030118264, DIRECT, f08c47fec0942fa0\n")
+def write_ads_txt():
+  ads_line = "google.com, pub-7242792030118264, DIRECT, f08c47fec0942fa0\n"
+  candidates = [Path("public"), Path("dist"), Path("out"), Path("build")]
+  target_dir = None
+
+  for folder in candidates:
+    if (folder / "index.html").exists():
+      target_dir = folder
+      break
+
+  if target_dir is None:
+    for folder in candidates:
+      if folder.exists():
+        target_dir = folder
+        break
+
+  if target_dir is None:
+    target_dir = Path("public")
+
+  target_dir.mkdir(parents=True, exist_ok=True)
+  (target_dir / "ads.txt").write_text(ads_line, encoding="utf-8")
+  print(f"Wrote ads.txt to {target_dir / 'ads.txt'}")
+
+
+write_ads_txt()
 
 def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
