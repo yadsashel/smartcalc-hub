@@ -60,6 +60,9 @@ GEMINI_FALLBACK_MODELS = [
 os.makedirs(PUBLIC_DIR, exist_ok=True)
 _CACHED_GROQ_MODELS: list[str] | None = None
 
+os.makedirs(OUT_DIR, exist_ok=True)
+with open(os.path.join(OUT_DIR, "ads.txt"), "w", encoding="utf-8") as f:
+    f.write("google.com, pub-7242792030118264, DIRECT, f08c47fec0942fa0\n")
 
 def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
