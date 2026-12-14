@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 326,
-      "category": "Tax, Payroll & Employment",
-      "title": "Tax-Inclusive Invoice Calculator"
-    },
-    {
-      "id": 327,
-      "category": "Tax, Payroll & Employment",
-      "title": "Import Duty and Tax Estimator"
-    },
-    {
-      "id": 328,
-      "category": "Tax, Payroll & Employment",
-      "title": "Customs Landed Cost Calculator"
-    },
-    {
-      "id": 329,
-      "category": "Tax, Payroll & Employment",
-      "title": "Tax Deduction Savings Calculator"
-    },
-    {
-      "id": 330,
-      "category": "Tax, Payroll & Employment",
-      "title": "Charitable Donation Tax Benefit Calculator"
-    },
-    {
-      "id": 331,
-      "category": "Tax, Payroll & Employment",
-      "title": "Home Office Tax Deduction Estimator"
-    },
-    {
-      "id": 332,
-      "category": "Tax, Payroll & Employment",
-      "title": "Vehicle Business Use Tax Deduction Calculator"
-    },
-    {
-      "id": 333,
-      "category": "Tax, Payroll & Employment",
-      "title": "Education Tax Credit Estimator"
-    },
-    {
       "id": 334,
       "category": "Tax, Payroll & Employment",
       "title": "Child Tax Credit Estimator"
@@ -16077,6 +16037,534 @@
           {
             "q": "Why is the number of years needed?",
             "a": "The years input annualizes the results, showing how much pre‑tax revenue and tax are generated each year over the chosen period."
+          }
+        ]
+      }
+    },
+    {
+      "id": 326,
+      "category": "Tax, Payroll & Employment",
+      "title": "Tax-Inclusive Invoice Calculator",
+      "slug": "tax-inclusive-invoice-calculator",
+      "spec": {
+        "seo_title": "Tax‑Inclusive Invoice Calculator – Pre‑Tax & Annual Cost",
+        "meta_description": "Enter a tax‑inclusive invoice amount, tax rate, and amortization period to instantly see the pre‑tax amount, tax portion, and yearly cost.",
+        "subtitle": "Calculate the net invoice value, tax component, and spread the total over years in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Invoice Amount (Tax‑Inclusive)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Amortization Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Pre‑Tax Amount",
+        "secondary_label": "Tax Amount",
+        "ratio_label": "Annual Cost",
+        "formula": "preTax = a / (1 + b/100); tax = a - preTax; annualCost = a / c",
+        "formula_note": "The pre‑tax amount is obtained by dividing the tax‑inclusive total by (1 + tax rate). The tax portion is the difference between the total and pre‑tax, and the annual cost spreads the total over the chosen years.",
+        "key_factors": [
+          "Tax rate directly changes the pre‑tax versus tax split.",
+          "Higher invoice totals increase both tax and annual cost proportionally.",
+          "Longer amortization periods lower the yearly cost but do not affect tax calculations."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure period is not zero.');\n    return;\n  }\n  const preTax = a / (1 + b/100);\n  const tax = a - preTax;\n  const annualCost = a / c;\n  const primaryStr = fmtMoney(preTax);\n  const secondaryStr = fmtMoney(tax);\n  const ratioStr = fmtMoney(annualCost);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: $5,000 invoice at 7.5% tax over 10 years",
+            "body": "The pre‑tax amount is $4,651.16, the tax component $348.84, and spreading $5,000 over 10 years yields an annual cost of $500.00."
+          },
+          {
+            "heading": "Scenario 2: $12,000 invoice at 5% tax over 5 years",
+            "body": "Here the pre‑tax amount rises to $11,428.57, tax is $571.43, and the yearly cost jumps to $2,400.00, illustrating the impact of a higher total and shorter period."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle different tax rates?",
+            "a": "It divides the total by (1 + rate/100) to isolate the net amount, so any percentage input is accurately reflected."
+          },
+          {
+            "q": "Can I use the tool for non‑annual periods?",
+            "a": "Yes, just enter the number of periods you want to spread the total over; the formula divides the total by that number."
+          },
+          {
+            "q": "What if the amortization period is zero?",
+            "a": "The script validates against division by zero and will show an error prompting you to enter a valid period."
+          }
+        ]
+      }
+    },
+    {
+      "id": 327,
+      "category": "Tax, Payroll & Employment",
+      "title": "Import Duty and Tax Estimator",
+      "slug": "import-duty-and-tax-estimator",
+      "spec": {
+        "seo_title": "Import Duty & Tax Estimator – Quick 2026 Calculator",
+        "meta_description": "Estimate your import duty and related taxes instantly using customs value, tariff rate, and duty‑free years to plan costs accurately.",
+        "subtitle": "Calculate annual import duty, total tax over a period, and effective rate with just three inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Customs value of goods",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Tariff rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Duty‑free years",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Import Duty",
+        "secondary_label": "Total Tax Over Period",
+        "ratio_label": "Duty per Year",
+        "formula": "primary = a * (b/100); secondary = primary * c; ratio = primary / c",
+        "formula_note": "The annual import duty is the customs value multiplied by the tariff percentage. Total tax accumulates the duty over the specified duty‑free years, and the per‑year duty is the annual duty divided by that year count.",
+        "key_factors": [
+          "Declared customs value of the imported goods",
+          "Applicable tariff percentage for the product category",
+          "Number of years the importer can claim duty‑free treatment"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure years > 0.');\n    return;\n  }\n  const primary = a * (b/100);\n  const secondary = primary * c;\n  const ratio = primary / c;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = fmtMoney(ratio);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑range shipment",
+            "body": "A $5,000 customs value with a 7.5% tariff over 10 duty‑free years yields an annual duty of $375, total tax of $3,750, and a per‑year duty of $37.50."
+          },
+          {
+            "heading": "Scenario 2: High‑value electronics",
+            "body": "With a $20,000 value and a 12% tariff for 5 years, the calculator shows $2,400 annual duty, $12,000 total tax, and $480 duty per year, highlighting the cost impact of higher tariffs."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the tariff rate determined for my product?",
+            "a": "Tariff rates are set by customs authorities based on product classification (HS code). Check the official tariff schedule for the exact percentage."
+          },
+          {
+            "q": "Can I use the estimator for multiple shipments in a year?",
+            "a": "Yes, sum the customs values of all shipments and apply the same tariff rate to get a combined annual duty."
+          },
+          {
+            "q": "What does \"duty‑free years\" mean?",
+            "a": "It refers to the number of years an importer is eligible for duty exemptions or reductions under trade agreements. The estimator multiplies duty by this period to show cumulative tax."
+          }
+        ]
+      }
+    },
+    {
+      "id": 328,
+      "category": "Tax, Payroll & Employment",
+      "title": "Customs Landed Cost Calculator",
+      "slug": "customs-landed-cost-calculator",
+      "spec": {
+        "seo_title": "Calculate Your Customs Landed Cost Instantly – 2026 Tool",
+        "meta_description": "Enter FOB value, duty rate, and bond years to instantly compute total landed cost, duty amount, and annualized bond ratio.",
+        "subtitle": "Instantly determine total landed cost, duty, and bond impact for imported goods.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "FOB Value",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Duty Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Customs Bond Years",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Landed Cost",
+        "secondary_label": "Duty Amount",
+        "ratio_label": "Bond Cost Ratio",
+        "formula": "total = a + (a * b / 100) + (a * 0.005 * c)",
+        "formula_note": "The calculator adds the FOB value (a) to the duty (a multiplied by the duty rate b divided by 100) and the customs bond cost (a multiplied by 0.5% per year and the number of years c). The bond cost ratio is the bond amount expressed as a percentage of the total landed cost.",
+        "key_factors": [
+          "FOB value determines the base amount for all calculations.",
+          "Duty rate varies by product classification and country of origin.",
+          "Bond years affect the annualized bond cost added to the landed cost."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers'); return; }\n  const duty = a * b / 100;\n  const bond = a * 0.005 * c;\n  const total = a + duty + bond;\n  if (c === 0 && bond === 0) { showError('Bond years cannot be zero'); return; }\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(duty);\n  const ratio = total === 0 ? 0 : (bond / total) * 100;\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Standard import",
+            "body": "With an FOB of $5,000, a duty rate of 7.5% and a 10‑year bond, duty equals $375, bond cost $250, giving a total landed cost of $5,625. The bond cost ratio is 4.44% of the total."
+          },
+          {
+            "heading": "Scenario 2: Higher value, lower duty",
+            "body": "For an FOB of $12,000, duty rate 5% and a 5‑year bond, duty is $600, bond cost $300, resulting in a total landed cost of $12,900. The bond cost ratio drops to 2.33%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the customs bond cost calculated?",
+            "a": "The bond cost is 0.5% of the FOB value per year of bond coverage. Multiply the FOB by 0.005 and then by the number of years."
+          },
+          {
+            "q": "Can I use this calculator for multiple shipments?",
+            "a": "Yes, simply input the combined FOB value and applicable duty rate for the batch. The bond cost will scale with the total FOB and bond years."
+          },
+          {
+            "q": "What if my duty rate is zero?",
+            "a": "The calculator will still compute bond cost and total landed cost; duty will be $0, and the ratio will reflect only the bond component."
+          }
+        ]
+      }
+    },
+    {
+      "id": 329,
+      "category": "Tax, Payroll & Employment",
+      "title": "Tax Deduction Savings Calculator",
+      "slug": "tax-deduction-savings-calculator",
+      "spec": {
+        "seo_title": "2026 Tax Deduction Savings Calculator – Maximize Your Refund",
+        "meta_description": "Use this calculator to see how much tax you can save by deducting expenses, based on your annual deductible amount, deduction percentage, and years of projection.",
+        "subtitle": "Estimate yearly and total tax savings from deductible expenses instantly.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Deductible Expense",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Deduction Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Tax Savings",
+        "secondary_label": "Annual Savings",
+        "ratio_label": "Average Annual Savings",
+        "formula": "totalSavings = a * (b/100) * c; annualSavings = a * (b/100); avgAnnual = totalSavings / c",
+        "formula_note": "First, the annual deductible amount (a) is multiplied by the deduction rate (b) expressed as a decimal to get yearly tax savings. Multiplying that yearly figure by the number of years (c) yields total savings, and dividing total savings by c returns the average annual savings.",
+        "key_factors": [
+          "Size of the deductible expense each year",
+          "Applicable tax deduction percentage",
+          "Length of the projection horizon"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and a non‑zero period.');\n    return;\n  }\n  const annual = a * (b / 100);\n  const total = annual * c;\n  const avgAnnual = total / c;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(annual);\n  const ratioStr = fmtMoney(avgAnnual);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: $5,000 expense, 7.5% rate, 10‑year horizon",
+            "body": "The calculator shows an annual tax saving of $375, a total saving of $3,750 over ten years, and an average annual saving of $375."
+          },
+          {
+            "heading": "Scenario 2: $8,000 expense, 10% rate, 5‑year horizon",
+            "body": "With a higher expense and rate, annual savings rise to $800, total savings reach $4,000 after five years, and the average annual saving remains $800."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What types of expenses qualify for tax deductions?",
+            "a": "Common deductible expenses include mortgage interest, charitable contributions, and qualified business expenses. Eligibility depends on current tax laws and your filing status."
+          },
+          {
+            "q": "Can I use this calculator for state tax deductions?",
+            "a": "Yes, but adjust the deduction rate (b) to reflect your state’s specific percentage. The formula remains the same for any jurisdiction."
+          },
+          {
+            "q": "Does the calculator account for changes in tax rates over time?",
+            "a": "The tool assumes a constant deduction rate for the entire projection period. For varying rates, recalculate with the new rate for each period."
+          }
+        ]
+      }
+    },
+    {
+      "id": 330,
+      "category": "Tax, Payroll & Employment",
+      "title": "Charitable Donation Tax Benefit Calculator",
+      "slug": "charitable-donation-tax-benefit-calculator",
+      "spec": {
+        "seo_title": "2026 Charitable Donation Tax Benefit Calculator – Save More",
+        "meta_description": "Calculate how much tax you can save by donating to charity, using your donation amount, marginal tax rate, and carry‑forward years. Get instant results for 2026.",
+        "subtitle": "Estimate your tax savings and the long‑term value of charitable contributions.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Donation Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Marginal Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Carry‑forward Years",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Tax Savings",
+        "secondary_label": "Total Savings Over Carry‑forward",
+        "ratio_label": "Savings Ratio",
+        "formula": "primary = a * (b/100); secondary = primary * c; ratio = primary / a",
+        "formula_note": "The calculator multiplies the donation amount by the marginal tax rate (as a decimal) to find the annual tax savings. That annual saving is then projected over the chosen carry‑forward period, and the ratio compares savings to the original donation.",
+        "key_factors": [
+          "Donation amount directly scales the tax benefit.",
+          "Higher marginal tax rates increase the percentage saved.",
+          "Longer carry‑forward periods amplify total savings."
+        ],
+        "js_body": "function calculate(){\n  const donation = parseFloat(inputs.a.value);\n  const rate = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(donation)||isNaN(rate)||isNaN(years)) return showError('Please enter valid numbers.');\n  if(rate===0) return showError('Tax rate cannot be zero.');\n  const primary = donation * (rate/100);\n  const secondary = primary * years;\n  const ratio = donation===0 ? 0 : primary / donation;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = (ratio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: $5,000 donation, 7.5% tax rate, 10‑year carry‑forward",
+            "body": "The annual tax saving is $375 (5,000 × 7.5%). Over 10 years the total benefit reaches $3,750. The savings ratio is 7.5% of the donation."
+          },
+          {
+            "heading": "Scenario 2: $12,000 donation, 30% tax rate, 5‑year carry‑forward",
+            "body": "With a higher rate, the annual saving jumps to $3,600. Over 5 years the cumulative benefit is $18,000, exceeding the original donation. The savings ratio rises to 30%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can I apply the tax benefit immediately?",
+            "a": "If you itemize deductions, the benefit applies in the tax year of the donation. Otherwise, you can carry it forward up to the chosen number of years."
+          },
+          {
+            "q": "Does the calculator consider state tax rates?",
+            "a": "The current version uses only the federal marginal tax rate. State tax effects can be added manually by adjusting the rate input."
+          },
+          {
+            "q": "What happens if my donation exceeds the AGI limit?",
+            "a": "Donations above the allowable percentage of adjusted gross income are limited; excess amounts can be carried forward, which this calculator models through the carry‑forward years input."
+          }
+        ]
+      }
+    },
+    {
+      "id": 331,
+      "category": "Tax, Payroll & Employment",
+      "title": "Home Office Tax Deduction Estimator",
+      "slug": "home-office-tax-deduction-estimator",
+      "spec": {
+        "seo_title": "2026 Home Office Tax Deduction Calculator – Boost Write‑Off",
+        "meta_description": "Estimate your home‑office tax deduction quickly by entering yearly home expenses, office‑space percentage, and years of use. See primary, depreciation and ratio results.",
+        "subtitle": "Calculate the deductible amount for your home office based on expenses, space share, and depreciation.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Home Expenses (mortgage, utilities, insurance)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Office Space Percentage of Home",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Office Use for Depreciation",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Primary Expense Deduction",
+        "secondary_label": "Depreciation Allowance",
+        "ratio_label": "Depreciation‑to‑Expense Ratio",
+        "formula": "primary = a * (b/100); secondary = a * 0.02 * c; ratio = secondary / primary",
+        "formula_note": "The primary deduction equals the total annual home expenses multiplied by the proportion of the home used as an office. Depreciation is calculated at a flat 2 % of expenses per year of use, and the ratio compares depreciation to the primary deduction.",
+        "key_factors": [
+          "Total annual home expenses that qualify for deduction",
+          "Exact percentage of the home allocated to office use",
+          "Number of years the office space has been in service for depreciation"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers.');\n    return;\n  }\n  const primary = a * (b/100);\n  if(primary===0){\n    showError('Primary deduction cannot be zero.');\n    return;\n  }\n  const secondary = a * 0.02 * c;\n  const ratio = secondary / primary;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = (ratio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate expenses and space",
+            "body": "With $5,000 annual home expenses, a 7.5 % office share, and 10 years of use, the primary deduction is $375.00, depreciation adds $1,000.00, yielding a 266.67 % depreciation‑to‑expense ratio."
+          },
+          {
+            "heading": "Scenario 2 – Higher expenses, smaller office",
+            "body": "If annual expenses rise to $12,000, the office occupies 5 % of the home, and the space has been used for 5 years, the primary deduction is $600.00, depreciation is $1,200.00, and the ratio is 200.00 %."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can I include utilities in the annual home expenses?",
+            "a": "Yes, utilities such as electricity, water, and internet that benefit the entire home are eligible when calculating the total expense base."
+          },
+          {
+            "q": "What depreciation rate does the estimator use?",
+            "a": "The calculator applies a flat 2 % annual depreciation on the total home expenses for each year the office space is in service."
+          },
+          {
+            "q": "Do I need to adjust the percentage if I change my office layout?",
+            "a": "Update the office‑space percentage whenever the square footage dedicated to work changes to keep the deduction estimate accurate."
+          }
+        ]
+      }
+    },
+    {
+      "id": 332,
+      "category": "Tax, Payroll & Employment",
+      "title": "Vehicle Business Use Tax Deduction Calculator",
+      "slug": "vehicle-business-use-tax-deduction-calculator",
+      "spec": {
+        "seo_title": "2026 Vehicle Business Use Tax Deduction Calculator",
+        "meta_description": "Calculate your yearly and total tax deduction for a business vehicle based on purchase price, business-use percentage, and depreciation period.",
+        "subtitle": "Estimate the annual and lifetime tax deduction for a business vehicle using straight-line depreciation.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Vehicle Purchase Price",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Business Use Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Depreciation Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Tax Deduction",
+        "secondary_label": "Total Deduction Over Period",
+        "ratio_label": "Deduction as % of Purchase Price",
+        "formula": "annualDeduction = (a * (b / 100)) / c",
+        "formula_note": "The calculator applies straight‑line depreciation: the vehicle's purchase price is multiplied by the business‑use percentage, then divided by the number of depreciation years. The result is the deductible amount each year; multiplying by the years gives the cumulative deduction.",
+        "key_factors": [
+          "Purchase price of the vehicle",
+          "Percentage of mileage or time the vehicle is used for business",
+          "Chosen depreciation recovery period"
+        ],
+        "js_body": "function calculate(){\n  const price = parseFloat(inputs.a.value);\n  const pct = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if (isNaN(price) || isNaN(pct) || isNaN(years) || years === 0) {\n    showError('Please enter valid numbers and ensure years is not zero.');\n    return;\n  }\n  const annual = (price * (pct / 100)) / years;\n  const total = annual * years;\n  const ratio = (annual / price) * 100;\n  const primaryStr = fmtMoney(annual);\n  const secondaryStr = fmtMoney(total);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Example: $5,000 purchase, 7.5% business use, 10‑year depreciation",
+            "body": "With a $5,000 vehicle, 7.5% business use and a 10‑year straight‑line period, the annual deduction is $37.50, total $375.00, which is 0.75% of the purchase price each year."
+          },
+          {
+            "heading": "Example: $20,000 purchase, 50% business use, 5‑year depreciation",
+            "body": "A $20,000 vehicle used 50% for business over 5 years yields an annual deduction of $2,000, total $10,000, representing 10% of the purchase price per year."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can I use the standard mileage rate instead of actual expenses?",
+            "a": "Yes, the IRS allows either the standard mileage rate or actual expenses; this calculator focuses on the actual‑expense method using depreciation."
+          },
+          {
+            "q": "What depreciation method does the calculator assume?",
+            "a": "It assumes straight‑line depreciation over the user‑specified number of years, which spreads the cost evenly each year."
+          },
+          {
+            "q": "Do I need to adjust the deduction if I sell the vehicle early?",
+            "a": "If the vehicle is sold before the end of the depreciation period, you must recapture depreciation, which reduces the total deduction claimed."
+          }
+        ]
+      }
+    },
+    {
+      "id": 333,
+      "category": "Tax, Payroll & Employment",
+      "title": "Education Tax Credit Estimator",
+      "slug": "education-tax-credit-estimator",
+      "spec": {
+        "seo_title": "2026 Education Tax Credit Estimator – Maximize Your Savings",
+        "meta_description": "Quickly estimate your federal education tax credit based on tuition paid, credit rate, and years of eligibility to plan your tax savings.",
+        "subtitle": "Estimate your annual education tax credit in seconds using tuition, credit rate, and eligible years.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Qualified Tuition & Fees Paid",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Applicable Credit Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of Eligible Years",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Total Credit",
+        "secondary_label": "Annual Credit Amount",
+        "ratio_label": "Credit‑to‑Cost Ratio",
+        "formula": "credit = a * (b / 100) * c",
+        "formula_note": "The total credit equals the tuition amount (a) multiplied by the credit rate (b) expressed as a decimal, then multiplied by the number of eligible years (c). This yields the cumulative credit you can claim over the specified period.",
+        "key_factors": [
+          "Amount of qualified tuition and fees",
+          "Statutory credit percentage for the tax year",
+          "Number of years the expenses are eligible"
+        ],
+        "js_body": "function calculate(){\\n  const tuition = parseFloat(inputs.a.value);\\n  const percent = parseFloat(inputs.b.value);\\n  const years = parseFloat(inputs.c.value);\\n  if(isNaN(tuition)||isNaN(percent)||isNaN(years)){showError('Please enter valid numbers');return;}\\n  if(percent===0){showError('Credit percentage cannot be zero');return;}\\n  const credit = tuition * (percent/100) * years;\\n  const annual = credit / years;\\n  const ratio = (credit / (tuition*years)) * 100;\\n  const primaryStr = fmtMoney(credit);\\n  const secondaryStr = fmtMoney(annual);\\n  const ratioStr = ratio.toFixed(2) + '%';\\n  setOutputs(primaryStr, secondaryStr, ratioStr);\\n}\\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate tuition and standard credit rate",
+            "body": "With $5,000 tuition, a 7.5% credit rate, and 10 eligible years, the estimator returns a total credit of $3,750, an annual credit of $375, and a credit‑to‑cost ratio of 7.50%."
+          },
+          {
+            "heading": "Scenario 2: Higher tuition and increased credit rate",
+            "body": "If tuition rises to $12,000, the credit rate to 10%, and the period remains 10 years, the total credit jumps to $12,000, the annual credit to $1,200, and the ratio improves to 10.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What expenses qualify for the education tax credit?",
+            "a": "Qualified expenses include tuition, required fees, and course materials needed for enrollment or attendance. Expenses like room, board, and transportation do not qualify."
+          },
+          {
+            "q": "Can I claim the credit for multiple years on the same tuition payment?",
+            "a": "No, each tuition payment can only be applied to one tax year’s credit. The estimator assumes the tuition amount is spread evenly across the eligible years entered."
+          },
+          {
+            "q": "Does the estimator consider income phase‑outs?",
+            "a": "The basic estimator does not factor income limits; it provides a raw credit amount. Taxpayers should adjust the result if their modified adjusted gross income exceeds the phase‑out thresholds."
           }
         ]
       }
