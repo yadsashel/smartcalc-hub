@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 334,
-      "category": "Tax, Payroll & Employment",
-      "title": "Child Tax Credit Estimator"
-    },
-    {
-      "id": 335,
-      "category": "Tax, Payroll & Employment",
-      "title": "Payroll Tax Calculator for Employers"
-    },
-    {
-      "id": 336,
-      "category": "Tax, Payroll & Employment",
-      "title": "Employer Payroll Cost Calculator"
-    },
-    {
-      "id": 337,
-      "category": "Tax, Payroll & Employment",
-      "title": "Gross-to-Net Payroll Calculator"
-    },
-    {
-      "id": 338,
-      "category": "Tax, Payroll & Employment",
-      "title": "Net-to-Gross Pay Calculator"
-    },
-    {
-      "id": 339,
-      "category": "Tax, Payroll & Employment",
-      "title": "Overtime Pay Calculator"
-    },
-    {
-      "id": 340,
-      "category": "Tax, Payroll & Employment",
-      "title": "Double-Time Pay Calculator"
-    },
-    {
-      "id": 341,
-      "category": "Tax, Payroll & Employment",
-      "title": "Night Shift Differential Pay Calculator"
-    },
-    {
       "id": 342,
       "category": "Tax, Payroll & Employment",
       "title": "Weekend Shift Pay Calculator"
@@ -16565,6 +16525,534 @@
           {
             "q": "Does the estimator consider income phase‑outs?",
             "a": "The basic estimator does not factor income limits; it provides a raw credit amount. Taxpayers should adjust the result if their modified adjusted gross income exceeds the phase‑out thresholds."
+          }
+        ]
+      }
+    },
+    {
+      "id": 334,
+      "category": "Tax, Payroll & Employment",
+      "title": "Child Tax Credit Estimator",
+      "slug": "child-tax-credit-estimator",
+      "spec": {
+        "seo_title": "2026 Child Tax Credit Estimator – Max Your Refund",
+        "meta_description": "Estimate your Child Tax Credit based on income, phase-out rate, and number of children to see potential refund.",
+        "subtitle": "Quickly calculate your eligible Child Tax Credit using income, phase‑out rate, and children count.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Earned Income",
+            "default": "50000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Phase‑out Rate",
+            "default": "5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of Qualifying Children",
+            "default": "2",
+            "unit": ""
+          }
+        ],
+        "primary_label": "Estimated Credit",
+        "secondary_label": "Phase‑out Reduction",
+        "ratio_label": "Credit % of Income",
+        "formula": "credit = max(0, c*2000 - max(0, (a - 200000) * (b/100)))",
+        "formula_note": "First, compute the base credit as $2,000 per qualifying child (c*2000). Then subtract any phase‑out reduction, which is the excess income over $200,000 multiplied by the phase‑out rate, never letting the credit drop below zero.",
+        "key_factors": [
+          "Total earned income determines if the credit phases out.",
+          "The percentage rate at which the credit is reduced once income exceeds the threshold.",
+          "Number of qualifying children directly scales the base credit."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || a < 0 || b < 0 || c < 0) {\n    showError('Please enter valid non‑negative numbers for all fields.');\n    return;\n  }\n  const baseCredit = c * 2000;\n  const excessIncome = Math.max(0, a - 200000);\n  const reduction = excessIncome * (b / 100);\n  const credit = Math.max(0, baseCredit - reduction);\n  const ratio = a > 0 ? (credit / a) * 100 : 0;\n  const primaryStr = fmtMoney(credit);\n  const secondaryStr = fmtMoney(reduction);\n  const ratioStr = ratio.toFixed(2) + \"%\";\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate income, two children",
+            "body": "With an annual earned income of $50,000, a 5% phase‑out rate, and 2 qualifying children, the base credit is $4,000. Since the income is below the $200,000 threshold, there is no reduction, so the estimated credit remains $4,000 (8.00% of income)."
+          },
+          {
+            "heading": "Scenario 2: High income, three children",
+            "body": "For an income of $250,000, a 7.5% phase‑out rate, and 3 children, the base credit is $6,000. Excess income is $50,000, yielding a reduction of $3,750 (7.5% of $50,000). The final credit is $2,250, which is 0.90% of the income."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the income threshold for the Child Tax Credit phase‑out?",
+            "a": "The credit begins to phase out once earned income exceeds $200,000 for single filers (or $400,000 for married filing jointly). The estimator uses the $200,000 threshold for simplicity."
+          },
+          {
+            "q": "Can the credit become negative if the reduction exceeds the base credit?",
+            "a": "No. The formula caps the credit at zero, so any reduction larger than the base credit simply results in a $0 credit."
+          },
+          {
+            "q": "Does the estimator account for the additional child tax credit refund?",
+            "a": "This tool only calculates the refundable portion up to the base $2,000 per child and does not include the separate Additional Child Tax Credit calculations."
+          }
+        ]
+      }
+    },
+    {
+      "id": 335,
+      "category": "Tax, Payroll & Employment",
+      "title": "Payroll Tax Calculator for Employers",
+      "slug": "payroll-tax-calculator-for-employers",
+      "spec": {
+        "seo_title": "2026 Payroll Tax Calculator for Employers – Quick Estimate",
+        "meta_description": "Estimate your total employer payroll tax liability quickly using monthly payroll, FUTA/SUTA rate, and years of employment. Accurate, instant results.",
+        "subtitle": "Calculate annual employer payroll taxes, including Social Security, Medicare, and unemployment contributions, in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Monthly Payroll",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Combined FUTA & SUTA Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Period (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Employer Payroll Tax",
+        "secondary_label": "Annual Social Security & Medicare Tax",
+        "ratio_label": "Total Tax as % of Payroll",
+        "formula": "Annual Tax = MonthlyPayroll × 12 × (TaxRate%/100 + 0.062 + 0.0145)",
+        "formula_note": "The formula multiplies the average monthly payroll by 12 to annualize it, then applies the combined unemployment tax rate (converted to a decimal) plus the fixed employer portions of Social Security (6.2%) and Medicare (1.45%). The result is the total annual tax the employer must remit.",
+        "key_factors": [
+          "Average monthly payroll amount",
+          "Applicable FUTA and SUTA tax percentages",
+          "Employer's share of Social Security and Medicare"
+        ],
+        "js_body": "function calculate(){\n  const p = parseFloat(inputs.a.value);\n  const rate = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(p)||isNaN(rate)||isNaN(years)){showError('Please enter valid numbers.');return;}\n  if(p===0){showError('Payroll cannot be zero.');return;}\n  const annualPayroll = p*12;\n  const ssMed = annualPayroll*(0.062+0.0145);\n  const total = annualPayroll*(rate/100 + 0.062 + 0.0145);\n  const ratio = (total/annualPayroll)*100;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(ssMed);\n  const ratioStr = ratio.toFixed(2)+'%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1: Small business with $5,000 monthly payroll",
+            "body": "With a $5,000 average monthly payroll and a 7.5% FUTA/SUTA rate, the calculator shows an annual employer payroll tax of $9,225.00, of which $4,350.00 is Social Security & Medicare, representing 15.38% of payroll."
+          },
+          {
+            "heading": "Scenario 2: Larger payroll and higher unemployment rate",
+            "body": "If the monthly payroll rises to $12,000 and the FUTA/SUTA rate increases to 9%, the annual tax jumps to $24,960.00, with $9,360.00 for Social Security & Medicare, a 17.33% tax burden on payroll."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What payroll components are included in the employer tax calculation?",
+            "a": "The calculator includes the employer portions of Social Security (6.2%), Medicare (1.45%), and the combined FUTA/SUTA unemployment tax rate you provide."
+          },
+          {
+            "q": "Can I use the tool for multiple employees?",
+            "a": "Enter the total combined monthly payroll for all employees; the calculator will annualize and apply the tax rates to the aggregate amount."
+          },
+          {
+            "q": "Does the calculator account for tax caps or wage limits?",
+            "a": "No, it assumes the rates apply to the full payroll amount. For precise compliance, adjust the payroll input to reflect any wage base limits."
+          }
+        ]
+      }
+    },
+    {
+      "id": 336,
+      "category": "Tax, Payroll & Employment",
+      "title": "Employer Payroll Cost Calculator",
+      "slug": "employer-payroll-cost-calculator",
+      "spec": {
+        "seo_title": "2026 Employer Payroll Cost Calculator – Estimate Total Hiring Expenses",
+        "meta_description": "Quickly compute total employer payroll costs, annual tax burden, and tax‑to‑salary ratio using salary, tax rate, and years of employment.",
+        "subtitle": "Calculate the full cost to an employer for a given salary, tax rate, and employment period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Salary",
+            "default": "60000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Employer Payroll Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Employment Duration",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Employer Cost",
+        "secondary_label": "Annual Tax Cost",
+        "ratio_label": "Tax‑to‑Salary Ratio",
+        "formula": "total_cost = a * (1 + b/100) * c",
+        "formula_note": "The formula multiplies the gross salary by (1 + tax rate) to include payroll taxes, then scales by the number of years. The annual tax portion is salary * (b/100), and the ratio is simply the tax rate expressed as a percent.",
+        "key_factors": [
+          "Gross salary amount determines the base of all calculations.",
+          "Employer payroll tax rate varies by jurisdiction and benefits offered.",
+          "Length of employment scales the total cost over time."
+        ],
+        "js_body": "function calculate(){\n  const salary = parseFloat(inputs.a.value);\n  const taxRate = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if (isNaN(salary) || isNaN(taxRate) || isNaN(years) || years === 0) {\n    showError('Please enter valid numbers and ensure years > 0');\n    return;\n  }\n  const annualTax = salary * (taxRate / 100);\n  const totalCost = salary * (1 + taxRate / 100) * years;\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(annualTax);\n  const ratioStr = taxRate.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑level employee",
+            "body": "With a $60,000 salary, a 7.5% tax rate, and 5 years of employment, the annual tax cost is $4,500 and the total employer cost over 5 years is $322,500."
+          },
+          {
+            "heading": "Scenario 2 – Senior professional",
+            "body": "If the salary rises to $80,000, the tax rate to 10%, and the contract lasts 3 years, annual tax becomes $8,000 and the total cost over the period is $264,000."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What expenses are included in the employer payroll cost?",
+            "a": "It covers the gross salary plus statutory payroll taxes such as Social Security, Medicare, and unemployment contributions. Benefits not mandated by law are excluded."
+          },
+          {
+            "q": "How do I determine the correct payroll tax rate?",
+            "a": "Use the combined employer‑paid rates for federal, state, and local taxes applicable to your location and industry. Consult your tax authority or payroll provider for exact percentages."
+          },
+          {
+            "q": "Why does the employment duration affect the total cost?",
+            "a": "The longer an employee stays, the more salary and tax payments accrue, so the calculator multiplies the annual cost by the number of years to show the cumulative expense."
+          }
+        ]
+      }
+    },
+    {
+      "id": 337,
+      "category": "Tax, Payroll & Employment",
+      "title": "Gross-to-Net Payroll Calculator",
+      "slug": "gross-to-net-payroll-calculator",
+      "spec": {
+        "seo_title": "2026 Gross-to-Net Payroll Calculator – Fast Net Pay Estimate",
+        "meta_description": "Calculate net pay instantly by entering gross salary, tax rate, and years of service. Accurate, no‑login payroll tool for 2026.",
+        "subtitle": "Instantly convert gross salary to net pay while accounting for tax rate and service‑based adjustments.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Gross Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Base Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Pay",
+        "secondary_label": "Tax Withheld",
+        "ratio_label": "Effective Tax Rate",
+        "formula": "Net Pay = Gross Salary × (1 - max(0, Base Tax Rate − 0.1 × Years of Service)/100); Tax Withheld = Gross Salary × max(0, Base Tax Rate − 0.1 × Years of Service)/100; Effective Tax Rate = max(0, Base Tax Rate − 0.1 × Years of Service)%",
+        "formula_note": "The calculator reduces the base tax rate by 0.1% for each year of service, never dropping below zero. Net pay is gross salary minus the adjusted tax amount, and the effective tax rate reflects that adjustment.",
+        "key_factors": [
+          "Base tax rate set by federal/state law",
+          "Service‑based tax credit (0.1% per year)",
+          "Gross salary amount entered"
+        ],
+        "js_body": "function calculate(){\n  const g = parseFloat(inputs.a.value);\n  const rate = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(g)||isNaN(rate)||isNaN(years)) return showError('Please enter valid numbers.');\n  const adjRate = Math.max(0, rate - 0.1*years);\n  const tax = g * (adjRate/100);\n  const net = g - tax;\n  if(!isFinite(net) || !isFinite(tax)) return showError('Calculation error.');\n  const primaryStr = fmtMoney(net);\n  const secondaryStr = fmtMoney(tax);\n  const ratioStr = adjRate.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ninputs.a.addEventListener('input', calculate);\ninputs.b.addEventListener('input', calculate);\ninputs.c.addEventListener('input', calculate);\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑level employee",
+            "body": "A gross salary of $5,000 with a 7.5% tax rate and 10 years of service yields an adjusted tax rate of 6.5%. Tax withheld is $325 and net pay is $4,675."
+          },
+          {
+            "heading": "Scenario 2 – Senior staff with longer tenure",
+            "body": "With a $8,000 gross, 9% tax rate, and 20 years of service, the adjusted rate drops to 7%. Tax withheld becomes $560 and net pay rises to $7,440, showing the benefit of service credits."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does years of service affect my net pay?",
+            "a": "Each year of service reduces the base tax rate by 0.1%, lowering the tax withheld and increasing net pay. The reduction never makes the tax rate negative."
+          },
+          {
+            "q": "Can this calculator handle overtime or bonuses?",
+            "a": "Enter the total gross amount—including overtime or bonuses—in the Gross Salary field. The same tax‑adjustment rules apply to the combined total."
+          },
+          {
+            "q": "Is the effective tax rate always equal to the base tax rate?",
+            "a": "No. The effective tax rate is the base rate minus the service credit (0.1% per year). It reflects the actual percentage taken from gross salary."
+          }
+        ]
+      }
+    },
+    {
+      "id": 338,
+      "category": "Tax, Payroll & Employment",
+      "title": "Net-to-Gross Pay Calculator",
+      "slug": "net-to-gross-pay-calculator",
+      "spec": {
+        "seo_title": "2026 Net-to-Gross Pay Calculator – Instantly Convert Net Salary",
+        "meta_description": "Calculate your gross salary from a net amount, tax rate, and extra deductions in seconds. Accurate, free, and mobile‑friendly.",
+        "subtitle": "Convert a take‑home pay figure into the pre‑tax gross salary you need.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Net Pay (after tax)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Effective Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Other Fixed Deductions",
+            "default": "200",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Gross Salary",
+        "secondary_label": "Tax Amount",
+        "ratio_label": "Net‑to‑Gross Ratio",
+        "formula": "gross = (a + c) / (1 - b/100)",
+        "formula_note": "The gross salary is the net amount plus any fixed deductions, divided by the after‑tax proportion (1‑taxRate). This reverses the usual net‑to‑gross calculation while keeping deductions separate.",
+        "key_factors": [
+          "The declared tax rate determines how much of gross earnings are withheld.",
+          "Fixed deductions (benefits, retirement contributions) reduce the taxable base.",
+          "Accurate net input ensures the gross result reflects real take‑home pay."
+        ],
+        "js_body": "function calculate() {\n  const net = parseFloat(inputs.a.value);\n  const taxRate = parseFloat(inputs.b.value);\n  const other = parseFloat(inputs.c.value);\n\n  if (isNaN(net) || isNaN(taxRate) || isNaN(other)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (taxRate >= 100) {\n    showError('Tax rate must be less than 100%.');\n    return;\n  }\n  const denominator = 1 - taxRate / 100;\n  if (denominator === 0) {\n    showError('Tax rate results in division by zero.');\n    return;\n  }\n  const gross = (net + other) / denominator;\n  const taxAmt = gross * (taxRate / 100);\n  const ratio = net / gross;\n\n  const primaryStr = fmtMoney(gross);\n  const secondaryStr = fmtMoney(taxAmt);\n  const ratioStr = (ratio * 100).toFixed(2) + '%';\n\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical employee",
+            "body": "A worker receives $5,000 net, faces a 7.5% tax rate, and has $200 in other deductions. The calculator returns a gross salary of $5,714.29, tax amount $428.57, and a net‑to‑gross ratio of 87.50%."
+          },
+          {
+            "heading": "Scenario 2 – Higher tax environment",
+            "body": "If the same net pay of $5,000 is subject to a 30% tax rate with $200 deductions, the gross rises to $7,428.57, tax amount $2,228.57, and the net‑to‑gross ratio drops to 67.30%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What if my tax rate includes both federal and state taxes?",
+            "a": "Combine them into a single effective percentage before entering it. The formula treats the rate as the total proportion of gross withheld."
+          },
+          {
+            "q": "Can I use the calculator for hourly wages?",
+            "a": "Yes. Convert your monthly net pay to an hourly figure after calculation, or input the net amount for the pay period you’re analyzing."
+          },
+          {
+            "q": "Why does the calculator require other fixed deductions?",
+            "a": "Fixed deductions (e.g., health insurance) are subtracted after tax, so they must be added back when reversing from net to gross to avoid under‑estimating the gross salary."
+          }
+        ]
+      }
+    },
+    {
+      "id": 339,
+      "category": "Tax, Payroll & Employment",
+      "title": "Overtime Pay Calculator",
+      "slug": "overtime-pay-calculator",
+      "spec": {
+        "seo_title": "2026 Overtime Pay Calculator – Compute Extra Earnings Fast",
+        "meta_description": "Calculate overtime wages quickly by entering regular salary, overtime rate, and years of service to see extra pay, total compensation, and overtime ratio.",
+        "subtitle": "Instantly compute overtime earnings, total pay, and overtime share.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Base Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Overtime Premium (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Overtime Hours per Week",
+            "default": "10",
+            "unit": "hrs"
+          }
+        ],
+        "primary_label": "Overtime Pay",
+        "secondary_label": "Total Annual Compensation",
+        "ratio_label": "Overtime Share %",
+        "formula": "((a / 2080) * (b / 100) * c * 52)",
+        "formula_note": "The formula converts the annual salary to an hourly rate (assuming 2,080 work hours per year), applies the overtime premium, multiplies by weekly overtime hours and 52 weeks. The result is the extra earnings earned from overtime in a year.",
+        "key_factors": [
+          "Base salary determines the underlying hourly rate.",
+          "Overtime premium percentage defines how much extra is paid per overtime hour.",
+          "Number of overtime hours worked each week scales the total overtime earnings."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numeric values for all fields.');\n    return;\n  }\n  if (c === 0) {\n    showError('Overtime hours cannot be zero.');\n    return;\n  }\n  // Overtime Pay (extra earnings)\n  const overtimePay = ((a / 2080) * (b / 100) * c * 52);\n  // Total Compensation = base salary + overtime pay\n  const totalComp = a + overtimePay;\n  // Overtime Share % = (overtimePay / totalComp) * 100\n  const overtimeShare = totalComp === 0 ? 0 : (overtimePay / totalComp) * 100;\n  const primaryStr = fmtMoney(overtimePay);\n  const secondaryStr = fmtMoney(totalComp);\n  const ratioStr = overtimeShare.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑level employee",
+            "body": "A worker earning $5,000 annually with a 7.5% overtime premium and 10 overtime hours per week generates $1,875 extra overtime pay, raising total compensation to $6,875 and making overtime 27.27% of total earnings."
+          },
+          {
+            "heading": "Scenario 2: Senior staff with higher overtime",
+            "body": "If the same salary is paired with a 12% premium and 20 overtime hours weekly, overtime pay climbs to $4,800, total compensation reaches $9,800, and overtime accounts for 48.98% of the overall pay."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the overtime premium percentage applied?",
+            "a": "The premium is the extra percentage paid on top of the regular hourly rate for each overtime hour. It is multiplied by the base hourly wage to calculate the overtime increment."
+          },
+          {
+            "q": "Why does the calculator assume 2,080 work hours per year?",
+            "a": "2,080 hours (40 hours × 52 weeks) is the standard full‑time work year in the United States, providing a consistent basis for converting annual salary to an hourly rate."
+          },
+          {
+            "q": "Can I use the calculator for part‑time salaries?",
+            "a": "Yes, just enter the actual annual earnings; the formula will still compute the hourly rate and overtime pay correctly based on the provided numbers."
+          }
+        ]
+      }
+    },
+    {
+      "id": 340,
+      "category": "Tax, Payroll & Employment",
+      "title": "Double-Time Pay Calculator",
+      "slug": "double-time-pay-calculator",
+      "spec": {
+        "seo_title": "Double-Time Pay Calculator 2026: Calculate Overtime Premiums",
+        "meta_description": "Instantly calculate your double-time pay based on hourly rate and hours worked. Accurate 2026 tool for payroll compliance and earnings estimation.",
+        "subtitle": "Determine the exact premium pay for hours worked at double your standard rate.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Standard Hourly Rate",
+            "default": "25.00",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Double-Time Hours",
+            "default": "8",
+            "unit": "hrs"
+          },
+          {
+            "id": "c",
+            "label": "Regular Hours Worked",
+            "default": "40",
+            "unit": "hrs"
+          }
+        ],
+        "primary_label": "Total Gross Pay",
+        "secondary_label": "Double-Time Premium",
+        "ratio_label": "Effective Hourly Rate",
+        "formula": "Total Pay = (Regular Hours * Rate) + (Double-Time Hours * Rate * 2); Premium = (Double-Time Hours * Rate * 2) - (Double-Time Hours * Rate); Effective Rate = Total Pay / (Regular Hours + Double-Time Hours)",
+        "formula_note": "The total gross pay is the sum of regular earnings and double-time earnings, where double-time hours are paid at twice the standard hourly rate. The double-time premium represents the extra amount paid above the regular rate for those specific hours.",
+        "key_factors": [
+          "Standard hourly wage rate",
+          "Number of hours worked at double-time",
+          "Total regular hours worked in the period"
+        ],
+        "js_body": "const rate = parseFloat(inputs.a.value);\nconst dtHours = parseFloat(inputs.b.value);\nconst regHours = parseFloat(inputs.c.value);\n\nif (isNaN(rate) || isNaN(dtHours) || isNaN(regHours)) {\n  showError('Please enter valid numeric values.');\n  return;\n}\n\nif (rate < 0 || dtHours < 0 || regHours < 0) {\n  showError('Values cannot be negative.');\n  return;\n}\n\nconst totalHours = regHours + dtHours;\nif (totalHours === 0) {\n  showError('Total hours cannot be zero.');\n  return;\n}\n\nconst regularPay = regHours * rate;\nconst doubleTimePay = dtHours * rate * 2;\nconst totalPay = regularPay + doubleTimePay;\nconst dtPremium = doubleTimePay - (dtHours * rate);\nconst effectiveRate = totalPay / totalHours;\n\nsetOutputs(fmtMoney(totalPay), fmtMoney(dtPremium), fmtMoney(effectiveRate));",
+        "examples": [
+          {
+            "heading": "Standard 48-Hour Workweek",
+            "body": "An employee earning $25/hour works 40 regular hours and 8 double-time hours. The total gross pay is $1,400.00, with a double-time premium of $400.00."
+          },
+          {
+            "heading": "High-Premium Shift",
+            "body": "If the same employee works 16 double-time hours instead of 8, the total gross pay increases to $1,800.00. The double-time premium doubles to $800.00, significantly raising the effective hourly rate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the difference between double-time and overtime pay?",
+            "a": "Overtime pay is typically 1.5 times the regular rate, while double-time pay is 2 times the regular rate. Double-time is often required for hours worked beyond a certain threshold, such as 12 hours in a day or 7 days in a week, depending on jurisdiction."
+          },
+          {
+            "q": "Is double-time pay mandatory in all states?",
+            "a": "No, double-time pay requirements vary by state and local laws. Some states mandate double-time for specific conditions, while others only require standard overtime rates unless specified by contract or collective bargaining agreements."
+          },
+          {
+            "q": "How is the effective hourly rate calculated?",
+            "a": "The effective hourly rate is the total gross pay divided by the total hours worked. This metric helps employees understand their average earnings per hour when mixing regular and premium pay periods."
+          }
+        ]
+      }
+    },
+    {
+      "id": 341,
+      "category": "Tax, Payroll & Employment",
+      "title": "Night Shift Differential Pay Calculator",
+      "slug": "night-shift-differential-pay-calculator",
+      "spec": {
+        "seo_title": "2026 Night Shift Differential Pay Calculator – Fast & Accurate",
+        "meta_description": "Calculate your night‑shift differential pay quickly using base salary, differential % and weekly night hours. Get monthly extra earnings instantly.",
+        "subtitle": "Estimate the extra monthly earnings you receive for working night shifts.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base Monthly Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Night Shift Differential %",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Average Night Shift Hours per Week",
+            "default": "10",
+            "unit": "hrs"
+          }
+        ],
+        "primary_label": "Night Shift Differential Pay",
+        "secondary_label": "Total Night Shift Earnings",
+        "ratio_label": "Differential as % of Base Pay",
+        "formula": "((a / 160) * (b / 100) * (c * 4))",
+        "formula_note": "The base hourly rate is derived from a standard 160‑hour month (40 hrs × 4 weeks). Multiply that rate by the differential percentage and the total night‑shift hours per month (weekly hours × 4) to obtain the extra pay.",
+        "key_factors": [
+          "Base salary determines the hourly rate used for the calculation.",
+          "The differential percentage reflects the employer's night‑shift premium.",
+          "Total night‑shift hours worked each month directly scale the extra earnings."
+        ],
+        "js_body": "function calculate() {\n  const base = parseFloat(inputs.a.value);\n  const diffPct = parseFloat(inputs.b.value);\n  const nightHoursWeek = parseFloat(inputs.c.value);\n\n  if (isNaN(base) || isNaN(diffPct) || isNaN(nightHoursWeek)) {\n    showError('Please enter valid numeric values for all fields.');\n    return;\n  }\n  if (base <= 0) {\n    showError('Base salary must be greater than zero.');\n    return;\n  }\n  // Standard monthly hours = 160 (40 hrs/week * 4 weeks)\n  const hourlyRate = base / 160;\n  const monthlyNightHours = nightHoursWeek * 4;\n  const differentialPay = hourlyRate * (diffPct / 100) * monthlyNightHours;\n\n  const primaryStr = fmtMoney(differentialPay);\n  const secondaryStr = fmtMoney(base + differentialPay);\n  const ratioStr = ((diffPct).toFixed(2) + '%');\n\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n\n// Attach calculate to input change events as needed",
+        "examples": [
+          {
+            "heading": "Scenario 1: $5,000 salary, 7.5% differential, 10 night hrs/week",
+            "body": "With a $5,000 monthly salary, a 7.5% night differential and 10 night‑shift hours each week, the calculator yields a $93.75 extra pay per month, raising total earnings to $5,093.75."
+          },
+          {
+            "heading": "Scenario 2: Higher differential and more night hours",
+            "body": "If the same salary has a 10% differential and 15 night‑shift hours weekly, the extra pay climbs to $187.50 per month, resulting in $5,187.50 total earnings."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the standard 160‑hour month determined?",
+            "a": "A typical full‑time schedule assumes 40 hours per week over four weeks, giving 160 hours per month. This provides a consistent base for hourly rate calculations."
+          },
+          {
+            "q": "Can I use weekly night‑shift hours that vary each week?",
+            "a": "The calculator uses an average weekly figure. For irregular schedules, compute the average night‑shift hours per week and input that value for an approximate monthly differential."
+          },
+          {
+            "q": "Does the differential apply to overtime pay?",
+            "a": "Only the base hourly rate is used in this model. If overtime is paid at a higher rate, apply the differential to the overtime rate separately for a more precise figure."
           }
         ]
       }
