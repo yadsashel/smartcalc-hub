@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 342,
-      "category": "Tax, Payroll & Employment",
-      "title": "Weekend Shift Pay Calculator"
-    },
-    {
-      "id": 343,
-      "category": "Tax, Payroll & Employment",
-      "title": "Holiday Pay Calculator"
-    },
-    {
-      "id": 344,
-      "category": "Tax, Payroll & Employment",
-      "title": "Public Holiday Premium Pay Calculator"
-    },
-    {
-      "id": 345,
-      "category": "Tax, Payroll & Employment",
-      "title": "Paid Time Off Accrual Calculator"
-    },
-    {
-      "id": 346,
-      "category": "Tax, Payroll & Employment",
-      "title": "Unused Vacation Payout Calculator"
-    },
-    {
-      "id": 347,
-      "category": "Tax, Payroll & Employment",
-      "title": "Sick Leave Accrual Calculator"
-    },
-    {
-      "id": 348,
-      "category": "Tax, Payroll & Employment",
-      "title": "Severance Pay Estimator"
-    },
-    {
-      "id": 349,
-      "category": "Tax, Payroll & Employment",
-      "title": "Notice Period Pay Calculator"
-    },
-    {
       "id": 350,
       "category": "Tax, Payroll & Employment",
       "title": "Employee Final Settlement Calculator"
@@ -17053,6 +17013,534 @@
           {
             "q": "Does the differential apply to overtime pay?",
             "a": "Only the base hourly rate is used in this model. If overtime is paid at a higher rate, apply the differential to the overtime rate separately for a more precise figure."
+          }
+        ]
+      }
+    },
+    {
+      "id": 342,
+      "category": "Tax, Payroll & Employment",
+      "title": "Weekend Shift Pay Calculator",
+      "slug": "weekend-shift-pay-calculator",
+      "spec": {
+        "seo_title": "Weekend Shift Pay Calculator – Compute Extra Earnings Fast",
+        "meta_description": "Calculate your weekend shift earnings instantly by entering hourly wage, weekend premium rate, and hours worked. Get total pay, base pay, and premium breakdown.",
+        "subtitle": "Instantly compute total weekend earnings, base pay, and premium bonus.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base Hourly Wage",
+            "default": "20",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Weekend Premium Rate",
+            "default": "25",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Weekend Hours Worked",
+            "default": "12",
+            "unit": "hrs"
+          }
+        ],
+        "primary_label": "Total Weekend Pay",
+        "secondary_label": "Base Pay vs Premium",
+        "ratio_label": "Premium Share (%)",
+        "formula": "total = a * c * (1 + b/100)",
+        "formula_note": "First, multiply the base hourly wage (a) by the weekend hours worked (c) to get the base pay. Then apply the weekend premium rate (b) to calculate the premium and add it to the base pay for the total.",
+        "key_factors": [
+          "Base hourly wage determines the core earnings.",
+          "Weekend premium rate adds extra compensation for weekend work.",
+          "Number of weekend hours worked scales both base and premium pay."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numeric values for all fields.');\n    return;\n  }\n  if (c === 0) {\n    showError('Weekend hours worked cannot be zero.');\n    return;\n  }\n  const basePay = a * c;\n  const premiumPay = basePay * (b / 100);\n  const total = basePay + premiumPay;\n  const premiumShare = (premiumPay / total) * 100;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = `Base: ${fmtMoney(basePay)} | Premium: ${fmtMoney(premiumPay)}`;\n  const ratioStr = premiumShare.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Standard weekend shift",
+            "body": "With a $20 hourly wage, a 25% weekend premium, and 12 weekend hours, the base pay is $240, the premium adds $60, resulting in a total weekend pay of $300. The premium accounts for 20% of the total."
+          },
+          {
+            "heading": "Scenario 2: Higher premium rate",
+            "body": "If the premium rises to 40% while the wage and hours stay the same, the premium becomes $96, raising total weekend pay to $336. The premium share increases to 28.57% of the total."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the weekend premium calculated?",
+            "a": "The premium is a percentage of the base pay (hourly wage multiplied by hours). It is added on top of the base to reward weekend work."
+          },
+          {
+            "q": "Can I use this calculator for multiple weekend shifts?",
+            "a": "Yes, simply sum the total weekend hours across all shifts and input that total in the Hours Worked field."
+          },
+          {
+            "q": "Does the calculator account for taxes?",
+            "a": "No, this tool only computes gross weekend earnings. You will need to apply your own tax rates to determine net pay."
+          }
+        ]
+      }
+    },
+    {
+      "id": 343,
+      "category": "Tax, Payroll & Employment",
+      "title": "Holiday Pay Calculator",
+      "slug": "holiday-pay-calculator",
+      "spec": {
+        "seo_title": "2026 Holiday Pay Calculator – Maximize Your Paid Time Off",
+        "meta_description": "Calculate your holiday pay quickly by entering annual salary, holiday accrual rate, and years of service to see total payout and per‑day amount.",
+        "subtitle": "Find out exactly how much holiday pay you’re entitled to based on salary, accrual rate, and tenure.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Base Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Holiday Accrual Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Holiday Pay",
+        "secondary_label": "Pay per Holiday Day",
+        "ratio_label": "Accrual Ratio",
+        "formula": "totalHolidayPay = a * (b/100) * (c/5)",
+        "formula_note": "The calculator multiplies the annual salary by the accrual percentage, then scales it by years of service divided by five to reflect increased entitlement over time. The result is the total monetary value of holiday pay.",
+        "key_factors": [
+          "Base salary determines the monetary base for accrual.",
+          "Accrual rate reflects the percentage of salary earned as holiday pay.",
+          "Length of service increases the total holiday entitlement."
+        ],
+        "js_body": "function calculate() {\n  var salary = parseFloat(inputs.a.value);\n  var rate = parseFloat(inputs.b.value);\n  var years = parseFloat(inputs.c.value);\n  if (isNaN(salary) || isNaN(rate) || isNaN(years)) { showError('Please enter valid numbers.'); return; }\n  if (rate === 0) { showError('Accrual rate cannot be zero.'); return; }\n  var total = salary * (rate / 100) * (years / 5);\n  var days = (rate * years) / 100; // approximate holiday days earned\n  var daily = days ? total / days : 0;\n  var primaryStr = fmtMoney(total);\n  var secondaryStr = fmtMoney(daily);\n  var ratioStr = (rate).toFixed(2) + \"%\";\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑career employee",
+            "body": "An employee earning $5,000 with a 7.5% accrual rate and 10 years of service gets a total holiday pay of $750.00, which works out to about $30.00 per holiday day."
+          },
+          {
+            "heading": "Scenario 2: Senior staff with higher accrual",
+            "body": "A senior staff member earning $8,000, a 10% accrual rate, and 15 years of service receives $2,400.00 in holiday pay, roughly $48.00 per holiday day, showing how higher rates and tenure boost payouts."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the holiday accrual rate applied?",
+            "a": "The rate is a percentage of the annual salary that converts into holiday pay. It is multiplied by the salary and adjusted for years of service."
+          },
+          {
+            "q": "Does the calculator account for unused holiday days?",
+            "a": "It estimates total entitlement based on accrual and tenure; actual payout may vary if days are carried over or forfeited."
+          },
+          {
+            "q": "Can I use the calculator for part‑time salaries?",
+            "a": "Yes, just enter the pro‑rated annual salary; the formula scales proportionally."
+          }
+        ]
+      }
+    },
+    {
+      "id": 344,
+      "category": "Tax, Payroll & Employment",
+      "title": "Public Holiday Premium Pay Calculator",
+      "slug": "public-holiday-premium-pay-calculator",
+      "spec": {
+        "seo_title": "2026 Public Holiday Premium Pay Calculator – Fast Results",
+        "meta_description": "Calculate the extra premium pay for working public holidays based on your daily wage, premium rate, and years of service. Quick, accurate results.",
+        "subtitle": "Determine your total public‑holiday premium pay instantly using wage, rate, and service length.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Daily Wage",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Premium Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Premium Pay",
+        "secondary_label": "Base Premium",
+        "ratio_label": "Service Bonus %",
+        "formula": "total = a * (b/100) * (1 + 0.01 * Math.min(c,20))",
+        "formula_note": "The base premium is the daily wage multiplied by the premium rate. A service bonus of 1% per year (capped at 20 %) is then applied to the base premium.",
+        "key_factors": [
+          "Number of public holidays actually worked",
+          "Applicable premium rate set by labor regulations",
+          "Length of continuous service influencing the bonus"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  const serviceFactor = 1 + 0.01 * Math.min(c,20);\n  const basePremium = a * (b/100);\n  const total = basePremium * serviceFactor;\n  if(!isFinite(total)){\n    showError('Calculation resulted in an invalid number.');\n    return;\n  }\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(basePremium);\n  const ratioStr = (serviceFactor*100 - 100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑level employee",
+            "body": "With a $5,000 daily wage, a 7.5% premium rate, and 10 years of service, the base premium is $375.00. Applying a 10% service bonus yields a total premium of $412.50."
+          },
+          {
+            "heading": "Scenario 2: Senior staff with longer tenure",
+            "body": "A $6,200 daily wage, 8% premium rate, and 22 years of service (capped at 20%) gives a base premium of $496.00. The 20% service bonus raises the total premium to $595.20, showing the impact of higher tenure."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the service bonus calculated?",
+            "a": "The bonus adds 1% of the base premium for each year of service, up to a maximum of 20%. It is applied multiplicatively to the base premium."
+          },
+          {
+            "q": "What if I work multiple public holidays?",
+            "a": "Multiply the total premium by the number of public holidays worked. The calculator provides the premium for a single holiday; scale as needed."
+          },
+          {
+            "q": "Can the premium rate exceed the statutory maximum?",
+            "a": "The calculator accepts any rate you input, but employers must adhere to local labor laws. Verify the applicable maximum before using higher rates."
+          }
+        ]
+      }
+    },
+    {
+      "id": 345,
+      "category": "Tax, Payroll & Employment",
+      "title": "Paid Time Off Accrual Calculator",
+      "slug": "paid-time-off-accrual-calculator",
+      "spec": {
+        "seo_title": "2026 Paid Time Off Accrual Calculator – Quick PTO Forecast",
+        "meta_description": "Calculate how much paid time off you’ll earn based on salary, accrual rate, and years of service. Instant results for 2026 payroll planning.",
+        "subtitle": "Estimate the monetary value of your annual PTO and its monthly breakdown in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Accrual Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual PTO Value",
+        "secondary_label": "Monthly PTO Accrual",
+        "ratio_label": "PTO Value per Year of Service",
+        "formula": "primary = a * (b/100); secondary = primary / 12; ratio = primary / c",
+        "formula_note": "The calculator multiplies the annual salary by the accrual percentage to get the total PTO value earned each year. It then divides that amount by 12 for a monthly figure and by years of service for a per‑year‑of‑service metric.",
+        "key_factors": [
+          "Salary level directly scales the PTO monetary value.",
+          "Higher accrual percentages increase annual PTO earnings.",
+          "Longer tenure spreads the accrued value over more years, lowering the per‑year‑of‑service ratio."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(c===0){\n    showError('Years of service cannot be zero.');\n    return;\n  }\n  const primary = a * (b/100);\n  const secondary = primary / 12;\n  const ratio = primary / c;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = fmtMoney(ratio);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑level employee",
+            "body": "With a $5,000 salary, a 7.5% accrual rate, and 10 years of service, the annual PTO value is $375.00, the monthly accrual is $31.25, and the PTO value per year of service is $37.50."
+          },
+          {
+            "heading": "Scenario 2: Senior staff with higher salary",
+            "body": "If the salary rises to $8,000 while keeping the 7.5% rate and 5 years of service, annual PTO jumps to $600.00, monthly to $50.00, and the per‑year‑of‑service ratio climbs to $120.00, illustrating the impact of salary and tenure."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the accrual rate determined?",
+            "a": "Employers set the accrual rate as a percentage of salary that employees earn as PTO each year. It is usually outlined in the company’s benefits policy."
+          },
+          {
+            "q": "Can I use this calculator for hourly wages?",
+            "a": "Yes, convert the hourly wage to an annual equivalent (hourly rate × 2,080 hours) and input that amount as the annual salary."
+          },
+          {
+            "q": "Does the calculator account for unused PTO carryover?",
+            "a": "No, it only computes the value earned in the current year. Carryover policies must be applied separately."
+          }
+        ]
+      }
+    },
+    {
+      "id": 346,
+      "category": "Tax, Payroll & Employment",
+      "title": "Unused Vacation Payout Calculator",
+      "slug": "unused-vacation-payout-calculator",
+      "spec": {
+        "seo_title": "Calculate Unused Vacation Payout 2026 – Fast & Accurate",
+        "meta_description": "Quickly estimate your unused vacation payout using salary, accrued vacation % and years of service. Includes a tenure bonus factor for precise results.",
+        "subtitle": "Estimate the cash value of unused vacation based on salary, accrual rate, and tenure.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Accrued Vacation Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Payout Amount",
+        "secondary_label": "Daily Rate",
+        "ratio_label": "Payout per Year of Service",
+        "formula": "primary = a * (b/100) * (1 + 0.02 * c)",
+        "formula_note": "The payout equals the annual salary multiplied by the vacation accrual percentage, then adjusted by a 2% bonus for each year of service. This captures both the earned vacation value and a tenure incentive.",
+        "key_factors": [
+          "Salary level directly scales the payout.",
+          "Higher accrued vacation % increases the cash value.",
+          "Longer service adds a tenure bonus to the payout."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers.');\n    return;\n  }\n  if(c===0){\n    showError('Years of service cannot be zero.');\n    return;\n  }\n  const primary = a * (b/100) * (1 + 0.02 * c);\n  const secondary = a / 260;\n  const ratio = primary / c;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = fmtMoney(ratio);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑level employee",
+            "body": "An employee earning $5,000 annually, with a 7.5% vacation accrual and 10 years of service, receives a payout of $5,000 × 0.075 × 1.20 = $450. The daily rate is $5,000 / 260 ≈ $19.23, and the payout per year of service is $450 / 10 = $45."
+          },
+          {
+            "heading": "Scenario 2: Senior staff with higher salary",
+            "body": "A senior staff member earning $12,000, a 10% accrual rate, and 5 years of service gets $12,000 × 0.10 × 1.10 = $1,320 payout. Their daily rate is $12,000 / 260 ≈ $46.15, and payout per year of service is $1,320 / 5 = $264."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the tenure bonus calculated?",
+            "a": "A 2% increase is applied for each full year of service, multiplied onto the base payout. The factor is (1 + 0.02 × years)."
+          },
+          {
+            "q": "Does the calculator consider tax withholdings?",
+            "a": "No, the payout shown is the gross amount before any tax deductions. Consult your payroll department for net figures."
+          },
+          {
+            "q": "What if my vacation accrual is expressed in days instead of percent?",
+            "a": "Convert days to a percentage of the annual work days (typically 260) before entering the value. For example, 10 days equals 10/260 ≈ 3.85%."
+          }
+        ]
+      }
+    },
+    {
+      "id": 347,
+      "category": "Tax, Payroll & Employment",
+      "title": "Sick Leave Accrual Calculator",
+      "slug": "sick-leave-accrual-calculator",
+      "spec": {
+        "seo_title": "Sick Leave Accrual Calculator 2026: Track Hours & Payouts",
+        "meta_description": "Calculate your accrued sick leave hours, potential payout value, and burn rate. Accurate tool for HR and employees to manage time off balances.",
+        "subtitle": "Determine your current sick leave balance, projected annual accrual, and payout value based on your hourly rate and tenure.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Hourly Wage",
+            "default": "25",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Accrual Rate (Hours/Year)",
+            "default": "40",
+            "unit": "hrs"
+          },
+          {
+            "id": "c",
+            "label": "Years Employed",
+            "default": "3",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Accrued Hours",
+        "secondary_label": "Payout Value",
+        "ratio_label": "Annual Accrual Rate",
+        "formula": "Total Hours = (Accrual Rate * Years Employed); Payout = Total Hours * Hourly Wage; Ratio = Accrual Rate / 2080",
+        "formula_note": "The total accrued hours are calculated by multiplying the annual accrual rate by the number of years employed. The payout value is derived by multiplying the total accrued hours by the employee's current hourly wage.",
+        "key_factors": [
+          "Annual accrual rate defined by company policy or local law",
+          "Current hourly wage affecting the monetary value of leave",
+          "Total tenure in years determining the cumulative balance"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (a < 0 || b < 0 || c < 0) {\n  showError('Values cannot be negative.');\n  return;\n}\n\nconst totalHours = b * c;\nconst payoutValue = totalHours * a;\nconst annualRate = b / 2080;\n\nconst primaryStr = fmtMoney(totalHours, 2) + ' hrs';\nconst secondaryStr = fmtMoney(payoutValue, 2);\nconst ratioStr = (annualRate * 100).toFixed(2) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Full-Time Employee",
+            "body": "An employee earning $25/hour with a 40-hour annual accrual rate after 3 years has 120 total accrued hours. The payout value is $3,000, representing 1.92% of the standard 2,080 annual work hours."
+          },
+          {
+            "heading": "High-Tenure Senior Staff",
+            "body": "A senior staff member with a $50/hour wage and 10 years of service at a 40-hour rate has 400 accrued hours. This results in a $20,000 payout value, significantly higher than the standard 3-year scenario."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Is sick leave payout mandatory upon termination?",
+            "a": "It depends on state and local laws. Some jurisdictions require payout of accrued but unused sick leave, while others allow employers to forfeit it if policy permits."
+          },
+          {
+            "q": "How is the annual accrual rate determined?",
+            "a": "The rate is typically set by company policy or mandated by local paid sick leave laws. It is often expressed as a fixed number of hours per year or per hours worked."
+          },
+          {
+            "q": "Does part-time work affect accrual?",
+            "a": "Yes, if the accrual is based on hours worked rather than a fixed annual amount. Part-time employees may accrue fewer hours annually compared to full-time staff."
+          }
+        ]
+      }
+    },
+    {
+      "id": 348,
+      "category": "Tax, Payroll & Employment",
+      "title": "Severance Pay Estimator",
+      "slug": "severance-pay-estimator",
+      "spec": {
+        "seo_title": "2026 Severance Pay Estimator – Fast Final Settlement Calc",
+        "meta_description": "Calculate your severance payout instantly with our 2026 estimator. Input salary, years of service and percentage to see total and ratio.",
+        "subtitle": "Quickly estimate the cash you’ll receive when your employment ends.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Weekly Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Severance Percentage per Year of Service",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Severance Pay",
+        "secondary_label": "Base Salary Component",
+        "ratio_label": "Severance‑to‑Salary Ratio",
+        "formula": "((inputs.a.value * 52) * inputs.c.value) * (inputs.b.value / 100)",
+        "formula_note": "First the calculator multiplies the weekly salary by 52 weeks and by years of service to get total earned salary. It then applies the severance percentage to that total to produce the estimated payout.",
+        "key_factors": [
+          "Weekly salary amount",
+          "Percentage of salary granted per year of service",
+          "Total years worked at the company"
+        ],
+        "js_body": "function calculate() {\n  const weekly = parseFloat(inputs.a.value);\n  const percent = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if (isNaN(weekly) || isNaN(percent) || isNaN(years)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (percent === 0) {\n    showError('Severance percentage cannot be zero.');\n    return;\n  }\n  const baseSalary = weekly * 52 * years; // total salary over tenure\n  const severance = baseSalary * (percent / 100);\n  const ratio = severance / (weekly * 52); // how many weeks of pay the severance equals\n  const primaryStr = fmtMoney(severance);\n  const secondaryStr = fmtMoney(baseSalary);\n  const ratioStr = ratio.toFixed(2) + ' weeks';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑level employee",
+            "body": "A worker earning $5,000 weekly, with 7.5% per year and 10 years of service, gets a base salary component of $2,600,000 and an estimated severance of $195,000, which equals about 3.75 weeks of regular pay."
+          },
+          {
+            "heading": "Scenario 2 – Senior staff with longer tenure",
+            "body": "If the weekly salary rises to $8,000, the percentage stays 7.5%, and service extends to 15 years, the base becomes $6,240,000 and severance climbs to $468,000 – roughly 5.88 weeks of pay."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the severance percentage determined?",
+            "a": "Employers often set a fixed percent of annual salary per year of service, commonly ranging from 5% to 10%. Check your contract for the exact rate."
+          },
+          {
+            "q": "Does this estimator include taxes or deductions?",
+            "a": "No. The figure is a gross estimate before any applicable taxes, withholdings, or benefit offsets."
+          },
+          {
+            "q": "Can I use a monthly salary instead of weekly?",
+            "a": "Yes—convert your monthly amount to a weekly figure (divide by 4.33) before entering it, or adjust the formula accordingly."
+          }
+        ]
+      }
+    },
+    {
+      "id": 349,
+      "category": "Tax, Payroll & Employment",
+      "title": "Notice Period Pay Calculator",
+      "slug": "notice-period-pay-calculator",
+      "spec": {
+        "seo_title": "2026 Notice Period Pay Calculator – Fast, Accurate Results",
+        "meta_description": "Calculate your notice period entitlement quickly by entering salary, notice percentage per year, and years of service. Get total pay, monthly equivalent, and ratio.",
+        "subtitle": "Estimate the lump‑sum you’ll receive when your employment ends based on salary, service length, and notice terms.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Notice Pay Percentage per Year of Service",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Notice Pay",
+        "secondary_label": "Monthly Equivalent",
+        "ratio_label": "Notice Pay as % of Annual Salary",
+        "formula": "totalNoticePay = a * (b / 100) * c",
+        "formula_note": "The calculator multiplies the monthly salary (a) by the notice‑pay percentage (b) divided by 100, then by the years of service (c) to produce the total lump‑sum. The result is also expressed as a monthly amount and as a percentage of the annual salary.",
+        "key_factors": [
+          "Base salary level",
+          "Notice‑pay percentage stipulated in the contract",
+          "Length of continuous service"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers'); return; }\n  const total = a * (b/100) * c;\n  const annualSalary = a * 12;\n  const ratio = annualSalary === 0 ? 0 : (total/annualSalary)*100;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(total/12);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑level employee",
+            "body": "With a $5,000 monthly salary, a 7.5% notice‑pay rate and 10 years of service, the total notice pay is $3,750. That equals $312.50 per month and represents 6.25% of the annual salary."
+          },
+          {
+            "heading": "Scenario 2 – Senior professional",
+            "body": "A $8,000 monthly salary, 5% notice‑pay rate and 3 years of service yields a total notice pay of $1,200. This works out to $100 per month and 1.25% of the $96,000 annual salary."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the notice‑pay percentage determined?",
+            "a": "It is usually set out in the employment contract or statutory guidelines and reflects the portion of salary payable per year of service."
+          },
+          {
+            "q": "Does the calculator account for bonuses or commissions?",
+            "a": "Only the base monthly salary entered is used; bonuses, commissions or other variable pay must be added manually if they are part of the notice entitlement."
+          },
+          {
+            "q": "What if my annual salary is zero or I have no service years?",
+            "a": "The calculator will return $0 for total notice pay and avoid division‑by‑zero errors, indicating no entitlement."
           }
         ]
       }
