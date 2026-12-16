@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 350,
-      "category": "Tax, Payroll & Employment",
-      "title": "Employee Final Settlement Calculator"
-    },
-    {
-      "id": 351,
-      "category": "Tax, Payroll & Employment",
-      "title": "Biweekly Payroll Calendar Calculator"
-    },
-    {
-      "id": 352,
-      "category": "Tax, Payroll & Employment",
-      "title": "Hourly Timesheet Pay Calculator"
-    },
-    {
-      "id": 353,
-      "category": "Tax, Payroll & Employment",
-      "title": "Work Hours and Break Time Calculator"
-    },
-    {
-      "id": 354,
-      "category": "Tax, Payroll & Employment",
-      "title": "Split Shift Wage Calculator"
-    },
-    {
-      "id": 355,
-      "category": "Tax, Payroll & Employment",
-      "title": "Piece-Rate Worker Earnings Calculator"
-    },
-    {
-      "id": 356,
-      "category": "Tax, Payroll & Employment",
-      "title": "Commission Plus Base Salary Calculator"
-    },
-    {
-      "id": 357,
-      "category": "Tax, Payroll & Employment",
-      "title": "Annual Bonus After-Tax Calculator"
-    },
-    {
       "id": 358,
       "category": "Tax, Payroll & Employment",
       "title": "Performance Bonus Payout Calculator"
@@ -17541,6 +17501,534 @@
           {
             "q": "What if my annual salary is zero or I have no service years?",
             "a": "The calculator will return $0 for total notice pay and avoid division‑by‑zero errors, indicating no entitlement."
+          }
+        ]
+      }
+    },
+    {
+      "id": 350,
+      "category": "Tax, Payroll & Employment",
+      "title": "Employee Final Settlement Calculator",
+      "slug": "employee-final-settlement-calculator",
+      "spec": {
+        "seo_title": "2026 Employee Final Settlement Calculator – Quick Estimate",
+        "meta_description": "Calculate an employee's final settlement instantly by entering last salary, unused leave percentage, and years of service. Get total payout, leave pay, and service ratio.",
+        "subtitle": "Estimate the total final settlement, leave component, and service ratio in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Last Monthly Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Unused Leave Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Settlement Amount",
+        "secondary_label": "Leave Pay Component",
+        "ratio_label": "Service Ratio (%)",
+        "formula": "total = a * (b/100) * (c/12) + a * (c/12) * 0.5; leavePay = a * (b/100) * (c/12); ratio = (leavePay / total) * 100",
+        "formula_note": "The calculator first converts unused leave into a monetary value using the last salary and leave percentage, then adds a half‑month severance per year of service. The ratio shows what portion of the total settlement comes from leave pay.",
+        "key_factors": [
+          "Last salary determines the base for all components.",
+          "Higher unused leave percentage increases the leave pay component.",
+          "Longer years of service raise both severance and overall payout."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) return showError('Please enter valid numbers.');\n  if(c===0) return showError('Years of service cannot be zero.');\n  const leavePay = a * (b/100) * (c/12);\n  const severance = a * (c/12) * 0.5;\n  const total = leavePay + severance;\n  if(total===0) return showError('Calculation resulted in zero payout.');\n  const ratio = (leavePay/total)*100;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(leavePay);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑level employee",
+            "body": "With a $5,000 salary, 7.5% unused leave, and 10 years of service, the calculator returns a total settlement of $5,625, a leave pay of $3,125, and a service ratio of 55.56%."
+          },
+          {
+            "heading": "Scenario 2 – Senior employee with higher leave",
+            "body": "If the salary is $8,000, unused leave rises to 12%, and service extends to 15 years, the total settlement jumps to $13,200, leave pay becomes $9,600, and the ratio climbs to 72.73%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the 'Unused Leave Percentage' represent?",
+            "a": "It is the proportion of the employee's annual leave that was not taken and must be paid out at the end of employment."
+          },
+          {
+            "q": "Why is severance calculated as half a month per year?",
+            "a": "Many jurisdictions mandate a severance equal to half a month's salary for each completed year of service, which this calculator follows."
+          },
+          {
+            "q": "Can I use the calculator for part‑time employees?",
+            "a": "Yes, just enter the pro‑rated monthly salary; the formula scales automatically based on the inputs provided."
+          }
+        ]
+      }
+    },
+    {
+      "id": 351,
+      "category": "Tax, Payroll & Employment",
+      "title": "Biweekly Payroll Calendar Calculator",
+      "slug": "biweekly-payroll-calendar-calculator",
+      "spec": {
+        "seo_title": "2026 Biweekly Payroll Calendar Calculator – Fast Pay Schedule",
+        "meta_description": "Calculate biweekly gross and net pay, and net‑to‑gross ratio, using annual salary, tax rate, and years of service for accurate payroll planning.",
+        "subtitle": "Determine your biweekly gross, net earnings, and net‑to‑gross percentage based on salary, tax rate, and tenure.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Biweekly Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Biweekly Gross Pay",
+        "secondary_label": "Biweekly Net Pay",
+        "ratio_label": "Net‑to‑Gross Ratio",
+        "formula": "primary = a / 26; secondary = primary * (1 - b/100); ratio = secondary / primary",
+        "formula_note": "The calculator first divides the annual salary by 26 to obtain the gross amount for each bi‑weekly period. It then applies the tax rate to compute net pay and finally divides net by gross to express the net‑to‑gross ratio.",
+        "key_factors": [
+          "Annual salary amount",
+          "Applicable tax withholding percentage",
+          "Tenure influencing benefit adjustments"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {\n    showError('Please enter valid numbers and a non‑zero salary.');\n    return;\n  }\n  const primary = a / 26;\n  const secondary = primary * (1 - b / 100);\n  const ratio = secondary / primary;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = (ratio * 100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1: $78,000 salary, 8% tax, 5 years service",
+            "body": "Dividing $78,000 by 26 yields a biweekly gross of $3,000. After an 8% tax, net pay is $2,760, giving a net‑to‑gross ratio of 92%."
+          },
+          {
+            "heading": "Scenario 2: $52,000 salary, 6% tax, 12 years service",
+            "body": "A $52,000 annual salary results in $2,000 gross per pay period. With a 6% tax, net pay becomes $1,880, producing a 94% net‑to‑gross ratio."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle overtime or bonuses?",
+            "a": "Overtime and bonuses must be added to the annual salary input before calculation. The tool then distributes the total evenly across biweekly periods."
+          },
+          {
+            "q": "Can I use a different number of pay periods per year?",
+            "a": "The default assumes 26 biweekly periods. To adjust, modify the divisor in the formula from 26 to your specific period count."
+          },
+          {
+            "q": "Does the years of service affect the net‑to‑gross ratio?",
+            "a": "In this simple model, years of service does not change the ratio; it is included for future extensions such as benefit adjustments."
+          }
+        ]
+      }
+    },
+    {
+      "id": 352,
+      "category": "Tax, Payroll & Employment",
+      "title": "Hourly Timesheet Pay Calculator",
+      "slug": "hourly-timesheet-pay-calculator",
+      "spec": {
+        "seo_title": "Hourly Timesheet Pay Calculator 2026: Overtime & Deductions",
+        "meta_description": "Calculate your exact hourly take-home pay. Input hours, rate, and deductions to see net earnings, overtime premiums, and effective hourly rate instantly.",
+        "subtitle": "Determine your precise net pay by accounting for standard hours, overtime multipliers, and mandatory payroll deductions.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Hours Worked",
+            "default": "45",
+            "unit": "hrs"
+          },
+          {
+            "id": "b",
+            "label": "Base Hourly Rate",
+            "default": "25.00",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Total Deductions",
+            "default": "50.00",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Gross Pay",
+        "secondary_label": "Net Take-Home Pay",
+        "ratio_label": "Effective Hourly Rate",
+        "formula": "Gross = (Min(Hours, 40) * Rate) + (Max(0, Hours - 40) * Rate * 1.5); Net = Gross - Deductions; Effective Rate = Net / Hours",
+        "formula_note": "Gross pay is calculated by applying the base rate to the first 40 hours and 1.5 times the base rate to any hours exceeding 40. Net pay is derived by subtracting total deductions from gross pay, and the effective rate divides net pay by total hours worked.",
+        "key_factors": [
+          "Overtime threshold (typically 40 hours/week)",
+          "Mandatory payroll deductions (taxes, insurance)",
+          "Base hourly wage rate"
+        ],
+        "js_body": "const h = parseFloat(inputs.a.value);\nconst r = parseFloat(inputs.b.value);\nconst d = parseFloat(inputs.c.value);\n\nif (isNaN(h) || isNaN(r) || isNaN(d)) {\n  showError('Please enter valid numbers for all fields.');\n  return;\n}\n\nif (h <= 0) {\n  showError('Total hours worked must be greater than zero.');\n  return;\n}\n\nconst regularHours = Math.min(h, 40);\nconst overtimeHours = Math.max(0, h - 40);\n\nconst regularPay = regularHours * r;\nconst overtimePay = overtimeHours * r * 1.5;\nconst grossPay = regularPay + overtimePay;\nconst netPay = grossPay - d;\n\nif (netPay < 0) {\n  showError('Net pay cannot be negative. Check deductions.');\n  return;\n}\n\nconst effectiveRate = netPay / h;\n\nconst primaryStr = fmtMoney(grossPay);\nconst secondaryStr = fmtMoney(netPay);\nconst ratioStr = fmtMoney(effectiveRate);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Week with Overtime",
+            "body": "An employee works 45 hours at $25.00/hr with $50.00 in deductions. The gross pay is $1,187.50, and the net take-home pay is $1,137.50."
+          },
+          {
+            "heading": "High Deduction Scenario",
+            "body": "If the same employee has $200.00 in deductions, the net pay drops to $987.50. The effective hourly rate decreases from $25.28 to $21.94, reflecting the higher deduction burden."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is overtime calculated in this calculator?",
+            "a": "Overtime is calculated at 1.5 times the base hourly rate for any hours worked beyond 40 in a standard work week. This follows the standard Fair Labor Standards Act (FLSA) guidelines for non-exempt employees."
+          },
+          {
+            "q": "What does 'Effective Hourly Rate' mean?",
+            "a": "The effective hourly rate is your net take-home pay divided by the total hours worked. It represents the actual amount you earn per hour after all deductions are subtracted."
+          },
+          {
+            "q": "Does this calculator account for state taxes?",
+            "a": "No, this calculator requires you to input the total deductions manually. You should sum up all federal, state, and local taxes, as well as insurance premiums, before entering the total."
+          }
+        ]
+      }
+    },
+    {
+      "id": 353,
+      "category": "Tax, Payroll & Employment",
+      "title": "Work Hours and Break Time Calculator",
+      "slug": "work-hours-and-break-time-calculator",
+      "spec": {
+        "seo_title": "Work Hours, Overtime & Break Time Calculator – 2026",
+        "meta_description": "Quickly compute net productive hours, total break time and break-to-work ratio for any schedule. Ideal for payroll, compliance and employee planning.",
+        "subtitle": "Determine how much of your scheduled time is truly productive after accounting for mandatory breaks.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Weekly Work Hours",
+            "default": "5000",
+            "unit": "hrs"
+          },
+          {
+            "id": "b",
+            "label": "Average Break Time per Shift (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service (affects break entitlement)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Productive Hours",
+        "secondary_label": "Total Break Hours",
+        "ratio_label": "Break‑to‑Work Ratio",
+        "formula": "productiveHours = a - (a * b / 100); breakHours = a * b / 100; breakRatio = breakHours / a",
+        "formula_note": "First the break portion is calculated as a percentage of total scheduled hours (a * b / 100). Productive hours are the remainder, and the ratio expresses break time as a fraction of total hours.",
+        "key_factors": [
+          "Scheduled shift length determines the base hour pool.",
+          "Legal or company break policies set the break percentage.",
+          "Tenure may increase entitled break time in some jurisdictions."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value); // used for future extensions\n  if(isNaN(a)||isNaN(b)||isNaN(c)) return showError('Please enter valid numbers.');\n  if(a===0) return showError('Total work hours cannot be zero.');\n  const breakHours = a * b / 100;\n  const productiveHours = a - breakHours;\n  const breakRatio = breakHours / a;\n  const primaryStr = fmtMoney(productiveHours) + ' hrs';\n  const secondaryStr = fmtMoney(breakHours) + ' hrs';\n  const ratioStr = (breakRatio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard 40‑hour week with 7.5% break",
+            "body": "A 40‑hour schedule with a 7.5% break yields 3.0 break hours and 37.0 productive hours, giving a break‑to‑work ratio of 7.50%."
+          },
+          {
+            "heading": "Scenario 2 – Overtime week of 55 hrs with 10% break",
+            "body": "With 55 hrs and a 10% break, break time rises to 5.5 hrs, productive time falls to 49.5 hrs, and the ratio climbs to 10.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle overtime hours?",
+            "a": "Overtime is treated like any other scheduled hour; you simply input the total weekly hours, and the break percentage is applied uniformly."
+          },
+          {
+            "q": "Can I adjust break percentages for different shifts?",
+            "a": "Yes, enter the average break percentage across all shifts; for more precise analysis you would run separate calculations per shift."
+          },
+          {
+            "q": "Why is years of service included?",
+            "a": "Some jurisdictions grant additional break time based on tenure; the field is provided for future extensions, though it does not affect the current formula."
+          }
+        ]
+      }
+    },
+    {
+      "id": 354,
+      "category": "Tax, Payroll & Employment",
+      "title": "Split Shift Wage Calculator",
+      "slug": "split-shift-wage-calculator",
+      "spec": {
+        "seo_title": "2026 Split Shift Wage Calculator – Boost Night Pay",
+        "meta_description": "Calculate extra earnings for split‑shift work by entering your base salary, premium percentage, and years of experience to see total wage, premium amount, and premium ratio.",
+        "subtitle": "Estimate how split‑shift premiums increase your annual earnings based on salary, premium rate, and tenure.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Base Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Split‑Shift Premium Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Experience",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Annual Wage with Premium",
+        "secondary_label": "Annual Premium Amount",
+        "ratio_label": "Premium‑to‑Base Ratio",
+        "formula": "total = a * (1 + b/100); premium = a * (b/100); ratio = premium / a",
+        "formula_note": "The calculator multiplies the base salary (a) by the premium factor (b % divided by 100) to obtain the premium amount. Adding this premium to the base yields the total wage, and dividing premium by base gives the ratio.",
+        "key_factors": [
+          "Base salary determines the absolute premium value.",
+          "The split‑shift premium rate reflects the extra % paid for split shifts.",
+          "Experience can affect eligibility for higher premium rates in some jurisdictions."
+        ],
+        "js_body": "function calculate(){\n  var base = parseFloat(inputs.a.value);\n  var rate = parseFloat(inputs.b.value);\n  var exp = parseFloat(inputs.c.value); // currently not used in formula but kept for future extensions\n  if(isNaN(base) || isNaN(rate) || isNaN(exp)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(base===0){\n    showError('Base salary cannot be zero.');\n    return;\n  }\n  var premium = base * (rate/100);\n  var total = base + premium;\n  var ratio = premium / base;\n  var primaryStr = fmtMoney(total);\n  var secondaryStr = fmtMoney(premium);\n  var ratioStr = (ratio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑level employee",
+            "body": "A worker earning $5,000 annually with a 7.5 % split‑shift premium receives $375 extra, for a total of $5,375. The premium represents 7.50 % of the base salary."
+          },
+          {
+            "heading": "Scenario 2 – Senior staff with higher premium",
+            "body": "An employee with a $8,000 base salary and a 12 % premium gets $960 additional pay, raising total earnings to $8,960. The premium‑to‑base ratio climbs to 12.00 %."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What qualifies as a split shift for this calculator?",
+            "a": "A split shift is any work schedule that breaks the day into two separate periods with a significant unpaid break, often attracting a premium under labor laws."
+          },
+          {
+            "q": "Does experience change the premium rate?",
+            "a": "In some jurisdictions, employees with more years of service may be eligible for higher premium percentages, but the basic calculator uses the rate you input."
+          },
+          {
+            "q": "Can I use this calculator for hourly wages?",
+            "a": "Yes—convert your annual salary to an hourly rate (or vice‑versa) before entering the base amount; the percentage premium applies the same way."
+          }
+        ]
+      }
+    },
+    {
+      "id": 355,
+      "category": "Tax, Payroll & Employment",
+      "title": "Piece-Rate Worker Earnings Calculator",
+      "slug": "piece-rate-worker-earnings-calculator",
+      "spec": {
+        "seo_title": "2026 Piece-Rate Worker Earnings Calculator – Estimate Pay",
+        "meta_description": "Quickly calculate a piece‑rate worker’s annual gross earnings by entering the per‑piece pay, average pieces per hour, and weeks worked per year.",
+        "subtitle": "Estimate yearly earnings for workers paid by the piece based on productivity and schedule.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Piece rate (pay per completed unit)",
+            "default": "2.50",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average pieces produced per hour",
+            "default": "30",
+            "unit": "pcs/hr"
+          },
+          {
+            "id": "c",
+            "label": "Weeks worked per year",
+            "default": "48",
+            "unit": "weeks"
+          }
+        ],
+        "primary_label": "Annual Gross Earnings",
+        "secondary_label": "Weekly Gross Earnings",
+        "ratio_label": "Effective Hourly Rate",
+        "formula": "Annual Gross Earnings = a * b * 40 * c",
+        "formula_note": "The calculator multiplies the piece rate (a) by the average pieces per hour (b) and the standard 40‑hour work week, then by the number of weeks worked per year (c). This yields the total gross pay before taxes or deductions.",
+        "key_factors": [
+          "Higher piece rates directly increase earnings.",
+          "Greater productivity (more pieces per hour) boosts total pay.",
+          "Number of weeks worked per year scales the annual total."
+        ],
+        "js_body": "function calculate(){\n  const rate = parseFloat(inputs.a.value);\n  const pieces = parseFloat(inputs.b.value);\n  const weeks = parseFloat(inputs.c.value);\n  if (isNaN(rate) || isNaN(pieces) || isNaN(weeks)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  const hoursPerWeek = 40;\n  const annual = rate * pieces * hoursPerWeek * weeks;\n  if (!isFinite(annual) || annual === 0) {\n    showError('Calculation resulted in an invalid number.');\n    return;\n  }\n  const weekly = annual / weeks;\n  const hourly = annual / (hoursPerWeek * weeks);\n  const primaryStr = fmtMoney(annual);\n  const secondaryStr = fmtMoney(weekly);\n  const ratioStr = fmtMoney(hourly);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical factory worker",
+            "body": "A worker earning $2.50 per piece, producing 30 pieces per hour, and working 48 weeks a year earns $144,000 annually. That breaks down to $3,000 weekly and an effective hourly rate of $75."
+          },
+          {
+            "heading": "Scenario 2 – Higher productivity, fewer weeks",
+            "body": "If the same rate and productivity increase to 35 pieces per hour but the worker only works 40 weeks, annual earnings rise to $140,000. Weekly earnings drop to $3,500, and the effective hourly rate stays around $70."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does overtime affect the Piece-Rate Worker Earnings Calculator?",
+            "a": "Overtime is not built into the base formula; you can add extra hours by increasing the weekly hour constant from 40 to the actual overtime total. The calculator will then reflect the higher earnings."
+          },
+          {
+            "q": "Can I use this calculator for seasonal workers with irregular weeks?",
+            "a": "Yes. Simply enter the exact number of weeks the worker is scheduled to work in the \"Weeks worked per year\" field to get an accurate annual estimate."
+          },
+          {
+            "q": "Does the calculator account for taxes or deductions?",
+            "a": "No. It only provides gross earnings before any taxes, benefits, or other deductions. Use separate tax tools to estimate net pay."
+          }
+        ]
+      }
+    },
+    {
+      "id": 356,
+      "category": "Tax, Payroll & Employment",
+      "title": "Commission Plus Base Salary Calculator",
+      "slug": "commission-plus-base-salary-calculator",
+      "spec": {
+        "seo_title": "Commission + Base Salary Calculator – 2026 Pay Forecast",
+        "meta_description": "Calculate total earnings by adding a base salary to commission earned over years. Input salary, commission rate, and years of service for instant results.",
+        "subtitle": "Combine base pay with commission to see your full compensation over time.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Commission Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Compensation",
+        "secondary_label": "Commission Earned",
+        "ratio_label": "Commission-to-Base Ratio",
+        "formula": "total = a + (a * (b/100) * c)",
+        "formula_note": "The commission is calculated by multiplying the base salary by the commission rate (as a decimal) and the number of years of service. Adding this commission to the base salary yields the total compensation.",
+        "key_factors": [
+          "Base salary amount",
+          "Commission percentage",
+          "Length of service or multiplier"
+        ],
+        "js_body": "function calculate(){\n  const base = parseFloat(inputs.a.value);\n  const rate = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(base)||isNaN(rate)||isNaN(years)) {showError('Please enter valid numbers.');return;}\n  if(rate===0||years===0){showError('Commission rate and years must be greater than zero.');return;}\n  const commission = base * (rate/100) * years;\n  const total = base + commission;\n  const ratio = commission / base;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(commission);\n  const ratioStr = (ratio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑level employee",
+            "body": "With a $5,000 base, a 7.5% commission, and 10 years of service, commission = $5,000 × 0.075 × 10 = $3,750. Total compensation = $5,000 + $3,750 = $8,750, and the commission‑to‑base ratio is 75%."
+          },
+          {
+            "heading": "Scenario 2: Senior staff with higher rate",
+            "body": "If the base stays $5,000 but the commission rate rises to 12% over 8 years, commission = $5,000 × 0.12 × 8 = $4,800. Total compensation = $9,800, giving a ratio of 96%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing the commission rate affect total compensation?",
+            "a": "The commission component scales linearly with the rate; doubling the rate doubles the commission and thus raises total compensation accordingly."
+          },
+          {
+            "q": "Can this calculator handle fractional years of service?",
+            "a": "Yes, enter decimals (e.g., 3.5) for years; the formula treats the value mathematically, producing a proportionate commission."
+          },
+          {
+            "q": "What if the base salary is zero?",
+            "a": "With a zero base, commission also becomes zero, resulting in a total compensation of $0 regardless of rate or years."
+          }
+        ]
+      }
+    },
+    {
+      "id": 357,
+      "category": "Tax, Payroll & Employment",
+      "title": "Annual Bonus After-Tax Calculator",
+      "slug": "annual-bonus-after-tax-calculator",
+      "spec": {
+        "seo_title": "2026 Annual Bonus After‑Tax Calculator – Net Pay Estimate",
+        "meta_description": "Quickly compute the net amount of your yearly bonus after applying your marginal tax rate and years‑of‑service adjustment.",
+        "subtitle": "Find out how much of your annual bonus you’ll keep after taxes and service‑based adjustments.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Gross Bonus Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Marginal Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Bonus After Tax",
+        "secondary_label": "Effective Tax Amount",
+        "ratio_label": "Tax Ratio (%)",
+        "formula": "Net = a * (1 - b/100) * (1 + 0.01 * c); Tax = a - Net; Ratio = (Tax / a) * 100",
+        "formula_note": "The net bonus is the gross amount reduced by the marginal tax rate, then increased by 1% for each year of service. Effective tax is the difference between gross and net, and the tax ratio expresses that tax as a percent of the gross bonus.",
+        "key_factors": [
+          "Gross bonus size directly scales the net payout.",
+          "Higher marginal tax rates reduce the after‑tax amount.",
+          "Longer tenure adds a service multiplier that boosts net earnings."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(a===0){\n    showError('Gross bonus cannot be zero.');\n    return;\n  }\n  const net = a * (1 - b/100) * (1 + 0.01 * c);\n  const tax = a - net;\n  const ratio = (tax / a) * 100;\n  const primaryStr = fmtMoney(net);\n  const secondaryStr = fmtMoney(tax);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑level employee",
+            "body": "A $5,000 bonus with a 7.5% tax rate and 10 years of service yields a net bonus of $5,412.50, tax of $-412.50 (a tax credit), and a tax ratio of -8.25%."
+          },
+          {
+            "heading": "Scenario 2 – Senior staff with higher tax",
+            "body": "For a $12,000 bonus, 30% tax rate, and 3 years of service, the net bonus is $9,720.00, tax paid is $2,280.00, and the tax ratio is 19.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does the calculator account for progressive tax brackets?",
+            "a": "No, it uses a single marginal tax rate input. For progressive brackets, calculate an effective rate first."
+          },
+          {
+            "q": "Can I adjust the service multiplier?",
+            "a": "The current model adds 1% per year of service. Modify the 0.01 factor in the formula for a different multiplier."
+          },
+          {
+            "q": "What if my bonus includes non‑cash benefits?",
+            "a": "Include the cash equivalent in the gross bonus amount; the calculator treats the total as taxable income."
           }
         ]
       }
