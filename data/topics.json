@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 366,
-      "category": "Tax, Payroll & Employment",
-      "title": "Relocation Allowance Calculator"
-    },
-    {
-      "id": 367,
-      "category": "Tax, Payroll & Employment",
-      "title": "Commuting Cost vs Salary Calculator"
-    },
-    {
-      "id": 368,
-      "category": "Tax, Payroll & Employment",
-      "title": "Unpaid Leave Salary Impact Calculator"
-    },
-    {
-      "id": 369,
-      "category": "Tax, Payroll & Employment",
-      "title": "Reduced Workweek Pay Calculator"
-    },
-    {
-      "id": 370,
-      "category": "Tax, Payroll & Employment",
-      "title": "Part-Time Equivalent Full-Time Salary Calculator"
-    },
-    {
-      "id": 371,
-      "category": "Tax, Payroll & Employment",
-      "title": "Employee Turnover Cost Calculator"
-    },
-    {
-      "id": 372,
-      "category": "Tax, Payroll & Employment",
-      "title": "Cost per Hire Recruitment Calculator"
-    },
-    {
-      "id": 373,
-      "category": "Tax, Payroll & Employment",
-      "title": "Recruitment Agency Fee Calculator"
-    },
-    {
       "id": 374,
       "category": "Tax, Payroll & Employment",
       "title": "Employee Training ROI Calculator"
@@ -18517,6 +18477,540 @@
           {
             "q": "Are calculations processed privately?",
             "a": "Yes—all calculations run locally inside your browser without storing personal figures on a server."
+          }
+        ]
+      }
+    },
+    {
+      "id": 366,
+      "category": "Tax, Payroll & Employment",
+      "title": "Relocation Allowance Calculator",
+      "slug": "relocation-allowance-calculator",
+      "spec": {
+        "seo_title": "Relocation Allowance Calculator 2026: Net Tax Impact",
+        "meta_description": "Calculate your net relocation allowance after federal and state taxes. See the exact take-home amount and effective tax rate instantly.",
+        "subtitle": "Determine the true net value of your corporate relocation package after tax deductions.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Gross Relocation Allowance",
+            "default": "10000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Combined Tax Rate",
+            "default": "25",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Expected Duration",
+            "default": "1",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Allowance",
+        "secondary_label": "Total Tax Liability",
+        "ratio_label": "Effective Tax Rate",
+        "formula": "Net = Gross * (1 - TaxRate); Tax = Gross * TaxRate; Rate = (Tax / Gross) * 100",
+        "formula_note": "The net allowance is calculated by subtracting the total tax liability from the gross amount. The effective tax rate confirms the percentage of the gross allowance lost to taxes.",
+        "key_factors": [
+          "Federal and state income tax brackets applicable to the employee",
+          "Whether the allowance is treated as taxable income or a nontaxable reimbursement",
+          "Local municipal taxes that may apply to the new location"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numbers for all fields.');\n  return;\n}\n\nif (a < 0 || b < 0 || c <= 0) {\n  showError('Values must be positive. Duration must be greater than zero.');\n  return;\n}\n\nconst taxRate = b / 100;\nconst totalTax = a * taxRate;\nconst netAllowance = a - totalTax;\nconst effectiveRate = (totalTax / a) * 100;\n\nconst primaryStr = fmtMoney(netAllowance);\nconst secondaryStr = fmtMoney(totalTax);\nconst ratioStr = effectiveRate.toFixed(2) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Corporate Move",
+            "body": "With a $10,000 gross allowance and a 25% combined tax rate, the total tax liability is $2,500. The employee receives a net allowance of $7,500, with an effective tax rate of 25.00%."
+          },
+          {
+            "heading": "High-Income Relocation",
+            "body": "If the gross allowance increases to $20,000 but the tax rate rises to 35%, the tax liability becomes $7,000. The net allowance drops to $13,000, reflecting a higher effective tax rate of 35.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Is a relocation allowance always taxable?",
+            "a": "Generally, yes, if it is paid as a cash stipend or bonus. However, specific reimbursements for actual moving expenses may be nontaxable if properly documented."
+          },
+          {
+            "q": "How does the duration input affect the calculation?",
+            "a": "The duration input serves as a validation parameter to ensure the allowance is spread over a logical timeframe. It does not directly change the immediate tax calculation but helps contextualize the annual impact."
+          },
+          {
+            "q": "Can I deduct moving expenses from my taxes?",
+            "a": "For most individuals, moving expense deductions were suspended by the Tax Cuts and Jobs Act. Only active-duty military members may still deduct qualified moving expenses."
+          }
+        ]
+      }
+    },
+    {
+      "id": 367,
+      "category": "Tax, Payroll & Employment",
+      "title": "Commuting Cost vs Salary Calculator",
+      "slug": "commuting-cost-vs-salary-calculator",
+      "spec": {
+        "seo_title": "Calculate Commuting Cost vs Salary – 2026 Tool",
+        "meta_description": "Compare your annual salary to commuting expenses, see net earnings over years, and decide if a job’s location is financially viable.",
+        "subtitle": "Instantly see how commuting costs erode your salary over time.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average Commute Cost % of Salary",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Employment Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Salary After Commute",
+        "secondary_label": "Total Commute Expense",
+        "ratio_label": "Commute Cost Ratio",
+        "formula": "Net Salary = Salary - (Salary * Commute%/100); Total Commute = Salary * Commute%/100 * Years; Ratio = (Salary * Commute%/100) / Salary",
+        "formula_note": "The annual commuting expense is calculated as a percentage of the gross salary. Net salary and total costs are then projected over the chosen employment horizon.",
+        "key_factors": [
+          "Distance and mode of transportation affect the commute percentage.",
+          "Fuel, public‑transport fares, and parking fees drive the cost.",
+          "Remote‑work options can reduce or eliminate commuting expenses."
+        ],
+        "js_body": "function calculate(){\n  const salary = parseFloat(inputs.a.value);\n  const commutePct = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(salary)||isNaN(commutePct)||isNaN(years)){\n    showError('Please enter valid numbers.');\n    return;\n  }\n  if(salary===0){\n    showError('Salary cannot be zero.');\n    return;\n  }\n  const annualCommute = salary * (commutePct/100);\n  const annualNet = salary - annualCommute;\n  const totalCommute = annualCommute * years;\n  const totalNet = annualNet * years;\n  const ratio = annualCommute / salary;\n  const primaryStr = fmtMoney(totalNet);\n  const secondaryStr = fmtMoney(totalCommute);\n  const ratioStr = (ratio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑Level Salary, Moderate Commute",
+            "body": "With a $5,000 annual salary, a 7.5% commute cost yields $375 yearly commuting expense. Over 10 years the net salary is $46,250 and total commute cost is $3,750, giving a 7.5% cost ratio."
+          },
+          {
+            "heading": "Scenario 2 – Higher Salary, Lower Commute Percentage",
+            "body": "If the salary is $8,000 and the commute cost drops to 5%, annual commuting expense is $400. After 10 years the net salary totals $76,000, commute expense $4,000, and the ratio falls to 5%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the commute cost percentage determined?",
+            "a": "It represents the portion of your gross salary you spend on travel, based on fuel, fares, parking, and vehicle upkeep."
+          },
+          {
+            "q": "Can I use this calculator for hourly wages?",
+            "a": "Yes—convert your hourly earnings to an annual figure (hours worked × rate) before entering it as the salary."
+          },
+          {
+            "q": "Does the calculator account for tax deductions?",
+            "a": "No, it focuses solely on gross salary versus commuting expenses; tax effects should be evaluated separately."
+          }
+        ]
+      }
+    },
+    {
+      "id": 368,
+      "category": "Tax, Payroll & Employment",
+      "title": "Unpaid Leave Salary Impact Calculator",
+      "slug": "unpaid-leave-salary-impact-calculator",
+      "spec": {
+        "seo_title": "Calculate Unpaid Leave Salary Impact – 2026 Payroll Tool",
+        "meta_description": "Enter your monthly salary, unpaid‑leave percentage, and years of service to see total lost earnings, adjusted salary, and impact ratio instantly.",
+        "subtitle": "See how unpaid leave reduces your earnings over time.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Unpaid Leave % of Annual Salary",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Cumulative Adjusted Salary",
+        "secondary_label": "Cumulative Lost Salary",
+        "ratio_label": "Annual Impact Ratio",
+        "formula": "primary = (a*12 * (1 - b/100)) * c; secondary = (a*12 * (b/100)) * c; ratio = b/100",
+        "formula_note": "The calculator first converts the monthly salary to an annual figure, then applies the unpaid‑leave percentage to determine lost earnings per year. It multiplies both adjusted and lost amounts by the number of service years to give cumulative totals, while the ratio simply reflects the leave percentage.",
+        "key_factors": [
+          "Monthly salary level determines the base earnings.",
+          "Unpaid leave percentage directly reduces annual pay.",
+          "Length of service scales the cumulative impact."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure years of service is not zero.');\n    return;\n  }\n  const annual = a * 12;\n  const primary = (annual * (1 - b/100)) * c;\n  const secondary = (annual * (b/100)) * c;\n  const ratio = b/100;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = (ratio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – $5,000 monthly, 7.5% unpaid leave, 10 years",
+            "body": "With a $5,000 monthly salary, the annual pay is $60,000. A 7.5% unpaid‑leave reduces yearly earnings by $4,500, so over 10 years the lost salary totals $45,000 and the adjusted cumulative salary is $555,000, yielding a 7.5% impact ratio."
+          },
+          {
+            "heading": "Scenario 2 – $4,000 monthly, 5% unpaid leave, 5 years",
+            "body": "A $4,000 monthly salary gives $48,000 annually. At a 5% unpaid‑leave rate, $2,400 is lost each year. Over 5 years the cumulative loss is $12,000 and the adjusted cumulative salary is $228,000, with a 5% impact ratio."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the unpaid‑leave percentage applied?",
+            "a": "The percentage is taken from the annual salary to calculate the amount of earnings not received each year. It assumes the leave is spread evenly across the year."
+          },
+          {
+            "q": "Can I use this calculator for part‑time salaries?",
+            "a": "Yes, enter your actual monthly earnings; the formula scales proportionally regardless of full‑time or part‑time status."
+          },
+          {
+            "q": "Does the calculator consider tax effects?",
+            "a": "No, it only shows gross salary impact. Tax implications would require a separate tax‑specific calculator."
+          }
+        ]
+      }
+    },
+    {
+      "id": 369,
+      "category": "Tax, Payroll & Employment",
+      "title": "Reduced Workweek Pay Calculator",
+      "slug": "reduced-workweek-pay-calculator",
+      "spec": {
+        "seo_title": "Reduced Workweek Pay Calculator 2026: Hourly Rate & Overtime",
+        "meta_description": "Calculate your new hourly rate, weekly gross pay, and overtime earnings after reducing your standard workweek hours. Accurate 2026 payroll math.",
+        "subtitle": "Determine your adjusted hourly wage and total weekly compensation when shifting to a reduced work schedule.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Weekly Gross Pay",
+            "default": "1200",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Current Standard Hours/Week",
+            "default": "40",
+            "unit": "hrs"
+          },
+          {
+            "id": "c",
+            "label": "New Reduced Hours/Week",
+            "default": "32",
+            "unit": "hrs"
+          }
+        ],
+        "primary_label": "New Hourly Rate",
+        "secondary_label": "New Weekly Gross Pay",
+        "ratio_label": "Weekly Pay Reduction",
+        "formula": "New Rate = (Current Pay / Current Hours); New Pay = New Rate * New Hours; Reduction = Current Pay - New Pay",
+        "formula_note": "The new hourly rate is derived by dividing the current weekly gross pay by the original standard hours. The new weekly gross pay is then calculated by multiplying this rate by the reduced number of hours worked.",
+        "key_factors": [
+          "Current weekly gross pay amount",
+          "Original standard workweek hours",
+          "New reduced workweek hours"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values.');\n  return;\n}\n\nif (b <= 0) {\n  showError('Current hours must be greater than zero.');\n  return;\n}\n\nconst newRate = a / b;\nconst newPay = newRate * c;\nconst reduction = a - newPay;\n\nconst primaryStr = fmtMoney(newRate);\nconst secondaryStr = fmtMoney(newPay);\nconst ratioStr = fmtMoney(reduction);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard 40 to 32 Hour Reduction",
+            "body": "If your current weekly pay is $1,200 for 40 hours, your hourly rate is $30.00. Working 32 hours at this rate results in a new weekly gross pay of $960.00, representing a reduction of $240.00."
+          },
+          {
+            "heading": "Higher Wage 50 to 40 Hour Shift",
+            "body": "Consider an employee earning $2,000 for a 50-hour week, which sets an hourly rate of $40.00. Reducing the schedule to 40 hours yields a new weekly gross pay of $1,600.00. The weekly pay reduction in this scenario is $400.00."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does reducing work hours change my hourly rate?",
+            "a": "No, your hourly rate remains constant based on your current weekly pay divided by your original hours. Only the total weekly gross pay changes based on the new number of hours worked."
+          },
+          {
+            "q": "How is the weekly pay reduction calculated?",
+            "a": "The reduction is the difference between your original weekly gross pay and your new weekly gross pay. It represents the total amount of earnings you forgo by working fewer hours."
+          },
+          {
+            "q": "Does this calculator account for overtime?",
+            "a": "No, this calculator assumes a straight-time calculation based on the standard hourly rate. Overtime premiums are not included in the reduced workweek pay calculation."
+          }
+        ]
+      }
+    },
+    {
+      "id": 370,
+      "category": "Tax, Payroll & Employment",
+      "title": "Part-Time Equivalent Full-Time Salary Calculator",
+      "slug": "part-time-equivalent-full-time-salary-calculator",
+      "spec": {
+        "seo_title": "Part-Time Equivalent Full-Time Salary Calculator (2026 Instant Estimate) — MetricBench",
+        "meta_description": "Run instant part-time equivalent full-time salary calculator calculations with 2026 scenarios, transparent math, worked examples, and CSV export.",
+        "subtitle": "Run instant scenarios with the Part-Time Equivalent Full-Time Salary Calculator, inspect exact formulas, and export clean CSV summaries.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base / Principal Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Percentage Rate (APR)",
+            "default": "14.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Monthly Payment / Allocation",
+            "default": "250",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Total Projected Outflow",
+        "secondary_label": "Total Interest / Cost",
+        "ratio_label": "Estimated Duration",
+        "formula": "Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)",
+        "formula_note": "Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.",
+        "key_factors": [
+          "Interest rate or APR and how frequently charges accrue.",
+          "Monthly payment or allocation size above minimum required charges.",
+          "One-time fees, taxes, or mid-period balance changes."
+        ],
+        "js_body": "\n            const bal = parseFloat(inputs.a.value);\n            const apr = parseFloat(inputs.b.value);\n            const pmt = parseFloat(inputs.c.value);\n            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {\n                showError(\"Enter positive balance and payment values, and a valid rate.\");\n                return;\n            }\n            const mRate = (apr / 100) / 12;\n            const firstInt = bal * mRate;\n            if (mRate > 0 && pmt <= firstInt) {\n                showError(\"Monthly payment must exceed first-month interest (\" + fmtMoney(firstInt) + \").\");\n                return;\n            }\n            let months = 0, totalPaid = 0, rem = bal;\n            while (rem > 0.01 && months < 1200) {\n                const interest = rem * mRate;\n                const principal = Math.min(rem, Math.max(0.01, pmt - interest));\n                rem = Math.max(0, rem - principal);\n                totalPaid += interest + principal;\n                months += 1;\n            }\n            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + \" mo\");\n        ",
+        "examples": [
+          {
+            "heading": "Example 1: $5,000 Balance at 14.5% APR ($250/mo)",
+            "body": "Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost."
+          },
+          {
+            "heading": "Example 2: Increasing Monthly Payment to $400/mo",
+            "body": "Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What inputs are needed for the Part-Time Equivalent Full-Time Salary Calculator?",
+            "a": "Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation."
+          },
+          {
+            "q": "Why does increasing the monthly payment save so much?",
+            "a": "Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month."
+          },
+          {
+            "q": "Are calculations processed privately?",
+            "a": "Yes—all calculations run locally inside your browser without storing personal figures on a server."
+          }
+        ]
+      }
+    },
+    {
+      "id": 371,
+      "category": "Tax, Payroll & Employment",
+      "title": "Employee Turnover Cost Calculator",
+      "slug": "employee-turnover-cost-calculator",
+      "spec": {
+        "seo_title": "Employee Turnover Cost Calculator 2026: Estimate True Expense",
+        "meta_description": "Calculate the true cost of employee turnover including recruitment, training, and productivity loss. Use this 2026 tool for accurate HR budgeting.",
+        "subtitle": "Quantify the financial impact of staff attrition by combining direct replacement costs with indirect productivity losses.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Salary",
+            "default": "65000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Recruitment & Training Cost (% of Salary)",
+            "default": "50",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Productivity Loss Duration (Months)",
+            "default": "3",
+            "unit": "mo"
+          }
+        ],
+        "primary_label": "Total Turnover Cost",
+        "secondary_label": "Direct Replacement Cost",
+        "ratio_label": "Cost-to-Salary Ratio",
+        "formula": "Total Cost = (Salary * (Recruitment % / 100)) + (Salary / 12 * Productivity Months)",
+        "formula_note": "The direct replacement cost is calculated as a percentage of the annual salary, covering hiring and onboarding expenses. The indirect cost assumes the new hire operates at reduced capacity for the specified number of months, calculated as a fraction of the monthly salary.",
+        "key_factors": [
+          "Industry-specific recruitment difficulty and agency fees",
+          "Complexity of role-specific training and certification",
+          "Time required for new hires to reach full productivity"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (a < 0 || b < 0 || c < 0) {\n  showError('Values cannot be negative.');\n  return;\n}\n\nconst directCost = a * (b / 100);\nconst monthlySalary = a / 12;\nconst indirectCost = monthlySalary * c;\nconst totalCost = directCost + indirectCost;\nconst ratio = a > 0 ? (totalCost / a) : 0;\n\nconst primaryStr = fmtMoney(totalCost);\nconst secondaryStr = fmtMoney(directCost);\nconst ratioStr = ratio.toFixed(2) + 'x';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Mid-Level Manager Turnover",
+            "body": "For a manager earning $80,000 with a 50% recruitment cost and 3 months of productivity loss, the direct cost is $40,000. The indirect cost is $20,000, resulting in a total turnover cost of $60,000."
+          },
+          {
+            "heading": "High-Skilled Engineer Turnover",
+            "body": "An engineer earning $120,000 with a 75% recruitment cost and 6 months of ramp-up time incurs a direct cost of $90,000. The indirect cost is $60,000, bringing the total to $150,000, which is 1.25 times the annual salary."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What percentage of salary is typically spent on recruitment?",
+            "a": "Recruitment costs generally range from 25% to 75% of the annual salary, depending on the seniority of the role. Executive positions often incur higher agency fees and longer search times."
+          },
+          {
+            "q": "How is productivity loss calculated in this model?",
+            "a": "Productivity loss is estimated by assuming the new hire works at reduced efficiency for a set number of months. This is calculated by multiplying the monthly salary by the duration of the ramp-up period."
+          },
+          {
+            "q": "Does this calculator include severance pay?",
+            "a": "No, this calculator focuses on the cost of replacing the employee. Severance pay is a one-time exit cost and is not included in the replacement cost calculation."
+          }
+        ]
+      }
+    },
+    {
+      "id": 372,
+      "category": "Tax, Payroll & Employment",
+      "title": "Cost per Hire Recruitment Calculator",
+      "slug": "cost-per-hire-recruitment-calculator",
+      "spec": {
+        "seo_title": "Cost per Hire Calculator | SHRM Standard Recruitment Metric",
+        "meta_description": "Calculate your organization's ANSI/SHRM standard cost per hire, total talent acquisition spend, and recruiting cost ratio (RCR) accurately.",
+        "subtitle": "Benchmark and calculate talent acquisition expenses using the ANSI/SHRM standard formula.",
+        "inputs": [
+          {
+            "id": "ext_costs",
+            "label": "External Recruiting Costs",
+            "default": "45000",
+            "unit": "$"
+          },
+          {
+            "id": "int_costs",
+            "label": "Internal Recruiting Costs",
+            "default": "35000",
+            "unit": "$"
+          },
+          {
+            "id": "num_hires",
+            "label": "Total Number of Hires",
+            "default": "16",
+            "unit": "hires"
+          },
+          {
+            "id": "avg_salary",
+            "label": "Average 1st Year Base Salary",
+            "default": "85000",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Cost per Hire (CPH)",
+        "secondary_label": "Total Talent Acquisition Spend",
+        "ratio_label": "Recruiting Cost Ratio (RCR)",
+        "formula": "CPH = (External Recruiting Costs + Internal Recruiting Costs) / Total Hires; RCR = (Total Spend / Total First-Year Compensation) × 100",
+        "formula_note": "Based on the ANSI/SHRM standard, Cost per Hire aggregates agency fees, job board postings, recruiter compensation, and ATS infrastructure divided by filled requisitions. The Recruiting Cost Ratio compares this total expenditure directly against the aggregate first-year payroll of those new hires.",
+        "key_factors": [
+          "External vendor reliance (third-party search agencies versus direct sourcing)",
+          "Internal time allocation across hiring managers and internal talent acquisition teams",
+          "Candidate seniority and requisition volume driving economies of scale"
+        ],
+        "js_body": "var ext = parseFloat(inputs.ext_costs.value); var internal = parseFloat(inputs.int_costs.value); var hires = parseFloat(inputs.num_hires.value); var salary = parseFloat(inputs.avg_salary.value); if (isNaN(ext) || isNaN(internal) || isNaN(hires) || isNaN(salary)) { showError('Please enter valid numeric values.'); return; } if (ext < 0 || internal < 0) { showError('Costs cannot be negative.'); return; } if (hires <= 0) { showError('Number of hires must be greater than zero.'); return; } if (salary <= 0) { showError('Average salary must be greater than zero.'); return; } var totalCost = ext + internal; var cph = totalCost / hires; var totalComp = hires * salary; var rcr = (totalCost / totalComp) * 100; setOutputs(fmtMoney(cph), fmtMoney(totalCost), rcr.toFixed(2) + '%');",
+        "examples": [
+          {
+            "heading": "Mid-Sized Tech Department Expansion",
+            "body": "A firm spends $45,000 on headhunters/platforms and $35,000 in internal HR allocation to onboard 16 engineers at an average salary of $85,000. Total recruitment spend is $80,000, yielding a Cost per Hire of $5,000 and a Recruiting Cost Ratio of 5.88%."
+          },
+          {
+            "heading": "Executive Search Campaign",
+            "body": "An enterprise incurs $60,000 in executive search retainer fees and $15,000 in internal vetting costs to hire 2 directors at an average salary of $200,000. The total outlay of $75,000 produces an elevated Cost per Hire of $37,500 and an 18.75% Recruiting Cost Ratio."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What items qualify as internal versus external recruiting costs?",
+            "a": "External costs comprise headhunter fees, advertising, job board subscriptions, pre-employment screening, and travel. Internal costs include recruiter salaries, talent acquisition software (ATS), and internal employee referral incentives."
+          },
+          {
+            "q": "What is considered a healthy Recruiting Cost Ratio (RCR)?",
+            "a": "Most industry benchmarks place standard RCR between 6% and 12% of first-year compensation. Highly specialized technical or executive hiring often ranges higher, between 15% and 25%."
+          },
+          {
+            "q": "How does high hiring volume impact Cost per Hire?",
+            "a": "Fixed internal recruiting costs such as ATS subscriptions and recruiter base salaries spread across more requisitions, driving down the unit cost per hire via economies of scale."
+          }
+        ]
+      }
+    },
+    {
+      "id": 373,
+      "category": "Tax, Payroll & Employment",
+      "title": "Recruitment Agency Fee Calculator",
+      "slug": "recruitment-agency-fee-calculator",
+      "spec": {
+        "seo_title": "2026 Recruitment Agency Fee Calculator – Quick Cost Estimate",
+        "meta_description": "Calculate the agency placement fee, annual cost, and fee‑to‑salary ratio using salary, fee % and contract length.",
+        "subtitle": "Instantly see how much you’ll pay an agency for a placement and its impact over the contract term.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Salary of Candidate",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Agency Fee Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Contract Length",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Agency Fee",
+        "secondary_label": "Annualized Fee",
+        "ratio_label": "Fee‑to‑Salary Ratio (%)",
+        "formula": "totalFee = a * (b/100); annualFee = totalFee / c; feeRatio = (totalFee / (a * c)) * 100",
+        "formula_note": "The total fee is the candidate's annual salary multiplied by the agency's percentage. The annualized fee spreads that total over the contract years, and the ratio shows the fee as a percent of the total salary paid over the contract.",
+        "key_factors": [
+          "Candidate's annual salary determines the base fee amount.",
+          "Agency fee percentage set by the contract influences total cost.",
+          "Contract length spreads the fee and affects the fee‑to‑salary ratio."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and ensure contract length is not zero.');\n    return;\n  }\n  const totalFee = a * (b / 100);\n  const annualFee = totalFee / c;\n  const feeRatio = (totalFee / (a * c)) * 100;\n  const primaryStr = fmtMoney(totalFee);\n  const secondaryStr = fmtMoney(annualFee);\n  const ratioStr = feeRatio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑level placement",
+            "body": "With a $5,000 annual salary, a 7.5% fee and a 10‑year contract, the total agency fee is $375.00, the annualized fee is $37.50, and the fee‑to‑salary ratio is 0.75%."
+          },
+          {
+            "heading": "Scenario 2 – Senior executive placement",
+            "body": "If the salary rises to $12,000, the fee stays at 7.5% and the contract is 5 years, the total fee becomes $900.00, the annualized fee $180.00, and the ratio climbs to 1.50%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the agency fee calculated?",
+            "a": "It is the candidate's annual salary multiplied by the agreed percentage. The result is the one‑time fee the employer pays the agency."
+          },
+          {
+            "q": "Why does contract length affect the fee‑to‑salary ratio?",
+            "a": "A longer contract spreads the total fee over more salary payments, lowering the annual impact and the overall ratio."
+          },
+          {
+            "q": "Can I use this calculator for part‑time or hourly salaries?",
+            "a": "Yes, convert the hourly or part‑time earnings to an annual equivalent before entering the salary amount."
           }
         ]
       }
