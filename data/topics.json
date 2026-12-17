@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 374,
-      "category": "Tax, Payroll & Employment",
-      "title": "Employee Training ROI Calculator"
-    },
-    {
-      "id": 375,
-      "category": "Tax, Payroll & Employment",
-      "title": "Workforce Productivity per Employee Calculator"
-    },
-    {
-      "id": 376,
-      "category": "Tax, Payroll & Employment",
-      "title": "Absenteeism Cost Calculator"
-    },
-    {
-      "id": 377,
-      "category": "Tax, Payroll & Employment",
-      "title": "Overtime Labor Cost Impact Calculator"
-    },
-    {
-      "id": 378,
-      "category": "Tax, Payroll & Employment",
-      "title": "Staff Scheduling Labor Budget Calculator"
-    },
-    {
-      "id": 379,
-      "category": "Tax, Payroll & Employment",
-      "title": "Shift Coverage Staffing Calculator"
-    },
-    {
-      "id": 380,
-      "category": "Tax, Payroll & Employment",
-      "title": "Full-Time Equivalent Workforce Calculator"
-    },
-    {
-      "id": 381,
-      "category": "Tax, Payroll & Employment",
-      "title": "Annual Leave Entitlement Calculator"
-    },
-    {
       "id": 382,
       "category": "Tax, Payroll & Employment",
       "title": "Retirement Contribution Payroll Calculator"
@@ -19011,6 +18971,534 @@
           {
             "q": "Can I use this calculator for part‑time or hourly salaries?",
             "a": "Yes, convert the hourly or part‑time earnings to an annual equivalent before entering the salary amount."
+          }
+        ]
+      }
+    },
+    {
+      "id": 374,
+      "category": "Tax, Payroll & Employment",
+      "title": "Employee Training ROI Calculator",
+      "slug": "employee-training-roi-calculator",
+      "spec": {
+        "seo_title": "Employee Training ROI Calculator 2026: Measure L&D Impact",
+        "meta_description": "Calculate the exact return on investment for employee training programs. Measure cost savings, productivity gains, and payback period instantly.",
+        "subtitle": "Quantify the financial impact of your workforce development initiatives with precision.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Training Investment ($)",
+            "default": "50000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Productivity Gain ($)",
+            "default": "15000",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Evaluation Period (Years)",
+            "default": "3",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net ROI (%)",
+        "secondary_label": "Total Net Benefit ($)",
+        "ratio_label": "Payback Period (Months)",
+        "formula": "ROI = ((Total Gain - Total Cost) / Total Cost) * 100; Net Benefit = Total Gain - Total Cost; Payback = (Total Cost / Total Gain) * 12 * Period",
+        "formula_note": "The calculation subtracts the total training investment from the cumulative productivity gains over the specified period to determine net benefit. The ROI percentage is derived by dividing the net benefit by the initial cost, while the payback period estimates how many months it takes to recoup the investment.",
+        "key_factors": [
+          "Direct cost of instructors, materials, and venue",
+          "Measurable increase in output or quality per employee",
+          "Duration over which productivity gains are sustained"
+        ],
+        "js_body": "const cost = parseFloat(inputs.a.value);\nconst gain = parseFloat(inputs.b.value);\nconst years = parseFloat(inputs.c.value);\n\nif (isNaN(cost) || isNaN(gain) || isNaN(years)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (cost <= 0) {\n  showError('Training investment must be greater than zero.');\n  return;\n}\n\nif (gain <= 0) {\n  showError('Annual productivity gain must be greater than zero.');\n  return;\n}\n\nif (years <= 0) {\n  showError('Evaluation period must be greater than zero.');\n  return;\n}\n\nconst totalGain = gain * years;\nconst netBenefit = totalGain - cost;\nconst roi = (netBenefit / cost) * 100;\nconst paybackMonths = (cost / gain) * 12;\n\nconst primaryStr = fmtMoney(roi) + '%';\nconst secondaryStr = fmtMoney(netBenefit);\nconst ratioStr = paybackMonths.toFixed(1) + ' months';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Corporate Upskilling",
+            "body": "With a $50,000 investment and $15,000 annual gain over 3 years, the total gain is $45,000. This results in a net loss of $5,000 and an ROI of -10%, indicating the program did not break even within the timeframe."
+          },
+          {
+            "heading": "High-Impact Technical Certification",
+            "body": "If the annual productivity gain increases to $25,000 over the same 3-year period, the total gain becomes $75,000. The net benefit rises to $25,000, yielding a 50% ROI and a payback period of just 24 months."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the annual productivity gain calculated?",
+            "a": "This figure represents the estimated monetary value of increased output, reduced errors, or improved quality per employee per year. It is typically derived from performance metrics before and after training."
+          },
+          {
+            "q": "What does a negative ROI indicate?",
+            "a": "A negative ROI means the total costs of training exceeded the financial benefits generated over the evaluation period. This suggests the program may need cost reduction or a longer evaluation horizon to show value."
+          },
+          {
+            "q": "Should indirect benefits be included in the gain?",
+            "a": "While this calculator focuses on direct financial gains, you can include quantifiable indirect benefits like reduced turnover costs in the annual gain input. Ensure these figures are defensible and consistently measured."
+          }
+        ]
+      }
+    },
+    {
+      "id": 375,
+      "category": "Tax, Payroll & Employment",
+      "title": "Workforce Productivity per Employee Calculator",
+      "slug": "workforce-productivity-per-employee-calculator",
+      "spec": {
+        "seo_title": "2026 Workforce Productivity per Employee Calculator",
+        "meta_description": "Calculate each employee's adjusted productivity using revenue, overtime %, and tenure to benchmark performance and plan payroll strategies.",
+        "subtitle": "Measure how overtime and tenure boost each employee’s revenue contribution.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Revenue per Employee",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average Overtime Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Average Employee Tenure",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Adjusted Revenue per Employee",
+        "secondary_label": "Revenue Boost from Overtime",
+        "ratio_label": "Productivity Growth Ratio",
+        "formula": "Adjusted Revenue = a * (1 + b/100) * (1 + 0.02 * c)",
+        "formula_note": "The calculator first converts the overtime percentage to a multiplier (1 + b/100). It then applies a 2% annual tenure boost (1 + 0.02*c) to the base revenue a, yielding the adjusted revenue per employee.",
+        "key_factors": [
+          "Overtime hours increase effective output",
+          "Longer tenure typically raises productivity",
+          "Base revenue per employee sets the scale"
+        ],
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numeric values for all inputs.');\n    return;\n  }\n  var overtimeFactor = 1 + b / 100;\n  var tenureFactor = 1 + 0.02 * c;\n  var adjusted = a * overtimeFactor * tenureFactor;\n  if (!isFinite(adjusted)) {\n    showError('Calculation resulted in an invalid number.');\n    return;\n  }\n  var boost = a * (overtimeFactor - 1);\n  var ratio = adjusted / a;\n  var primaryStr = fmtMoney(adjusted);\n  var secondaryStr = fmtMoney(boost);\n  var ratioStr = (ratio).toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑range overtime and tenure",
+            "body": "With $5,000 base revenue, 7.5% overtime and 10 years tenure, adjusted revenue per employee is $5,775. The overtime boost adds $375, and the productivity growth ratio is 1.15."
+          },
+          {
+            "heading": "Scenario 2: High overtime, low tenure",
+            "body": "If overtime rises to 15% but tenure drops to 3 years, adjusted revenue becomes $5,795. The overtime boost is $750, while the growth ratio falls to 1.16, showing overtime’s stronger impact than tenure."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does tenure affect revenue per employee?",
+            "a": "Longer tenure usually means greater familiarity with processes, leading to higher efficiency and output. The model adds a 2% annual boost to reflect this."
+          },
+          {
+            "q": "Can I use this calculator for hourly wage analysis?",
+            "a": "Yes, replace the base revenue (a) with average hourly earnings multiplied by annual hours. The same overtime and tenure factors apply."
+          },
+          {
+            "q": "What if my overtime percentage is zero?",
+            "a": "A zero overtime percentage sets the overtime factor to 1, so adjusted revenue equals base revenue adjusted only for tenure. The calculator handles this without error."
+          }
+        ]
+      }
+    },
+    {
+      "id": 376,
+      "category": "Tax, Payroll & Employment",
+      "title": "Absenteeism Cost Calculator",
+      "slug": "absenteeism-cost-calculator",
+      "spec": {
+        "seo_title": "Calculate Your 2026 Absenteeism Cost – Quick Payroll Tool",
+        "meta_description": "Estimate the annual financial impact of employee absenteeism using average daily wage, absenteeism rate, and staff count. Get actionable insights instantly.",
+        "subtitle": "A fast calculator that quantifies the yearly cost of missed workdays for your workforce.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Daily Wage",
+            "default": "200",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average Absenteeism Rate",
+            "default": "5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of Employees",
+            "default": "150",
+            "unit": "employees"
+          }
+        ],
+        "primary_label": "Annual Absenteeism Cost",
+        "secondary_label": "Cost per Employee",
+        "ratio_label": "Cost as % of Payroll",
+        "formula": "totalCost = a * 260 * (b / 100) * c",
+        "formula_note": "The calculator multiplies the average daily wage (a) by the typical workdays per year (260) and the absenteeism rate (b) expressed as a decimal, then scales by the total employee count (c). This yields the estimated total cost of absenteeism for the organization annually.",
+        "key_factors": [
+          "Average daily wage level",
+          "Percentage of workdays missed",
+          "Total number of staff members"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  if (b === 0) { showError('Absenteeism rate cannot be zero.'); return; }\n  const totalCost = a * 260 * (b / 100) * c;\n  const costPerEmp = totalCost / c;\n  const payroll = a * 260 * c;\n  const ratio = (totalCost / payroll) * 100;\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(costPerEmp);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Small Business Example",
+            "body": "With an average daily wage of $200, an absenteeism rate of 5%, and 150 employees, the annual cost is $200 × 260 × 0.05 × 150 = $390,000. That equals $2,600 per employee and about 4.5% of a $8.7 M payroll."
+          },
+          {
+            "heading": "High‑Turnover Industry Example",
+            "body": "If the daily wage rises to $250, absenteeism climbs to 8%, and staff count is 300, the cost becomes $250 × 260 × 0.08 × 300 = $1,560,000, or $5,200 per employee, representing roughly 6.2% of payroll."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the absenteeism rate defined in this calculator?",
+            "a": "It represents the percentage of scheduled workdays that employees miss on average. The rate is entered as a whole number (e.g., 5 for 5%)."
+          },
+          {
+            "q": "Can I use this tool for part‑time staff?",
+            "a": "Yes, but adjust the average daily wage to reflect the typical earnings of part‑time employees. The formula assumes a standard 260 workdays per year."
+          },
+          {
+            "q": "Why does the calculator use 260 workdays?",
+            "a": "260 approximates the number of working days in a year after accounting for weekends and typical holidays. It provides a realistic baseline for cost estimation."
+          }
+        ]
+      }
+    },
+    {
+      "id": 377,
+      "category": "Tax, Payroll & Employment",
+      "title": "Overtime Labor Cost Impact Calculator",
+      "slug": "overtime-labor-cost-impact-calculator",
+      "spec": {
+        "seo_title": "Calculate Overtime Labor Cost Impact – 2026 Payroll Tool",
+        "meta_description": "Estimate how overtime premiums affect your total labor expenses over years with a simple calculator.",
+        "subtitle": "Quickly see how overtime rates boost your labor costs over time.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Base Labor Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Overtime Premium Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projected Overtime Years",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Overtime Cost",
+        "secondary_label": "Annual Overtime Increment",
+        "ratio_label": "Cost Growth Ratio",
+        "formula": "primary = a * (b / 100) * c",
+        "formula_note": "The calculator multiplies the annual base labor cost (a) by the overtime premium expressed as a decimal (b/100) and the number of projected overtime years (c). The result is the total overtime cost over the period, which can be divided by c for an annual increment and compared to the premium rate for a growth ratio.",
+        "key_factors": [
+          "Base salary level determines the magnitude of overtime impact.",
+          "Overtime premium percentage directly scales additional cost.",
+          "Number of years the overtime rate is applied compounds total expense."
+        ],
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and ensure years is not zero.');\n    return;\n  }\n  var primary = a * (b / 100) * c;\n  var secondary = primary / c;\n  var ratio = b / 100;\n  var primaryStr = fmtMoney(primary);\n  var secondaryStr = fmtMoney(secondary) + ' per year';\n  var ratioStr = (ratio * 100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate base cost and standard premium",
+            "body": "With a $5,000 base labor cost, a 7.5% overtime premium, and 10 projected years, the total overtime cost is $3,750. That breaks down to an annual increase of $375, representing a 7.50% cost growth."
+          },
+          {
+            "heading": "Scenario 2: Higher base cost and higher premium over fewer years",
+            "body": "If the base labor cost rises to $8,000, the premium to 10%, and the period shortens to 5 years, total overtime cost climbs to $4,000. The yearly increment is $800, and the growth ratio is 10.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing the overtime premium rate affect the total cost?",
+            "a": "The premium rate is a direct multiplier; increasing it raises the total overtime cost proportionally. A 1% rise adds 1% of the base labor cost per year to the total."
+          },
+          {
+            "q": "Can I use this calculator for part‑time employees?",
+            "a": "Yes, just input the annualized base labor cost for the part‑time role. The formula scales the same way regardless of employment type."
+          },
+          {
+            "q": "What if I have multiple overtime rates for different roles?",
+            "a": "Run the calculator separately for each role and sum the results. The tool is designed for single‑rate scenarios but can be applied iteratively."
+          }
+        ]
+      }
+    },
+    {
+      "id": 378,
+      "category": "Tax, Payroll & Employment",
+      "title": "Staff Scheduling Labor Budget Calculator",
+      "slug": "staff-scheduling-labor-budget-calculator",
+      "spec": {
+        "seo_title": "Staff Scheduling Labor Budget Calculator – 2026 Quick Guide",
+        "meta_description": "Calculate total labor costs for staff scheduling, factoring wages, overtime, and tenure. Get instant budget estimates and optimize payroll efficiency.",
+        "subtitle": "Instantly estimate labor budgets for staff scheduling with real-time wage, overtime, and tenure inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Hourly Wage",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Overtime Rate %",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Average Tenure (Years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Labor Cost",
+        "secondary_label": "Overtime Cost",
+        "ratio_label": "Cost per Tenure Year",
+        "formula": "(a * 40 * 52) * (1 + b/100)",
+        "formula_note": "The primary metric multiplies the average hourly wage by a standard 40‑hour workweek and 52 weeks, then adds overtime by applying the overtime rate percentage. The secondary metric isolates the overtime portion, and the ratio metric divides the total cost by average tenure to yield cost per tenure year.",
+        "key_factors": [
+          "Hourly wage rates",
+          "Overtime rate percentage",
+          "Employee tenure length"
+        ],
+        "js_body": "function calculate() { var a = parseFloat(inputs.a.value); var b = parseFloat(inputs.b.value); var c = parseFloat(inputs.c.value); if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('All inputs must be numeric.'); return; } if (c === 0) { showError('Tenure cannot be zero.'); return; } var weeklyHours = 40; var weeks = 52; var baseCost = a * weeklyHours * weeks; var overtimeCost = baseCost * (b / 100); var totalCost = baseCost + overtimeCost; var costPerYear = totalCost / c; var primaryStr = fmtMoney(totalCost); var secondaryStr = fmtMoney(overtimeCost); var ratioStr = fmtMoney(costPerYear); setOutputs(primaryStr, secondaryStr, ratioStr); }",
+        "examples": [
+          {
+            "heading": "Scenario: 5k hourly wage, 7.5% overtime, 10 years tenure",
+            "body": "With a $5,000 hourly wage, 7.5% overtime, and 10‑year tenure, the annual labor cost is $1,040,400, overtime costs $80,400, and cost per tenure year is $104,040."
+          },
+          {
+            "heading": "Scenario: 6k hourly wage, 10% overtime, 5 years tenure",
+            "body": "Increasing the wage to $6,000 and overtime to 10% while reducing tenure to 5 years raises the annual labor cost to $1,382,400, overtime costs $115,200, and cost per tenure year climbs to $276,480."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is overtime cost calculated in the Staff Scheduling Labor Budget Calculator?",
+            "a": "Overtime cost is derived by multiplying the base annual wage (hourly wage × 40 hours × 52 weeks) by the overtime rate percentage. This isolates the additional expense due to overtime."
+          },
+          {
+            "q": "Why does the calculator use a 40‑hour workweek and 52 weeks for calculations?",
+            "a": "The 40‑hour workweek and 52‑week year represent the standard full‑time schedule in most payroll systems, providing a consistent baseline for budgeting across organizations."
+          },
+          {
+            "q": "What does the Cost per Tenure Year metric help me understand?",
+            "a": "It shows how labor expenses spread over an employee’s average tenure, allowing managers to assess long‑term cost efficiency and compare staffing strategies."
+          }
+        ]
+      }
+    },
+    {
+      "id": 379,
+      "category": "Tax, Payroll & Employment",
+      "title": "Shift Coverage Staffing Calculator",
+      "slug": "shift-coverage-staffing-calculator",
+      "spec": {
+        "seo_title": "2026 Shift Coverage Staffing Calculator – Optimize Shifts",
+        "meta_description": "Calculate the exact number of full‑time equivalents needed to cover shift gaps, factoring overtime premiums and staff tenure, for smarter payroll planning.",
+        "subtitle": "Determine precise staffing levels to meet shift coverage goals while accounting for overtime costs and employee experience.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Target weekly labor cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Overtime premium rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Average staff tenure",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Required Full‑Time Equivalents (FTEs)",
+        "secondary_label": "Adjusted FTEs with Tenure Factor",
+        "ratio_label": "Overtime Premium Ratio",
+        "formula": "primary = a / (40 * (1 + b/100)); secondary = primary * (1 + c/100); ratio = b / (100 + b)",
+        "formula_note": "The primary FTE count divides the weekly labor target by a 40‑hour week inflated by the overtime premium. The secondary value inflates primary FTEs by a factor reflecting average staff tenure, and the ratio expresses the overtime premium as a proportion of total compensation.",
+        "key_factors": [
+          "Weekly labor cost target drives baseline staffing needs.",
+          "Overtime premium increases effective hourly cost, reducing needed FTEs.",
+          "Longer staff tenure typically lowers turnover, allowing a modest FTE increase."
+        ],
+        "js_body": "const wageTarget = parseFloat(inputs.a.value);\nconst overtimePct = parseFloat(inputs.b.value);\nconst tenureYears = parseFloat(inputs.c.value);\nif (isNaN(wageTarget) || isNaN(overtimePct) || isNaN(tenureYears)) { showError('Please enter valid numbers'); return; }\nconst baseHours = 40;\nif (baseHours === 0) { showError('Division by zero error'); return; }\nconst primary = wageTarget / (baseHours * (1 + overtimePct/100));\nconst secondary = primary * (1 + tenureYears/100);\nconst ratio = overtimePct / (100 + overtimePct);\nsetOutputs(fmtMoney(primary), fmtMoney(secondary), ratio.toFixed(2));",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate overtime, average tenure",
+            "body": "With a $5,000 weekly labor target, a 7.5% overtime premium yields 13.16 required FTEs. Adjusting for a 10‑year average tenure raises this to 14.48 FTEs, and the overtime ratio is 0.07."
+          },
+          {
+            "heading": "Scenario 2 – High overtime, low tenure",
+            "body": "If the labor target stays $5,000 but overtime rises to 15% and tenure drops to 3 years, primary FTEs fall to 12.20, secondary climbs only to 12.57, and the overtime ratio climbs to 0.13, showing higher cost pressure."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the overtime premium affect the FTE calculation?",
+            "a": "The premium inflates the effective hourly rate, so a higher percentage reduces the number of FTEs needed to meet the same labor cost target."
+          },
+          {
+            "q": "Why is staff tenure included in the staffing model?",
+            "a": "Longer tenure generally means lower turnover and training costs, so the model adds a modest increase to FTEs to reflect stability benefits."
+          },
+          {
+            "q": "Can I adjust the base weekly hours from 40?",
+            "a": "Yes, modify the baseHours constant in the JavaScript code to match your organization’s standard workweek."
+          }
+        ]
+      }
+    },
+    {
+      "id": 380,
+      "category": "Tax, Payroll & Employment",
+      "title": "Full-Time Equivalent Workforce Calculator",
+      "slug": "full-time-equivalent-workforce-calculator",
+      "spec": {
+        "seo_title": "FTE Workforce Calculator 2026: Convert Hours to Full-Time Equivalents",
+        "meta_description": "Calculate your organization's Full-Time Equivalent (FTE) workforce instantly. Input total hours and standard work weeks to determine headcount.",
+        "subtitle": "Determine the true size of your workforce by converting total labor hours into standardized full-time equivalents.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Worked Hours (Period)",
+            "default": "1000",
+            "unit": "hrs"
+          },
+          {
+            "id": "b",
+            "label": "Standard Weekly Hours (FTE)",
+            "default": "40",
+            "unit": "hrs"
+          },
+          {
+            "id": "c",
+            "label": "Weeks in Calculation Period",
+            "default": "4",
+            "unit": "wks"
+          }
+        ],
+        "primary_label": "Total FTE Count",
+        "secondary_label": "Hours per FTE",
+        "ratio_label": "Utilization Efficiency",
+        "formula": "FTE = Total Hours / (Standard Weekly Hours * Weeks in Period)",
+        "formula_note": "The calculation divides the aggregate labor hours by the theoretical maximum hours for one full-time employee over the specified period. This normalizes part-time, seasonal, and variable-schedule staff into a single comparable metric.",
+        "key_factors": [
+          "Variations in standard weekly hours across different roles or regions",
+          "Inclusion or exclusion of paid leave and holidays in total worked hours",
+          "The specific time period (weekly, monthly, quarterly) used for normalization"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (b === 0 || c === 0) {\n  showError('Standard weekly hours and weeks in period cannot be zero.');\n  return;\n}\n\nconst maxHoursPerFTE = b * c;\nconst fteCount = a / maxHoursPerFTE;\nconst hoursPerFTE = fteCount > 0 ? a / fteCount : 0;\nconst utilization = maxHoursPerFTE > 0 ? (a / maxHoursPerFTE) * 100 : 0;\n\nconst primaryStr = fmtMoney(fteCount);\nconst secondaryStr = fmtMoney(hoursPerFTE);\nconst ratioStr = utilization.toFixed(2) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Monthly Retail Staffing",
+            "body": "A store with 1,200 total worked hours over a 4-week month, where a full-time employee works 40 hours/week, equals 7.5 FTEs. This indicates the workload is equivalent to seven and a half full-time staff members."
+          },
+          {
+            "heading": "Quarterly Project Team",
+            "body": "A project team logging 3,000 hours over 13 weeks with a 30-hour standard week results in 7.69 FTEs. This is lower than a standard 40-hour week calculation, reflecting the part-time nature of the project roles."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does FTE calculation include unpaid leave?",
+            "body": "No, FTE calculations typically use actual worked hours, excluding unpaid leave. Including unpaid time would inflate the FTE count and misrepresent the actual labor capacity utilized."
+          },
+          {
+            "q": "Can I use FTE for budgeting purposes?",
+            "body": "Yes, FTE is a standard metric for workforce budgeting and cost allocation. It allows organizations to compare labor costs across departments with different shift structures and part-time ratios."
+          },
+          {
+            "q": "What is the difference between headcount and FTE?",
+            "body": "Headcount is the number of individual employees, while FTE represents the equivalent number of full-time workers. A team of 10 part-time employees working 20 hours each may equal 5 FTEs if the standard is 40 hours."
+          }
+        ]
+      }
+    },
+    {
+      "id": 381,
+      "category": "Tax, Payroll & Employment",
+      "title": "Annual Leave Entitlement Calculator",
+      "slug": "annual-leave-entitlement-calculator",
+      "spec": {
+        "seo_title": "2026 Annual Leave Entitlement Calculator – Find Your Paid Days Off",
+        "meta_description": "Calculate your yearly paid leave days and monetary value based on salary, accrual rate, and service years. Quick, accurate results.",
+        "subtitle": "Compute your annual leave days and its cash equivalent in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Salary",
+            "default": "60000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Accrual Rate per Leave Day (% of daily salary)",
+            "default": "0.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "8",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Leave Days",
+        "secondary_label": "Leave Value ($)",
+        "ratio_label": "Leave Days per Month",
+        "formula": "primary = 10 + Math.floor(c/5)*2; secondary = primary * (a/260); ratio = primary / 12",
+        "formula_note": "The calculator starts with a statutory 10 days and adds 2 extra days for every full 5 years of service. The monetary value assumes 260 working days per year, multiplying leave days by the daily salary (annual salary divided by 260).",
+        "key_factors": [
+          "Statutory base of 10 days per year",
+          "Additional days earned per 5 years of service",
+          "Company's daily salary rate derived from annual salary"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){showError('Please enter valid numbers.');return;}\n  // Base leave days: 10 days + 2 extra days for each full 5 years of service\n  const baseDays = 10 + Math.floor(c/5)*2;\n  // Monetary value assuming 260 working days per year\n  const leaveValue = baseDays * (a/260);\n  // Leave days per month\n  const daysPerMonth = baseDays/12;\n  const primaryStr = baseDays.toString();\n  const secondaryStr = fmtMoney(leaveValue);\n  const ratioStr = daysPerMonth.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 8 years service, $60,000 salary",
+            "body": "With 8 years of service, the employee gets 12 leave days (10 + 2). At $60,000 annual salary, each day is worth $230.77, so the leave value is $2,769.24. That equals 1.00 leave day per month."
+          },
+          {
+            "heading": "Scenario 2 – 12 years service, $80,000 salary",
+            "body": "12 years of service yields 14 leave days (10 + 4). At $80,000 salary, each day is $307.69, giving a leave value of $4,307.66. The employee accrues about 1.17 leave days each month."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the base of 10 leave days determined?",
+            "a": "Most jurisdictions set a statutory minimum of 10 paid days per year for full‑time employees. This calculator uses that as the starting point."
+          },
+          {
+            "q": "Can the accrual rate affect the number of days?",
+            "a": "In this model the accrual rate is used only to compute the monetary value of each leave day, not the count of days."
+          },
+          {
+            "q": "What if I work part‑time?",
+            "a": "Adjust the annual salary to reflect your part‑time earnings; the formula will proportionally reduce the monetary value of leave while keeping the day count unchanged."
           }
         ]
       }
