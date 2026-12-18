@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 390,
-      "category": "Tax, Payroll & Employment",
-      "title": "Social Security Contribution Estimator"
-    },
-    {
-      "id": 391,
-      "category": "Tax, Payroll & Employment",
-      "title": "National Insurance Contribution Calculator"
-    },
-    {
-      "id": 392,
-      "category": "Tax, Payroll & Employment",
-      "title": "Unemployment Benefit Income Estimator"
-    },
-    {
-      "id": 393,
-      "category": "Tax, Payroll & Employment",
-      "title": "Maternity Leave Pay Estimator"
-    },
-    {
-      "id": 394,
-      "category": "Tax, Payroll & Employment",
-      "title": "Parental Leave Income Calculator"
-    },
-    {
-      "id": 395,
-      "category": "Tax, Payroll & Employment",
-      "title": "Workers' Compensation Wage Replacement Estimator"
-    },
-    {
-      "id": 396,
-      "category": "Tax, Payroll & Employment",
-      "title": "Minimum Wage Income Calculator"
-    },
-    {
-      "id": 397,
-      "category": "Tax, Payroll & Employment",
-      "title": "Living Wage Gap Calculator"
-    },
-    {
       "id": 398,
       "category": "Tax, Payroll & Employment",
       "title": "Inflation-Adjusted Salary Raise Calculator"
@@ -19987,6 +19947,534 @@
           {
             "q": "Does the calculator consider tax‑free allowance limits?",
             "a": "No, it assumes all entered contributions are eligible for relief; you should ensure contributions stay within statutory limits."
+          }
+        ]
+      }
+    },
+    {
+      "id": 390,
+      "category": "Tax, Payroll & Employment",
+      "title": "Social Security Contribution Estimator",
+      "slug": "social-security-contribution-estimator",
+      "spec": {
+        "seo_title": "2026 Social Security Contribution Estimator – Quick Payroll Calculator",
+        "meta_description": "Estimate total Social Security contributions for any salary, rate, and years of service in seconds with our accurate payroll calculator.",
+        "subtitle": "Calculate employee, employer and total Social Security contributions in one click.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Social Security Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Contributions",
+        "secondary_label": "Employer Share",
+        "ratio_label": "Employee / Employer Ratio",
+        "formula": "Total = a * (b/100) * c",
+        "formula_note": "The total contribution equals the annual salary (a) multiplied by the tax rate (b) expressed as a decimal, then multiplied by the number of years (c). Employer and employee each pay half of the total, so the ratio is always 1:1 unless a different split is applied.",
+        "key_factors": [
+          "Salary level directly scales the contribution amount.",
+          "The statutory tax rate determines the percentage of wages taxed.",
+          "Longer service periods accumulate larger total contributions."
+        ],
+        "js_body": "function calculate() {\n  const sal = parseFloat(inputs.a.value);\n  const rate = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if (isNaN(sal) || isNaN(rate) || isNaN(years)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (rate === 0) {\n    showError('Tax rate cannot be zero.');\n    return;\n  }\n  const total = sal * (rate / 100) * years;\n  const employer = total / 2;\n  const employee = total - employer;\n  const ratio = employee / employer;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(employer);\n  const ratioStr = ratio.toFixed(2) + ':1';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range salary",
+            "body": "With a $5,000 annual salary, a 7.5% rate and 10 years of service, total contributions equal $3,750.00, the employer pays $1,875.00 and the employee pays $1,875.00, giving a 1.00:1 ratio."
+          },
+          {
+            "heading": "Scenario 2 – Higher salary, longer tenure",
+            "body": "If the salary rises to $12,000, the rate stays 7.5% and service extends to 15 years, total contributions become $13,500.00. The employer’s share is $6,750.00, the employee’s share $6,750.00, still a 1.00:1 ratio, but the absolute amounts are much larger."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does the estimator account for the Social Security wage base limit?",
+            "a": "No. This simple estimator assumes the entire salary is subject to the tax rate. For precise calculations, apply the current wage‑base cap before using the formula."
+          },
+          {
+            "q": "Can I change the employee/employer split?",
+            "a": "The default split is 50/50, which matches U.S. practice. To model a different split, adjust the JavaScript logic that divides the total."
+          },
+          {
+            "q": "Is the tax rate the same for employees and employers?",
+            "a": "Typically both pay the same statutory rate, but some jurisdictions may differ. Update the rate input accordingly for each side if needed."
+          }
+        ]
+      }
+    },
+    {
+      "id": 391,
+      "category": "Tax, Payroll & Employment",
+      "title": "National Insurance Contribution Calculator",
+      "slug": "national-insurance-contribution-calculator",
+      "spec": {
+        "seo_title": "2026 NI Contribution Calculator – Quick UK Estimate",
+        "meta_description": "Calculate your UK National Insurance contributions for 2026 instantly. Enter earnings, NI rate, and years of service to see annual, cumulative and percentage breakdowns.",
+        "subtitle": "Estimate your annual and cumulative National Insurance payments based on earnings, rate, and service years.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gross Earnings",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "NI Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual NI Contribution",
+        "secondary_label": "Cumulative NI Over Service",
+        "ratio_label": "NI as % of Earnings",
+        "formula": "primary = a * (b/100); secondary = primary * c; ratio = (primary / a) * 100",
+        "formula_note": "The calculator multiplies gross earnings by the NI rate to get the yearly contribution. It then scales that amount by years of service for the cumulative total and expresses the yearly contribution as a percentage of earnings.",
+        "key_factors": [
+          "Gross earnings determine the base amount for NI calculation.",
+          "The applicable NI percentage varies by employee class and earnings band.",
+          "Length of service multiplies the annual contribution to show total paid over time."
+        ],
+        "js_body": "function calculate(){\n  const earn = parseFloat(inputs.a.value);\n  const rate = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(earn)||isNaN(rate)||isNaN(years)||earn===0){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  const primary = earn * (rate/100);\n  const secondary = primary * years;\n  const ratio = earn===0 ? 0 : (primary/earn)*100;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑career earner",
+            "body": "With $50,000 earnings, a 12% NI rate, and 5 years of service, the annual NI contribution is $6,000. Over five years the cumulative NI equals $30,000, which is 12% of the annual earnings."
+          },
+          {
+            "heading": "Scenario 2 – Early‑career earner",
+            "body": "If earnings are $30,000, the NI rate is 9%, and the employee has 8 years of service, the yearly NI contribution works out to $2,700. After eight years the total NI paid is $21,600, still representing 9% of the annual salary."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the NI rate applied to different income levels?",
+            "a": "The rate you enter should reflect the applicable class and earnings band for the employee. Higher earnings may move the employee into a higher NI class with a different percentage."
+          },
+          {
+            "q": "Does the calculator account for the NI lower earnings threshold?",
+            "a": "This simple model assumes the entire gross earnings are subject to NI. For precise payroll, you would subtract the lower earnings limit before applying the rate."
+          },
+          {
+            "q": "Can I use this tool for self‑employed Class 4 contributions?",
+            "a": "Yes, by entering the self‑employed profit as the earnings and the appropriate Class 4 percentage, the calculator will give an estimate of annual and cumulative contributions."
+          }
+        ]
+      }
+    },
+    {
+      "id": 392,
+      "category": "Tax, Payroll & Employment",
+      "title": "Unemployment Benefit Income Estimator",
+      "slug": "unemployment-benefit-income-estimator",
+      "spec": {
+        "seo_title": "Unemployment Benefit Estimator – Weekly & Total Payout",
+        "meta_description": "Estimate your weekly unemployment benefit and total payout based on salary, replacement rate, and eligibility weeks. Fast, accurate calculations.",
+        "subtitle": "Calculate expected weekly benefits and total income while unemployed using your salary, benefit rate, and eligibility period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Salary (pre‑tax)",
+            "default": "50000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Benefit Replacement Rate",
+            "default": "55",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Eligibility Weeks",
+            "default": "26",
+            "unit": "weeks"
+          }
+        ],
+        "primary_label": "Estimated Weekly Benefit",
+        "secondary_label": "Total Benefit Over Eligibility",
+        "ratio_label": "Benefit‑to‑Wage Ratio",
+        "formula": "weeklyBenefit = (a / 52) * (b / 100); totalBenefit = weeklyBenefit * c; ratio = b / 100;",
+        "formula_note": "First, the annual salary is divided by 52 to obtain a weekly wage, then multiplied by the replacement rate (as a decimal) to get the weekly benefit. The total benefit is the weekly amount times the number of eligible weeks, and the ratio simply reflects the percentage of wage replaced.",
+        "key_factors": [
+          "Your pre‑tax annual salary determines the base wage.",
+          "State‑defined replacement rate caps the percentage of wage paid.",
+          "Maximum weeks of eligibility limit total payout."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers for all fields and ensure weeks > 0.');\n    return;\n  }\n  const weeklyBenefit = (a / 52) * (b / 100);\n  const totalBenefit = weeklyBenefit * c;\n  const ratio = b / 100;\n  const primaryStr = fmtMoney(weeklyBenefit) + ' per week';\n  const secondaryStr = fmtMoney(totalBenefit) + ' total';\n  const ratioStr = (ratio * 100).toFixed(1) + '% of weekly wage';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range salary",
+            "body": "With an annual salary of $50,000, a 55% replacement rate, and 26 eligible weeks, the calculator shows a weekly benefit of $525.00 and a total payout of $13,650.00 over the eligibility period."
+          },
+          {
+            "heading": "Scenario 2 – Higher salary, lower rate",
+            "body": "If the annual salary rises to $80,000 but the replacement rate drops to 45% for the same 26 weeks, the weekly benefit falls to $692.31 and the total benefit becomes $18,000.06, illustrating how the rate outweighs salary increases."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the weekly benefit amount calculated?",
+            "a": "It is the annual salary divided by 52 weeks, multiplied by the state's replacement rate (expressed as a decimal)."
+          },
+          {
+            "q": "Can I change the number of eligibility weeks?",
+            "a": "Yes, enter the exact number of weeks your state allows; the total benefit will adjust proportionally."
+          },
+          {
+            "q": "Does this estimator include taxes or deductions?",
+            "a": "No, the calculation reflects gross benefits before any taxes or mandatory deductions are applied."
+          }
+        ]
+      }
+    },
+    {
+      "id": 393,
+      "category": "Tax, Payroll & Employment",
+      "title": "Maternity Leave Pay Estimator",
+      "slug": "maternity-leave-pay-estimator",
+      "spec": {
+        "seo_title": "2026 Maternity Leave Pay Estimator – Calculate Your Benefits",
+        "meta_description": "Quickly estimate your maternity leave pay based on average weekly earnings, statutory rate, and years of service. Get clear figures for budgeting.",
+        "subtitle": "Calculate your statutory maternity pay and employer top‑up based on earnings and tenure.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Weekly Earnings",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Statutory Pay Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Weekly Maternity Pay",
+        "secondary_label": "Employer Top‑up (if applicable)",
+        "ratio_label": "Total Pay Over Leave",
+        "formula": "weeklyStatutory = a * (b/100); employerTopUp = max(0, a - weeklyStatutory); totalPay = (weeklyStatutory + employerTopUp) * 26",
+        "formula_note": "The calculator multiplies average weekly earnings by the statutory percentage to get the weekly statutory pay. It then adds any employer top‑up (the difference between earnings and statutory pay) and multiplies by 26 weeks to show total maternity leave earnings.",
+        "key_factors": [
+          "Average weekly earnings determine the base pay.",
+          "Statutory pay rate sets the percentage of earnings covered by law.",
+          "Employer top‑up policies can increase total pay."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){\n    showError('Please enter valid numbers.');\n    return;\n  }\n  const weeklyStatutory = a * (b/100);\n  const employerTopUp = Math.max(0, a - weeklyStatutory);\n  const totalWeeks = 26; // statutory maternity period\n  const totalPay = (weeklyStatutory + employerTopUp) * totalWeeks;\n  const primaryStr = fmtMoney(weeklyStatutory);\n  const secondaryStr = fmtMoney(employerTopUp);\n  const ratioStr = fmtMoney(totalPay);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑range earnings",
+            "body": "With an average weekly earning of $800 and a statutory rate of 90%, weekly statutory pay is $720. The employer top‑up adds $80, giving a total weekly maternity pay of $800. Over 26 weeks the total pay equals $20,800."
+          },
+          {
+            "heading": "Scenario 2: Higher earnings, same rate",
+            "body": "If the average weekly earning is $1,200 at the same 90% statutory rate, weekly statutory pay is $1,080 and the employer top‑up is $120. Weekly total is $1,200, resulting in $31,200 over the 26‑week period."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the statutory maternity pay rate determined?",
+            "a": "The statutory rate is a percentage of your average weekly earnings, set by law (commonly 90%). It caps at a maximum weekly amount defined by the government."
+          },
+          {
+            "q": "What qualifies an employee for an employer top‑up?",
+            "a": "Employers may choose to supplement statutory pay to match full earnings or a negotiated amount. Eligibility depends on company policy and the employee’s contract."
+          },
+          {
+            "q": "Does years of service affect the calculation?",
+            "a": "Years of service can influence eligibility for employer top‑ups or extended leave, but the basic statutory pay formula uses only earnings and rate."
+          }
+        ]
+      }
+    },
+    {
+      "id": 394,
+      "category": "Tax, Payroll & Employment",
+      "title": "Parental Leave Income Calculator",
+      "slug": "parental-leave-income-calculator",
+      "spec": {
+        "seo_title": "2026 Parental Leave Income Calculator – Estimate Your Pay",
+        "meta_description": "Calculate your expected parental leave earnings by entering weekly salary, paid‑leave percentage, and leave length. Quick, accurate, 2026‑ready.",
+        "subtitle": "Estimate your net parental‑leave pay based on salary, benefit rate, and duration.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Weekly Salary",
+            "default": "1200",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Paid Leave Percentage",
+            "default": "70",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Leave Duration (weeks)",
+            "default": "12",
+            "unit": "weeks"
+          }
+        ],
+        "primary_label": "Estimated Net Leave Income",
+        "secondary_label": "Estimated Gross Leave Income",
+        "ratio_label": "Replacement Rate",
+        "formula": "primary = a * (b/100) * c; secondary = a * c; ratio = b",
+        "formula_note": "The calculator multiplies the average weekly salary (a) by the leave duration in weeks (c) to get the gross earnings. It then applies the paid‑leave percentage (b) to the gross amount to compute the net income, while the ratio simply reflects the chosen benefit rate.",
+        "key_factors": [
+          "Weekly salary level",
+          "Employer or state paid‑leave percentage",
+          "Length of the leave period"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) return showError('Please enter valid numbers.');\n  if(c===0) return showError('Leave duration cannot be zero.');\n  const gross = a * c;\n  const net = a * (b/100) * c;\n  const ratio = b;\n  const primaryStr = fmtMoney(net);\n  const secondaryStr = fmtMoney(gross);\n  const ratioStr = ratio.toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario: $1,200 weekly salary, 70% benefit, 12‑week leave",
+            "body": "With a $1,200 weekly wage, a 70 % paid‑leave rate and 12 weeks off, gross earnings equal $14,400. After applying the benefit rate, the net parental‑leave income is $10,080, a 70 % replacement."
+          },
+          {
+            "heading": "Scenario: $800 weekly salary, 55% benefit, 16‑week leave",
+            "body": "An $800 weekly salary with a 55 % rate over 16 weeks yields $12,800 gross. The net amount you receive is $7,040, reflecting a 55 % replacement rate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the net leave income calculated?",
+            "a": "Net income equals your average weekly salary multiplied by the number of leave weeks and then by the paid‑leave percentage. It shows the amount you actually receive during parental leave."
+          },
+          {
+            "q": "Can I use monthly salary instead of weekly?",
+            "a": "Convert your monthly pay to a weekly figure (divide by 4.33) before entering it, because the calculator works on a weekly basis. This ensures the result matches your actual earnings."
+          },
+          {
+            "q": "Does the calculator consider taxes?",
+            "a": "The tool reports pre‑tax figures; you must apply your personal tax rate separately. It provides a baseline for budgeting before deductions."
+          }
+        ]
+      }
+    },
+    {
+      "id": 395,
+      "category": "Tax, Payroll & Employment",
+      "title": "Workers' Compensation Wage Replacement Estimator",
+      "slug": "workers-compensation-wage-replacement-estimator",
+      "spec": {
+        "seo_title": "Workers' Comp Wage Replacement Calculator 2026: Estimate Benefits",
+        "meta_description": "Estimate your weekly workers' compensation wage replacement benefits based on your average weekly wage, state cap, and injury duration.",
+        "subtitle": "Calculate your potential weekly wage replacement benefit using standard 2/3 AWW methodology.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Weekly Wage (AWW)",
+            "default": "1200",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "State Maximum Weekly Benefit",
+            "default": "1500",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Estimated Weeks of Disability",
+            "default": "26",
+            "unit": "wks"
+          }
+        ],
+        "primary_label": "Weekly Benefit Amount",
+        "secondary_label": "Total Estimated Payout",
+        "ratio_label": "Wage Replacement Rate",
+        "formula": "WeeklyBenefit = min((2/3 * AWW), StateMax); TotalPayout = WeeklyBenefit * Weeks; ReplacementRate = (WeeklyBenefit / AWW) * 100",
+        "formula_note": "The weekly benefit is calculated as two-thirds of the Average Weekly Wage, capped at the state's maximum allowable amount. The total payout multiplies the weekly benefit by the estimated duration of disability.",
+        "key_factors": [
+          "State-specific maximum weekly benefit caps",
+          "Calculation of Average Weekly Wage (AWW) pre-injury",
+          "Duration of temporary total disability"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (a <= 0) {\n  showError('Average Weekly Wage must be greater than zero.');\n  return;\n}\n\nif (c < 0) {\n  showError('Weeks of disability cannot be negative.');\n  return;\n}\n\nconst calculatedWeekly = (2 / 3) * a;\nconst weeklyBenefit = Math.min(calculatedWeekly, b);\nconst totalPayout = weeklyBenefit * c;\nconst replacementRate = (weeklyBenefit / a) * 100;\n\nconst primaryStr = fmtMoney(weeklyBenefit);\nconst secondaryStr = fmtMoney(totalPayout);\nconst ratioStr = replacementRate.toFixed(1) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Injury with $1,200 AWW",
+            "body": "For an employee with an AWW of $1,200 and a state cap of $1,500, the calculated benefit is $800/week (2/3 of $1,200). Over 26 weeks, the total estimated payout is $20,800, representing a 66.7% wage replacement rate."
+          },
+          {
+            "heading": "High Earner Subject to State Cap",
+            "body": "If the AWW is $3,000 but the state maximum is $1,500, the weekly benefit is capped at $1,500. Over 52 weeks, the total payout is $78,000, resulting in a 50% wage replacement rate due to the cap."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the Average Weekly Wage (AWW) calculated?",
+            "a": "AWW is typically the average of the employee's gross earnings over the 52 weeks preceding the injury. Some states may use a different look-back period or exclude certain types of income."
+          },
+          {
+            "q": "Why is my benefit capped at the state maximum?",
+            "a": "State laws impose a maximum weekly benefit amount to limit liability for employers and insurers. If two-thirds of your AWW exceeds this cap, you will only receive the maximum allowed amount."
+          },
+          {
+            "q": "Does this calculator account for medical expenses?",
+            "a": "No, this estimator only calculates wage replacement benefits. Medical expenses are typically paid separately by the workers' compensation insurance carrier and are not deducted from wage replacement benefits."
+          }
+        ]
+      }
+    },
+    {
+      "id": 396,
+      "category": "Tax, Payroll & Employment",
+      "title": "Minimum Wage Income Calculator",
+      "slug": "minimum-wage-income-calculator",
+      "spec": {
+        "seo_title": "2026 Minimum Wage Income Calculator: Hourly to Annual",
+        "meta_description": "Calculate your exact annual, monthly, and weekly take-home income based on the 2026 federal minimum wage and your specific hours worked.",
+        "subtitle": "Estimate your gross and net earnings from minimum wage employment with precise hourly and annual breakdowns.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Hourly Wage ($)",
+            "default": "7.25",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Weekly Hours",
+            "default": "40",
+            "unit": "hrs"
+          },
+          {
+            "id": "c",
+            "label": "Tax Rate (%)",
+            "default": "15",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Annual Gross Income",
+        "secondary_label": "Monthly Net Income",
+        "ratio_label": "Weekly Take-Home",
+        "formula": "Gross = Wage * Hours * 52; Net = Gross * (1 - TaxRate/100)",
+        "formula_note": "The gross income is calculated by multiplying the hourly wage by weekly hours and 52 weeks per year. The net income is derived by subtracting the estimated tax percentage from the gross total.",
+        "key_factors": [
+          "Federal vs. State Minimum Wage Differences",
+          "Overtime Pay Regulations (1.5x rate)",
+          "Local Income Tax Deductions"
+        ],
+        "js_body": "const w = parseFloat(inputs.a.value); const h = parseFloat(inputs.b.value); const t = parseFloat(inputs.c.value); if (isNaN(w) || isNaN(h) || isNaN(t)) { showError('Invalid input'); return; } if (w < 0 || h < 0 || t < 0 || t > 100) { showError('Invalid range'); return; } const annualGross = w * h * 52; const annualNet = annualGross * (1 - t / 100); const monthlyNet = annualNet / 12; const weeklyNet = annualNet / 52; setOutputs(fmtMoney(annualGross), fmtMoney(monthlyNet), fmtMoney(weeklyNet));",
+        "examples": [
+          {
+            "heading": "Standard Full-Time Federal Wage",
+            "body": "Working 40 hours/week at $7.25/hr with a 15% tax rate yields an annual gross of $15,080. Your monthly net income would be approximately $1,063.25 after taxes."
+          },
+          {
+            "heading": "Higher State Wage & Part-Time",
+            "body": "In California, the $16.50/hr wage for 20 hours/week results in a $17,160 annual gross. With a 10% tax rate, your monthly net income is $1,287.00, significantly higher than the federal baseline."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does this calculator account for overtime pay?",
+            "a": "No, this calculator assumes all hours are paid at the base hourly rate. Overtime hours are typically paid at 1.5 times the regular rate under the Fair Labor Standards Act."
+          },
+          {
+            "q": "Is the tax rate a fixed federal percentage?",
+            "a": "No, the tax rate is an estimated flat percentage for simplicity. Actual take-home pay varies based on federal, state, and local tax brackets as well as FICA contributions."
+          },
+          {
+            "q": "Which minimum wage should I use for 2026?",
+            "a": "You should use the highest applicable wage between the federal minimum ($7.25) and your specific state or local minimum wage. Many states have significantly higher minimum wages than the federal standard."
+          }
+        ]
+      }
+    },
+    {
+      "id": 397,
+      "category": "Tax, Payroll & Employment",
+      "title": "Living Wage Gap Calculator",
+      "slug": "living-wage-gap-calculator",
+      "spec": {
+        "seo_title": "2026 Living Wage Gap Calculator – Find Pay Disparities Fast",
+        "meta_description": "Calculate the shortfall between your current earnings and a living wage, adjusting for inflation and years to see the cumulative gap.",
+        "subtitle": "Measure how far current wages fall short of a living wage over a chosen time horizon.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current annual salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual inflation rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Living Wage Gap",
+        "secondary_label": "Cumulative Shortfall",
+        "ratio_label": "Gap as % of Living Wage",
+        "formula": "gap = (L - a) * Math.pow(1 + b/100, c)",
+        "formula_note": "L is a baseline annual living wage (e.g., $15,000). The formula inflates the difference between the living wage and current salary over c years at an annual inflation rate b. The cumulative shortfall is gap multiplied by c, and the ratio expresses gap as a percentage of the inflated living wage.",
+        "key_factors": [
+          "Baseline living wage assumption (L)",
+          "Projected inflation rate (b)",
+          "Length of projection period (c)"
+        ],
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('All inputs must be numeric.'); return; }\n  if (c === 0) { showError('Projection period cannot be zero.'); return; }\n  var L = 15000; // baseline annual living wage in dollars\n  var factor = Math.pow(1 + b/100, c);\n  var gap = (L - a) * factor;\n  var cumulative = gap * c;\n  var ratio = (gap / (L * factor)) * 100;\n  var primaryStr = fmtMoney(gap);\n  var secondaryStr = fmtMoney(cumulative);\n  var ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Entry‑level salary vs living wage",
+            "body": "With a $5,000 salary, 7.5% inflation, and a 10‑year horizon, the annual gap is $13,949, the cumulative shortfall over 10 years is $139,490, and the gap equals 93.0% of the inflated living wage."
+          },
+          {
+            "heading": "Scenario 2: Mid‑career salary improvement",
+            "body": "If the salary rises to $12,000 while keeping the same inflation and horizon, the annual gap drops to $5,949, cumulative shortfall to $59,490, and the gap is 39.7% of the inflated living wage."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the baseline living wage (L) represent?",
+            "a": "L is a reference annual income considered sufficient for basic needs, often derived from local cost‑of‑living studies. It provides a consistent target for gap calculations."
+          },
+          {
+            "q": "Why is inflation applied to both living wage and current salary?",
+            "a": "Inflation erodes purchasing power, so both figures must be adjusted to reflect real future values. This ensures the gap remains comparable over time."
+          },
+          {
+            "q": "Can I use a different living wage value?",
+            "a": "Yes, replace the constant L (default $15,000) with your region’s living wage before running the calculator for more accurate results."
           }
         ]
       }
