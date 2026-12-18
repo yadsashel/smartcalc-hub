@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 382,
-      "category": "Tax, Payroll & Employment",
-      "title": "Retirement Contribution Payroll Calculator"
-    },
-    {
-      "id": 383,
-      "category": "Tax, Payroll & Employment",
-      "title": "Employer Pension Contribution Calculator"
-    },
-    {
-      "id": 384,
-      "category": "Tax, Payroll & Employment",
-      "title": "Health Insurance Premium Payroll Calculator"
-    },
-    {
-      "id": 385,
-      "category": "Tax, Payroll & Employment",
-      "title": "Employee Stock Option Tax Estimator"
-    },
-    {
-      "id": 386,
-      "category": "Tax, Payroll & Employment",
-      "title": "Restricted Stock Unit Vesting Value Calculator"
-    },
-    {
-      "id": 387,
-      "category": "Tax, Payroll & Employment",
-      "title": "Stock Option Exercise Cost Calculator"
-    },
-    {
-      "id": 388,
-      "category": "Tax, Payroll & Employment",
-      "title": "Equity Compensation Total Value Calculator"
-    },
-    {
-      "id": 389,
-      "category": "Tax, Payroll & Employment",
-      "title": "Pension Contribution Tax Relief Calculator"
-    },
-    {
       "id": 390,
       "category": "Tax, Payroll & Employment",
       "title": "Social Security Contribution Estimator"
@@ -19499,6 +19459,534 @@
           {
             "q": "What if I work part‑time?",
             "a": "Adjust the annual salary to reflect your part‑time earnings; the formula will proportionally reduce the monetary value of leave while keeping the day count unchanged."
+          }
+        ]
+      }
+    },
+    {
+      "id": 382,
+      "category": "Tax, Payroll & Employment",
+      "title": "Retirement Contribution Payroll Calculator",
+      "slug": "retirement-contribution-payroll-calculator",
+      "spec": {
+        "seo_title": "Retirement Contribution Payroll Calculator 2026",
+        "meta_description": "Calculate your total retirement contributions, employer match, and contribution ratio based on salary, rate, and years.",
+        "subtitle": "Instantly see how much you and your employer will contribute to your retirement over time.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Contribution Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years to Contribute",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Employee Contribution",
+        "secondary_label": "Employer Match",
+        "ratio_label": "Contribution to Salary Ratio",
+        "formula": "primary = a * (b/100) * c; secondary = primary * 0.5; ratio = (primary / (a * c)) * 100",
+        "formula_note": "The primary metric multiplies monthly salary by the contribution rate (as a decimal) and the number of years. The employer match is assumed to be 50% of the employee contribution, and the ratio shows the percentage of total salary contributed over the period.",
+        "key_factors": [
+          "Monthly salary amount",
+          "Employee contribution rate",
+          "Number of years of contribution"
+        ],
+        "js_body": "function calculate(inputs){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('All inputs must be numeric');\n    return;\n  }\n  if(a===0||c===0){\n    showError('Salary and years cannot be zero');\n    return;\n  }\n  const primary = a * (b/100) * c;\n  const secondary = primary * 0.5;\n  const ratio = (primary / (a * c)) * 100;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "With a monthly salary of $5,000, a 7.5% contribution rate, and 10 years of contributions, the employee will contribute $3,750. The employer will match $1,875, and the total contribution represents 7.5% of the total salary paid over the period."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the monthly salary rises to $8,000, the contribution rate increases to 10%, and the period extends to 15 years, the employee contributes $12,000. The employer matches $6,000, and the contribution ratio climbs to 10% of the total salary paid."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the employer match calculated?",
+            "a": "The calculator assumes a 50% match of the employee’s contribution. This means for every dollar the employee contributes, the employer adds 50 cents."
+          },
+          {
+            "q": "Can I change the match rate?",
+            "a": "The current calculator uses a fixed 50% match. To adjust the match rate, modify the secondary calculation in the formula or create a new input for the match percentage."
+          },
+          {
+            "q": "What happens if I enter a zero salary?",
+            "a": "Entering a zero salary triggers a validation error, as contributions cannot be calculated with no salary. The calculator will prompt you to enter a valid numeric value."
+          }
+        ]
+      }
+    },
+    {
+      "id": 383,
+      "category": "Tax, Payroll & Employment",
+      "title": "Employer Pension Contribution Calculator",
+      "slug": "employer-pension-contribution-calculator",
+      "spec": {
+        "seo_title": "2026 Employer Pension Contribution Calculator – Quick Estimate",
+        "meta_description": "Calculate how much an employer will contribute to an employee's pension over time, using salary, contribution rate, and years of service.",
+        "subtitle": "Estimate total and annual employer pension contributions based on salary, rate, and tenure.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Salary",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Employer Contribution Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Service",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Employer Contribution",
+        "secondary_label": "Annual Contribution",
+        "ratio_label": "Contribution Rate",
+        "formula": "total = a * (b/100) * c; annual = a * (b/100); ratio = b",
+        "formula_note": "The total contribution multiplies the annual salary by the contribution percentage and the number of service years. The annual contribution is simply salary times the percentage, and the ratio is the contribution rate itself.",
+        "key_factors": [
+          "Salary level directly scales contributions.",
+          "Higher employer contribution rates increase both annual and total amounts.",
+          "Longer years of service amplify the total contribution."
+        ],
+        "js_body": "let salary = parseFloat(inputs.a.value);\nlet rate = parseFloat(inputs.b.value);\nlet years = parseFloat(inputs.c.value);\nif (isNaN(salary) || isNaN(rate) || isNaN(years)) {\n  showError('Please enter valid numeric values.');\n  return;\n}\nif (salary === 0) {\n  showError('Salary cannot be zero.');\n  return;\n}\nlet annual = salary * rate / 100;\nlet total = annual * years;\nlet ratio = rate;\nsetOutputs(fmtMoney(total), fmtMoney(annual), ratio.toFixed(2) + '%');",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑range salary and standard rate",
+            "body": "With a $5,000 salary, a 7.5% contribution rate, and 10 years of service, the annual employer contribution is $375 and the total over 10 years is $3,750."
+          },
+          {
+            "heading": "Scenario 2: Higher salary, lower rate",
+            "body": "If the salary rises to $8,000 but the contribution rate drops to 5% for the same 10‑year period, the annual contribution becomes $400 and the total contribution is $4,000, showing the impact of rate changes."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the employer contribution calculated?",
+            "a": "It is the annual salary multiplied by the employer's contribution percentage. The result is the yearly amount the employer adds to the pension."
+          },
+          {
+            "q": "Does the calculator account for salary growth?",
+            "a": "No, it assumes a constant salary over the selected years. Adjust the salary input manually to model growth."
+          },
+          {
+            "q": "Can I use this for self‑employed pension contributions?",
+            "a": "The formula applies to any fixed contribution rate, but self‑employed contributions may follow different tax rules not reflected here."
+          }
+        ]
+      }
+    },
+    {
+      "id": 384,
+      "category": "Tax, Payroll & Employment",
+      "title": "Health Insurance Premium Payroll Calculator",
+      "slug": "health-insurance-premium-payroll-calculator",
+      "spec": {
+        "seo_title": "2026 Health Insurance Payroll Calculator – Quick Estimate",
+        "meta_description": "Calculate employer-paid health insurance premiums based on payroll, contribution rate, and employee tenure to ensure accurate budgeting.",
+        "subtitle": "Estimate the monthly premium your company owes for employee health coverage.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Payroll Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Employer Contribution Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Average Employee Tenure",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Monthly Premium",
+        "secondary_label": "Annual Premium",
+        "ratio_label": "Premium per Year of Tenure",
+        "formula": "monthly = (a * (b/100)) / 12; annual = a * (b/100); ratio = annual / c",
+        "formula_note": "First, the employer's share of the payroll (a × b%) gives the annual premium. Dividing that by 12 yields the monthly premium, and dividing the annual premium by average tenure (c) provides a cost‑per‑year‑of‑tenure metric.",
+        "key_factors": [
+          "Total payroll size directly scales the premium.",
+          "Employer contribution percentage determines the share of payroll covered.",
+          "Longer employee tenure spreads the cost over more years, lowering the ratio metric."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(c===0){\n    showError('Tenure cannot be zero.');\n    return;\n  }\n  const annual = a * (b/100);\n  const monthly = annual / 12;\n  const ratio = annual / c;\n  const primaryStr = fmtMoney(monthly);\n  const secondaryStr = fmtMoney(annual);\n  const ratioStr = fmtMoney(ratio);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Small firm with modest payroll",
+            "body": "With an annual payroll of $5,000, a 7.5% contribution rate, and an average tenure of 10 years, the calculator yields a monthly premium of $31.25, an annual premium of $375.00, and a cost of $37.50 per year of tenure."
+          },
+          {
+            "heading": "Scenario 2: Larger company with higher contribution",
+            "body": "If the payroll rises to $120,000, the contribution rate to 9%, and tenure shortens to 5 years, the monthly premium jumps to $900.00, the annual premium to $10,800.00, and the ratio climbs to $2,160.00 per year of tenure."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing the contribution rate affect the premium?",
+            "a": "The premium scales linearly with the contribution rate; a higher % directly increases both monthly and annual costs."
+          },
+          {
+            "q": "Why is tenure used in the ratio metric?",
+            "a": "Tenure spreads the premium over the expected length of employee coverage, giving a per‑year cost that helps compare retention strategies."
+          },
+          {
+            "q": "Can this calculator handle multiple employee groups?",
+            "a": "Yes, you can run separate calculations for each group and sum the results to obtain a company‑wide premium."
+          }
+        ]
+      }
+    },
+    {
+      "id": 385,
+      "category": "Tax, Payroll & Employment",
+      "title": "Employee Stock Option Tax Estimator",
+      "slug": "employee-stock-option-tax-estimator",
+      "spec": {
+        "seo_title": "Employee Stock Option Tax Estimator 2026: Calculate Your Liability",
+        "meta_description": "Estimate your tax liability on employee stock options. Input grant price, market value, and exercise date to see exact calculations.",
+        "subtitle": "Calculate the precise tax impact of exercising your employee stock options based on current market values.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Number of Options Exercised",
+            "default": "1000",
+            "unit": "shares"
+          },
+          {
+            "id": "b",
+            "label": "Grant Price (Strike Price)",
+            "default": "50",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Current Market Price",
+            "default": "120",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Total Taxable Income",
+        "secondary_label": "Spread per Share",
+        "ratio_label": "Total Gain",
+        "formula": "Taxable Income = (Current Market Price - Grant Price) * Number of Options Exercised",
+        "formula_note": "The taxable income is derived from the difference between the current market price and the grant price, multiplied by the number of shares exercised. This spread represents the ordinary income recognized at the time of exercise for non-qualified stock options.",
+        "key_factors": [
+          "The difference between the current market price and the grant price determines the spread.",
+          "The number of options exercised directly scales the total taxable income.",
+          "The type of option (NSO vs ISO) dictates whether the spread is taxed as ordinary income or capital gains."
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (a < 0 || b < 0 || c < 0) {\n  showError('Values cannot be negative.');\n  return;\n}\n\nif (c < b) {\n  showError('Current Market Price cannot be lower than Grant Price for positive gain calculation.');\n  return;\n}\n\nconst spreadPerShare = c - b;\nconst totalGain = spreadPerShare * a;\nconst taxableIncome = totalGain;\n\nconst primaryStr = fmtMoney(taxableIncome);\nconst secondaryStr = fmtMoney(spreadPerShare);\nconst ratioStr = fmtMoney(totalGain);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Exercise Scenario",
+            "body": "An employee exercises 1,000 options with a grant price of $50 and a current market price of $120. The spread per share is $70, resulting in a total taxable income of $70,000."
+          },
+          {
+            "heading": "High Growth Scenario",
+            "body": "If the market price rises to $200 while the grant price remains $50, the spread per share increases to $150. For 1,000 shares, the total taxable income jumps to $150,000, significantly increasing the tax liability."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Is the entire spread taxed as ordinary income?",
+            "a": "For Non-Qualified Stock Options (NSOs), yes, the spread is taxed as ordinary income at exercise. For Incentive Stock Options (ISOs), there is no immediate tax, but it may trigger AMT."
+          },
+          {
+            "q": "Does the number of years held affect this calculation?",
+            "a": "The holding period affects the tax rate on the sale of the shares, not the initial exercise income for NSOs. For ISOs, holding periods determine if the gain is qualified long-term capital gains."
+          },
+          {
+            "q": "What happens if the market price is below the grant price?",
+            "a": "If the market price is below the grant price, the spread is negative, and no taxable income is recognized. Exercising in this scenario is generally not financially advisable unless for strategic reasons."
+          }
+        ]
+      }
+    },
+    {
+      "id": 386,
+      "category": "Tax, Payroll & Employment",
+      "title": "Restricted Stock Unit Vesting Value Calculator",
+      "slug": "restricted-stock-unit-vesting-value-calculator",
+      "spec": {
+        "seo_title": "2026 RSU Vesting Value Calculator – Estimate Your Stock Gains",
+        "meta_description": "Quickly calculate the current vested value, annual income, and vesting efficiency of your Restricted Stock Units using grant size, vesting % and years.",
+        "subtitle": "Estimate how much of your RSU grant is vested today and its projected annual impact.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total RSU Grant (shares)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Vesting Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years Since Grant",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Current Vested Value",
+        "secondary_label": "Average Annual Vested Income",
+        "ratio_label": "Vesting Completion %",
+        "formula": "primary = a * (b/100) * Math.min(c, 100/b); secondary = primary / c; ratio = (b * c) / 100;",
+        "formula_note": "The primary metric multiplies the total grant by the annual vesting rate and the number of years, capped at 100% of the grant. The secondary metric spreads the vested amount evenly over the years, while the ratio shows what percent of the grant is vested.",
+        "key_factors": [
+          "Grant size determines the dollar value of each vested share.",
+          "Annual vesting percentage controls how quickly shares become owned.",
+          "Time elapsed since the grant affects the cumulative vested portion."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('All inputs must be numbers.'); return; }\n  if (b === 0) { showError('Vesting percentage cannot be zero.'); return; }\n  const maxYears = 100 / b; // years to reach 100% vesting\n  const years = Math.min(c, maxYears);\n  const primary = a * (b/100) * years;\n  if (c === 0) { showError('Years cannot be zero for average calculation.'); return; }\n  const secondary = primary / c;\n  const ratio = (b * c) / 100;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5,000‑share grant, 7.5% annual vest, 10 years",
+            "body": "After 10 years the vested value is $3,750 (5,000 × 7.5% × 10). The average annual vested income equals $375, and the vesting completion is 75%."
+          },
+          {
+            "heading": "Scenario 2 – Same grant, 12% annual vest, 5 years",
+            "body": "With a higher vesting rate, after 5 years the vested value rises to $3,000 (5,000 × 12% × 5). The average annual income is $600, and 60% of the grant is vested."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What if the vesting schedule exceeds 100% of the grant?",
+            "a": "The calculator caps the vested portion at 100% of the total grant, so any years beyond full vesting are ignored."
+          },
+          {
+            "q": "Can I use this for RSUs that vest quarterly?",
+            "a": "Yes, convert the quarterly rate to an annual percentage (e.g., 2% per quarter = 8% annually) and input that value."
+          },
+          {
+            "q": "Does the calculator consider stock price changes?",
+            "a": "No, it assumes the grant’s share price remains constant; adjust the total grant value manually if the price fluctuates."
+          }
+        ]
+      }
+    },
+    {
+      "id": 387,
+      "category": "Tax, Payroll & Employment",
+      "title": "Stock Option Exercise Cost Calculator",
+      "slug": "stock-option-exercise-cost-calculator",
+      "spec": {
+        "seo_title": "Stock Option Exercise Cost Calculator 2026: Tax & Cash",
+        "meta_description": "Calculate the total cash cost to exercise stock options, including strike price, commissions, and estimated withholding taxes for 2026.",
+        "subtitle": "Determine the exact cash outlay required to exercise your stock options and the resulting tax liability.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Number of Options",
+            "default": "1000",
+            "unit": "shares"
+          },
+          {
+            "id": "b",
+            "label": "Strike Price",
+            "default": "15.50",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Current Market Price",
+            "default": "45.00",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Total Exercise Cost",
+        "secondary_label": "Estimated Tax Withholding",
+        "ratio_label": "Net Shares After Tax",
+        "formula": "Total Cost = (Options * Strike Price) + (Options * (Market Price - Strike Price) * 0.22); Net Shares = Options - (Estimated Tax / Market Price)",
+        "formula_note": "The total cost includes the strike price payment plus an estimated 22% federal withholding on the spread (Market Price minus Strike Price) for NSOs. Net shares are calculated by subtracting the number of shares needed to cover the tax withholding from the total exercised options.",
+        "key_factors": [
+          "The spread between the current market price and the strike price determines the taxable income.",
+          "Federal withholding rates vary based on income bracket, with 22% used as a standard estimate for this calculation.",
+          "State income taxes are not included in this base calculation and may require additional cash or share withholding."
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (a <= 0) {\n  showError('Number of options must be greater than zero.');\n  return;\n}\n\nif (b < 0 || c < 0) {\n  showError('Prices cannot be negative.');\n  return;\n}\n\nconst spread = c - b;\nif (spread < 0) {\n  showError('Market price must be greater than or equal to strike price for standard NSO exercise logic.');\n  return;\n}\n\nconst strikeCost = a * b;\nconst taxableIncome = a * spread;\nconst estimatedTax = taxableIncome * 0.22;\nconst totalCost = strikeCost + estimatedTax;\nconst sharesForTax = estimatedTax / c;\nconst netShares = a - sharesForTax;\n\nif (netShares < 0) {\n  showError('Tax withholding exceeds total shares. Check inputs.');\n  return;\n}\n\nconst primaryStr = fmtMoney(totalCost);\nconst secondaryStr = fmtMoney(estimatedTax);\nconst ratioStr = netShares.toFixed(2);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Exercise with $30 Spread",
+            "body": "Exercising 1,000 options with a $15.50 strike and $45.00 market price results in a $15,500 strike cost. The $29,500 spread incurs a $6,490 estimated tax, totaling $21,990 cash outlay."
+          },
+          {
+            "heading": "High Strike Price Scenario",
+            "body": "If the strike price is $40.00, the strike cost rises to $40,000. The spread drops to $5,000, reducing the estimated tax to $1,100, for a total cost of $41,100."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does this calculator include state taxes?",
+            "a": "No, this calculator only estimates federal withholding at 22%. You should consult a tax professional for state-specific liabilities which may require additional cash."
+          },
+          {
+            "q": "Why is the tax rate fixed at 22%?",
+            "a": "The 22% rate is the standard federal withholding rate for Non-Qualified Stock Options (NSOs) in the US. Your actual rate may vary based on your total annual income bracket."
+          },
+          {
+            "q": "What happens if the market price is lower than the strike price?",
+            "a": "Exercising options 'underwater' (where market price is lower than strike) is generally not financially advisable. The calculator prevents negative spread calculations to avoid misleading results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 388,
+      "category": "Tax, Payroll & Employment",
+      "title": "Equity Compensation Total Value Calculator",
+      "slug": "equity-compensation-total-value-calculator",
+      "spec": {
+        "seo_title": "Calculate Your Equity Compensation Value – 2026 Tool",
+        "meta_description": "Quickly estimate the total value of stock options, RSUs, and vesting schedules using grant size, expected growth, and years to vest.",
+        "subtitle": "Estimate the present value of your equity grants based on amount, expected annual appreciation, and vesting period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Grant Value (Total Shares)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Expected Annual Appreciation",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Vesting Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Estimated Equity Value",
+        "secondary_label": "Present Value of Grant",
+        "ratio_label": "Annual Appreciation Rate",
+        "formula": "total = a * Math.pow(1 + b/100, c)",
+        "formula_note": "The calculator compounds the grant value by the expected annual appreciation rate over the vesting period. It assumes no discounting, so the present value is simply the initial grant amount.",
+        "key_factors": [
+          "Initial grant size determines the base of the calculation.",
+          "Higher expected appreciation accelerates growth exponentially.",
+          "Longer vesting periods increase the compounding effect."
+        ],
+        "js_body": "function calculate(){\n  const grant = parseFloat(inputs.a.value);\n  const growth = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(grant)||isNaN(growth)||isNaN(years)||years===0){\n    showError('Please enter valid numbers and a non‑zero vesting period.');\n    return;\n  }\n  const total = grant * Math.pow(1 + growth/100, years);\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(grant);\n  const ratioStr = growth.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate growth over a decade",
+            "body": "With a $5,000 grant, a 7.5% expected annual appreciation, and a 10‑year vesting schedule, the calculator yields a total estimated equity value of about $10,300. The present value remains $5,000, and the growth rate is shown as 7.50%."
+          },
+          {
+            "heading": "Scenario 2: Higher grant, lower growth, shorter term",
+            "body": "For an $8,000 grant, 5% expected appreciation, and a 5‑year vesting period, the total estimated equity value is roughly $10,210. The present value is $8,000, with the growth rate displayed as 5.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does the calculator account for taxes on equity compensation?",
+            "a": "No, it only estimates gross equity value. Tax implications depend on your jurisdiction and the type of equity award."
+          },
+          {
+            "q": "Can I use a different compounding frequency?",
+            "a": "The tool assumes annual compounding. For more frequent compounding, adjust the growth rate accordingly before entering it."
+          },
+          {
+            "q": "What if my vesting schedule is not linear?",
+            "a": "This calculator treats the vesting period as a single block of time. For cliff or graded vesting, you may need to run separate calculations for each tranche."
+          }
+        ]
+      }
+    },
+    {
+      "id": 389,
+      "category": "Tax, Payroll & Employment",
+      "title": "Pension Contribution Tax Relief Calculator",
+      "slug": "pension-contribution-tax-relief-calculator",
+      "spec": {
+        "seo_title": "2026 Pension Tax Relief Calculator – Maximize Savings",
+        "meta_description": "Calculate your annual and total tax relief from pension contributions based on contribution amount, marginal tax rate, and years until retirement.",
+        "subtitle": "Find out how much tax you’ll save now and over the life of your pension plan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Pension Contribution",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Marginal Tax Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years Until Retirement",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Tax Relief",
+        "secondary_label": "Total Tax Relief",
+        "ratio_label": "Relief as % of Contribution",
+        "formula": "totalRelief = a * (b/100) * c",
+        "formula_note": "The calculator first computes the annual tax relief by multiplying the contribution amount by the marginal tax rate expressed as a decimal. That annual figure is then multiplied by the number of years until retirement to give the cumulative tax relief.",
+        "key_factors": [
+          "Size of the yearly pension contribution",
+          "Employee's marginal income tax rate",
+          "Number of years the contributions will be made"
+        ],
+        "js_body": "const contrib = parseFloat(inputs.a.value);\nconst rate = parseFloat(inputs.b.value);\nconst years = parseFloat(inputs.c.value);\nif (isNaN(contrib) || isNaN(rate) || isNaN(years)) {\n  showError('Please enter valid numbers.');\n  return;\n}\nif (rate < 0 || years <= 0) {\n  showError('Rate must be non‑negative and years must be positive.');\n  return;\n}\nconst annualRelief = contrib * (rate / 100);\nconst totalRelief = annualRelief * years;\nconst reliefPct = (annualRelief / contrib) * 100;\nconst primaryStr = fmtMoney(annualRelief);\nconst secondaryStr = fmtMoney(totalRelief);\nconst ratioStr = reliefPct.toFixed(2) + '%';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate contribution and tax rate",
+            "body": "With a $5,000 yearly contribution, a 7.5% marginal tax rate, and 10 years to retirement, the calculator shows an annual tax relief of $375 and a total relief of $3,750 over the decade."
+          },
+          {
+            "heading": "Scenario 2 – Higher contribution and tax bracket",
+            "body": "If the contribution rises to $8,000, the tax rate to 30%, and the horizon shortens to 5 years, annual relief jumps to $2,400 and total relief reaches $12,000, illustrating the impact of higher rates and contributions."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the marginal tax rate affect the relief amount?",
+            "a": "The relief is directly proportional to the marginal tax rate; a higher rate means a larger percentage of each contribution is saved as tax."
+          },
+          {
+            "q": "Can I use this calculator for employer‑matched contributions?",
+            "a": "Yes, simply add the employer’s match to the annual contribution amount to see the combined tax relief."
+          },
+          {
+            "q": "Does the calculator consider tax‑free allowance limits?",
+            "a": "No, it assumes all entered contributions are eligible for relief; you should ensure contributions stay within statutory limits."
           }
         ]
       }
