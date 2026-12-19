@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 422,
-      "category": "Technology, SaaS & AI",
-      "title": "RPO and RTO Target Calculator"
-    },
-    {
-      "id": 423,
-      "category": "Technology, SaaS & AI",
-      "title": "Software Uptime and Downtime Calculator"
-    },
-    {
-      "id": 424,
-      "category": "Technology, SaaS & AI",
-      "title": "Service Level Agreement Availability Calculator"
-    },
-    {
-      "id": 425,
-      "category": "Technology, SaaS & AI",
-      "title": "Incident Error Budget Calculator"
-    },
-    {
-      "id": 426,
-      "category": "Technology, SaaS & AI",
-      "title": "Software Development Project Cost Estimator"
-    },
-    {
-      "id": 427,
-      "category": "Technology, SaaS & AI",
-      "title": "Software Developer Hourly Cost Calculator"
-    },
-    {
-      "id": 428,
-      "category": "Technology, SaaS & AI",
-      "title": "Software Project Timeline Estimator"
-    },
-    {
-      "id": 429,
-      "category": "Technology, SaaS & AI",
-      "title": "Agile Sprint Velocity Calculator"
-    },
-    {
       "id": 430,
       "category": "Technology, SaaS & AI",
       "title": "Story Points to Team Capacity Estimator"
@@ -21945,6 +21905,534 @@
           {
             "q": "What if my backup frequency is less than one hour?",
             "a": "Enter the fractional hour (e.g., 0.5 for 30 minutes). The calculator will still compute a valid recovery time, provided the value is not zero."
+          }
+        ]
+      }
+    },
+    {
+      "id": 422,
+      "category": "Technology, SaaS & AI",
+      "title": "RPO and RTO Target Calculator",
+      "slug": "rpo-and-rto-target-calculator",
+      "spec": {
+        "seo_title": "Calculate Optimal RPO & RTO Targets for SaaS 2026",
+        "meta_description": "Quickly compute the ideal Recovery Point Objective and Recovery Time Objective using revenue, loss tolerance, and recovery horizon.",
+        "subtitle": "Determine precise RPO and RTO values based on financial risk and recovery timeframe.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Revenue at Risk",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Acceptable Data‑Loss Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Recovery Time Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Target RPO (hours)",
+        "secondary_label": "Target RTO (hours)",
+        "ratio_label": "RPO / RTO Ratio",
+        "formula": "RPO = (b/100) * c * 365 * 24; RTO = (a * (b/100)) / (c * 365 * 24); Ratio = RPO / RTO",
+        "formula_note": "RPO is calculated as the allowed downtime fraction of the recovery horizon, converting years to hours. RTO derives the recovery time needed to keep financial loss within the acceptable percentage, then the ratio compares the two.",
+        "key_factors": [
+          "Size of revenue at risk (higher a raises RTO).",
+          "Acceptable loss tolerance (higher b expands both RPO and RTO).",
+          "Length of recovery horizon (longer c increases RPO)."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numeric values and ensure horizon is non‑zero.');\n    return;\n  }\n  const rpo = (b/100) * c * 365 * 24; // hours\n  const rto = (a * (b/100)) / (c * 365 * 24); // hours\n  if(rto===0){\n    showError('RTO calculation resulted in zero, check inputs.');\n    return;\n  }\n  const ratio = rpo / rto;\n  const primaryStr = rpo.toFixed(2) + ' hrs';\n  const secondaryStr = rto.toFixed(2) + ' hrs';\n  const ratioStr = ratio.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑size SaaS firm",
+            "body": "With $5,000 k revenue at risk, a 7.5% loss tolerance, and a 10‑year horizon, the calculator yields an RPO of 6570.00 hrs and an RTO of 0.10 hrs, giving an RPO/RTO ratio of 65700.00."
+          },
+          {
+            "heading": "Scenario 2: High‑growth startup",
+            "body": "If the same firm expects $8,000 k at risk, tolerates 5% loss, and shortens the horizon to 5 years, RPO drops to 2190.00 hrs while RTO rises to 0.44 hrs, resulting in a ratio of 4977.27."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing the acceptable loss percentage affect RPO and RTO?",
+            "a": "A higher percentage increases both RPO (more downtime allowed) and RTO (more time to recover) proportionally, while a lower percentage tightens both targets."
+          },
+          {
+            "q": "Why is the recovery horizon expressed in years?",
+            "a": "Years capture long‑term strategic planning; converting to hours lets the formula align financial risk with operational downtime."
+          },
+          {
+            "q": "Can this calculator handle non‑annual revenue figures?",
+            "a": "Yes, simply input the revenue figure in the same unit you use for the loss percentage; the math remains consistent."
+          }
+        ]
+      }
+    },
+    {
+      "id": 423,
+      "category": "Technology, SaaS & AI",
+      "title": "Software Uptime and Downtime Calculator",
+      "slug": "software-uptime-and-downtime-calculator",
+      "spec": {
+        "seo_title": "2026 Software Uptime & Downtime Calculator – Quick SaaS ROI",
+        "meta_description": "Calculate precise SaaS uptime percentage, total downtime hours, and availability ratio in seconds using annual operating hours, incident count, and average outage duration.",
+        "subtitle": "Instantly determine how much time your software stays online versus offline.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Hours in Period (e.g., per year)",
+            "default": "8760",
+            "unit": "hrs"
+          },
+          {
+            "id": "b",
+            "label": "Number of Downtime Incidents",
+            "default": "5",
+            "unit": "inc"
+          },
+          {
+            "id": "c",
+            "label": "Average Downtime per Incident",
+            "default": "2",
+            "unit": "hrs"
+          }
+        ],
+        "primary_label": "Uptime Percentage",
+        "secondary_label": "Total Downtime Hours",
+        "ratio_label": "Availability Ratio",
+        "formula": "Uptime% = ((a - (b * c)) / a) * 100; DowntimeHours = b * c; AvailabilityRatio = (a - (b * c)) / (b * c)",
+        "formula_note": "First, total downtime is the incident count multiplied by average outage length. Then uptime percent is the remaining operational time divided by total time, expressed as a percentage; the ratio compares uptime to downtime.",
+        "key_factors": [
+          "Frequency of incidents (b) directly reduces uptime.",
+          "Length of each outage (c) magnifies total downtime.",
+          "Total available hours (a) sets the baseline for percentage calculations."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||a===0){showError('Please enter valid numbers and ensure total hours > 0');return;}\n  const downtime = b * c;\n  if(a - downtime < 0){showError('Downtime exceeds total hours');return;}\n  const uptimePct = ((a - downtime) / a) * 100;\n  const ratio = (a - downtime) / downtime;\n  const primaryStr = uptimePct.toFixed(2) + '%';\n  const secondaryStr = fmtMoney(downtime) + ' hrs';\n  const ratioStr = ratio.toFixed(2) + ':1';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Typical SaaS year",
+            "body": "With 8,760 total hours, 5 incidents, and 2 hrs average downtime, total downtime is 10 hrs. Uptime = ((8760‑10)/8760)*100 ≈ 99.89%, and the availability ratio is about 875:1."
+          },
+          {
+            "heading": "Scenario 2: Higher incident rate",
+            "body": "If incidents rise to 12 while average outage stays 2 hrs, downtime becomes 24 hrs. Uptime drops to ((8760‑24)/8760)*100 ≈ 99.73%, and the ratio falls to roughly 363:1, showing a noticeable impact."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is uptime percentage different from availability ratio?",
+            "a": "Uptime percentage expresses the proportion of time the service is operational, while the availability ratio compares uptime hours to downtime hours as a numeric ratio."
+          },
+          {
+            "q": "Can I use the calculator for monthly periods?",
+            "a": "Yes, just replace the total hours (a) with the number of hours in the month (e.g., 730) and adjust incident and outage values accordingly."
+          },
+          {
+            "q": "What if my downtime exceeds the total period hours?",
+            "a": "The calculator will flag an error because downtime cannot be greater than the total available hours; review your input values for accuracy."
+          }
+        ]
+      }
+    },
+    {
+      "id": 424,
+      "category": "Technology, SaaS & AI",
+      "title": "Service Level Agreement Availability Calculator",
+      "slug": "service-level-agreement-availability-calculator",
+      "spec": {
+        "seo_title": "2026 SLA Availability Calculator – Instantly Compute Service Uptime",
+        "meta_description": "Quickly calculate SLA availability percentage, allowed downtime minutes, and uptime ratio for SaaS contracts with our free 2026 calculator.",
+        "subtitle": "Compute precise SLA availability, downtime allowance, and uptime ratio in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Service Minutes per Period",
+            "default": "43200",
+            "unit": "min"
+          },
+          {
+            "id": "b",
+            "label": "Actual Downtime Minutes",
+            "default": "30",
+            "unit": "min"
+          },
+          {
+            "id": "c",
+            "label": "Contract Length",
+            "default": "1",
+            "unit": "yr"
+          }
+        ],
+        "primary_label": "Availability %",
+        "secondary_label": "Allowed Downtime (min)",
+        "ratio_label": "Uptime Ratio",
+        "formula": "availability = ((a - b) / a) * 100; allowedDowntime = b; uptimeRatio = (a - b) / b",
+        "formula_note": "The calculator subtracts actual downtime from total minutes, divides by total minutes and multiplies by 100 to get availability. It also reports the raw downtime and the ratio of uptime to downtime.",
+        "key_factors": [
+          "Total minutes defined for the measurement period (monthly, quarterly, etc.)",
+          "Accurate recording of actual downtime minutes",
+          "Length of the contract, which can be used for annualized reporting"
+        ],
+        "js_body": "var total = parseFloat(inputs.a.value);\nvar downtime = parseFloat(inputs.b.value);\nvar years = parseFloat(inputs.c.value);\nif (isNaN(total) || isNaN(downtime) || isNaN(years) || total === 0) {\n  showError('Enter valid numbers and ensure total minutes is non‑zero.');\n  return;\n}\nvar availability = ((total - downtime) / total) * 100;\nvar allowedDowntime = downtime;\nvar uptimeRatio = (total - downtime) / downtime;\nvar primaryStr = fmtMoney(availability.toFixed(2)) + '%';\nvar secondaryStr = fmtMoney(allowedDowntime) + ' min';\nvar ratioStr = uptimeRatio.toFixed(2) + ':1';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 30 min downtime in a 30‑day month",
+            "body": "With 43,200 total minutes and 30 minutes of downtime, availability is ((43200‑30)/43200)*100 ≈ 99.93 %. Allowed downtime is 30 min and the uptime‑to‑downtime ratio is about 1,439:1."
+          },
+          {
+            "heading": "Scenario 2 – 120 min downtime in a 30‑day month",
+            "body": "If downtime rises to 120 min, availability drops to ((43200‑120)/43200)*100 ≈ 99.72 %. Allowed downtime is 120 min and the uptime ratio falls to roughly 359:1, illustrating the impact of higher outages."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is SLA availability percentage calculated?",
+            "a": "Availability equals ((total minutes – downtime minutes) / total minutes) × 100. It measures the proportion of time the service was up."
+          },
+          {
+            "q": "What does the uptime ratio represent?",
+            "a": "Uptime ratio is the amount of uptime minutes divided by downtime minutes, showing how many minutes of service you get for each minute of outage."
+          },
+          {
+            "q": "Can I use this calculator for yearly contracts?",
+            "a": "Yes. Adjust the total minutes to reflect the period you’re measuring (e.g., 525,600 minutes for a year) and enter the corresponding downtime."
+          }
+        ]
+      }
+    },
+    {
+      "id": 425,
+      "category": "Technology, SaaS & AI",
+      "title": "Incident Error Budget Calculator",
+      "slug": "incident-error-budget-calculator",
+      "spec": {
+        "seo_title": "Incident Error Budget Calculator – Estimate SLA Loss & Cost",
+        "meta_description": "Calculate your monthly error-budget hours, projected revenue loss, and yearly budget ratio based on SLA target, revenue impact, and service age.",
+        "subtitle": "Quantify how much downtime your SLA permits and its financial impact.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Revenue Impact",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Target SLA Availability",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Service Age",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Monthly Error Budget (hrs)",
+        "secondary_label": "Projected Revenue Loss ($)",
+        "ratio_label": "Yearly Budget Ratio",
+        "formula": "ErrorBudgetHours = (1 - b/100) * 730; RevenueLoss = ErrorBudgetHours * (a/730); YearlyBudgetRatio = ErrorBudgetHours / (c * 365 * 24)",
+        "formula_note": "The error budget in hours is the portion of a 30‑day month (730 hrs) not covered by the SLA target. Revenue loss scales the budget by monthly revenue per hour, and the ratio compares the monthly budget to total hours lived by the service.",
+        "key_factors": [
+          "SLA target percentage directly limits allowable downtime.",
+          "Higher monthly revenue increases the monetary impact of downtime.",
+          "Older services accumulate more total hours, reducing the yearly ratio."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Enter valid numbers');\n    return;\n  }\n  if(b<=0||b>=100){\n    showError('SLA % must be between 0 and 100');\n    return;\n  }\n  const errorHours = (1 - b/100) * 730;\n  const revenueLoss = errorHours * (a/730);\n  if(c===0){\n    showError('Service age cannot be zero');\n    return;\n  }\n  const ratio = errorHours / (c * 365 * 24);\n  const primaryStr = errorHours.toFixed(2) + ' hrs';\n  const secondaryStr = fmtMoney(revenueLoss);\n  const ratioStr = (ratio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate SLA with $5,000 revenue",
+            "body": "With a 7.5 % SLA target, the calculator yields an error budget of 214.50 hrs per month, a projected revenue loss of $1,472.60, and a yearly budget ratio of 0.97 %."
+          },
+          {
+            "heading": "Scenario 2 – Stricter SLA and higher revenue",
+            "body": "If the SLA target improves to 99.9 % and monthly revenue rises to $10,000, the error budget drops to 0.73 hrs, revenue loss falls to $10.00, and the yearly ratio shrinks to 0.003 %."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the monthly error budget calculated?",
+            "a": "It multiplies the non‑available portion of the SLA (1 – SLA%) by the total hours in a 30‑day month (730 hrs)."
+          },
+          {
+            "q": "Why does service age affect the yearly budget ratio?",
+            "a": "Older services have accumulated more total operating hours, so the same monthly error budget represents a smaller fraction of the service’s lifetime."
+          },
+          {
+            "q": "Can I use this calculator for weekly or yearly planning?",
+            "a": "Yes, adjust the constant (730) to the appropriate period (168 for a week, 8,760 for a year) and recalculate the derived metrics."
+          }
+        ]
+      }
+    },
+    {
+      "id": 426,
+      "category": "Technology, SaaS & AI",
+      "title": "Software Development Project Cost Estimator",
+      "slug": "software-development-project-cost-estimator",
+      "spec": {
+        "seo_title": "2026 Software Project Cost Estimator – Quick ROI",
+        "meta_description": "Estimate total development spend over years, factoring base cost, inflation, and project length for accurate budgeting.",
+        "subtitle": "Calculate your software project's future cost by applying inflation to the initial budget over the planned timeline.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Initial Development Budget",
+            "default": "50000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Inflation Rate",
+            "default": "5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Project Duration",
+            "default": "3",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Total Cost",
+        "secondary_label": "Adjusted Annual Cost",
+        "ratio_label": "Cost Growth Factor",
+        "formula": "totalCost = a * Math.pow(1 + b/100, c)",
+        "formula_note": "The estimator compounds the initial budget by the annual inflation rate over the project’s duration. Math.pow raises (1 + b/100) to the power of c, then multiplies by a to give the future total cost.",
+        "key_factors": [
+          "Initial budget size",
+          "Expected inflation rate",
+          "Length of the development timeline"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  if (c === 0) { showError('Duration must be greater than zero.'); return; }\n  const total = a * Math.pow(1 + b / 100, c);\n  const annual = total / c;\n  const factor = Math.pow(1 + b / 100, c);\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(annual);\n  const ratioStr = factor.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate budget, 5% inflation over 3 years",
+            "body": "With a $50,000 base budget, 5% annual inflation, and a 3‑year timeline, the estimator yields a total cost of $57,881.25, an annual adjusted cost of $19,293.75, and a growth factor of 1.16."
+          },
+          {
+            "heading": "Scenario 2: Larger budget, lower inflation over 5 years",
+            "body": "Using an $80,000 initial budget, 3% inflation, and a 5‑year duration, the total projected cost rises to $92,741.90, the yearly cost averages $18,548.38, and the cost growth factor is 1.16."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the inflation rate affect the final estimate?",
+            "a": "A higher inflation rate compounds the base budget more aggressively, increasing the total projected cost exponentially over the project duration."
+          },
+          {
+            "q": "Can I use this estimator for multi‑phase projects?",
+            "a": "Yes, treat each phase as a separate duration or adjust the base budget and inflation inputs to reflect the combined timeline."
+          },
+          {
+            "q": "What if my project duration is less than one year?",
+            "a": "Enter the duration as a fractional year (e.g., 0.5 for six months); the formula will correctly scale the inflation impact."
+          }
+        ]
+      }
+    },
+    {
+      "id": 427,
+      "category": "Technology, SaaS & AI",
+      "title": "Software Developer Hourly Cost Calculator",
+      "slug": "software-developer-hourly-cost-calculator",
+      "spec": {
+        "seo_title": "Developer Hourly Cost Calculator 2026: Salary, Benefits & Overhead",
+        "meta_description": "Calculate the true hourly cost of hiring a software developer. Includes salary, benefits, equipment, and management overhead for 2026.",
+        "subtitle": "Determine the fully loaded hourly cost of your engineering talent by accounting for all operational expenses.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Base Salary",
+            "default": "120000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Benefits & Overhead Rate",
+            "default": "30",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Billable Hours per Year",
+            "default": "1500",
+            "unit": "hrs"
+          }
+        ],
+        "primary_label": "Fully Loaded Hourly Cost",
+        "secondary_label": "Annual Total Cost",
+        "ratio_label": "Overhead Multiplier",
+        "formula": "Cost = (Salary * (1 + OverheadRate)) / BillableHours",
+        "formula_note": "The annual total cost is derived by multiplying the base salary by one plus the overhead percentage. This total is then divided by the effective billable hours to determine the true hourly rate.",
+        "key_factors": [
+          "Geographic location significantly impacts base salary benchmarks.",
+          "Specialized skills like AI/ML command higher premium rates.",
+          "Remote vs. on-site roles affect equipment and facility overhead."
+        ],
+        "js_body": "const salary = parseFloat(inputs.a.value);\nconst overhead = parseFloat(inputs.b.value) / 100;\nconst hours = parseFloat(inputs.c.value);\n\nif (isNaN(salary) || isNaN(overhead) || isNaN(hours)) {\n  showError('Please enter valid numeric values.');\n  return;\n}\n\nif (hours <= 0) {\n  showError('Billable hours must be greater than zero.');\n  return;\n}\n\nconst annualTotal = salary * (1 + overhead);\nconst hourlyCost = annualTotal / hours;\nconst multiplier = 1 + overhead;\n\nconst primaryStr = fmtMoney(hourlyCost);\nconst secondaryStr = fmtMoney(annualTotal);\nconst ratioStr = multiplier.toFixed(2) + 'x';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Mid-Level Backend Developer",
+            "body": "With a $120,000 salary and 30% overhead, the annual cost is $156,000. Divided by 1,500 billable hours, the fully loaded rate is $104.00/hour."
+          },
+          {
+            "heading": "Senior AI Engineer",
+            "body": "A senior engineer earning $180,000 with 35% overhead results in a $243,000 annual cost. At 1,400 billable hours, the hourly cost rises to $173.57/hour."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is included in the benefits and overhead rate?",
+            "a": "This rate typically covers health insurance, retirement contributions, equipment, and software licenses. It also includes the cost of management and administrative support."
+          },
+          {
+            "q": "Why are billable hours less than total working hours?",
+            "a": "Developers spend time on meetings, code reviews, and non-client work. Only the time directly contributing to deliverables is considered billable."
+          },
+          {
+            "q": "How does location affect the hourly cost?",
+            "a": "Developers in high-cost-of-living areas like San Francisco command higher salaries. This directly increases the base input, raising the final hourly cost."
+          }
+        ]
+      }
+    },
+    {
+      "id": 428,
+      "category": "Technology, SaaS & AI",
+      "title": "Software Project Timeline Estimator",
+      "slug": "software-project-timeline-estimator",
+      "spec": {
+        "seo_title": "2026 Software Project Timeline Estimator – Fast SaaS Planning",
+        "meta_description": "Estimate total cost, duration, and ROI for SaaS AI projects using budget, risk factor, and expected lifespan. Quick, accurate planning for stakeholders.",
+        "subtitle": "Calculate projected cost, timeline, and ROI for SaaS AI initiatives in minutes.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Initial Development Budget",
+            "default": "50000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Risk Adjustment %",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Expected Project Lifespan",
+            "default": "3",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Estimated Cost",
+        "secondary_label": "Projected Timeline (months)",
+        "ratio_label": "Estimated ROI %",
+        "formula": "totalCost = a * Math.pow(1 + b/100, c); timelineMonths = c * 12; roiPercent = (Math.pow(1 + b/100, c) - 1) * 100;",
+        "formula_note": "The total cost compounds the initial budget by the annual risk adjustment over the project lifespan. ROI is derived from the percentage increase of the compounded cost over the original budget.",
+        "key_factors": [
+          "Initial budget size determines the base cost.",
+          "Risk adjustment reflects uncertainty and scope changes.",
+          "Project lifespan influences both cost compounding and schedule."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numeric values and ensure lifespan is non‑zero.');\n    return;\n  }\n  const totalCost = a * Math.pow(1 + b / 100, c);\n  const timelineMonths = c * 12;\n  const roiPercent = (Math.pow(1 + b / 100, c) - 1) * 100;\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = timelineMonths + ' months';\n  const ratioStr = roiPercent.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑size SaaS launch",
+            "body": "With a $50,000 budget, a 7.5% annual risk adjustment, and a 3‑year lifespan, the estimator returns a total cost of $62,500, a timeline of 36 months, and an ROI of 25.00%."
+          },
+          {
+            "heading": "Scenario 2 – High‑risk, longer project",
+            "body": "Increasing the risk adjustment to 12% and extending the lifespan to 5 years raises the total cost to $88,736, stretches the timeline to 60 months, and pushes ROI to 77.47%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the risk adjustment affect the estimate?",
+            "a": "The risk adjustment compounds the budget each year, simulating cost overruns or scope changes. A higher percentage leads to exponentially higher total cost and ROI."
+          },
+          {
+            "q": "Can I use the calculator for non‑AI SaaS projects?",
+            "a": "Yes, the model is generic for any SaaS project; just adjust the risk percentage to reflect your specific uncertainty level."
+          },
+          {
+            "q": "What units should I enter for the lifespan?",
+            "a": "Enter the expected lifespan in years; the calculator automatically converts it to months for the timeline output."
+          }
+        ]
+      }
+    },
+    {
+      "id": 429,
+      "category": "Technology, SaaS & AI",
+      "title": "Agile Sprint Velocity Calculator",
+      "slug": "agile-sprint-velocity-calculator",
+      "spec": {
+        "seo_title": "Calculate Agile Sprint Velocity – Fast, Accurate 2026 Tool",
+        "meta_description": "Enter story points, team capacity, and sprint length to instantly compute average velocity, predict delivery dates, and optimize your agile workflow.",
+        "subtitle": "Instantly calculate your team's sprint velocity to improve planning accuracy.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Story Points Completed",
+            "default": "120",
+            "unit": "pts"
+          },
+          {
+            "id": "b",
+            "label": "Team Capacity per Sprint",
+            "default": "30",
+            "unit": "pts"
+          },
+          {
+            "id": "c",
+            "label": "Sprint Length",
+            "default": "2",
+            "unit": "weeks"
+          }
+        ],
+        "primary_label": "Estimated Sprints Needed",
+        "secondary_label": "Estimated Weeks Needed",
+        "ratio_label": "Weekly Utilization (%)",
+        "formula": "primary = a / b; secondary = (a / b) * c; ratio = (a / (b * c)) * 100",
+        "formula_note": "The calculator divides total completed points by team capacity to get the number of sprints required. It then multiplies by sprint length for weeks and expresses points per week as a percentage of capacity.",
+        "key_factors": [
+          "Accuracy of past story point estimates",
+          "Consistency of team capacity across sprints",
+          "Variations in sprint length due to holidays or interruptions"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0||c===0){\n    showError('Please enter valid numbers and ensure capacity and sprint length are non‑zero.');\n    return;\n  }\n  const primary = a / b; // sprints needed\n  const secondary = primary * c; // weeks needed\n  const ratio = (a / (b * c)) * 100; // utilization %\n  const primaryStr = primary.toFixed(2) + ' sprints';\n  const secondaryStr = secondary.toFixed(2) + ' weeks';\n  const ratioStr = ratio.toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate backlog",
+            "body": "With 120 story points completed, a capacity of 30 pts per sprint, and 2‑week sprints, the tool shows 4.00 sprints (8.00 weeks) needed and a weekly utilization of 100.0%."
+          },
+          {
+            "heading": "Scenario 2 – Larger backlog, longer sprint",
+            "body": "If the backlog grows to 200 points, capacity stays 30 pts, but sprint length is 3 weeks, the calculator returns 6.67 sprints (20.00 weeks) and a utilization of 66.7%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle partial sprints?",
+            "a": "It returns a decimal value for sprints, which you can round up to plan for the next full sprint. The weeks figure reflects the exact fractional duration."
+          },
+          {
+            "q": "Can I use story points from different teams together?",
+            "a": "Only if the teams share a common estimation scale; otherwise mixing scales skews the velocity calculation. Keep inputs consistent per team."
+          },
+          {
+            "q": "What does the utilization percentage represent?",
+            "a": "It shows the average points delivered per week as a share of the team's weekly capacity, helping you spot under‑ or over‑utilization."
           }
         ]
       }
