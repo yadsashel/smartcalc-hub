@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 414,
-      "category": "Technology, SaaS & AI",
-      "title": "API Request Cost Calculator"
-    },
-    {
-      "id": 415,
-      "category": "Technology, SaaS & AI",
-      "title": "API Latency Budget Calculator"
-    },
-    {
-      "id": 416,
-      "category": "Technology, SaaS & AI",
-      "title": "Database Storage Growth Calculator"
-    },
-    {
-      "id": 417,
-      "category": "Technology, SaaS & AI",
-      "title": "PostgreSQL Database Size Estimator"
-    },
-    {
-      "id": 418,
-      "category": "Technology, SaaS & AI",
-      "title": "Database Connection Pool Sizing Calculator"
-    },
-    {
-      "id": 419,
-      "category": "Technology, SaaS & AI",
-      "title": "Database Query Throughput Calculator"
-    },
-    {
-      "id": 420,
-      "category": "Technology, SaaS & AI",
-      "title": "Backup Storage Retention Cost Calculator"
-    },
-    {
-      "id": 421,
-      "category": "Technology, SaaS & AI",
-      "title": "Disaster Recovery Recovery Time Estimator"
-    },
-    {
       "id": 422,
       "category": "Technology, SaaS & AI",
       "title": "RPO and RTO Target Calculator"
@@ -21451,6 +21411,540 @@
           {
             "q": "What if my contract length is less than a year?",
             "a": "Enter the contract length in fractional years (e.g., 0.5 for six months); the formula will proportionally adjust the total capacity."
+          }
+        ]
+      }
+    },
+    {
+      "id": 414,
+      "category": "Technology, SaaS & AI",
+      "title": "API Request Cost Calculator",
+      "slug": "api-request-cost-calculator",
+      "spec": {
+        "seo_title": "2026 API Request Cost Calculator – Estimate Your SaaS Spend",
+        "meta_description": "Quickly calculate monthly API request costs by entering request volume, per‑request price, and expected growth rate to forecast SaaS expenses.",
+        "subtitle": "Estimate your monthly API usage spend based on volume, unit price, and growth assumptions.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly API requests (in thousands)",
+            "default": "5000",
+            "unit": "k"
+          },
+          {
+            "id": "b",
+            "label": "Cost per 1,000 requests",
+            "default": "7.5",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Annual growth rate",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Estimated Monthly Cost",
+        "secondary_label": "Annual Cost Projection",
+        "ratio_label": "Cost per Request",
+        "formula": "monthlyCost = a * b; annualCost = monthlyCost * 12 * (1 + c/100); costPerRequest = monthlyCost / (a * 1000)",
+        "formula_note": "The monthly cost multiplies the request volume (in thousands) by the price per thousand. Annual cost inflates the monthly total by 12 months and the projected growth rate, while cost per request divides the monthly spend by the total number of requests.",
+        "key_factors": [
+          "Request volume (thousands of calls per month)",
+          "Pricing tier per 1,000 requests",
+          "Projected annual growth percentage"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numeric values for all fields.');\n    return;\n  }\n  if(a===0){\n    showError('Request volume cannot be zero.');\n    return;\n  }\n  const monthlyCost = a * b;\n  const annualCost = monthlyCost * 12 * (1 + c/100);\n  const costPerRequest = monthlyCost / (a * 1000);\n  const primaryStr = fmtMoney(monthlyCost);\n  const secondaryStr = fmtMoney(annualCost);\n  const ratioStr = fmtMoney(costPerRequest);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑size startup",
+            "body": "With 5,000 k monthly requests at $7.5 per 1k, the calculator shows a $37,500 monthly spend. Applying a 10% annual growth yields an annual projection of $495,000, and the cost per request works out to $0.0075."
+          },
+          {
+            "heading": "Scenario 2: High‑growth SaaS",
+            "body": "If the volume rises to 10,000 k and the price stays $7.5, monthly cost doubles to $75,000. With a 20% growth rate, the annual cost climbs to $1,080,000, while each request still costs $0.0075."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle tiered pricing?",
+            "a": "It assumes a flat rate per 1,000 requests; for tiered pricing you would need to run separate calculations for each tier and sum the results."
+          },
+          {
+            "q": "Can I factor in discounts or credits?",
+            "a": "Adjust the \"Cost per 1,000 requests\" input to reflect any discounts; the formula will then compute the net cost."
+          },
+          {
+            "q": "What if my request volume fluctuates month‑to‑month?",
+            "a": "Enter the average monthly volume; for more precise forecasts, run the calculator for each month and aggregate the results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 415,
+      "category": "Technology, SaaS & AI",
+      "title": "API Latency Budget Calculator",
+      "slug": "api-latency-budget-calculator",
+      "spec": {
+        "seo_title": "API Latency Budget Calculator | Service SLA Optimizer",
+        "meta_description": "Calculate your internal application processing budget from total SLA, network overhead, and downstream database latency with real-time budget utilization.",
+        "subtitle": "Allocate microservice processing time limits while guaranteeing strict p95/p99 SLA compliance.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Target Total Latency SLA (p99)",
+            "default": "250",
+            "unit": "ms"
+          },
+          {
+            "id": "b",
+            "label": "Network RTT & Gateway Overhead",
+            "default": "65",
+            "unit": "ms"
+          },
+          {
+            "id": "c",
+            "label": "Downstream DB & Dependency Latency",
+            "default": "110",
+            "unit": "ms"
+          }
+        ],
+        "primary_label": "App Processing Budget",
+        "secondary_label": "External I/O Latency Share",
+        "ratio_label": "SLA Budget Utilization",
+        "formula": "T_app = T_target - (T_network + T_downstream)",
+        "formula_note": "The internal application processing budget subtracts round-trip network hops, ingress serialization, and downstream service calls from the contractual target SLA. The SLA budget utilization reflects the proportion of allowable latency consumed purely by network transport and external dependencies.",
+        "key_factors": [
+          "Geographic round-trip time (RTT) and TLS handshake overhead",
+          "Downstream database query performance and connection pooling",
+          "Tail latency amplification across concurrent microservice calls"
+        ],
+        "js_body": "var target = parseFloat(inputs.a.value); var net = parseFloat(inputs.b.value); var dep = parseFloat(inputs.c.value); if (isNaN(target) || isNaN(net) || isNaN(dep)) { showError('Please enter valid numeric values for all latency components.'); return; } if (target <= 0) { showError('Target Latency SLA must be greater than zero.'); return; } if (net < 0 || dep < 0) { showError('Latency components cannot be negative.'); return; } var externalIo = net + dep; var appBudget = target - externalIo; var utilRate = (externalIo / target) * 100; var primaryStr = (appBudget >= 0 ? appBudget.toFixed(1) + ' ms' : 'Deficit: ' + Math.abs(appBudget).toFixed(1) + ' ms'); var secondaryStr = externalIo.toFixed(1) + ' ms'; var ratioStr = utilRate.toFixed(1) + '%'; setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Enterprise REST Endpoint",
+            "body": "With a 250.0 ms p99 SLA, 65.0 ms allocated to network and gateway hops, and 110.0 ms consumed by SQL queries, the application has an internal processing budget of 75.0 ms. External dependencies and network transport utilize 70.0% of the total latency envelope."
+          },
+          {
+            "heading": "High-Frequency Internal Microservice",
+            "body": "Setting a strict 150.0 ms SLA alongside 40.0 ms of service mesh overhead and 90.0 ms of downstream gRPC dependencies yields an internal application budget of 20.0 ms. This configuration represents an 86.7% budget utilization, requiring tight compute optimization to prevent SLA breaches."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What happens if the calculated application budget is negative?",
+            "a": "A negative budget indicates an architectural SLA deficit where unavoidable network transport and downstream calls exceed your target threshold. To resolve this, you must renegotiate the SLA, co-locate services, introduce caching, or execute downstream dependencies concurrently."
+          },
+          {
+            "q": "Why should latency budgets be calculated at p95 or p99 percentiles instead of averages?",
+            "a": "Averages conceal significant tail latency spikes caused by garbage collection pauses, TCP retransmissions, and resource contention. Designing systems against p95 or p99 metrics ensures that high-percentile user requests still reliably meet contractual response requirements."
+          },
+          {
+            "q": "How does concurrent fan-out affect downstream dependency latency?",
+            "a": "When calling multiple dependencies in parallel, downstream latency is governed by the single slowest dependency rather than their additive sum. However, high-percentile tail latency worsens because the probability of experiencing a slow outlier increases with each parallel call."
+          }
+        ]
+      }
+    },
+    {
+      "id": 416,
+      "category": "Technology, SaaS & AI",
+      "title": "Database Storage Growth Calculator",
+      "slug": "database-storage-growth-calculator",
+      "spec": {
+        "seo_title": "Calculate Future Database Storage Needs – 2026 SaaS Tool",
+        "meta_description": "Estimate your database storage requirements over years using current size, annual growth rate, and projection period. Quick, SaaS‑ready calculations.",
+        "subtitle": "Project how much storage your database will require based on current size, growth rate, and time horizon.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Database Size",
+            "default": "5000",
+            "unit": "GB"
+          },
+          {
+            "id": "b",
+            "label": "Annual Growth Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Projected Storage (GB)",
+        "secondary_label": "Annual Storage Increase (GB)",
+        "ratio_label": "Growth Multiplier",
+        "formula": "Projected = a * Math.pow(1 + b/100, c)",
+        "formula_note": "The formula compounds the current size by the annual growth rate for the number of years specified. It yields the total storage needed at the end of the projection period.",
+        "key_factors": [
+          "Current data volume determines the baseline.",
+          "Growth rate reflects data ingestion and retention policies.",
+          "Projection period captures long‑term planning horizons."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  if (b === -100) { showError('Growth rate cannot be -100%.'); return; }\n  const projected = a * Math.pow(1 + b/100, c);\n  if (!isFinite(projected) || c === 0) { showError('Calculation resulted in an invalid value.'); return; }\n  const annualInc = (projected - a) / c;\n  const ratio = projected / a;\n  const primaryStr = fmtMoney(projected) + ' GB';\n  const secondaryStr = fmtMoney(annualInc) + ' GB/yr';\n  const ratioStr = ratio.toFixed(2) + 'x';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate growth over a decade",
+            "body": "With a current size of 5,000 GB, a 7.5% annual growth, and a 10‑year horizon, the calculator predicts ~10,300 GB total storage, an average increase of ~530 GB per year, and a growth multiplier of 2.06×."
+          },
+          {
+            "heading": "Scenario 2: Aggressive growth over five years",
+            "body": "If the database starts at 5,000 GB, grows at 15% annually, and you look ahead 5 years, projected storage reaches ~10,100 GB, about 1,020 GB added each year, with a multiplier of 2.02×—showing how higher rates accelerate needs."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What units does the calculator use for storage?",
+            "a": "All size inputs and outputs are expressed in gigabytes (GB). The growth rate remains a percentage."
+          },
+          {
+            "q": "Can I use a negative growth rate?",
+            "a": "Yes, a negative rate models data reduction, but it cannot be -100% because that would cause division by zero in the formula."
+          },
+          {
+            "q": "How often should I recalculate my storage needs?",
+            "a": "Re‑run the calculator whenever your ingestion patterns change or you plan a new retention policy to keep forecasts accurate."
+          }
+        ]
+      }
+    },
+    {
+      "id": 417,
+      "category": "Technology, SaaS & AI",
+      "title": "PostgreSQL Database Size Estimator",
+      "slug": "postgresql-database-size-estimator",
+      "spec": {
+        "seo_title": "Estimate PostgreSQL DB Size in 2026 – Quick Calculator",
+        "meta_description": "Calculate future PostgreSQL database storage needs using initial size, annual growth % and retention years. Instant results in GB.",
+        "subtitle": "Predict your PostgreSQL storage footprint over years with simple growth inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Initial DB size",
+            "default": "5000",
+            "unit": "GB"
+          },
+          {
+            "id": "b",
+            "label": "Annual growth rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Retention period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Total Size (GB)",
+        "secondary_label": "Projected Annual Increase (GB)",
+        "ratio_label": "Average Yearly Growth (GB)",
+        "formula": "totalSize = a * (1 + b/100) ^ c",
+        "formula_note": "The formula compounds the initial size by the yearly growth percentage over the retention period. The exponentiation captures exponential growth, yielding the projected total storage requirement.",
+        "key_factors": [
+          "Initial data volume determines the base of the projection.",
+          "Annual growth percentage reflects ingestion and index bloat.",
+          "Retention period sets how many compounding cycles occur."
+        ],
+        "js_body": "function calculate(){\\n  const a = parseFloat(inputs.a.value);\\n  const b = parseFloat(inputs.b.value);\\n  const c = parseFloat(inputs.c.value);\\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\\n    showError('Please enter valid numbers and a non‑zero retention period.');\\n    return;\\n  }\\n  const total = a * Math.pow(1 + b/100, c);\\n  const annualInc = total - a;\\n  const avgGrowth = annualInc / c;\\n  const primaryStr = fmtMoney(total) + ' GB';\\n  const secondaryStr = fmtMoney(annualInc) + ' GB';\\n  const ratioStr = fmtMoney(avgGrowth) + ' GB/yr';\\n  setOutputs(primaryStr, secondaryStr, ratioStr);\\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate growth over 5 years",
+            "body": "With an initial size of 2,000 GB, a 5% yearly growth, and a 5‑year retention, the estimator predicts a total of ~2,553 GB. That's an increase of ~553 GB, averaging about 111 GB per year."
+          },
+          {
+            "heading": "Scenario 2: Aggressive growth over 3 years",
+            "body": "Starting at 8,000 GB with a 10% annual increase for 3 years yields a projected size of ~10,648 GB. The database grows by ~2,648 GB total, or roughly 883 GB each year."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle leap years?",
+            "a": "It treats each year as a full 365‑day cycle; leap days have negligible impact on GB‑level storage forecasts."
+          },
+          {
+            "q": "Can I use the tool for tablespaces with different storage formats?",
+            "a": "Yes, the estimator works on total database size regardless of tablespace layout, as long as you provide the aggregate initial size."
+          },
+          {
+            "q": "What if my growth rate changes over time?",
+            "a": "The current model assumes a constant annual percentage. For variable rates, run separate calculations for each period and sum the results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 418,
+      "category": "Technology, SaaS & AI",
+      "title": "Database Connection Pool Sizing Calculator",
+      "slug": "database-connection-pool-sizing-calculator",
+      "spec": {
+        "seo_title": "Database Connection Pool Sizing Calculator | 2026",
+        "meta_description": "Calculate optimal database connection pool sizes per application node using Little's Law, CPU core bounds, and query latency to prevent pool starvation.",
+        "subtitle": "Determine optimal connection pool sizes per application node based on query latency, traffic throughput, and database CPU core limits.",
+        "inputs": [
+          {
+            "id": "db_cores",
+            "label": "Database CPU Cores",
+            "default": "16",
+            "unit": "cores"
+          },
+          {
+            "id": "peak_qps",
+            "label": "Peak Queries Per Second (QPS)",
+            "default": "2500",
+            "unit": "qps"
+          },
+          {
+            "id": "avg_query_ms",
+            "label": "Average Query Latency",
+            "default": "6",
+            "unit": "ms"
+          },
+          {
+            "id": "app_instances",
+            "label": "App Server Instances / Pods",
+            "default": "5",
+            "unit": "nodes"
+          }
+        ],
+        "primary_label": "Recommended Pool Size Per Node",
+        "secondary_label": "Total Cluster Connections to DB",
+        "ratio_label": "Hardware Capacity Utilization",
+        "formula": "Pool Per Node = ceil((Peak QPS × (Latency ms / 1000) × 1.25 Headroom) / App Instances)",
+        "formula_note": "Calculates required active concurrent sessions using Little's Law with a 25% surge safety margin, distributed across application nodes. Hardware optimal capacity benchmark is calculated as (DB Cores × 2) + 1 based on the empirical PostgreSQL/HikariCP sizing baseline.",
+        "key_factors": [
+          "Average database query execution latency and long-running transaction locks",
+          "Application cluster pod/instance count competing for global database connections",
+          "Database CPU core count and NVMe I/O thread concurrency limits"
+        ],
+        "js_body": "var cores = parseFloat(inputs.db_cores.value);\nvar qps = parseFloat(inputs.peak_qps.value);\nvar latMs = parseFloat(inputs.avg_query_ms.value);\nvar nodes = parseFloat(inputs.app_instances.value);\n\nif (isNaN(cores) || cores <= 0) return showError('DB CPU cores must be greater than zero.');\nif (isNaN(qps) || qps < 0) return showError('Peak QPS must be non-negative.');\nif (isNaN(latMs) || latMs <= 0) return showError('Average query latency must be greater than zero.');\nif (isNaN(nodes) || nodes <= 0 || !Number.isInteger(nodes)) return showError('App instances must be an integer of 1 or more.');\n\nvar activeConns = qps * (latMs / 1000);\nvar bufferedTotal = Math.ceil(activeConns * 1.25);\nvar perNode = Math.max(2, Math.ceil(bufferedTotal / nodes));\nvar totalAllocated = perNode * nodes;\n\nvar hwCapacity = (cores * 2) + 1;\nvar utilRatio = (totalAllocated / hwCapacity) * 100;\n\nvar primaryStr = perNode.toString() + ' conns / node';\nvar secondaryStr = totalAllocated.toString() + ' conns (HW baseline: ' + hwCapacity + ')';\nvar ratioStr = utilRatio.toFixed(1) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "High-Throughput Microservices (5 Nodes)",
+            "body": "At 2,500 peak QPS with 6ms average query execution time across 5 application nodes, Little's Law demands ~15 active connections. Adding 25% headroom requires 19 total connections, resulting in a recommended pool size of 4 connections per node (20 total), operating at 60.6% of a 16-core database baseline."
+          },
+          {
+            "heading": "Monolith with Sub-millisecond Read Cache",
+            "body": "A 2-instance monolith handling 4,000 QPS with 1ms cached query latency needs only 4 active connections plus headroom (5 total). Allocating 3 connections per node yields 6 total database connections, safely below the 17-connection baseline of an 8-core DB."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is a smaller connection pool often faster than a large one?",
+            "a": "Oversized pools lead to CPU context-switching overhead and disk I/O contention on the database engine. Restricting pool size to CPU core limits keeps queries queued in lightweight application memory rather than thrashing database processes."
+          },
+          {
+            "q": "What is the (CPU Cores * 2) + 1 formula?",
+            "a": "Originating from PostgreSQL and HikariCP benchmarks, this formula represents the theoretical hardware maximum where CPU threads remain fully utilized while one connection waits on SSD/disk I/O. Exceeding this threshold without read replicas typically degrades throughput."
+          },
+          {
+            "q": "How does connection pooling interact with serverless autoscaling?",
+            "a": "Serverless architectures create unpredictable surge instances that quickly exhaust database connection limits. Teams should place an intermediary proxy like AWS RDS Proxy or PgBouncer between serverless functions and the primary database."
+          }
+        ]
+      }
+    },
+    {
+      "id": 419,
+      "category": "Technology, SaaS & AI",
+      "title": "Database Query Throughput Calculator",
+      "slug": "database-query-throughput-calculator",
+      "spec": {
+        "seo_title": "Database Query Throughput Calculator: Estimate QPS & Latency (2026)",
+        "meta_description": "Calculate real-time database query throughput (QPS), identify bottlenecks, and estimate latency impact based on concurrency and response time.",
+        "subtitle": "Estimate sustainable query load and latency degradation for your database infrastructure.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Concurrent Users",
+            "default": "100",
+            "unit": "users"
+          },
+          {
+            "id": "b",
+            "label": "Avg Query Duration",
+            "default": "50",
+            "unit": "ms"
+          },
+          {
+            "id": "c",
+            "label": "Queries per User",
+            "default": "10",
+            "unit": "req/min"
+          }
+        ],
+        "primary_label": "Total QPS",
+        "secondary_label": "Active Connections",
+        "ratio_label": "Load Factor",
+        "formula": "QPS = (Users * QueriesPerMin) / 60; Connections = QPS * (Duration / 1000); Load = Connections / Users",
+        "formula_note": "Total QPS is derived by normalizing the aggregate query volume per minute into a per-second rate. Active connections are calculated using Little's Law, multiplying QPS by the average service time in seconds.",
+        "key_factors": [
+          "Query complexity and index efficiency",
+          "Database connection pool limits",
+          "Network latency between app and DB"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values.');\n  return;\n}\n\nif (a <= 0 || b <= 0 || c <= 0) {\n  showError('Values must be greater than zero.');\n  return;\n}\n\nconst qps = (a * c) / 60;\nconst connections = qps * (b / 1000);\nconst loadFactor = connections / a;\n\nconst primaryStr = fmtMoney(qps);\nconst secondaryStr = fmtMoney(connections);\nconst ratioStr = loadFactor.toFixed(2);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard E-commerce Load",
+            "body": "With 100 concurrent users making 10 queries per minute at 50ms latency, the system handles 16.67 QPS. This requires approximately 0.83 active connections, indicating a very low load factor of 0.0083."
+          },
+          {
+            "heading": "High-Traffic Flash Sale",
+            "body": "Increasing concurrent users to 10,000 while keeping the same query rate and latency results in 1,666.67 QPS. The active connections rise to 83.33, but the load factor remains constant at 0.0083, showing linear scalability."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is Total QPS calculated?",
+            "a": "Total QPS is calculated by multiplying the number of concurrent users by the average queries per minute, then dividing by 60 to convert to a per-second rate. This provides a standardized measure of database load."
+          },
+          {
+            "q": "What does the Load Factor represent?",
+            "a": "The Load Factor represents the average number of active database connections per user. It helps determine if the connection pool is sized correctly relative to the user base."
+          },
+          {
+            "q": "Why is Avg Query Duration important?",
+            "a": "Avg Query Duration directly impacts the number of active connections required to sustain a given QPS. Longer queries hold connections open longer, increasing resource consumption."
+          }
+        ]
+      }
+    },
+    {
+      "id": 420,
+      "category": "Technology, SaaS & AI",
+      "title": "Backup Storage Retention Cost Calculator",
+      "slug": "backup-storage-retention-cost-calculator",
+      "spec": {
+        "seo_title": "Backup Storage Retention Cost Calculator – 2026 SaaS Pricing Tool",
+        "meta_description": "Calculate your SaaS backup storage costs over time, factoring in growth and retention. Quick, accurate, and easy to use.",
+        "subtitle": "Estimate the total cost of retaining backup data for your SaaS platform over a chosen period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly storage cost per GB ($)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual data growth rate (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Retention period (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Retention Cost",
+        "secondary_label": "Average Monthly Cost",
+        "ratio_label": "Growth Impact Ratio",
+        "formula": "totalCost = a * 12 * (((1 + b/100)^c - 1) / (b/100))",
+        "formula_note": "The formula sums a geometric series of monthly costs that grow annually by the growth rate. If the growth rate is 0%, the cost simplifies to a * 12 * c.",
+        "key_factors": [
+          "Annual data growth rate",
+          "Retention period",
+          "Monthly storage cost per GB"
+        ],
+        "js_body": "function calculate(inputs){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) return showError('All inputs must be numbers');\n  if(c<=0) return showError('Retention period must be positive');\n  let totalCost;\n  if(b===0){\n    totalCost = a * 12 * c;\n  } else {\n    const r = b/100;\n    totalCost = a * 12 * (((Math.pow(1 + r, c) - 1) / r));\n  }\n  const avgMonthly = totalCost / (12 * c);\n  const ratio = totalCost / (a * 12 * c);\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(avgMonthly);\n  const ratioStr = ratio.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "With a monthly storage cost of $5,000, a 7.5% annual growth rate, and a 10‑year retention period, the total cost is $848,820. The average monthly cost is $7,074, and the growth impact ratio is 1.41."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "Increasing the growth rate to 10% while keeping other parameters the same raises the total cost to $956,220. The average monthly cost rises to $7,968, and the growth impact ratio climbs to 1.59."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the growth impact ratio represent?",
+            "a": "It shows how much more expensive the retention becomes due to data growth compared to a flat cost scenario. A ratio above 1 indicates growth increases total cost."
+          },
+          {
+            "q": "Can I use a non‑integer retention period?",
+            "a": "Yes, the calculator accepts fractional years, but the formula assumes growth compounds annually. For monthly granularity, adjust the growth rate accordingly."
+          },
+          {
+            "q": "Is the monthly storage cost per GB realistic?",
+            "a": "The default $5,000 is a placeholder; replace it with your actual per‑GB monthly cost to get accurate results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 421,
+      "category": "Technology, SaaS & AI",
+      "title": "Disaster Recovery Recovery Time Estimator",
+      "slug": "disaster-recovery-recovery-time-estimator",
+      "spec": {
+        "seo_title": "2026 Disaster Recovery Recovery Time Estimator – Quick RTO Calculator",
+        "meta_description": "Estimate your disaster recovery recovery time and cost in seconds. Input downtime cost, RPO % and backup frequency for an accurate RTO forecast.",
+        "subtitle": "Calculate the expected recovery time, total cost and cost‑per‑hour for your SaaS disaster‑recovery plan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Downtime cost per hour",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Desired Recovery Point Objective (RPO) %",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Backup frequency (hours between backups)",
+            "default": "10",
+            "unit": "hrs"
+          }
+        ],
+        "primary_label": "Estimated Recovery Time",
+        "secondary_label": "Estimated Recovery Cost",
+        "ratio_label": "Cost per Recovery Hour",
+        "formula": "RecoveryTime = (a * (b/100)) / (c * 10)",
+        "formula_note": "The formula multiplies the hourly downtime cost (a) by the RPO fraction (b/100) to get the monetary impact of data loss, then divides by ten times the backup interval (c*10) to convert that impact into hours of recovery. The result is the projected recovery time in hours.",
+        "key_factors": [
+          "Hourly financial impact of service interruption",
+          "Acceptable percentage of data loss (RPO)",
+          "How often backups are taken"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('All inputs must be numeric.');\n    return;\n  }\n  if(c===0){\n    showError('Backup frequency cannot be zero.');\n    return;\n  }\n  const recoveryTime = (a * (b/100)) / (c * 10);\n  if(!isFinite(recoveryTime)){\n    showError('Calculation resulted in an invalid number.');\n    return;\n  }\n  const recoveryCost = recoveryTime * a;\n  const costPerHour = a; // by definition\n  const primaryStr = recoveryTime.toFixed(2) + ' hrs';\n  const secondaryStr = fmtMoney(recoveryCost);\n  const ratioStr = fmtMoney(costPerHour) + '/hr';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate downtime cost",
+            "body": "With a $5,000 hourly downtime cost, a 7.5% RPO and a 10‑hour backup interval, the estimator returns a recovery time of 3.75 hrs, a total recovery cost of $18,750 and a cost‑per‑hour of $5,000."
+          },
+          {
+            "heading": "Scenario 2 – Higher backup frequency",
+            "body": "If the backup frequency improves to 5 hrs while keeping the other inputs the same, recovery time drops to 1.88 hrs, cutting the recovery cost to $9,375 – demonstrating the benefit of more frequent backups."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the formula divide by (c * 10)?",
+            "a": "The factor 10 normalizes the backup interval to a comparable scale with the RPO percentage, turning the monetary impact into an hour estimate."
+          },
+          {
+            "q": "Can I use this estimator for non‑SaaS environments?",
+            "a": "Yes, the calculation is generic; just replace the downtime cost with the appropriate per‑hour loss figure for your industry."
+          },
+          {
+            "q": "What if my backup frequency is less than one hour?",
+            "a": "Enter the fractional hour (e.g., 0.5 for 30 minutes). The calculator will still compute a valid recovery time, provided the value is not zero."
           }
         ]
       }

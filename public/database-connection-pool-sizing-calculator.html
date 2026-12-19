@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Connection Pool Sizing Calculator | 2026</title>
+    <meta name="description" content="Calculate optimal database connection pool sizes per application node using Little&#x27;s Law, CPU core bounds, and query latency to prevent pool starvation.">
+    <link rel="canonical" href="https://metricbench.vercel.app/database-connection-pool-sizing-calculator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Technology, SaaS &amp; AI</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Database Connection Pool Sizing Calculator</span>
+        </div>
+
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                Technology, SaaS &amp; AI
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Database Connection Pool Sizing Calculator
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                Determine optimal connection pool sizes per application node based on query latency, traffic throughput, and database CPU core limits.
+            </p>
+        </div>
+
+        
+
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-db_cores" class="block text-xs font-semibold text-zinc-200 mb-1.5">Database CPU Cores</label>
+                        <div class="relative">
+                            <input id="input-db_cores" type="number" step="any" value="16"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">cores</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-peak_qps" class="block text-xs font-semibold text-zinc-200 mb-1.5">Peak Queries Per Second (QPS)</label>
+                        <div class="relative">
+                            <input id="input-peak_qps" type="number" step="any" value="2500"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">qps</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-avg_query_ms" class="block text-xs font-semibold text-zinc-200 mb-1.5">Average Query Latency</label>
+                        <div class="relative">
+                            <input id="input-avg_query_ms" type="number" step="any" value="6"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">ms</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-app_instances" class="block text-xs font-semibold text-zinc-200 mb-1.5">App Server Instances / Pods</label>
+                        <div class="relative">
+                            <input id="input-app_instances" type="number" step="any" value="5"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">nodes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
+
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
+
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Recommended Pool Size Per Node</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Total Cluster Connections to DB</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Hardware Capacity Utilization</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    Calculates required active concurrent sessions using Little&#x27;s Law with a 25% surge safety margin, distributed across application nodes. Hardware optimal capacity benchmark is calculated as (DB Cores × 2) + 1 based on the empirical PostgreSQL/HikariCP sizing baseline.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    Pool Per Node = ceil((Peak QPS × (Latency ms / 1000) × 1.25 Headroom) / App Instances)
+                </div>
+                <h3 class="text-base font-bold text-white mt-5 mb-2">Key Factors to Watch</h3>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li class="text-sm text-zinc-300 leading-relaxed">Average database query execution latency and long-running transaction locks</li>
+<li class="text-sm text-zinc-300 leading-relaxed">Application cluster pod/instance count competing for global database connections</li>
+<li class="text-sm text-zinc-300 leading-relaxed">Database CPU core count and NVMe I/O thread concurrency limits</li>
+                </ul>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">High-Throughput Microservices (5 Nodes)</div><p class="text-zinc-300 leading-relaxed">At 2,500 peak QPS with 6ms average query execution time across 5 application nodes, Little&#x27;s Law demands ~15 active connections. Adding 25% headroom requires 19 total connections, resulting in a recommended pool size of 4 connections per node (20 total), operating at 60.6% of a 16-core database baseline.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Monolith with Sub-millisecond Read Cache</div><p class="text-zinc-300 leading-relaxed">A 2-instance monolith handling 4,000 QPS with 1ms cached query latency needs only 4 active connections plus headroom (5 total). Allocating 3 connections per node yields 6 total database connections, safely below the 17-connection baseline of an 8-core DB.</p></div>
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div><h3 class="font-bold text-white">Why is a smaller connection pool often faster than a large one?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Oversized pools lead to CPU context-switching overhead and disk I/O contention on the database engine. Restricting pool size to CPU core limits keeps queries queued in lightweight application memory rather than thrashing database processes.</p></div>
+<div><h3 class="font-bold text-white">What is the (CPU Cores * 2) + 1 formula?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Originating from PostgreSQL and HikariCP benchmarks, this formula represents the theoretical hardware maximum where CPU threads remain fully utilized while one connection waits on SSD/disk I/O. Exceeding this threshold without read replicas typically degrades throughput.</p></div>
+<div><h3 class="font-bold text-white">How does connection pooling interact with serverless autoscaling?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Serverless architectures create unpredictable surge instances that quickly exhaust database connection limits. Teams should place an intermediary proxy like AWS RDS Proxy or PgBouncer between serverless functions and the primary database.</p></div>
+                </div>
+            </section>
+        </article>
+
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <a href="/cloud-hosting-monthly-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">Cloud Hosting Monthly Cost Calculator</div></a>
+<a href="/aws-ec2-instance-cost-estimator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">AWS EC2 Instance Cost Estimator</div></a>
+<a href="/aws-s3-storage-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">AWS S3 Storage Cost Calculator</div></a>
+<a href="/cloud-data-transfer-egress-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">Cloud Data Transfer Egress Cost Calculator</div></a>
+<a href="/cloud-database-hosting-cost-estimator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">Cloud Database Hosting Cost Estimator</div></a>
+            </div>
+        </section>
+    
+
+        
+    </main>
+
+    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        (function () {
+            const fieldIds = ["db_cores", "peak_qps", "avg_query_ms", "app_instances"];
+            const defaults = {"db_cores": "16", "peak_qps": "2500", "avg_query_ms": "6", "app_instances": "5"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
+
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
+
+            const toolTitle = "Database Connection Pool Sizing Calculator";
+            const toolSlug = "database-connection-pool-sizing-calculator";
+
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
+
+            function showError(msg) {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
+
+            function clearError() {
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
+
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
+
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }
+
+            function calculate() {
+                try {
+                    var cores = parseFloat(inputs.db_cores.value);
+var qps = parseFloat(inputs.peak_qps.value);
+var latMs = parseFloat(inputs.avg_query_ms.value);
+var nodes = parseFloat(inputs.app_instances.value);
+
+if (isNaN(cores) || cores <= 0) return showError('DB CPU cores must be greater than zero.');
+if (isNaN(qps) || qps < 0) return showError('Peak QPS must be non-negative.');
+if (isNaN(latMs) || latMs <= 0) return showError('Average query latency must be greater than zero.');
+if (isNaN(nodes) || nodes <= 0 || !Number.isInteger(nodes)) return showError('App instances must be an integer of 1 or more.');
+
+var activeConns = qps * (latMs / 1000);
+var bufferedTotal = Math.ceil(activeConns * 1.25);
+var perNode = Math.max(2, Math.ceil(bufferedTotal / nodes));
+var totalAllocated = perNode * nodes;
+
+var hwCapacity = (cores * 2) + 1;
+var utilRatio = (totalAllocated / hwCapacity) * 100;
+
+var primaryStr = perNode.toString() + ' conns / node';
+var secondaryStr = totalAllocated.toString() + ' conns (HW baseline: ' + hwCapacity + ')';
+var ratioStr = utilRatio.toFixed(1) + '%';
+
+setOutputs(primaryStr, secondaryStr, ratioStr);
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
+
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
+
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
+
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
+
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
+
+            calculate();
+        })();
+    </script>
+</body>
+</html>

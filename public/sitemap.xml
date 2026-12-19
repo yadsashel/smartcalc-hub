@@ -417,4 +417,12 @@
 <url><loc>https://metricbench.vercel.app/web-server-capacity-estimator.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/concurrent-users-capacity-calculator.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/api-rate-limit-capacity-calculator.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/api-request-cost-calculator.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/api-latency-budget-calculator.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/database-storage-growth-calculator.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/postgresql-database-size-estimator.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/database-connection-pool-sizing-calculator.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/database-query-throughput-calculator.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/backup-storage-retention-cost-calculator.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/disaster-recovery-recovery-time-estimator.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
 </urlset>
