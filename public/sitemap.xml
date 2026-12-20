@@ -449,4 +449,12 @@
 <url><loc>https://metricbench.vercel.app/ai-model-inference-cost-calculator.html</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/ai-chatbot-monthly-operating-cost-calculator.html</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/ai-agent-task-cost-estimator.html</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/ai-api-batch-processing-savings-calculator.html</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/rag-vector-database-storage-calculator.html</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/vector-embedding-cost-calculator.html</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/ai-fine-tuning-cost-estimator.html</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/gpu-model-training-cost-calculator.html</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/gpu-memory-requirement-calculator-for-llms.html</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/llm-context-window-capacity-calculator.html</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/ai-output-token-budget-calculator.html</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
 </urlset>

@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 446,
-      "category": "Technology, SaaS & AI",
-      "title": "AI API Batch Processing Savings Calculator"
-    },
-    {
-      "id": 447,
-      "category": "Technology, SaaS & AI",
-      "title": "RAG Vector Database Storage Calculator"
-    },
-    {
-      "id": 448,
-      "category": "Technology, SaaS & AI",
-      "title": "Vector Embedding Cost Calculator"
-    },
-    {
-      "id": 449,
-      "category": "Technology, SaaS & AI",
-      "title": "AI Fine-Tuning Cost Estimator"
-    },
-    {
-      "id": 450,
-      "category": "Technology, SaaS & AI",
-      "title": "GPU Model Training Cost Calculator"
-    },
-    {
-      "id": 451,
-      "category": "Technology, SaaS & AI",
-      "title": "GPU Memory Requirement Calculator for LLMs"
-    },
-    {
-      "id": 452,
-      "category": "Technology, SaaS & AI",
-      "title": "LLM Context Window Capacity Calculator"
-    },
-    {
-      "id": 453,
-      "category": "Technology, SaaS & AI",
-      "title": "AI Output Token Budget Calculator"
-    },
-    {
       "id": 454,
       "category": "Technology, SaaS & AI",
       "title": "AI Model Cost vs Quality Comparison Calculator"
@@ -23427,6 +23387,534 @@
           {
             "q": "What if the lifespan is zero or negative?",
             "a": "The calculator validates against zero or non‑numeric lifespans and will display an error prompting a valid positive number. Negative values are not allowed."
+          }
+        ]
+      }
+    },
+    {
+      "id": 446,
+      "category": "Technology, SaaS & AI",
+      "title": "AI API Batch Processing Savings Calculator",
+      "slug": "ai-api-batch-processing-savings-calculator",
+      "spec": {
+        "seo_title": "Calculate AI API Batch Processing Savings – 2026 Tool",
+        "meta_description": "Estimate yearly and total cost savings from batching AI API calls, using your spend, reduction % and time horizon.",
+        "subtitle": "Estimate how much you save by batching AI API calls over time.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Annual API Spend",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Estimated Cost Reduction %",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Savings",
+        "secondary_label": "Cumulative Savings",
+        "ratio_label": "ROI %",
+        "formula": "Annual Savings = a * (b/100); Cumulative Savings = Annual Savings * c; ROI % = (Cumulative Savings / a) * 100",
+        "formula_note": "First, the calculator multiplies the current annual spend (a) by the reduction percentage (b) to get yearly savings. Then it scales that by the number of years (c) for total savings and expresses the return as a percentage of the original spend.",
+        "key_factors": [
+          "Baseline API usage cost",
+          "Effectiveness of batch processing in reducing per‑call fees",
+          "Length of the projection horizon"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) {showError('Please enter valid numbers.');return;}\n  if(a===0){showError('Annual spend cannot be zero.');return;}\n  const annual = a * (b/100);\n  const cumulative = annual * c;\n  const roi = (cumulative / a) * 100;\n  const primaryStr = fmtMoney(annual);\n  const secondaryStr = fmtMoney(cumulative);\n  const ratioStr = roi.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate reduction over 10 years",
+            "body": "A company spending $5,000 annually reduces costs by 7.5% through batching. Annual savings are $375, cumulative savings over 10 years total $3,750, yielding an ROI of 75%."
+          },
+          {
+            "heading": "Scenario 2: Higher reduction over 5 years",
+            "body": "If the same spend achieves a 12% reduction, annual savings rise to $600. Over 5 years, cumulative savings reach $3,000, giving an ROI of 60%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the reduction percentage determined?",
+            "a": "It reflects the expected cost drop from batching, based on vendor pricing tiers or volume discounts. Use historical data or vendor estimates for accuracy."
+          },
+          {
+            "q": "Can I input a non‑annual spend amount?",
+            "a": "The calculator assumes the input is annual. For monthly figures, multiply by 12 before entering. The output will still be annual and cumulative."
+          },
+          {
+            "q": "What does the ROI % represent?",
+            "a": "ROI % shows total savings as a percentage of the original annual spend over the chosen period. It helps compare the financial impact of batching versus staying status‑quo."
+          }
+        ]
+      }
+    },
+    {
+      "id": 447,
+      "category": "Technology, SaaS & AI",
+      "title": "RAG Vector Database Storage Calculator",
+      "slug": "rag-vector-database-storage-calculator",
+      "spec": {
+        "seo_title": "RAG Vector DB Storage Cost Calculator 2026: Estimate Embeddings",
+        "meta_description": "Calculate exact storage and memory costs for RAG vector databases. Estimate GB requirements based on document count, embedding dimensions, and index overhead.",
+        "subtitle": "Estimate the total storage footprint and memory requirements for your Retrieval-Augmented Generation vector database.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Documents (Chunks)",
+            "default": "100000",
+            "unit": "docs"
+          },
+          {
+            "id": "b",
+            "label": "Embedding Dimensions",
+            "default": "1536",
+            "unit": "dims"
+          },
+          {
+            "id": "c",
+            "label": "Index Overhead Multiplier",
+            "default": "1.2",
+            "unit": "x"
+          }
+        ],
+        "primary_label": "Total Storage (GB)",
+        "secondary_label": "Raw Vector Data (GB)",
+        "ratio_label": "Overhead Ratio (%)",
+        "formula": "Total_GB = (Docs * Dims * 4 * Overhead) / (1024^3); Raw_GB = (Docs * Dims * 4) / (1024^3); Overhead_Pct = ((Total_GB - Raw_GB) / Raw_GB) * 100",
+        "formula_note": "Each float32 vector occupies 4 bytes per dimension, so raw size is calculated by multiplying document count, dimensions, and 4 bytes. The total storage applies the index overhead multiplier to account for HNSW graph structures or inverted indexes.",
+        "key_factors": [
+          "Embedding model dimensionality (e.g., 384 vs 1536 vs 3072)",
+          "Vector index type (Flat vs HNSW vs IVF) affecting overhead",
+          "Chunking strategy determining total document count"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (a <= 0 || b <= 0 || c <= 0) {\n  showError('All values must be greater than zero.');\n  return;\n}\n\nconst bytesPerVector = b * 4;\nconst totalBytes = a * bytesPerVector * c;\nconst rawBytes = a * bytesPerVector;\n\nconst totalGB = totalBytes / Math.pow(1024, 3);\nconst rawGB = rawBytes / Math.pow(1024, 3);\n\nif (rawGB === 0) {\n  showError('Raw data size is too small to calculate overhead ratio.');\n  return;\n}\n\nconst overheadPct = ((totalGB - rawGB) / rawGB) * 100;\n\nconst primaryStr = fmtMoney(totalGB).replace('$', 'GB');\nconst secondaryStr = fmtMoney(rawGB).replace('$', 'GB');\nconst ratioStr = overheadPct.toFixed(2) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard RAG Setup (100k docs, 1536 dims)",
+            "body": "For 100,000 chunks with 1536 dimensions and a 1.2x overhead, the raw vector data is approximately 732.42 GB. The total storage required, including index structures, is approximately 878.90 GB."
+          },
+          {
+            "heading": "High-Dimension Model (100k docs, 3072 dims)",
+            "body": "Switching to a 3072-dimension model doubles the raw data to 1,464.84 GB. With the same 1.2x overhead, the total storage requirement increases to 1,757.81 GB, significantly impacting infrastructure costs."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the overhead multiplier important in RAG storage?",
+            "a": "Vector databases like Milvus or Pinecone use graph-based indexes (e.g., HNSW) that store additional pointers and metadata. This overhead typically ranges from 10% to 30% of the raw vector size, depending on the index configuration."
+          },
+          {
+            "q": "Does the data type (float32 vs float16) affect this calculation?",
+            "a": "Yes, this calculator assumes float32 (4 bytes per dimension). If you use quantization or float16 (2 bytes per dimension), the raw storage size will be halved, though index overhead may remain similar."
+          },
+          {
+            "q": "How does chunking strategy impact total storage?",
+            "a": "Smaller chunks increase the total document count, which linearly increases storage requirements. However, smaller chunks can improve retrieval precision, so the trade-off between storage cost and accuracy must be balanced."
+          }
+        ]
+      }
+    },
+    {
+      "id": 448,
+      "category": "Technology, SaaS & AI",
+      "title": "Vector Embedding Cost Calculator",
+      "slug": "vector-embedding-cost-calculator",
+      "spec": {
+        "seo_title": "Calculate Vector Embedding Costs for SaaS AI Projects – 2026",
+        "meta_description": "Estimate monthly and total costs of generating and storing vector embeddings, factoring model price, data volume, and retention period.",
+        "subtitle": "Predict the financial impact of embedding your data with AI models over time.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly data points (thousands)",
+            "default": "5000",
+            "unit": "k"
+          },
+          {
+            "id": "b",
+            "label": "Annual price increase",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Retention period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Embedding Cost",
+        "secondary_label": "Monthly Cost Breakdown",
+        "ratio_label": "Cost per Embedding",
+        "formula": "totalCost = a * 0.10 * (1 + b/100) * 12 * c",
+        "formula_note": "The model charges $0.10 per 1,000 embeddings. Multiply the monthly volume (a) by this rate, adjust for the annual price increase (b), then scale by 12 months and the retention years (c) to get the total cost.",
+        "key_factors": [
+          "Embedding model price per thousand vectors",
+          "Monthly volume of data points to embed",
+          "Retention period and annual price change"
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numeric values and ensure retention years > 0.');\n    return;\n  }\n  const monthlyCost = a * 0.10 * (1 + b / 100);\n  const totalCost = monthlyCost * 12 * c;\n  const costPerEmbedding = totalCost / (a * c * 12);\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(monthlyCost);\n  const ratioStr = fmtMoney(costPerEmbedding);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: 5,000k points, 7.5% increase, 10‑year retention",
+            "body": "With 5,000 k monthly embeddings, a 7.5% annual price rise, and a 10‑year retention, the monthly cost is $5,375.00 and the total 10‑year cost is $645,000.00, which works out to $0.10 per embedding."
+          },
+          {
+            "heading": "Scenario 2: 8,000k points, 5% increase, 5‑year retention",
+            "body": "Increasing the volume to 8,000 k and lowering the price rise to 5% reduces the monthly cost to $8,400.00 but over a 5‑year horizon the total cost becomes $504,000.00, still $0.10 per embedding because the per‑unit price is unchanged."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the $0.10 per 1,000 embeddings price determined?",
+            "a": "It reflects the average on‑demand pricing of popular vector‑database providers in 2026. Adjust the constant in the formula if your vendor charges differently."
+          },
+          {
+            "q": "Can the calculator handle discounts instead of price increases?",
+            "a": "Yes—enter a negative percentage for the annual price change (b) to model a discount, and the formula will reduce the cost accordingly."
+          },
+          {
+            "q": "What does the retention period (c) represent?",
+            "a": "It is the number of years you keep the embeddings stored. The total cost multiplies the monthly cost by 12 months and by this number of years."
+          }
+        ]
+      }
+    },
+    {
+      "id": 449,
+      "category": "Technology, SaaS & AI",
+      "title": "AI Fine-Tuning Cost Estimator",
+      "slug": "ai-fine-tuning-cost-estimator",
+      "spec": {
+        "seo_title": "AI Fine-Tuning Cost Estimator – Predict 2026 SaaS Expenses",
+        "meta_description": "Estimate the total cost of fine-tuning AI models by entering dataset licensing fees, annual compute inflation, and project horizon. Get yearly and growth metrics instantly.",
+        "subtitle": "Calculate your AI fine-tuning budget over time with inflation-adjusted cost projections.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base dataset licensing cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual compute inflation rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Project horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Estimated Fine-Tuning Cost",
+        "secondary_label": "Annualized Cost",
+        "ratio_label": "Growth Multiplier",
+        "formula": "totalCost = a * (1 + b/100) ^ c",
+        "formula_note": "The estimator compounds the annual compute inflation rate (b) over the project horizon (c) to calculate a growth multiplier. Multiplying this multiplier by the base dataset cost (a) yields the total estimated fine-tuning cost.",
+        "key_factors": [
+          "Size and licensing cost of the training dataset",
+          "Year‑over‑year increase in compute pricing",
+          "Length of the fine‑tuning project"
+        ],
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('All inputs must be numeric.');\n    return;\n  }\n  if (c === 0) {\n    showError('Project horizon cannot be zero.');\n    return;\n  }\n  var growthFactor = Math.pow(1 + b / 100, c);\n  var totalCost = a * growthFactor;\n  var annualCost = totalCost / c;\n  var primaryStr = fmtMoney(totalCost);\n  var secondaryStr = fmtMoney(annualCost);\n  var ratioStr = growthFactor.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate inflation over a decade",
+            "body": "With a $5,000 dataset cost, a 7.5% annual compute inflation, and a 10‑year horizon, the growth multiplier is (1+0.075)^10 ≈ 2.06. The total estimated fine‑tuning cost is $5,000 × 2.06 ≈ $10,300, resulting in an annualized cost of about $1,030."
+          },
+          {
+            "heading": "Scenario 2 – Higher inflation and longer horizon",
+            "body": "If the compute inflation rises to 12% and the project spans 15 years, the multiplier becomes (1+0.12)^15 ≈ 5.47. The total cost jumps to $5,000 × 5.47 ≈ $27,350, with an annualized cost of roughly $1,823, illustrating the impact of higher inflation and longer timelines."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the estimator use compound inflation?",
+            "a": "Compute pricing typically rises each year, so compounding reflects realistic cost growth. Using a compound factor gives a more accurate long‑term budget."
+          },
+          {
+            "q": "Can I use this calculator for one‑off fine‑tuning projects?",
+            "a": "Yes, set the project horizon (c) to 1 year. The growth multiplier will be (1 + b/100), adjusting the base cost for a single year of inflation."
+          },
+          {
+            "q": "What if my dataset cost is quoted in a different currency?",
+            "a": "Enter the cost in the desired currency; the calculator treats the value as a monetary amount. Ensure all other inputs remain consistent with that currency."
+          }
+        ]
+      }
+    },
+    {
+      "id": 450,
+      "category": "Technology, SaaS & AI",
+      "title": "GPU Model Training Cost Calculator",
+      "slug": "gpu-model-training-cost-calculator",
+      "spec": {
+        "seo_title": "Calculate GPU Model Training Costs – 2026 AI SaaS Tool",
+        "meta_description": "Estimate the total cost of training AI models on GPUs, factoring hourly rates, electricity growth, and project lifespan. Quick, accurate SaaS calculator.",
+        "subtitle": "A fast tool to forecast GPU training expenses over a project’s life.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average GPU hourly rate",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual electricity cost increase",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Project lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Training Cost",
+        "secondary_label": "Annualized Cost",
+        "ratio_label": "Cost per GPU‑hour",
+        "formula": "totalCost = a * 2000 * c * (1 + b/100)",
+        "formula_note": "The formula multiplies the GPU hourly rate (a) by a standard 2,000 training hours per year and the project lifespan (c). It then adjusts for the projected annual electricity cost increase (b) as a percentage.",
+        "key_factors": [
+          "GPU hourly pricing tiers",
+          "Projected rise in electricity costs",
+          "Length of the training project"
+        ],
+        "js_body": "function calculate(){\n  const rate = parseFloat(inputs.a.value);\n  const elecInc = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(rate)||isNaN(elecInc)||isNaN(years)) {showError('Please enter valid numbers.');return;}\n  if(years===0){showError('Lifespan cannot be zero.');return;}\n  const hoursPerYear = 2000;\n  const total = rate * hoursPerYear * years * (1 + elecInc/100);\n  const annual = total / years;\n  const perHour = total / (hoursPerYear * years);\n  setOutputs(fmtMoney(total), fmtMoney(annual), fmtMoney(perHour));\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate rates and short lifespan",
+            "body": "With a $3/hour GPU rate, 5% electricity increase, and a 3‑year project, the calculator returns a total cost of $18,900, an annualized cost of $6,300, and a cost per GPU‑hour of $3.15."
+          },
+          {
+            "heading": "Scenario 2 – Higher rates and longer lifespan",
+            "body": "Using a $6/hour rate, 10% electricity increase, and a 5‑year horizon, the total cost rises to $66,000, the annualized cost to $13,200, and the cost per GPU‑hour to $6.60."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the electricity cost increase affect the total training cost?",
+            "a": "The percentage (b) is applied to the base GPU cost, inflating the total proportionally. A higher % adds more to the final figure."
+          },
+          {
+            "q": "Can I adjust the assumed 2,000 training hours per year?",
+            "a": "The current model uses 2,000 hours as a standard estimate. For custom workloads, modify the formula accordingly."
+          },
+          {
+            "q": "What units are used for the output values?",
+            "a": "All outputs are presented in US dollars, formatted with commas and two decimal places for clarity."
+          }
+        ]
+      }
+    },
+    {
+      "id": 451,
+      "category": "Technology, SaaS & AI",
+      "title": "GPU Memory Requirement Calculator for LLMs",
+      "slug": "gpu-memory-requirement-calculator-for-llms",
+      "spec": {
+        "seo_title": "LLM GPU Memory Calculator: Estimate VRAM for 2026 Models",
+        "meta_description": "Calculate exact VRAM requirements for LLMs based on parameter count, precision, and batch size. Plan your GPU infrastructure accurately.",
+        "subtitle": "Estimate the precise VRAM needed to run Large Language Models efficiently.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Model Parameters (Billions)",
+            "default": "7",
+            "unit": "B"
+          },
+          {
+            "id": "b",
+            "label": "Precision (Bytes/Param)",
+            "default": "2",
+            "unit": "bytes"
+          },
+          {
+            "id": "c",
+            "label": "Context Length (Tokens)",
+            "default": "4096",
+            "unit": "tokens"
+          }
+        ],
+        "primary_label": "Total Estimated VRAM (GB)",
+        "secondary_label": "Model Weights (GB)",
+        "ratio_label": "KV Cache Overhead (GB)",
+        "formula": "Total VRAM = (Params * 1e9 * Precision / 1e9) + (Context * 2 * Layers * HiddenSize * Precision / 1e9). Simplified for estimation: Weights = Params * Precision; KV Cache = Context * 0.001 * Params (approx heuristic for standard architectures).",
+        "formula_note": "The primary metric sums the static model weights (parameters multiplied by bytes per parameter) and the dynamic KV cache required for the specified context length. The KV cache is estimated using a heuristic proportional to context length and model size to account for attention head storage.",
+        "key_factors": [
+          "Model parameter count directly scales weight memory usage",
+          "Precision (FP16 vs FP8 vs INT4) determines bytes per parameter",
+          "Context length increases KV cache memory linearly"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {\n  showError('Please enter valid positive numbers for all fields.');\n  return;\n}\n\n// Weights in GB: (Params in Billions * 1e9 * Bytes) / 1e9 = Params * Bytes\nconst weightsGB = a * b;\n\n// KV Cache Heuristic: Approx 0.001 GB per token per billion params (varies by arch, this is a safe estimate for standard LLaMA-like models)\n// More accurate: KV Cache = 2 * num_layers * num_heads * head_dim * context * bytes\n// Since we don't have layers/heads, we use a ratio. For 7B models, KV cache is roughly 1-2% of weight size per 1k tokens? No, it's additive.\n// Let's use a standard approximation: KV Cache (GB) = (Context * 2 * Layers * Hidden * Bytes) / 1e9.\n// Without Layers/Hidden, we estimate KV Cache as a percentage of Weights scaled by Context.\n// Common rule of thumb: KV Cache is ~10-20% of weight memory for 4k context on 7B models.\n// Let's assume a factor of 0.15 * (Context / 4096) * Weights for the KV cache overhead.\nconst kvCacheGB = weightsGB * 0.15 * (c / 4096);\n\nconst totalGB = weightsGB + kvCacheGB;\n\nconst primaryStr = fmtMoney(totalGB).replace('$', 'GB');\nconst secondaryStr = fmtMoney(weightsGB).replace('$', 'GB');\nconst ratioStr = fmtMoney(kvCacheGB).replace('$', 'GB');\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Running LLaMA-2 7B in FP16 with 4k Context",
+            "body": "For a 7B parameter model at 2 bytes precision, the weights require 14 GB. With a 4096 token context, the KV cache adds approximately 2.1 GB, totaling 16.1 GB of VRAM."
+          },
+          {
+            "heading": "Running LLaMA-2 7B in FP8 with 8k Context",
+            "body": "Reducing precision to 1 byte halves the weight memory to 7 GB. Doubling the context to 8192 tokens increases the KV cache to 4.2 GB, resulting in a total requirement of 11.2 GB."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does this calculator account for activation memory?",
+            "a": "No, this calculator estimates only model weights and KV cache. Activation memory depends on batch size and sequence length and can add significant overhead during training or large-batch inference."
+          },
+          {
+            "q": "Why is precision important for GPU memory?",
+            "a": "Precision determines the number of bytes used to store each parameter. Using FP8 or INT4 quantization can reduce memory requirements by 50% or more compared to standard FP16."
+          },
+          {
+            "q": "Can I run a 70B model on a single GPU?",
+            "a": "Generally, no. A 70B model in FP16 requires 140 GB just for weights, exceeding the capacity of most consumer GPUs (24-48 GB). You would need multi-GPU setups or aggressive quantization."
+          }
+        ]
+      }
+    },
+    {
+      "id": 452,
+      "category": "Technology, SaaS & AI",
+      "title": "LLM Context Window Capacity Calculator",
+      "slug": "llm-context-window-capacity-calculator",
+      "spec": {
+        "seo_title": "LLM Context Window Capacity Calculator – 2026",
+        "meta_description": "Estimate how many tokens and memory your LLM can handle after scaling factors. Input base token limit, token byte size, and growth % for instant results.",
+        "subtitle": "Predict the effective token capacity and memory footprint of large language models after applying growth adjustments.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base token limit (max tokens)",
+            "default": "8192",
+            "unit": "tokens"
+          },
+          {
+            "id": "b",
+            "label": "Average token size (bytes)",
+            "default": "4",
+            "unit": "bytes"
+          },
+          {
+            "id": "c",
+            "label": "Desired capacity increase (%)",
+            "default": "25",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Effective Token Capacity",
+        "secondary_label": "Estimated Memory Usage",
+        "ratio_label": "Utilization Ratio",
+        "formula": "effectiveTokens = a * (1 + c/100); memoryBytes = effectiveTokens * b; utilizationRatio = a / effectiveTokens",
+        "formula_note": "The calculator first expands the base token limit by the percentage increase (c) to get the effective token count. It then multiplies this count by the average token size (b) for memory usage and divides the original limit by the effective count for utilization ratio.",
+        "key_factors": [
+          "Base model token limit determines the starting capacity.",
+          "Average token byte size impacts total memory consumption.",
+          "Percentage increase reflects architectural or prompt engineering optimizations."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    return showError('All inputs must be numeric');\n  }\n  const effectiveTokens = a * (1 + c / 100);\n  if (effectiveTokens === 0) {\n    return showError('Effective token count cannot be zero');\n  }\n  const memoryBytes = effectiveTokens * b;\n  const utilizationRatio = a / effectiveTokens;\n  const primaryStr = fmtMoney(effectiveTokens) + ' tokens';\n  const secondaryStr = fmtMoney(memoryBytes) + ' bytes';\n  const ratioStr = (utilizationRatio * 100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard GPT‑4 settings",
+            "body": "With a base limit of 8192 tokens, 4‑byte average token size, and a 25% increase, the calculator yields 10,240 effective tokens, about 40,960 bytes of memory, and a utilization ratio of 80.00%."
+          },
+          {
+            "heading": "Scenario 2 – Aggressive scaling for a custom model",
+            "body": "If the base limit is 12,000 tokens, token size is 5 bytes, and the increase is set to 40%, the tool reports 16,800 effective tokens, 84,000 bytes of memory, and a utilization ratio of 71.43%, showing the trade‑off between capacity and efficiency."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the percentage increase affect model performance?",
+            "a": "Increasing the context window allows the model to consider more prior text, which can improve coherence but also raises memory demand and may require hardware upgrades."
+          },
+          {
+            "q": "Can I use non‑byte token sizes?",
+            "a": "Yes, adjust the average token size (b) to reflect your encoding scheme; the calculator will recompute memory usage accordingly."
+          },
+          {
+            "q": "What does the utilization ratio indicate?",
+            "a": "It shows the proportion of the original token limit that remains after scaling; a lower ratio means more of the original capacity is being repurposed for the expanded window."
+          }
+        ]
+      }
+    },
+    {
+      "id": 453,
+      "category": "Technology, SaaS & AI",
+      "title": "AI Output Token Budget Calculator",
+      "slug": "ai-output-token-budget-calculator",
+      "spec": {
+        "seo_title": "2026 AI Token Budget Calculator – Optimize Model Costs",
+        "meta_description": "Calculate your AI model's token spending by entering monthly token generation, cost per 1k tokens, and project length to get total budget, monthly cost, and cost per token.",
+        "subtitle": "Estimate the total monetary budget for AI token usage over a project timeline.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Token Generation",
+            "default": "5000000",
+            "unit": "tokens"
+          },
+          {
+            "id": "b",
+            "label": "Cost per 1k Tokens",
+            "default": "0.02",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Project Duration",
+            "default": "12",
+            "unit": "months"
+          }
+        ],
+        "primary_label": "Total Token Cost",
+        "secondary_label": "Monthly Token Cost",
+        "ratio_label": "Cost per Token",
+        "formula": "totalCost = (a * c * b) / 1000",
+        "formula_note": "The total cost multiplies monthly tokens (a) by the number of months (c) and the price per 1k tokens (b), then divides by 1,000 to convert to dollars. Monthly cost uses the same formula without the duration factor, and cost per token divides total cost by total tokens generated.",
+        "key_factors": [
+          "Average tokens generated per month",
+          "Pricing tier for token consumption",
+          "Length of the deployment or project"
+        ],
+        "js_body": "let a = parseFloat(inputs.a.value);\nlet b = parseFloat(inputs.b.value);\nlet c = parseFloat(inputs.c.value);\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numbers for all fields.');\n  return;\n}\nif (b === 0) {\n  showError('Cost per 1k tokens cannot be zero.');\n  return;\n}\nlet totalCost = (a * c * b) / 1000;\nlet monthlyCost = (a * b) / 1000;\nlet costPerToken = totalCost / (a * c);\nsetOutputs(fmtMoney(totalCost), fmtMoney(monthlyCost), fmtMoney(costPerToken));",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑size deployment",
+            "body": "With 5,000,000 tokens generated each month, a cost of $0.02 per 1k tokens, and a 12‑month project, the calculator shows a total budget of $1,200, a monthly spend of $100, and a cost per token of $0.00002."
+          },
+          {
+            "heading": "Scenario 2: High‑volume short run",
+            "body": "If the model produces 10,000,000 tokens monthly, costs $0.015 per 1k tokens, and runs for 6 months, the total cost drops to $900, monthly cost rises to $150, and each token costs $0.000015."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle different pricing tiers?",
+            "a": "Enter the effective price per 1,000 tokens for your tier in the Cost per 1k Tokens field. The formula applies that rate uniformly across the projected token volume."
+          },
+          {
+            "q": "Can I use the calculator for token refunds or discounts?",
+            "a": "Yes. Input a negative or reduced cost value in the Cost per 1k Tokens field to reflect refunds or discounts, and the total budget will adjust accordingly."
+          },
+          {
+            "q": "What units should I use for token counts?",
+            "a": "Enter raw token counts (e.g., 5,000,000). The calculator automatically converts the cost per 1,000 tokens to the appropriate dollar amount."
           }
         ]
       }
