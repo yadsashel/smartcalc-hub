@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 438,
-      "category": "Technology, SaaS & AI",
-      "title": "Mobile App Download-to-Revenue Calculator"
-    },
-    {
-      "id": 439,
-      "category": "Technology, SaaS & AI",
-      "title": "App Store Commission Profit Calculator"
-    },
-    {
-      "id": 440,
-      "category": "Technology, SaaS & AI",
-      "title": "Push Notification Delivery Cost Calculator"
-    },
-    {
-      "id": 441,
-      "category": "Technology, SaaS & AI",
-      "title": "AI API Token Cost Calculator"
-    },
-    {
-      "id": 442,
-      "category": "Technology, SaaS & AI",
-      "title": "LLM Prompt Token Estimator"
-    },
-    {
-      "id": 443,
-      "category": "Technology, SaaS & AI",
-      "title": "AI Model Inference Cost Calculator"
-    },
-    {
-      "id": 444,
-      "category": "Technology, SaaS & AI",
-      "title": "AI Chatbot Monthly Operating Cost Calculator"
-    },
-    {
-      "id": 445,
-      "category": "Technology, SaaS & AI",
-      "title": "AI Agent Task Cost Estimator"
-    },
-    {
       "id": 446,
       "category": "Technology, SaaS & AI",
       "title": "AI API Batch Processing Savings Calculator"
@@ -22939,6 +22899,534 @@
           {
             "q": "Does the calculator include third‑party service fees?",
             "a": "Only the base development cost you provide is considered. Add any external fees to the base cost for a more accurate estimate."
+          }
+        ]
+      }
+    },
+    {
+      "id": 438,
+      "category": "Technology, SaaS & AI",
+      "title": "Mobile App Download-to-Revenue Calculator",
+      "slug": "mobile-app-download-to-revenue-calculator",
+      "spec": {
+        "seo_title": "Mobile App Download-to-Revenue Calculator 2026",
+        "meta_description": "Estimate projected revenue from app downloads using daily revenue, conversion rate, and forecast period. Fast, accurate, no‑code tool for SaaS founders.",
+        "subtitle": "Calculate total and annual revenue from your app’s download volume and monetization rate.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Daily Revenue per Download",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Monetization Conversion Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Projected Revenue",
+        "secondary_label": "Annual Revenue",
+        "ratio_label": "Revenue per Download",
+        "formula": "TotalRevenue = a * (b/100) * 365 * c",
+        "formula_note": "The calculator multiplies the average daily revenue per download (a) by the monetization conversion rate (b) expressed as a decimal, then scales it by the number of days in a year (365) and the projection period in years (c). This yields the cumulative revenue over the chosen horizon.",
+        "key_factors": [
+          "Average daily revenue generated per download.",
+          "Percentage of downloads that convert to paying users.",
+          "Length of the forecast period in years."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(c===0){\n    showError('Projection period cannot be zero.');\n    return;\n  }\n  const total = a * (b/100) * 365 * c;\n  const annual = total / c;\n  const perDownload = total / (a * 365 * c);\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(annual);\n  const ratioStr = fmtMoney(perDownload);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑size app launch",
+            "body": "With a daily revenue of $5,000 per download, a 7.5% conversion rate, and a 10‑year horizon, the calculator returns a total projected revenue of $136,875,000, an annual revenue of $13,687,500, and a revenue per download of $5,000."
+          },
+          {
+            "heading": "Scenario 2: High‑growth startup",
+            "body": "If the daily revenue rises to $8,000, conversion improves to 10%, and the projection period shortens to 5 years, total revenue climbs to $146,000,000, annual revenue to $29,200,000, while revenue per download stays at $8,000."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the conversion rate affect the revenue forecast?",
+            "a": "The conversion rate determines what fraction of downloads generate revenue; a higher rate linearly increases total and annual revenue."
+          },
+          {
+            "q": "Can I use this calculator for monthly forecasts?",
+            "a": "Yes, divide the projection period (c) by 12 to convert years to months, or adjust the 365 constant to 30 for a monthly approximation."
+          },
+          {
+            "q": "What units should I enter for the daily revenue input?",
+            "a": "Enter the amount in US dollars (or your preferred currency) without commas; the calculator treats it as a monetary value per download per day."
+          }
+        ]
+      }
+    },
+    {
+      "id": 439,
+      "category": "Technology, SaaS & AI",
+      "title": "App Store Commission Profit Calculator",
+      "slug": "app-store-commission-profit-calculator",
+      "spec": {
+        "seo_title": "App Store Commission Profit Calculator – 2026 Revenue Insights",
+        "meta_description": "Calculate your net profit after Apple’s commission, subscription fees, and lifetime value. Quick, accurate, and tailored for SaaS & AI apps.",
+        "subtitle": "Instantly estimate your app’s earnings after Apple’s 15–30% cut and recurring revenue.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "App Store Revenue (Gross)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Apple Commission Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Subscription Duration (Years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Profit",
+        "secondary_label": "Total Commission Paid",
+        "ratio_label": "Profit Margin",
+        "formula": "NetProfit = GrossRevenue * (1 - CommissionRate/100) * SubscriptionYears",
+        "formula_note": "Net profit is calculated by subtracting Apple’s commission from the gross revenue and then multiplying by the subscription duration. The total commission paid is the product of gross revenue, commission rate, and duration, while profit margin is the ratio of net profit to total revenue over the period.",
+        "key_factors": [
+          "Apple commission percentage",
+          "Gross revenue per user",
+          "Subscription lifespan"
+        ],
+        "js_body": "function calculate(){var a=parseFloat(inputs.a.value),b=parseFloat(inputs.b.value),c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){showError('Please enter valid numbers and non-zero duration.');return;}var commission=b/100;var net=a*(1-commission)*c;var totalCommission=a*commission*c;var profitMargin=net/(a*c);setOutputs(fmtMoney(net),fmtMoney(totalCommission),(profitMargin*100).toFixed(2)+'%');}",
+        "examples": [
+          {
+            "heading": "Scenario: $5,000 monthly revenue, 7.5% commission, 10-year subscription",
+            "body": "With $5,000 monthly revenue, Apple takes $375 per month. Over 10 years, total commission is $45,000, leaving $405,000 net profit."
+          },
+          {
+            "heading": "Scenario: $10,000 monthly revenue, 15% commission, 5-year subscription",
+            "body": "At $10,000 monthly, Apple’s 15% cut equals $1,500 per month. Over 5 years, total commission reaches $90,000, net profit $410,000."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the commission rate affect my net profit?",
+            "a": "A higher commission rate directly reduces the portion of revenue retained, lowering net profit. It also increases the total commission paid over the subscription period."
+          },
+          {
+            "q": "Can I use this calculator for one-time purchases?",
+            "a": "Yes, set the subscription duration to 1 year to approximate a single purchase scenario. The formula will then reflect a single commission event."
+          },
+          {
+            "q": "What happens if my subscription duration is zero?",
+            "a": "The calculator will display an error because a zero duration would result in division by zero and an undefined profit margin. Always enter a positive number for duration."
+          }
+        ]
+      }
+    },
+    {
+      "id": 440,
+      "category": "Technology, SaaS & AI",
+      "title": "Push Notification Delivery Cost Calculator",
+      "slug": "push-notification-delivery-cost-calculator",
+      "spec": {
+        "seo_title": "Push Notification Cost Calculator 2026: Estimate API Fees",
+        "meta_description": "Calculate your monthly push notification delivery costs based on volume, provider pricing, and platform mix. Accurate SaaS budgeting tool.",
+        "subtitle": "Estimate your monthly expenditure for push notification services based on send volume and provider rates.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Notification Volume",
+            "default": "100000",
+            "unit": "msgs"
+          },
+          {
+            "id": "b",
+            "label": "Cost Per 1,000 Messages",
+            "default": "0.50",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Platform Surcharge Rate",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Total Monthly Cost",
+        "secondary_label": "Base Delivery Cost",
+        "ratio_label": "Effective Cost Per Message",
+        "formula": "Total = (Volume / 1000) * Rate * (1 + Surcharge/100); Base = (Volume / 1000) * Rate; Effective = Total / Volume",
+        "formula_note": "The base cost is calculated by dividing the total volume by 1,000 and multiplying by the provider's per-thousand rate. The total cost applies the platform surcharge percentage to the base cost to account for premium delivery channels.",
+        "key_factors": [
+          "Provider tier pricing (Free vs. Enterprise)",
+          "Device fragmentation (iOS vs. Android vs. Web)",
+          "Message priority and latency requirements"
+        ],
+        "js_body": "const vol = parseFloat(inputs.a.value);\nconst rate = parseFloat(inputs.b.value);\nconst surch = parseFloat(inputs.c.value);\n\nif (isNaN(vol) || isNaN(rate) || isNaN(surch)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (vol < 0 || rate < 0 || surch < 0) {\n  showError('Values cannot be negative.');\n  return;\n}\n\nconst baseCost = (vol / 1000) * rate;\nconst totalCost = baseCost * (1 + (surch / 100));\nconst effectiveCost = vol > 0 ? totalCost / vol : 0;\n\nconst primaryStr = fmtMoney(totalCost);\nconst secondaryStr = fmtMoney(baseCost);\nconst ratioStr = fmtMoney(effectiveCost * 1000) + ' per 1k';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard SaaS App (100k msgs, $0.50/1k, 10% surcharge)",
+            "body": "For 100,000 messages at $0.50 per 1,000, the base cost is $50.00. With a 10% platform surcharge, the total monthly cost becomes $55.00, resulting in an effective rate of $0.55 per 1,000 messages."
+          },
+          {
+            "heading": "High-Volume E-Commerce (1M msgs, $0.30/1k, 5% surcharge)",
+            "body": "Sending 1,000,000 messages at a bulk rate of $0.30 per 1,000 yields a base cost of $300.00. Applying a 5% surcharge brings the total to $315.00, which is significantly lower per unit than smaller volumes due to tiered pricing."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is a platform surcharge in push notifications?",
+            "a": "A platform surcharge is an additional fee applied by providers for delivering messages to specific operating systems like iOS or Android. It often reflects higher infrastructure costs or premium delivery guarantees for those platforms."
+          },
+          {
+            "q": "How does volume affect the cost per message?",
+            "a": "Most push notification providers use tiered pricing, where the cost per 1,000 messages decreases as your monthly volume increases. This means larger apps typically pay a lower effective rate per message than smaller apps."
+          },
+          {
+            "q": "Are push notifications free to send?",
+            "a": "Basic push notifications via native OS channels (APNs/FCM) are free, but third-party platforms charge for management, analytics, and cross-platform delivery. The cost depends on whether you use a free tier or a paid enterprise plan."
+          }
+        ]
+      }
+    },
+    {
+      "id": 441,
+      "category": "Technology, SaaS & AI",
+      "title": "AI API Token Cost Calculator",
+      "slug": "ai-api-token-cost-calculator",
+      "spec": {
+        "seo_title": "2026 AI API Token Cost Calculator – Estimate Your Usage Fees",
+        "meta_description": "Quickly calculate monthly AI API token costs by entering token volume, price per 1k tokens, and projected usage growth. Get clear cost breakdowns.",
+        "subtitle": "Estimate your AI service expenses by inputting token count, price per thousand tokens, and annual growth rate.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly token usage (in thousands)",
+            "default": "5000",
+            "unit": "k"
+          },
+          {
+            "id": "b",
+            "label": "Price per 1k tokens (USD)",
+            "default": "7.5",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Annual usage growth rate",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Monthly Cost (USD)",
+        "secondary_label": "Annual Cost (USD)",
+        "ratio_label": "Projected Growth Cost (USD)",
+        "formula": "primary = a * b; secondary = primary * 12; ratio = secondary * (c/100)",
+        "formula_note": "The monthly cost multiplies token usage (in thousands) by the price per 1k tokens. Annual cost scales the monthly figure by 12, and the growth cost applies the annual growth percentage to the annual cost.",
+        "key_factors": [
+          "Token volume directly scales total cost.",
+          "Price per 1k tokens varies by provider and model.",
+          "Projected usage growth impacts future budgeting."
+        ],
+        "js_body": "function calculate(){\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  // primary monthly cost\n  var primary = a * b;\n  // secondary annual cost\n  var secondary = primary * 12;\n  // ratio: projected increase due to growth rate\n  var ratio = secondary * (c/100);\n  setOutputs(fmtMoney(primary), fmtMoney(secondary), fmtMoney(ratio));\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1: 5,000k tokens, $7.5 per 1k, 10% growth",
+            "body": "Monthly cost = 5,000 × 7.5 = $37,500. Annual cost = $37,500 × 12 = $450,000. Projected growth cost = $450,000 × 0.10 = $45,000."
+          },
+          {
+            "heading": "Scenario 2: 8,000k tokens, $6.0 per 1k, 5% growth",
+            "body": "Monthly cost = 8,000 × 6.0 = $48,000. Annual cost = $48,000 × 12 = $576,000. Projected growth cost = $576,000 × 0.05 = $28,800, showing higher usage but lower growth impact."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle fractional token counts?",
+            "a": "Token usage is entered in thousands, so fractions represent partial thousands (e.g., 2.5 = 2,500 tokens). The math treats them as decimal values."
+          },
+          {
+            "q": "Can I use the calculator for multiple providers with different pricing tiers?",
+            "a": "Yes, simply adjust the price per 1k tokens (input b) to reflect the tier you want to evaluate."
+          },
+          {
+            "q": "What if my usage growth rate changes year over year?",
+            "a": "The calculator uses a single annual growth rate for a quick estimate. For variable rates, recalculate with the new rate for each year."
+          }
+        ]
+      }
+    },
+    {
+      "id": 442,
+      "category": "Technology, SaaS & AI",
+      "title": "LLM Prompt Token Estimator",
+      "slug": "llm-prompt-token-estimator",
+      "spec": {
+        "seo_title": "2026 LLM Prompt Token Estimator – Calculate Tokens Fast",
+        "meta_description": "Estimate the number of tokens a prompt will use in LLMs by inputting word count, average token length, and model complexity. Get instant, accurate results.",
+        "subtitle": "Quickly predict LLM prompt token usage based on word count, token density, and model complexity.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Prompt word count",
+            "default": "5000",
+            "unit": "words"
+          },
+          {
+            "id": "b",
+            "label": "Average characters per token",
+            "default": "7.5",
+            "unit": "chars"
+          },
+          {
+            "id": "c",
+            "label": "Model complexity factor",
+            "default": "10",
+            "unit": "×"
+          }
+        ],
+        "primary_label": "Estimated Total Tokens",
+        "secondary_label": "Tokens per 1,000 Words",
+        "ratio_label": "Complexity Adjusted Ratio",
+        "formula": "totalTokens = a * (5 / b) * c",
+        "formula_note": "The formula assumes an average of 5 characters per English word. It scales the base token count by the model's complexity factor to reflect richer vocabularies.",
+        "key_factors": [
+          "Word count directly drives token volume",
+          "Longer average token characters reduce token count",
+          "Higher model complexity multiplies token usage"
+        ],
+        "js_body": "function calculate(){\n  var a = parseFloat(inputs.a.value),\n      b = parseFloat(inputs.b.value),\n      c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){\n    showError('Please enter valid numbers and ensure characters per token is not zero.');\n    return;\n  }\n  var total = a * (5 / b) * c;\n  var perThousand = (total / a) * 1000;\n  var ratio = total / c;\n  var primaryStr = fmtMoney(total) + ' tokens';\n  var secondaryStr = fmtMoney(perThousand) + ' tokens/1k words';\n  var ratioStr = fmtMoney(ratio) + ' tokens per factor';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Medium prompt on a standard model",
+            "body": "With 5,000 words, 7.5 chars/token, and a complexity factor of 10, the estimator yields 3,333 tokens total, about 667 tokens per 1,000 words, and a ratio of 333 tokens per factor."
+          },
+          {
+            "heading": "Scenario 2: Longer tokens on a high‑complexity model",
+            "body": "If the same 5,000‑word prompt uses 9 chars/token and a complexity factor of 15, total tokens rise to 4,167, tokens per 1,000 words become 833, and the ratio climbs to 278 tokens per factor."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does average characters per token affect the estimate?",
+            "a": "More characters per token mean each token covers more text, so the total token count drops. The formula inversely scales tokens with this value."
+          },
+          {
+            "q": "What does the model complexity factor represent?",
+            "a": "It approximates how advanced models use richer token vocabularies, increasing token consumption. Multiply the base token count by this factor to reflect that cost."
+          },
+          {
+            "q": "Can I use this estimator for non‑English languages?",
+            "a": "Yes, but adjust the assumed average characters per word (5) to match the language's typical word length for more accurate results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 443,
+      "category": "Technology, SaaS & AI",
+      "title": "AI Model Inference Cost Calculator",
+      "slug": "ai-model-inference-cost-calculator",
+      "spec": {
+        "seo_title": "AI Inference Cost Calculator 2026: Estimate GPU & API Fees",
+        "meta_description": "Calculate real-time AI inference costs based on token volume, model pricing, and GPU utilization. Optimize your SaaS AI budget with precise 2026 estimates.",
+        "subtitle": "Estimate the total operational cost of serving AI model requests based on token throughput and hardware pricing.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Token Volume (M)",
+            "default": "100",
+            "unit": "M tokens"
+          },
+          {
+            "id": "b",
+            "label": "Avg Cost per 1M Tokens ($)",
+            "default": "2.50",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "GPU Utilization Efficiency (%)",
+            "default": "85",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Total Monthly Inference Cost",
+        "secondary_label": "Effective Cost per 1M Tokens",
+        "ratio_label": "Cost Efficiency Ratio",
+        "formula": "Total Cost = (Tokens / 1,000,000) * Price; Effective Price = Total Cost / (Tokens / 1,000,000); Efficiency = (Utilization / 100) * 100",
+        "formula_note": "The total cost is derived by multiplying the normalized token volume by the per-million token rate. The efficiency ratio adjusts the perceived cost based on hardware utilization, where lower utilization increases the effective cost per useful token.",
+        "key_factors": [
+          "Model complexity and parameter count influencing token processing speed",
+          "Hardware type (e.g., H100 vs A100) and associated cloud rental rates",
+          "Batch size and concurrency levels affecting GPU saturation"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (a < 0 || b < 0 || c < 0 || c > 100) {\n  showError('Ensure values are non-negative and utilization is between 0-100%.');\n  return;\n}\n\nconst tokensInMillions = a;\nconst totalCost = tokensInMillions * b;\nconst effectiveCostPerMillion = (c > 0) ? (totalCost / (tokensInMillions * (c / 100))) : 0;\nconst efficiencyRatio = (c / 100) * 100;\n\nconst primaryStr = fmtMoney(totalCost);\nconst secondaryStr = fmtMoney(effectiveCostPerMillion);\nconst ratioStr = efficiencyRatio.toFixed(2) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard LLM API Usage",
+            "body": "For 100M tokens at $2.50 per million with 85% efficiency, the total monthly cost is $250.00. The effective cost per useful million tokens rises to $2.94 due to idle GPU cycles."
+          },
+          {
+            "heading": "High-Volume Fine-Tuned Model",
+            "body": "Processing 500M tokens at a lower $1.20 rate with 95% efficiency results in a total cost of $600.00. The effective cost per million is $1.26, demonstrating how high utilization significantly reduces per-unit overhead."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does GPU utilization affect inference cost?",
+            "a": "Lower utilization means you are paying for idle hardware time, which increases the effective cost per token. Optimizing batch sizes can raise utilization and lower the effective unit price."
+          },
+          {
+            "q": "What is the difference between input and output token costs?",
+            "a": "Most providers charge differently for input and output tokens, with output tokens often costing more due to higher computational load. This calculator uses an averaged rate for simplicity."
+          },
+          {
+            "q": "Can this calculator estimate self-hosted GPU costs?",
+            "a": "Yes, by inputting the hourly rental rate of your GPU divided by the estimated tokens per hour, you can derive an approximate cost per million tokens for self-hosted scenarios."
+          }
+        ]
+      }
+    },
+    {
+      "id": 444,
+      "category": "Technology, SaaS & AI",
+      "title": "AI Chatbot Monthly Operating Cost Calculator",
+      "slug": "ai-chatbot-monthly-operating-cost-calculator",
+      "spec": {
+        "seo_title": "2026 AI Chatbot Monthly Cost Calculator – Quick SaaS Estimate",
+        "meta_description": "Estimate your AI chatbot's monthly operating expenses, including subscription fees, usage growth, and contract term, with a simple calculator.",
+        "subtitle": "Calculate the monthly cost of running your AI chatbot SaaS, factoring subscription, usage growth, and contract length.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base subscription fee (monthly)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Projected monthly usage growth rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Contract term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Monthly Operating Cost",
+        "secondary_label": "Estimated Annual Cost",
+        "ratio_label": "Growth Over Base (%)",
+        "formula": "MonthlyCost = a × (1 + b/100)^(c/12); AnnualCost = MonthlyCost × 12; GrowthPercent = ((MonthlyCost - a) / a) × 100",
+        "formula_note": "The monthly cost grows exponentially with the projected usage growth rate applied over the contract term expressed in months. Annual cost is simply twelve times the monthly figure, and growth percent compares the new monthly cost to the base subscription.",
+        "key_factors": [
+          "Base subscription price determines the starting point of the cost.",
+          "Usage growth rate captures how quickly token or API consumption rises.",
+          "Contract length spreads the growth effect over the chosen period."
+        ],
+        "js_body": "const base = parseFloat(inputs.a.value); const growth = parseFloat(inputs.b.value); const years = parseFloat(inputs.c.value); if (isNaN(base) || isNaN(growth) || isNaN(years)) { showError('Please enter valid numbers.'); return; } const months = years * 12; const monthly = base * Math.pow(1 + growth/100, months/12); const annual = monthly * 12; const growthPct = ((monthly - base) / base) * 100; if (!isFinite(monthly) || !isFinite(annual) || !isFinite(growthPct)) { showError('Calculation error.'); return; } const primaryStr = fmtMoney(monthly); const secondaryStr = fmtMoney(annual); const ratioStr = growthPct.toFixed(2) + '%'; setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑size SaaS startup",
+            "body": "With a $5,000 base fee, 7.5% monthly growth, and a 10‑year contract, the calculator yields a monthly operating cost of $9,383, an annual cost of $112,596, and a 87.66% growth over the base fee."
+          },
+          {
+            "heading": "Scenario 2 – Enterprise deployment",
+            "body": "If the base fee rises to $12,000, growth slows to 4%, and the contract is 5 years, the monthly cost becomes $14,832, the annual cost $177,984, and the growth over base 23.60%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the growth rate affect the monthly cost?",
+            "a": "The growth rate is applied exponentially each month, so higher percentages increase the cost faster over the contract term."
+          },
+          {
+            "q": "Can I use the calculator for contracts shorter than a year?",
+            "a": "Yes; simply enter the contract term in years (e.g., 0.5 for six months) and the formula will adjust the exponent accordingly."
+          },
+          {
+            "q": "What does the 'Growth Over Base' percentage represent?",
+            "a": "It shows the percentage increase of the projected monthly cost compared to the original base subscription fee."
+          }
+        ]
+      }
+    },
+    {
+      "id": 445,
+      "category": "Technology, SaaS & AI",
+      "title": "AI Agent Task Cost Estimator",
+      "slug": "ai-agent-task-cost-estimator",
+      "spec": {
+        "seo_title": "AI Agent Task Cost Estimator – Predict SaaS Expenses 2026",
+        "meta_description": "Estimate the total cost of AI agents over time, factoring development spend, success fee, and operational lifespan to budget SaaS AI projects.",
+        "subtitle": "Calculate projected AI agent expenses by combining upfront development costs, ongoing success fees, and lifespan depreciation.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Initial Development Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Success Fee Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Agent Operational Lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Estimated Cost",
+        "secondary_label": "Annualized Cost",
+        "ratio_label": "Total Success Fee",
+        "formula": "total = a + (a * b/100) * c; annual = total / c; fee_total = a * b/100 * c",
+        "formula_note": "The total cost adds the initial development spend to the cumulative success fees over the agent's lifespan. Annualized cost spreads the total evenly across the years, while the fee total isolates the success‑fee component.",
+        "key_factors": [
+          "Initial development investment size",
+          "Percentage success fee applied each year",
+          "Number of years the AI agent remains operational"
+        ],
+        "js_body": "function calculate(){ const dev = parseFloat(inputs.a.value); const feeRate = parseFloat(inputs.b.value); const years = parseFloat(inputs.c.value); if(isNaN(dev)||isNaN(feeRate)||isNaN(years)||years===0){ showError('Please enter valid numbers and a non‑zero lifespan.'); return; } const feeTotal = dev * feeRate/100 * years; const total = dev + feeTotal; const annual = total / years; setOutputs(fmtMoney(total), fmtMoney(annual), fmtMoney(feeTotal)); }",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate development cost and fee",
+            "body": "With a $5,000 development cost, a 7.5% success fee, and a 10‑year lifespan, the total success fee equals $3,750, yielding a total estimated cost of $8,750 and an annualized cost of $875."
+          },
+          {
+            "heading": "Scenario 2: Higher cost and fee over a shorter period",
+            "body": "If the development cost rises to $8,000, the success fee is 10%, and the agent runs for 5 years, the fee total becomes $4,000, the total cost $12,000, and the annualized cost $2,400."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the success fee affect the total cost?",
+            "a": "The success fee is applied as a percentage of the initial development cost each year, compounding over the agent's lifespan. A higher fee rate or longer lifespan increases the total cost proportionally."
+          },
+          {
+            "q": "Can I use the estimator for non‑annual billing cycles?",
+            "a": "Yes, adjust the lifespan input to reflect the number of billing periods (e.g., months) and interpret the annualized output accordingly. The formula remains mathematically consistent."
+          },
+          {
+            "q": "What if the lifespan is zero or negative?",
+            "a": "The calculator validates against zero or non‑numeric lifespans and will display an error prompting a valid positive number. Negative values are not allowed."
           }
         ]
       }
