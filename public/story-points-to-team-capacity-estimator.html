@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Points to Team Capacity Estimator | Sprint Planner</title>
+    <meta name="description" content="Calculate your Agile team&#x27;s sprint story point capacity accurately from team size, PTO, focus factor, and historical velocity.">
+    <link rel="canonical" href="https://metricbench.vercel.app/story-points-to-team-capacity-estimator.html">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Technology, SaaS &amp; AI</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Story Points to Team Capacity Estimator</span>
+        </div>
+
+        <div class="max-w-3xl mb-8">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+                Technology, SaaS &amp; AI
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+                Story Points to Team Capacity Estimator
+            </h1>
+            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+                Convert available team working hours into realistic sprint story point capacity adjusted for overhead and PTO.
+            </p>
+        </div>
+
+        
+
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-team_members" class="block text-xs font-semibold text-zinc-200 mb-1.5">Engineering Team Size</label>
+                        <div class="relative">
+                            <input id="input-team_members" type="number" step="any" value="6"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">devs</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-sprint_days" class="block text-xs font-semibold text-zinc-200 mb-1.5">Sprint Duration</label>
+                        <div class="relative">
+                            <input id="input-sprint_days" type="number" step="any" value="10"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">days</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-pto_days" class="block text-xs font-semibold text-zinc-200 mb-1.5">Total Team PTO &amp; Holidays</label>
+                        <div class="relative">
+                            <input id="input-pto_days" type="number" step="any" value="4"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">days</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-focus_factor" class="block text-xs font-semibold text-zinc-200 mb-1.5">Team Focus Factor</label>
+                        <div class="relative">
+                            <input id="input-focus_factor" type="number" step="any" value="75"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
+
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
+
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Estimated Sprint Point Capacity</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Effective Productive Hours</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Points per Developer</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <article class="mt-8 max-w-4xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    Net available developer hours are calculated by subtracting planned PTO from gross team work days and multiplying by standard 8-hour days. The focus factor filters out sprint ceremonies and operational overhead before dividing by historical effort hours per story point.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    Story Points = [((Team Members × Sprint Days) - PTO Days) × 8 × (Focus Factor / 100)] / Hours Per Point
+                </div>
+                <h3 class="text-base font-bold text-white mt-5 mb-2">Key Factors to Watch</h3>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li class="text-sm text-zinc-300 leading-relaxed">Agile ceremonies, code reviews, and unplanned operational interruptions</li>
+<li class="text-sm text-zinc-300 leading-relaxed">Variations in individual developer seniority and estimation calibration</li>
+<li class="text-sm text-zinc-300 leading-relaxed">Team PTO, national holidays, and cross-team dependency delays</li>
+                </ul>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Standard 2-Week Sprint with Moderate PTO</div><p class="text-zinc-300 leading-relaxed">A 6-developer squad over a 10-day sprint with 4 total PTO days, a 75% focus factor, and 6.0 hours per story point yields 336 productive hours. This results in a commitment target of 56.0 story points, or roughly 9.3 points per developer.</p></div>
+<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">High-Interruption Sprint with Junior Mix</div><p class="text-zinc-300 leading-relaxed">An 8-developer squad with 10 PTO days, an overhead-heavy 65% focus factor, and 7.5 hours per point yields 364 productive hours. The calculated team capacity adjusts down to 48.5 story points, averaging 6.1 points per developer.</p></div>
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div><h3 class="font-bold text-white">What is a realistic engineering focus factor?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Most software engineering teams operate between 60% and 80% focus factor to account for standups, retrospectives, code reviews, and production support. Setting focus above 80% routinely leads to sprint over-commitment and rollover debt.</p></div>
+<div><h3 class="font-bold text-white">How do we calculate historical hours per story point?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Divide your squad&#x27;s total completed story points across the last 3 to 5 stable sprints by the estimated productive hours worked in those sprints. This creates an empirical conversion baseline unique to your team&#x27;s definition of done.</p></div>
+<div><h3 class="font-bold text-white">Should bugs and operational tasks use story points in capacity planning?</h3><p class="text-zinc-300 mt-1 leading-relaxed">If your team estimates defects in story points, include them directly in the target sprint point capacity. If bugs are logged as unplanned work, decrease your focus factor percentage instead of points.</p></div>
+                </div>
+            </section>
+        </article>
+
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <a href="/cloud-hosting-monthly-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">Cloud Hosting Monthly Cost Calculator</div></a>
+<a href="/aws-ec2-instance-cost-estimator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">AWS EC2 Instance Cost Estimator</div></a>
+<a href="/aws-s3-storage-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">AWS S3 Storage Cost Calculator</div></a>
+<a href="/cloud-data-transfer-egress-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">Cloud Data Transfer Egress Cost Calculator</div></a>
+<a href="/cloud-database-hosting-cost-estimator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">Cloud Database Hosting Cost Estimator</div></a>
+            </div>
+        </section>
+    
+
+        
+    </main>
+
+    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="/" class="hover:text-white transition">Home</a>
+                <a href="/about.html" class="hover:text-white transition">About</a>
+                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
+                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        (function () {
+            const fieldIds = ["team_members", "sprint_days", "pto_days", "focus_factor"];
+            const defaults = {"team_members": "6", "sprint_days": "10", "pto_days": "4", "focus_factor": "75"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
+
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const statusBox = document.getElementById("action-status");
+
+            const toolTitle = "Story Points to Team Capacity Estimator";
+            const toolSlug = "story-points-to-team-capacity-estimator";
+
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
+
+            function showError(msg) {
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
+
+            function clearError() {
+                if (!errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
+
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
+
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                clearError();
+                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                outRatio.textContent = String(ratioText);
+            }
+
+            function calculate() {
+                try {
+                    var team = parseFloat(inputs.team_members.value);
+var days = parseFloat(inputs.sprint_days.value);
+var pto = parseFloat(inputs.pto_days.value);
+var focus = parseFloat(inputs.focus_factor.value);
+var hrsPerPt = parseFloat(inputs.hours_per_point.value);
+
+if (isNaN(team) || team <= 0) return showError('Team size must be greater than zero.');
+if (isNaN(days) || days <= 0) return showError('Sprint duration must be greater than zero.');
+if (isNaN(pto) || pto < 0) return showError('PTO days cannot be negative.');
+if (isNaN(focus) || focus <= 0 || focus > 100) return showError('Focus factor must be between 1% and 100%.');
+if (isNaN(hrsPerPt) || hrsPerPt <= 0) return showError('Hours per story point must be greater than zero.');
+
+var grossDevDays = (team * days) - pto;
+if (grossDevDays <= 0) return showError('PTO days exceed total team sprint capacity.');
+
+var grossHours = grossDevDays * 8;
+var productiveHours = grossHours * (focus / 100);
+var capacityPoints = productiveHours / hrsPerPt;
+var ptsPerDev = capacityPoints / team;
+
+var primaryStr = capacityPoints.toFixed(1) + ' pts';
+var secondaryStr = productiveHours.toFixed(1) + ' hrs';
+var ratioStr = ptsPerDev.toFixed(1) + ' pts/dev';
+setOutputs(primaryStr, secondaryStr, ratioStr);
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
+
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
+
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
+
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
+
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
+
+            calculate();
+        })();
+    </script>
+</body>
+</html>

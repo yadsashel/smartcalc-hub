@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 430,
-      "category": "Technology, SaaS & AI",
-      "title": "Story Points to Team Capacity Estimator"
-    },
-    {
-      "id": 431,
-      "category": "Technology, SaaS & AI",
-      "title": "Technical Debt Repayment Estimator"
-    },
-    {
-      "id": 432,
-      "category": "Technology, SaaS & AI",
-      "title": "Software Maintenance Cost Calculator"
-    },
-    {
-      "id": 433,
-      "category": "Technology, SaaS & AI",
-      "title": "QA Test Coverage Percentage Calculator"
-    },
-    {
-      "id": 434,
-      "category": "Technology, SaaS & AI",
-      "title": "Software Defect Density Calculator"
-    },
-    {
-      "id": 435,
-      "category": "Technology, SaaS & AI",
-      "title": "Code Review Effort Estimator"
-    },
-    {
-      "id": 436,
-      "category": "Technology, SaaS & AI",
-      "title": "Open Source License Compatibility Cost Estimator"
-    },
-    {
-      "id": 437,
-      "category": "Technology, SaaS & AI",
-      "title": "Mobile App Development Cost Calculator"
-    },
-    {
       "id": 438,
       "category": "Technology, SaaS & AI",
       "title": "Mobile App Download-to-Revenue Calculator"
@@ -22433,6 +22393,552 @@
           {
             "q": "What does the utilization percentage represent?",
             "a": "It shows the average points delivered per week as a share of the team's weekly capacity, helping you spot under‑ or over‑utilization."
+          }
+        ]
+      }
+    },
+    {
+      "id": 430,
+      "category": "Technology, SaaS & AI",
+      "title": "Story Points to Team Capacity Estimator",
+      "slug": "story-points-to-team-capacity-estimator",
+      "spec": {
+        "seo_title": "Story Points to Team Capacity Estimator | Sprint Planner",
+        "meta_description": "Calculate your Agile team's sprint story point capacity accurately from team size, PTO, focus factor, and historical velocity.",
+        "subtitle": "Convert available team working hours into realistic sprint story point capacity adjusted for overhead and PTO.",
+        "inputs": [
+          {
+            "id": "team_members",
+            "label": "Engineering Team Size",
+            "default": "6",
+            "unit": "devs"
+          },
+          {
+            "id": "sprint_days",
+            "label": "Sprint Duration",
+            "default": "10",
+            "unit": "days"
+          },
+          {
+            "id": "pto_days",
+            "label": "Total Team PTO & Holidays",
+            "default": "4",
+            "unit": "days"
+          },
+          {
+            "id": "focus_factor",
+            "label": "Team Focus Factor",
+            "default": "75",
+            "unit": "%"
+          },
+          {
+            "id": "hours_per_point",
+            "label": "Historical Hours per Story Point",
+            "default": "6.0",
+            "unit": "hrs/pt"
+          }
+        ],
+        "primary_label": "Estimated Sprint Point Capacity",
+        "secondary_label": "Effective Productive Hours",
+        "ratio_label": "Points per Developer",
+        "formula": "Story Points = [((Team Members × Sprint Days) - PTO Days) × 8 × (Focus Factor / 100)] / Hours Per Point",
+        "formula_note": "Net available developer hours are calculated by subtracting planned PTO from gross team work days and multiplying by standard 8-hour days. The focus factor filters out sprint ceremonies and operational overhead before dividing by historical effort hours per story point.",
+        "key_factors": [
+          "Agile ceremonies, code reviews, and unplanned operational interruptions",
+          "Variations in individual developer seniority and estimation calibration",
+          "Team PTO, national holidays, and cross-team dependency delays"
+        ],
+        "js_body": "var team = parseFloat(inputs.team_members.value);\nvar days = parseFloat(inputs.sprint_days.value);\nvar pto = parseFloat(inputs.pto_days.value);\nvar focus = parseFloat(inputs.focus_factor.value);\nvar hrsPerPt = parseFloat(inputs.hours_per_point.value);\n\nif (isNaN(team) || team <= 0) return showError('Team size must be greater than zero.');\nif (isNaN(days) || days <= 0) return showError('Sprint duration must be greater than zero.');\nif (isNaN(pto) || pto < 0) return showError('PTO days cannot be negative.');\nif (isNaN(focus) || focus <= 0 || focus > 100) return showError('Focus factor must be between 1% and 100%.');\nif (isNaN(hrsPerPt) || hrsPerPt <= 0) return showError('Hours per story point must be greater than zero.');\n\nvar grossDevDays = (team * days) - pto;\nif (grossDevDays <= 0) return showError('PTO days exceed total team sprint capacity.');\n\nvar grossHours = grossDevDays * 8;\nvar productiveHours = grossHours * (focus / 100);\nvar capacityPoints = productiveHours / hrsPerPt;\nvar ptsPerDev = capacityPoints / team;\n\nvar primaryStr = capacityPoints.toFixed(1) + ' pts';\nvar secondaryStr = productiveHours.toFixed(1) + ' hrs';\nvar ratioStr = ptsPerDev.toFixed(1) + ' pts/dev';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard 2-Week Sprint with Moderate PTO",
+            "body": "A 6-developer squad over a 10-day sprint with 4 total PTO days, a 75% focus factor, and 6.0 hours per story point yields 336 productive hours. This results in a commitment target of 56.0 story points, or roughly 9.3 points per developer."
+          },
+          {
+            "heading": "High-Interruption Sprint with Junior Mix",
+            "body": "An 8-developer squad with 10 PTO days, an overhead-heavy 65% focus factor, and 7.5 hours per point yields 364 productive hours. The calculated team capacity adjusts down to 48.5 story points, averaging 6.1 points per developer."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is a realistic engineering focus factor?",
+            "a": "Most software engineering teams operate between 60% and 80% focus factor to account for standups, retrospectives, code reviews, and production support. Setting focus above 80% routinely leads to sprint over-commitment and rollover debt."
+          },
+          {
+            "q": "How do we calculate historical hours per story point?",
+            "a": "Divide your squad's total completed story points across the last 3 to 5 stable sprints by the estimated productive hours worked in those sprints. This creates an empirical conversion baseline unique to your team's definition of done."
+          },
+          {
+            "q": "Should bugs and operational tasks use story points in capacity planning?",
+            "a": "If your team estimates defects in story points, include them directly in the target sprint point capacity. If bugs are logged as unplanned work, decrease your focus factor percentage instead of points."
+          }
+        ]
+      }
+    },
+    {
+      "id": 431,
+      "category": "Technology, SaaS & AI",
+      "title": "Technical Debt Repayment Estimator",
+      "slug": "technical-debt-repayment-estimator",
+      "spec": {
+        "seo_title": "Technical Debt Repayment Estimator | 2026 ROI & Payback",
+        "meta_description": "Quantify engineering payroll drag, refactoring payback period, and 3-year net ROI with this technical debt repayment model.",
+        "subtitle": "Calculate the true financial drain of engineering drag and project the ROI of refactoring.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Engineering Payroll",
+            "default": "1500000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Current Velocity Drag / Debt Tax",
+            "default": "25",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Refactoring Capital Investment",
+            "default": "120000",
+            "unit": "$"
+          },
+          {
+            "id": "d",
+            "label": "Expected Drag Elimination Rate",
+            "default": "50",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Annual Recurring Savings",
+        "secondary_label": "Payback Period",
+        "ratio_label": "3-Year Net ROI",
+        "formula": "Annual Savings = Payroll × (Drag% / 100) × (Elimination% / 100); Payback (Months) = (Investment / Annual Savings) × 12; 3-Yr ROI = ((3 × Annual Savings - Investment) / Investment) × 100",
+        "formula_note": "The model translates engineering velocity drag into direct annual capital waste and applies the target remediation efficiency to project recurring capacity gains. Payback time and three-year return determine whether capital allocation toward refactoring beats shipping new roadmap features.",
+        "key_factors": [
+          "Baseline fully loaded engineering payroll allocated to the target codebase",
+          "Sprint capacity percentage consumed by workarounds, pipeline fixes, and legacy bugs",
+          "Durability and architectural adoption of refactored components post-release"
+        ],
+        "js_body": "var payroll = parseFloat(inputs.a.value);\nvar drag = parseFloat(inputs.b.value);\nvar cost = parseFloat(inputs.c.value);\nvar elim = parseFloat(inputs.d.value);\n\nif (isNaN(payroll) || isNaN(drag) || isNaN(cost) || isNaN(elim)) {\n  showError(\"Please enter valid numeric values for all fields.\");\n  return;\n}\nif (payroll <= 0) {\n  showError(\"Annual payroll must be greater than zero.\");\n  return;\n}\nif (drag <= 0 || drag > 100) {\n  showError(\"Velocity drag must be between 0.1% and 100%.\");\n  return;\n}\nif (cost <= 0) {\n  showError(\"Refactoring investment must be greater than zero.\");\n  return;\n}\nif (elim <= 0 || elim > 100) {\n  showError(\"Drag elimination rate must be between 0.1% and 100%.\");\n  return;\n}\n\nvar annualDebtCost = payroll * (drag / 100);\nvar annualSavings = annualDebtCost * (elim / 100);\n\nif (annualSavings <= 0) {\n  showError(\"Calculated annual savings must be positive.\");\n  return;\n}\n\nvar paybackMonths = (cost / annualSavings) * 12;\nvar threeYearNetBenefit = (annualSavings * 3) - cost;\nvar threeYearRoi = (threeYearNetBenefit / cost) * 100;\n\nvar primaryStr = fmtMoney(annualSavings) + \" / yr\";\nvar secondaryStr = paybackMonths.toFixed(1) + \" Months\";\nvar ratioStr = (threeYearRoi >= 0 ? \"+\" : \"\") + threeYearRoi.toFixed(1) + \"%\";\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Mid-Sized SaaS Core Monolith Refactor",
+            "body": "A team with a $2,000,000 annual payroll operates with a 30% velocity drag, wasting $600,000 annually. Investing $150,000 in a dedicated refactoring sprint that resolves 50% of bottlenecks recaptures $300,000/year, achieving full payback in 6.0 months and a +500.0% 3-year net ROI."
+          },
+          {
+            "heading": "Targeted Microservice Migration",
+            "body": "An engineering division with an $800,000 payroll attributes 20% of engineering time ($160,000/year) to fragile deployment pipelines and tech debt. Committing $60,000 to eliminate 40% of the drag saves $64,000 annually, yielding a payback timeline of 11.3 months and a +220.0% 3-year net ROI."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How can an engineering team reliably quantify technical debt drag?",
+            "a": "Teams can audit issue tracking tags over the last quarter to isolate hours spent on bug workarounds, dependency triage, and legacy patches versus feature delivery. Industry benchmarks typically place velocity drag between 15% and 35% for growth-stage codebases."
+          },
+          {
+            "q": "What payback period should leadership target for debt remediation?",
+            "a": "A payback period under 12 months is considered high-conviction for technical debt remediation. Payback cycles extending beyond 18 to 24 months should be broken into smaller, modular deliverables to reduce execution risk."
+          },
+          {
+            "q": "Does technical debt drag compound over time if unaddressed?",
+            "a": "Yes, technical debt compounds interest as new features are built on top of unstable architectural foundations. Without scheduled remediation, velocity drag typically expands by 3% to 7% annually as system complexity increases."
+          }
+        ]
+      }
+    },
+    {
+      "id": 432,
+      "category": "Technology, SaaS & AI",
+      "title": "Software Maintenance Cost Calculator",
+      "slug": "software-maintenance-cost-calculator",
+      "spec": {
+        "seo_title": "2026 Software Maintenance Cost Calculator SaaS Upkeep Estimate",
+        "meta_description": "Calculate total SaaS maintenance spend over years, factoring inflation, to budget your software upkeep accurately.",
+        "subtitle": "Estimate the cumulative cost of maintaining your software over its expected lifespan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Base Maintenance Fee",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Inflation Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Project Lifetime",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Maintenance Cost",
+        "secondary_label": "Average Annual Cost",
+        "ratio_label": "Growth Ratio (Year‑to‑Year)",
+        "formula": "total = a * ((1 + b/100) ** c - 1) / (b/100)",
+        "formula_note": "The formula sums a geometric series of yearly fees growing by the inflation rate b. It yields the cumulative cost over c years, then you can derive average and growth metrics.",
+        "key_factors": [
+          "Base fee size determines the cost baseline.",
+          "Inflation rate drives yearly cost escalation.",
+          "Project lifetime sets the number of compounding periods."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){\n    showError('Please enter valid numbers and a non‑zero inflation rate.');\n    return;\n  }\n  const rate = b/100;\n  const total = a * ((Math.pow(1+rate,c)-1)/rate);\n  const avg = total / c;\n  const ratio = (1+rate).toFixed(3);\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(avg);\n  const ratioStr = ratio;\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Standard SaaS upkeep",
+            "body": "With a $5,000 base fee, 7.5% inflation, and a 10‑year horizon, the calculator returns a total cost of $70,666.00, an average annual cost of $7,066.60, and a growth ratio of 1.075."
+          },
+          {
+            "heading": "Scenario 2: Higher fee, lower inflation",
+            "body": "If the base fee rises to $8,000, inflation drops to 5%, and the project lasts 5 years, total cost becomes $44,204.80, average annual cost $8,840.96, with a growth ratio of 1.050."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the inflation rate represent in this calculator?",
+            "a": "It reflects the expected yearly increase in maintenance fees due to price rises, technology updates, or service expansions."
+          },
+          {
+            "q": "Can I use a zero inflation rate?",
+            "a": "A zero rate would cause division by zero in the formula, so the tool requires a positive percentage to compute a meaningful total."
+          },
+          {
+            "q": "Is the total cost inclusive of taxes or licensing fees?",
+            "a": "The calculator only sums the base maintenance fee and its inflation; taxes, licensing, or one‑off charges must be added manually."
+          }
+        ]
+      }
+    },
+    {
+      "id": 433,
+      "category": "Technology, SaaS & AI",
+      "title": "QA Test Coverage Percentage Calculator",
+      "slug": "qa-test-coverage-percentage-calculator",
+      "spec": {
+        "seo_title": "Calculate QA Test Coverage % – Fast, Accurate SaaS Tool",
+        "meta_description": "Enter total test cases, passed cases, and years to instantly see coverage %, total effective cases, and annual growth. No signup needed.",
+        "subtitle": "Instantly compute QA test coverage, effective test volume, and yearly growth from simple inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Automated Test Cases",
+            "default": "5000",
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Passed Test Cases",
+            "default": "3750",
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Testing Duration",
+            "default": "2",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Coverage Percentage",
+        "secondary_label": "Effective Test Cases·yr",
+        "ratio_label": "Annual Coverage Growth",
+        "formula": "coverage = (b / a) * 100; effective = a * c; annualGrowth = coverage / c;",
+        "formula_note": "The coverage percentage is the ratio of passed cases to total cases multiplied by 100. Effective test cases accumulate over the duration, and annual growth divides coverage by years.",
+        "key_factors": [
+          "Total number of automated test cases",
+          "Count of passed test cases",
+          "Length of the testing period in years"
+        ],
+        "js_body": "let total = parseFloat(inputs.a.value); let passed = parseFloat(inputs.b.value); let years = parseFloat(inputs.c.value); if (isNaN(total) || isNaN(passed) || isNaN(years) || total===0 || years===0) { showError('Please enter valid numbers and non‑zero total and years.'); return; } let coverage = (passed/total)*100; let effective = total * years; let annualGrowth = coverage/years; let primaryStr = coverage.toFixed(2) + '%'; let secondaryStr = fmtMoney(effective) + ' cases·yr'; let ratioStr = annualGrowth.toFixed(2) + '%/yr'; setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate test suite over 2 years",
+            "body": "With 5,000 total cases and 3,750 passed over 2 years, coverage is 75.00%. Effective test cases equal 10,000 cases·yr, and annual growth is 37.50%/yr."
+          },
+          {
+            "heading": "Scenario 2 – Large suite with low pass rate over 5 years",
+            "body": "For 8,000 total cases and 2,000 passed across 5 years, coverage drops to 25.00%. Effective test cases reach 40,000 cases·yr, while annual growth is only 5.00%/yr."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the coverage percentage calculated?",
+            "a": "Coverage equals passed test cases divided by total automated test cases, multiplied by 100. It shows the proportion of tests that succeeded."
+          },
+          {
+            "q": "Why multiply total cases by years for effective test cases?",
+            "a": "Multiplying aggregates the test effort over the entire testing period, reflecting total case‑years executed."
+          },
+          {
+            "q": "What does annual coverage growth indicate?",
+            "a": "It measures how much coverage improves each year, calculated as coverage percentage divided by the number of years."
+          }
+        ]
+      }
+    },
+    {
+      "id": 434,
+      "category": "Technology, SaaS & AI",
+      "title": "Software Defect Density Calculator",
+      "slug": "software-defect-density-calculator",
+      "spec": {
+        "seo_title": "2026 Software Defect Density Calculator – Quick SaaS Metric",
+        "meta_description": "Calculate defect density, defects per month, and trend index using LOC, defect count, and project length. Instant SaaS-ready results.",
+        "subtitle": "Measure how many defects occur per thousand lines of code and per month to gauge software quality.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Lines of Code (LOC)",
+            "default": "50000",
+            "unit": "lines"
+          },
+          {
+            "id": "b",
+            "label": "Total Defects Detected",
+            "default": "75",
+            "unit": "def"
+          },
+          {
+            "id": "c",
+            "label": "Project Duration (months)",
+            "default": "12",
+            "unit": "mo"
+          }
+        ],
+        "primary_label": "Defect Density (defects per KLOC)",
+        "secondary_label": "Defects per Month",
+        "ratio_label": "Defect Trend Index",
+        "formula": "Primary = (b * 1000) / a; Secondary = b / c; Ratio = Primary / Secondary",
+        "formula_note": "The primary metric divides total defects by thousands of lines of code, giving defects per KLOC. The secondary metric spreads defects over the project duration, and the ratio compares the two to highlight density trends.",
+        "key_factors": [
+          "Code complexity influences defect count per LOC",
+          "Testing rigor directly reduces total defects",
+          "Project timeline affects defect discovery rate"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('All inputs must be numbers.'); return; }\n  if (a === 0 || c === 0) { showError('LOC and duration must be non-zero.'); return; }\n  const primary = (b * 1000) / a;\n  const secondary = b / c;\n  const ratio = primary / secondary;\n  const primaryStr = fmtMoney(primary) + ' defects/KLOC';\n  const secondaryStr = fmtMoney(secondary) + ' defects/mo';\n  const ratioStr = fmtMoney(ratio);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario: 50,000 LOC, 75 defects, 12‑month project",
+            "body": "Defect density = (75 × 1000)/50,000 = 1.5 defects/KLOC. Defects per month = 75/12 ≈ 6.25. Trend index = 1.5/6.25 ≈ 0.24."
+          },
+          {
+            "heading": "Scenario: 80,000 LOC, 40 defects, 6‑month sprint",
+            "body": "Density = (40 × 1000)/80,000 = 0.5 defects/KLOC. Monthly defects = 40/6 ≈ 6.67. Trend index = 0.5/6.67 ≈ 0.075, showing lower density despite a similar monthly defect rate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why use KLOC instead of raw LOC for defect density?",
+            "a": "KLOC normalizes defect counts, making comparisons across projects of different sizes meaningful. It reduces the impact of large codebases on raw defect numbers."
+          },
+          {
+            "q": "Can the calculator handle multiple releases?",
+            "a": "Yes, you can sum defects and LOC across releases and input the aggregated values. The resulting density reflects the overall quality of the combined releases."
+          },
+          {
+            "q": "What does a low Defect Trend Index indicate?",
+            "a": "A low index means defects are spread over time rather than concentrated per KLOC, suggesting stable quality but possibly slower detection. It helps prioritize process improvements."
+          }
+        ]
+      }
+    },
+    {
+      "id": 435,
+      "category": "Technology, SaaS & AI",
+      "title": "Code Review Effort Estimator",
+      "slug": "code-review-effort-estimator",
+      "spec": {
+        "seo_title": "2026 Code Review Effort Estimator – Predict Review Hours Fast",
+        "meta_description": "Estimate the monthly effort and cost of code reviews using lines of code, reviewer rate, and codebase age to plan resources and ROI.",
+        "subtitle": "Quickly calculate how much time and money your team will spend on code reviews.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average reviewer hourly rate",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Expected review coverage percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Codebase age",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Monthly Review Cost",
+        "secondary_label": "Potential Defect Savings",
+        "ratio_label": "ROI Ratio",
+        "formula": "primary = a * (b/100) * c; secondary = a * (1 - b/100) * c; ratio = primary / secondary",
+        "formula_note": "The primary metric multiplies the hourly rate by the coverage fraction and the codebase age to get total cost. The secondary metric uses the uncovered fraction, and the ratio shows cost versus saved defects.",
+        "key_factors": [
+          "Hourly rate of reviewers",
+          "Percentage of code actually reviewed",
+          "Age and complexity of the codebase"
+        ],
+        "js_body": "let a = parseFloat(inputs.a.value);\nlet b = parseFloat(inputs.b.value);\nlet c = parseFloat(inputs.c.value);\nif (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers'); return; }\nif (b === 0) { showError('Coverage percentage cannot be zero'); return; }\nlet primary = a * (b/100) * c;\nlet secondary = a * (1 - b/100) * c;\nif (secondary === 0) { showError('Secondary metric is zero, cannot compute ratio'); return; }\nlet ratio = primary / secondary;\nlet primaryStr = fmtMoney(primary);\nlet secondaryStr = fmtMoney(secondary);\nlet ratioStr = ratio.toFixed(2) + 'x';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑size team, moderate coverage",
+            "body": "With a $5,000 hourly rate, 7.5% coverage and a 10‑year codebase, the estimator yields a monthly cost of $3,750, savings of $2,500, and an ROI of 1.50x."
+          },
+          {
+            "heading": "Scenario 2 – High coverage, older codebase",
+            "body": "If coverage rises to 15% while the codebase is 12 years old, the cost climbs to $9,000, savings to $6,000, and the ROI improves to 1.50x, showing proportional growth."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the coverage percentage affect the estimate?",
+            "a": "Higher coverage increases the primary cost because more code is reviewed, but it also raises the potential savings, improving ROI."
+          },
+          {
+            "q": "Can I use a different currency?",
+            "a": "Yes, replace the $ symbol in the inputs and fmtMoney function with your desired currency symbol."
+          },
+          {
+            "q": "What if my codebase is less than a year old?",
+            "a": "Enter a fractional year (e.g., 0.5) for the age; the formula scales linearly, giving a proportionally lower cost and savings."
+          }
+        ]
+      }
+    },
+    {
+      "id": 436,
+      "category": "Technology, SaaS & AI",
+      "title": "Open Source License Compatibility Cost Estimator",
+      "slug": "open-source-license-compatibility-cost-estimator",
+      "spec": {
+        "seo_title": "Estimate Open Source License Compatibility Costs – 2026 Tool",
+        "meta_description": "Calculate the total financial impact of open source license incompatibility in minutes. Input risk, audit success rate, and project horizon for precise estimates.",
+        "subtitle": "Quickly gauge the monetary risk of license incompatibility for your SaaS product.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Annual Licensing Risk per Component",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Compliance Audit Success Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projected Project Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Total Compatibility Cost",
+        "secondary_label": "Annual Risk Exposure",
+        "ratio_label": "Risk Reduction Ratio",
+        "formula": "totalCost = a * (1 - b/100) * c",
+        "formula_note": "The formula multiplies the average annual risk per component (a) by the failure probability (1‑b/100) and the number of years (c). This yields the cumulative monetary exposure if incompatibilities remain unresolved.",
+        "key_factors": [
+          "Number of third‑party components used",
+          "Stringency of the organization’s audit process",
+          "Length of the product’s support lifecycle"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) return showError('All inputs must be numeric.');\n  if(b===100) return showError('Success rate cannot be 100% (division by zero).');\n  const failureProb = 1 - b/100;\n  const total = a * failureProb * c;\n  const annual = a * failureProb;\n  const ratio = b/100;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(annual);\n  const ratioStr = (ratio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate risk, low audit success",
+            "body": "With an average risk of $5,000 per component, a 7.5% audit success rate, and a 10‑year horizon, the estimator returns a total cost of $46,250, an annual exposure of $4,625, and a risk‑reduction ratio of 7.50%."
+          },
+          {
+            "heading": "Scenario 2 – Higher risk, better audit success",
+            "body": "If the average risk rises to $8,000, the audit success improves to 20%, and the horizon shortens to 5 years, the total cost becomes $32,000, the annual exposure $6,400, and the reduction ratio 20.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the audit success rate affect the cost estimate?",
+            "a": "A higher success rate lowers the failure probability (1‑b/100), directly reducing both the annual exposure and the cumulative cost."
+          },
+          {
+            "q": "Can I use this calculator for non‑SaaS projects?",
+            "a": "Yes, the formula is generic; just adjust the inputs to reflect your project's component count, risk, and timeline."
+          },
+          {
+            "q": "What does the risk reduction ratio represent?",
+            "a": "It shows the percentage of licensing risk mitigated by successful audits, expressed as b ÷ 100."
+          }
+        ]
+      }
+    },
+    {
+      "id": 437,
+      "category": "Technology, SaaS & AI",
+      "title": "Mobile App Development Cost Calculator",
+      "slug": "mobile-app-development-cost-calculator",
+      "spec": {
+        "seo_title": "2026 Mobile App Cost Calculator – Quick Budget Estimate",
+        "meta_description": "Estimate mobile app development costs instantly. Input base cost, maintenance rate, and project length to see total, yearly, and maintenance expenses.",
+        "subtitle": "Calculate the full lifecycle cost of a mobile app based on development, maintenance, and duration.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base Development Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Maintenance Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Project Duration",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Project Cost",
+        "secondary_label": "Maintenance Cost Over Time",
+        "ratio_label": "Average Annual Cost",
+        "formula": "Total Cost = a × (1 + b/100) ^ c",
+        "formula_note": "The calculator compounds the base development cost by the annual maintenance rate for each year of the project. This yields the total lifecycle cost, from which maintenance and average yearly expenses are derived.",
+        "key_factors": [
+          "Base development cost determines the starting budget.",
+          "Maintenance rate reflects ongoing support and updates.",
+          "Project duration compounds costs over time."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) {showError('Please enter valid numbers.'); return;}\n  if(c===0){showError('Duration cannot be zero.'); return;}\n  const total = a * Math.pow(1 + b/100, c);\n  const maintenance = total - a;\n  const avgAnnual = total / c;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(maintenance);\n  const ratioStr = fmtMoney(avgAnnual);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate budget, 5‑year span",
+            "body": "With a $10,000 base cost, a 10% annual maintenance rate, and a 5‑year duration, the total cost is $16,105. Maintenance adds $6,105, and the average annual expense is $3,221."
+          },
+          {
+            "heading": "Scenario 2: Larger project, lower maintenance",
+            "body": "For a $20,000 base cost, 5% maintenance, and 8 years, the total reaches $29,549. Maintenance contributes $9,550, while the average yearly cost is $3,694."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the maintenance rate affect the total cost?",
+            "a": "The maintenance rate is applied each year, compounding the base cost. A higher rate increases the total lifecycle expense exponentially."
+          },
+          {
+            "q": "Can I use this calculator for a project shorter than one year?",
+            "a": "Yes, enter a fractional duration (e.g., 0.5 for six months). The formula will proportionally adjust the total cost."
+          },
+          {
+            "q": "Does the calculator include third‑party service fees?",
+            "a": "Only the base development cost you provide is considered. Add any external fees to the base cost for a more accurate estimate."
           }
         ]
       }
