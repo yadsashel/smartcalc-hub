@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 462,
-      "category": "Technology, SaaS & AI",
-      "title": "AI Video Generation Cost Estimator"
-    },
-    {
-      "id": 463,
-      "category": "Technology, SaaS & AI",
-      "title": "OCR Document Processing Cost Calculator"
-    },
-    {
-      "id": 464,
-      "category": "Technology, SaaS & AI",
-      "title": "Document Storage Cost per Customer Calculator"
-    },
-    {
-      "id": 465,
-      "category": "Technology, SaaS & AI",
-      "title": "PDF Compression Savings Calculator"
-    },
-    {
-      "id": 466,
-      "category": "Technology, SaaS & AI",
-      "title": "Image File Size and Compression Calculator"
-    },
-    {
-      "id": 467,
-      "category": "Technology, SaaS & AI",
-      "title": "Video File Size Estimator"
-    },
-    {
-      "id": 468,
-      "category": "Technology, SaaS & AI",
-      "title": "Video Streaming Bandwidth Calculator"
-    },
-    {
-      "id": 469,
-      "category": "Technology, SaaS & AI",
-      "title": "Video Encoding Bitrate Calculator"
-    },
-    {
       "id": 470,
       "category": "Technology, SaaS & AI",
       "title": "Audio File Size Calculator"
@@ -24403,6 +24363,534 @@
           {
             "q": "What if my discount rate is zero?",
             "a": "When the discount rate is zero, the formula simplifies to monthly spend × 12 × years, giving a straight‑line total cost without any compounding reduction."
+          }
+        ]
+      }
+    },
+    {
+      "id": 462,
+      "category": "Technology, SaaS & AI",
+      "title": "AI Video Generation Cost Estimator",
+      "slug": "ai-video-generation-cost-estimator",
+      "spec": {
+        "seo_title": "Estimate AI Video Generation Costs in 2026 – Quick Calculator",
+        "meta_description": "Fast, accurate estimator for AI video generation expenses. Input budget, growth rate, and years to see total, annual, and monthly costs.",
+        "subtitle": "Calculate total, yearly and monthly AI video generation costs in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly video production budget",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual cost increase rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Estimated Cost",
+        "secondary_label": "Annual Operating Cost",
+        "ratio_label": "Monthly Cost After Increase",
+        "formula": "primary = a * 12 * (1 + b/100) * c; secondary = a * 12 * (1 + b/100); ratio = a * (1 + b/100)",
+        "formula_note": "First, the monthly budget is adjusted by the annual increase rate (b%). Multiplying by 12 gives the yearly cost, which is then scaled by the number of years (c) for the total. The secondary metric shows the yearly cost, and the ratio metric displays the adjusted monthly cost.",
+        "key_factors": [
+          "Base monthly production budget",
+          "Projected annual cost growth percentage",
+          "Length of the projection horizon in years"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers.');\n    return;\n  }\n  if(c===0){\n    showError('Projection period cannot be zero.');\n    return;\n  }\n  const monthly = a * (1 + b/100);\n  const annual = monthly * 12;\n  const total = annual * c;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(annual);\n  const ratioStr = fmtMoney(monthly);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard budget",
+            "body": "With a $5,000 monthly budget, a 7.5% annual increase, and a 10‑year horizon, the calculator shows a total cost of $645,000, an annual cost of $64,500, and a monthly cost after increase of $5,375."
+          },
+          {
+            "heading": "Scenario 2 – Higher budget, faster growth",
+            "body": "If the monthly budget rises to $8,000, the annual increase is 10%, and the period is 5 years, the total cost becomes $528,000, the yearly cost $105,600, and the adjusted monthly cost $8,800."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle cost inflation?",
+            "a": "It applies the entered annual increase rate (b%) to the base monthly budget, compounding once per year for the entire projection period."
+          },
+          {
+            "q": "Can I use the estimator for multi‑year contracts?",
+            "a": "Yes. Set the projection period (c) to the contract length in years, and the tool will scale the annual cost accordingly."
+          },
+          {
+            "q": "What if my budget varies month to month?",
+            "a": "The estimator assumes a constant monthly budget. For variable budgets, calculate an average monthly amount and use that as input a."
+          }
+        ]
+      }
+    },
+    {
+      "id": 463,
+      "category": "Technology, SaaS & AI",
+      "title": "OCR Document Processing Cost Calculator",
+      "slug": "ocr-document-processing-cost-calculator",
+      "spec": {
+        "seo_title": "2026 OCR Processing Cost Calculator – Estimate SaaS Spend",
+        "meta_description": "Quickly calculate total OCR SaaS expenses based on monthly page volume, per-page cost, and project duration to plan budgets accurately.",
+        "subtitle": "Estimate your OCR SaaS spend over time with just three inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average pages processed per month",
+            "default": "5000",
+            "unit": "pages"
+          },
+          {
+            "id": "b",
+            "label": "Cost per page (USD)",
+            "default": "0.07",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Project duration",
+            "default": "2",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total OCR Cost",
+        "secondary_label": "Annual Cost",
+        "ratio_label": "Cost per Processed Page",
+        "formula": "totalCost = a * b * 12 * c",
+        "formula_note": "The total OCR cost equals the monthly page count (a) multiplied by the per‑page price (b), then by 12 months and the number of years (c). The annual cost is a * b * 12, and the cost per processed page remains b.",
+        "key_factors": [
+          "Monthly page volume directly scales total spend",
+          "Per‑page OCR pricing determines unit cost",
+          "Project duration (years) multiplies the annual expense"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and a non‑zero duration.');\n    return;\n  }\n  const totalCost = a * b * 12 * c;\n  const annualCost = a * b * 12;\n  const avgCostPerPage = b;\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(annualCost);\n  const ratioStr = fmtMoney(avgCostPerPage);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑size firm processing 5,000 pages/month",
+            "body": "With 5,000 pages/month, $0.07 per page, over 2 years, the calculator yields a total OCR cost of $8,400 and an annual cost of $4,200, keeping the per‑page cost at $0.07."
+          },
+          {
+            "heading": "Scenario 2 – Large enterprise processing 20,000 pages/month",
+            "body": "If the volume rises to 20,000 pages/month while the per‑page price stays $0.07 for a 3‑year project, total spend jumps to $50,400, annual cost to $16,800, still $0.07 per page."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does increasing page volume affect the total OCR cost?",
+            "a": "Total cost scales linearly with page volume; doubling pages doubles the overall spend while the per‑page price remains unchanged."
+          },
+          {
+            "q": "Can I use a discounted per‑page rate in the calculator?",
+            "a": "Yes, simply replace the default $0.07 with your negotiated rate; the formula will recalculate total and annual costs accordingly."
+          },
+          {
+            "q": "What if my project duration is less than a year?",
+            "a": "Enter the duration as a fractional year (e.g., 0.5 for six months); the calculator will proportionally adjust the total cost."
+          }
+        ]
+      }
+    },
+    {
+      "id": 464,
+      "category": "Technology, SaaS & AI",
+      "title": "Document Storage Cost per Customer Calculator",
+      "slug": "document-storage-cost-per-customer-calculator",
+      "spec": {
+        "seo_title": "Document Storage Cost per Customer Calculator (2026)",
+        "meta_description": "Calculate the true annual storage cost per customer for your SaaS platform. Factor in total storage spend, active users, and growth rates.",
+        "subtitle": "Determine the precise infrastructure cost allocated to each active user for document storage.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Annual Storage Cost ($)",
+            "default": "12000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Active Customer Count",
+            "default": "500",
+            "unit": "users"
+          },
+          {
+            "id": "c",
+            "label": "Annual Growth Rate (%)",
+            "default": "15",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Current Cost per Customer",
+        "secondary_label": "Projected Cost per Customer (Next Year)",
+        "ratio_label": "Cost Efficiency Index",
+        "formula": "Current CPC = A / B; Projected CPC = A / (B * (1 + C/100)); Efficiency = (Projected CPC / Current CPC) * 100",
+        "formula_note": "The current cost per customer is derived by dividing the total annual storage expenditure by the current number of active customers. The projected cost assumes the storage budget remains constant while the customer base grows by the specified annual rate, demonstrating economies of scale.",
+        "key_factors": [
+          "Total infrastructure spend on cloud storage providers",
+          "Current number of active paying customers",
+          "Predicted year-over-year customer acquisition growth"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (b <= 0) {\n  showError('Customer count must be greater than zero.');\n  return;\n}\n\nconst currentCPC = a / b;\nconst projectedCustomers = b * (1 + c / 100);\nconst projectedCPC = a / projectedCustomers;\nconst efficiencyIndex = (projectedCPC / currentCPC) * 100;\n\nconst primaryStr = fmtMoney(currentCPC);\nconst secondaryStr = fmtMoney(projectedCPC);\nconst ratioStr = efficiencyIndex.toFixed(2) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard SaaS Growth Scenario",
+            "body": "With a $12,000 annual storage cost and 500 customers, the current cost is $24.00 per user. With a 15% growth rate, the customer base increases to 575, reducing the projected cost to approximately $20.87 per user."
+          },
+          {
+            "heading": "High-Growth Startup Scenario",
+            "body": "For a startup with $5,000 in storage costs and 100 customers, the current cost is $50.00. If they achieve 50% growth, the customer count rises to 150, dropping the projected cost to $33.33, significantly improving unit economics."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does this calculator account for storage volume increases?",
+            "a": "No, this calculator assumes the total annual storage cost remains constant. It focuses on how customer growth dilutes the fixed infrastructure cost per user."
+          },
+          {
+            "q": "Why is the projected cost lower than the current cost?",
+            "a": "The projected cost is lower because the same total storage expense is spread across a larger number of customers due to the applied growth rate."
+          },
+          {
+            "q": "What does the Cost Efficiency Index represent?",
+            "a": "The Cost Efficiency Index represents the percentage of the current cost per customer that remains after accounting for growth. A lower percentage indicates better economies of scale."
+          }
+        ]
+      }
+    },
+    {
+      "id": 465,
+      "category": "Technology, SaaS & AI",
+      "title": "PDF Compression Savings Calculator",
+      "slug": "pdf-compression-savings-calculator",
+      "spec": {
+        "seo_title": "Calculate PDF Compression Savings 2026 – Instant ROI",
+        "meta_description": "Estimate how much you’ll save by compressing PDFs, factoring monthly storage cost, compression rate, and retention years.",
+        "subtitle": "Quickly see yearly and total savings from PDF compression based on your storage costs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average monthly PDF storage cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Typical compression reduction",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Retention period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Savings",
+        "secondary_label": "Cumulative Savings",
+        "ratio_label": "Reduction Ratio",
+        "formula": "annualSavings = a * (b/100) * 12; cumulativeSavings = annualSavings * c; reductionRatio = b/100;",
+        "formula_note": "First, the monthly cost (a) is multiplied by the compression reduction (b%) and by 12 to get yearly savings. Then that annual figure is multiplied by the retention years (c) for total savings, while the reduction ratio simply reflects the percentage saved.",
+        "key_factors": [
+          "Original storage cost per month",
+          "Average size reduction achieved by compression",
+          "Number of years the PDFs are retained"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || b === 0) {\n    showError('Please enter valid numbers and a non‑zero reduction %.');\n    return;\n  }\n  const annual = a * (b / 100) * 12;\n  const cumulative = annual * c;\n  const ratio = b / 100;\n  const primaryStr = fmtMoney(annual);\n  const secondaryStr = fmtMoney(cumulative);\n  const ratioStr = (ratio * 100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario: $5,000 / month, 7.5 % reduction, 10 years",
+            "body": "With a $5,000 monthly storage cost and a 7.5 % compression gain, annual savings are $4,500. Over 10 years the cumulative saving reaches $45,000, a reduction ratio of 7.5 %."
+          },
+          {
+            "heading": "Scenario: $2,000 / month, 15 % reduction, 5 years",
+            "body": "If the monthly cost drops to $2,000 and compression cuts size by 15 %, you save $3,600 each year. After 5 years the total saved is $18,000, double the previous yearly saving."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the annual savings figure calculated?",
+            "a": "It multiplies the monthly storage cost by the compression reduction percentage and then by 12 months. This gives the dollar amount saved each year."
+          },
+          {
+            "q": "Can I use this calculator for variable monthly costs?",
+            "a": "Enter the average monthly cost you expect; the tool assumes a constant figure for simplicity. For fluctuating costs, recalculate with the new average."
+          },
+          {
+            "q": "What does the reduction ratio represent?",
+            "a": "It is the percentage of storage space saved after compression, directly reflecting the efficiency of the PDF compression algorithm."
+          }
+        ]
+      }
+    },
+    {
+      "id": 466,
+      "category": "Technology, SaaS & AI",
+      "title": "Image File Size and Compression Calculator",
+      "slug": "image-file-size-and-compression-calculator",
+      "spec": {
+        "seo_title": "Calculate Image File Size & Compression Savings – 2026 Tool",
+        "meta_description": "Quickly estimate compressed image size, total storage saved, and compression efficiency based on original size, compression rate, and image count.",
+        "subtitle": "Estimate how much space your images will occupy after compression and how much you save.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Original image size per file",
+            "default": "5000",
+            "unit": "KB"
+          },
+          {
+            "id": "b",
+            "label": "Compression reduction percentage",
+            "default": "30",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Number of images",
+            "default": "1000",
+            "unit": "pcs"
+          }
+        ],
+        "primary_label": "Compressed size per image",
+        "secondary_label": "Total storage saved",
+        "ratio_label": "Compression efficiency (%)",
+        "formula": "compressed = a * (1 - b/100); totalSaved = (a - compressed) * c; efficiency = b;",
+        "formula_note": "The compressed size is the original size reduced by the compression percentage. Total saved space multiplies the per‑image saving by the number of images, while efficiency simply reflects the chosen compression rate.",
+        "key_factors": [
+          "Original resolution and color depth affect baseline file size.",
+          "Chosen compression algorithm (JPEG, WebP, etc.) determines achievable reduction.",
+          "Number of images scales total storage impact."
+        ],
+        "js_body": "function calculate(){\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b<0||b>100){\n    showError('Please enter valid numeric values and a compression % between 0 and 100.');\n    return;\n  }\n  var compressed = a * (1 - b/100);\n  var totalSaved = (a - compressed) * c;\n  var efficiency = b; // percentage\n  var primaryStr = fmtMoney(compressed) + ' KB';\n  var secondaryStr = fmtMoney(totalSaved) + ' KB';\n  var ratioStr = efficiency.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5 MB photos, 30% compression, 1 000 images",
+            "body": "Each 5 000 KB photo shrinks to 3 500 KB after a 30% reduction. The total storage saved is (5 000 KB – 3 500 KB) × 1 000 = 1 500 000 KB (≈ 1.5 GB). Compression efficiency remains at 30%."
+          },
+          {
+            "heading": "Scenario 2 – Higher compression on the same batch",
+            "body": "If the compression rate is increased to 50%, each image becomes 2 500 KB. Savings jump to (5 000 KB – 2 500 KB) × 1 000 = 2 500 000 KB (≈ 2.5 GB), demonstrating the impact of a higher reduction percentage."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the compression percentage applied?",
+            "a": "The percentage represents the portion of the original size that is removed. A 30% rate keeps 70% of the original data, so the formula uses (1 – b/100)."
+          },
+          {
+            "q": "Does the calculator account for different image formats?",
+            "a": "It assumes a uniform compression rate across all images. Real‑world results vary by format (JPEG, PNG, WebP), so adjust the percentage accordingly."
+          },
+          {
+            "q": "Can I use the tool for videos or other media?",
+            "a": "The same principle applies, but you should replace the original size unit and typical compression rates with values appropriate for video codecs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 467,
+      "category": "Technology, SaaS & AI",
+      "title": "Video File Size Estimator",
+      "slug": "video-file-size-estimator",
+      "spec": {
+        "seo_title": "Calculate Video File Size Quickly – 2026 Estimator",
+        "meta_description": "Enter video length, bitrate, and storage cost to instantly estimate file size in MB/GB and total storage expense. Perfect for creators and SaaS planners.",
+        "subtitle": "Estimate how much storage your video will consume and its cost in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Video duration (seconds)",
+            "default": "300",
+            "unit": "s"
+          },
+          {
+            "id": "b",
+            "label": "Average bitrate (Mbps)",
+            "default": "5",
+            "unit": "Mbps"
+          },
+          {
+            "id": "c",
+            "label": "Storage cost per GB ($)",
+            "default": "0.10",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Estimated File Size (GB)",
+        "secondary_label": "Estimated File Size (MB)",
+        "ratio_label": "Estimated Storage Cost ($)",
+        "formula": "sizeGB = (a * b) / (8 * 1024); cost = sizeGB * c",
+        "formula_note": "The file size in gigabytes equals video duration in seconds multiplied by bitrate in megabits per second, divided by 8 to convert bits to bytes and then by 1024 to convert megabytes to gigabytes. Multiplying the resulting size by the storage cost per GB yields the total storage expense.",
+        "key_factors": [
+          "Video duration directly scales the total data generated.",
+          "Higher bitrate increases quality but also file size.",
+          "Storage pricing per GB determines the monetary cost."
+        ],
+        "js_body": "function calculate(){\n  const dur = parseFloat(inputs.a.value);\n  const br = parseFloat(inputs.b.value);\n  const costPerGB = parseFloat(inputs.c.value);\n  if (isNaN(dur) || isNaN(br) || isNaN(costPerGB)) { showError('Please enter valid numbers.'); return; }\n  if (dur <= 0 || br <= 0) { showError('Duration and bitrate must be greater than zero.'); return; }\n  const sizeGB = (dur * br) / (8 * 1024);\n  const sizeMB = sizeGB * 1024;\n  const totalCost = sizeGB * costPerGB;\n  const primaryStr = sizeGB.toFixed(2) + ' GB';\n  const secondaryStr = sizeMB.toFixed(2) + ' MB';\n  const ratioStr = fmtMoney(totalCost);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 10‑minute tutorial at 4 Mbps",
+            "body": "A 600‑second video at 4 Mbps yields (600 × 4)/(8 × 1024)=0.29 GB (≈298 MB). At $0.10/GB the storage cost is $0.03. This shows a short tutorial consumes minimal storage."
+          },
+          {
+            "heading": "Scenario 2 – 2‑hour 8K stream at 50 Mbps",
+            "body": "A 7200‑second stream at 50 Mbps results in (7200 × 50)/(8 × 1024)=44.14 GB (≈45,200 MB). At $0.10/GB the cost rises to $4.41, highlighting the impact of longer duration and higher bitrate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing the bitrate affect file size?",
+            "a": "Bitrate is directly proportional to file size; doubling the bitrate roughly doubles the resulting storage requirement."
+          },
+          {
+            "q": "Can this estimator handle variable bitrate videos?",
+            "a": "The tool assumes a constant average bitrate; for variable bitrate, use the average value for an approximate estimate."
+          },
+          {
+            "q": "Is the storage cost calculated for cloud providers?",
+            "a": "The cost uses the per‑GB price you input, so it works for any provider—just enter the relevant rate."
+          }
+        ]
+      }
+    },
+    {
+      "id": 468,
+      "category": "Technology, SaaS & AI",
+      "title": "Video Streaming Bandwidth Calculator",
+      "slug": "video-streaming-bandwidth-calculator",
+      "spec": {
+        "seo_title": "2026 Video Streaming Bandwidth Calculator – Estimate Mbps",
+        "meta_description": "Calculate the exact bandwidth needed for live video streaming based on concurrent viewers, stream bitrate, and peak usage factor. Get instant Mbps estimates for planning SaaS or AI video services.",
+        "subtitle": "Instantly estimate total streaming bandwidth in Mbps using viewers, bitrate, and peak factor.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average concurrent viewers",
+            "default": "5000",
+            "unit": "viewers"
+          },
+          {
+            "id": "b",
+            "label": "Average bitrate per stream",
+            "default": "5",
+            "unit": "Mbps"
+          },
+          {
+            "id": "c",
+            "label": "Peak concurrency multiplier",
+            "default": "1.2",
+            "unit": "x"
+          }
+        ],
+        "primary_label": "Total Required Bandwidth",
+        "secondary_label": "Bandwidth per Viewer",
+        "ratio_label": "Peak Bandwidth Factor",
+        "formula": "TotalBandwidth(Mbps) = a * b * c",
+        "formula_note": "The calculator multiplies the number of concurrent viewers (a) by the average stream bitrate (b) and a peak‑usage multiplier (c) to produce the total bandwidth in megabits per second. This gives both the steady‑state and peak demand needed for capacity planning.",
+        "key_factors": [
+          "Number of simultaneous viewers",
+          "Chosen video bitrate (resolution, codec)",
+          "Peak usage multiplier reflecting spikes"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || b === 0) {\n    showError('Please enter valid numeric values and a non‑zero bitrate.');\n    return;\n  }\n  const total = a * b * c;\n  const perViewer = b * c;\n  const ratio = c;\n  const primaryStr = fmtMoney(total) + ' Mbps';\n  const secondaryStr = fmtMoney(perViewer) + ' Mbps per viewer';\n  const ratioStr = fmtMoney(ratio) + '×';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5,000 viewers at 5 Mbps with 1.2× peak factor",
+            "body": "With 5,000 concurrent viewers, a 5 Mbps bitrate, and a 1.2 peak multiplier, the calculator returns a total bandwidth of 30,000 Mbps (30 Gbps) and 6 Mbps per viewer. This helps size a CDN edge node for a large live event."
+          },
+          {
+            "heading": "Scenario 2 – 2,000 viewers at 3 Mbps with 1.5× peak factor",
+            "body": "For a smaller webinar of 2,000 viewers at 3 Mbps and a higher 1.5 peak factor, the required bandwidth rises to 9,000 Mbps (9 Gbps) with 4.5 Mbps per viewer, illustrating how bitrate and spikes drive capacity."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the peak concurrency multiplier affect the result?",
+            "a": "The multiplier scales the base bandwidth to account for traffic spikes, such as sudden viewership surges, ensuring the estimate covers worst‑case demand."
+          },
+          {
+            "q": "Can I use this calculator for adaptive bitrate streaming?",
+            "a": "Yes, input the average bitrate you expect across all quality tiers; the tool will still compute total bandwidth based on that average."
+          },
+          {
+            "q": "Is the output in megabits per second or megabytes per second?",
+            "a": "All results are expressed in megabits per second (Mbps), the standard unit for network capacity planning."
+          }
+        ]
+      }
+    },
+    {
+      "id": 469,
+      "category": "Technology, SaaS & AI",
+      "title": "Video Encoding Bitrate Calculator",
+      "slug": "video-encoding-bitrate-calculator",
+      "spec": {
+        "seo_title": "2026 Video Encoding Bitrate Calculator – Instant Results",
+        "meta_description": "Calculate the optimal video bitrate, estimated file size, and compression ratio instantly using resolution, frame rate, and duration. Ideal for streaming and SaaS.",
+        "subtitle": "Quickly determine the bitrate you need for any video based on resolution, fps, and length.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Resolution (total pixels)",
+            "default": "2073600",
+            "unit": "px"
+          },
+          {
+            "id": "b",
+            "label": "Frame Rate",
+            "default": "30",
+            "unit": "fps"
+          },
+          {
+            "id": "c",
+            "label": "Video Length",
+            "default": "10",
+            "unit": "min"
+          }
+        ],
+        "primary_label": "Required Bitrate (kbps)",
+        "secondary_label": "Estimated File Size (GB)",
+        "ratio_label": "Compression Ratio",
+        "formula": "required_bitrate_kbps = (a * b * 0.07); estimated_size_gb = (required_bitrate_kbps * c) / (8 * 1024); compression_ratio = required_bitrate_kbps / 5000",
+        "formula_note": "The bitrate formula multiplies total pixels by frame rate and a constant 0.07 to approximate bits per pixel for good quality. File size converts bitrate (kbps) and minutes into gigabytes, and the ratio compares the result to a typical 5 Mbps baseline.",
+        "key_factors": [
+          "Higher resolution increases required bitrate linearly.",
+          "Higher frame rates demand more data per second.",
+          "Longer video length scales the total file size proportionally."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){\n    showError('Please enter valid numeric values and a non‑zero frame rate.');\n    return;\n  }\n  const bitrate = a * b * 0.07; // kbps\n  const sizeGB = (bitrate * c) / (8 * 1024);\n  const ratio = bitrate / 5000;\n  const primaryStr = fmtMoney(bitrate) + ' kbps';\n  const secondaryStr = fmtMoney(sizeGB) + ' GB';\n  const ratioStr = ratio.toFixed(2) + '×';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 1080p at 30 fps for a 10‑minute clip",
+            "body": "Using 2,073,600 pixels, 30 fps and 10 min, the calculator returns a required bitrate of 4,354 kbps, an estimated file size of 0.53 GB, and a compression ratio of 0.87× versus a 5 Mbps baseline."
+          },
+          {
+            "heading": "Scenario 2 – 4K at 60 fps for a 5‑minute clip",
+            "body": "With 8,294,400 pixels, 60 fps and 5 min, the required bitrate jumps to 34,832 kbps, the file size becomes about 1.01 GB, and the compression ratio is 6.97×, showing the impact of higher resolution and frame rate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the calculator use a constant of 0.07?",
+            "a": "0.07 approximates the average bits‑per‑pixel needed for high‑quality streaming at typical compression settings. It balances visual fidelity with bandwidth efficiency."
+          },
+          {
+            "q": "Can I adjust the baseline bitrate for the compression ratio?",
+            "a": "Yes, replace the 5000 value in the formula with your own reference bitrate to compare against a different standard."
+          },
+          {
+            "q": "Does the tool account for audio streams?",
+            "a": "The current model only estimates video‑only bitrate; add audio bitrate separately to the file‑size calculation for a complete total."
           }
         ]
       }
