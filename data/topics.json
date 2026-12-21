@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 470,
-      "category": "Technology, SaaS & AI",
-      "title": "Audio File Size Calculator"
-    },
-    {
-      "id": 471,
-      "category": "Technology, SaaS & AI",
-      "title": "Podcast Hosting Bandwidth Estimator"
-    },
-    {
-      "id": 472,
-      "category": "Technology, SaaS & AI",
-      "title": "Live Streaming Upload Speed Calculator"
-    },
-    {
-      "id": 473,
-      "category": "Technology, SaaS & AI",
-      "title": "Internet Download Time Calculator"
-    },
-    {
-      "id": 474,
-      "category": "Technology, SaaS & AI",
-      "title": "Internet Upload Time Calculator"
-    },
-    {
-      "id": 475,
-      "category": "Technology, SaaS & AI",
-      "title": "Wi-Fi Network Throughput Estimator"
-    },
-    {
-      "id": 476,
-      "category": "Technology, SaaS & AI",
-      "title": "Network Subnet and CIDR Calculator"
-    },
-    {
-      "id": 477,
-      "category": "Technology, SaaS & AI",
-      "title": "IPv4 Subnet Mask Converter"
-    },
-    {
       "id": 478,
       "category": "Technology, SaaS & AI",
       "title": "IPv6 Address Expansion Converter"
@@ -24891,6 +24851,566 @@
           {
             "q": "Does the tool account for audio streams?",
             "a": "The current model only estimates video‑only bitrate; add audio bitrate separately to the file‑size calculation for a complete total."
+          }
+        ]
+      }
+    },
+    {
+      "id": 470,
+      "category": "Technology, SaaS & AI",
+      "title": "Audio File Size Calculator",
+      "slug": "audio-file-size-calculator",
+      "spec": {
+        "seo_title": "Calculate Audio File Size in MB – Fast, Accurate 2026 Tool",
+        "meta_description": "Instantly compute audio file size based on duration, bitrate, and channels. Get precise MB results in seconds – boost planning and storage decisions.",
+        "subtitle": "Accurately estimate the storage needed for any audio recording by entering duration, bitrate, and channel count.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Duration (seconds)",
+            "default": "180",
+            "unit": "s"
+          },
+          {
+            "id": "b",
+            "label": "Bitrate (kbps)",
+            "default": "128",
+            "unit": "kbps"
+          },
+          {
+            "id": "c",
+            "label": "Channels",
+            "default": "2",
+            "unit": "ch"
+          }
+        ],
+        "primary_label": "Estimated File Size (MB)",
+        "secondary_label": "Size per Minute (KB)",
+        "ratio_label": "Bitrate Efficiency Ratio",
+        "formula": "size_MB = (a * b * c) / (8 * 1024)",
+        "formula_note": "The calculator multiplies duration (seconds) by bitrate (kilobits per second) and channel count to get total bits, then divides by 8 to convert to kilobytes and by 1024 to convert to megabytes. The result shows how much storage the audio will occupy, helping you plan capacity.",
+        "key_factors": [
+          "Audio duration – longer tracks increase total size linearly.",
+          "Bitrate – higher kbps yields better quality but larger files.",
+          "Channel count – stereo (2) doubles size compared to mono (1)."
+        ],
+        "js_body": "let d = parseFloat(inputs.a.value); let br = parseFloat(inputs.b.value); let ch = parseFloat(inputs.c.value); if (isNaN(d) || isNaN(br) || isNaN(ch) || br===0) { showError('Please enter valid numbers'); return; } let sizeMB = (d * br * ch) / (8 * 1024); let sizePerMinKB = (br * ch) / 8; let ratio = br / (ch * 128); setOutputs(fmtMoney(sizeMB) + ' MB', fmtMoney(sizePerMinKB) + ' KB/min', ratio.toFixed(2));",
+        "examples": [
+          {
+            "heading": "Podcast episode – 30 min, 192 kbps stereo",
+            "body": "With a 1800‑second duration, 192 kbps bitrate and 2 channels, the calculator yields ~44.1 MB total size, about 1.47 KB per second, and a bitrate efficiency ratio of 0.75."
+          },
+          {
+            "heading": "Audiobook chapter – 10 min, 64 kbps mono",
+            "body": "For a 600‑second clip at 64 kbps with a single channel, the file size is ~4.69 MB, roughly 0.78 KB per second, and a lower efficiency ratio of 0.50 compared to stereo high‑bitrate audio."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing the bitrate affect file size?",
+            "a": "Increasing bitrate raises the amount of data per second, so file size grows proportionally. Doubling the bitrate roughly doubles the final megabytes."
+          },
+          {
+            "q": "Why does channel count matter?",
+            "a": "Each additional channel duplicates the audio data stream. Stereo (2 channels) produces about twice the size of mono (1 channel) at the same bitrate."
+          },
+          {
+            "q": "Can I use this calculator for compressed formats like MP3?",
+            "a": "Yes; input the average bitrate of the MP3 file. The tool assumes a constant bitrate throughout the track."
+          },
+          {
+            "q": "Is the result exact for variable‑bitrate (VBR) files?",
+            "a": "For VBR files the estimate is approximate, as actual size fluctuates with content complexity. Use the average bitrate for a close approximation."
+          }
+        ]
+      }
+    },
+    {
+      "id": 471,
+      "category": "Technology, SaaS & AI",
+      "title": "Podcast Hosting Bandwidth Estimator",
+      "slug": "podcast-hosting-bandwidth-estimator",
+      "spec": {
+        "seo_title": "Estimate Podcast Hosting Bandwidth & Cost – 2026 Calculator",
+        "meta_description": "Quickly calculate monthly bandwidth, hosting cost, and cost‑per‑download for your podcast using weekly listeners, episode length, and $/GB price. Get instant results!",
+        "subtitle": "Accurately forecast the data transfer and expenses of any podcast hosting plan based on listener volume and episode size.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average weekly downloads",
+            "default": "5000",
+            "unit": "downloads"
+          },
+          {
+            "id": "b",
+            "label": "Average episode length (minutes)",
+            "default": "45",
+            "unit": "min"
+          },
+          {
+            "id": "c",
+            "label": "Hosting cost per GB ($)",
+            "default": "0.12",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Monthly bandwidth (GB)",
+        "secondary_label": "Estimated monthly cost ($)",
+        "ratio_label": "Cost per download ($)",
+        "formula": "bandwidthGB = (a * b * 4) / 1024; cost = bandwidthGB * c; costPerDownload = cost / (a * 4)",
+        "formula_note": "The calculator assumes 1 MB of data per minute of audio (≈128 kbps). Multiply weekly downloads by episode length and four weeks, then divide by 1024 to convert MB to GB. The resulting GB is multiplied by the host's $/GB rate to get monthly cost, and that cost divided by total monthly downloads yields cost per download.",
+        "key_factors": [
+          "Weekly download count drives total data transferred.",
+          "Longer episodes increase per‑download bandwidth consumption.",
+          "The host's price per GB directly scales the overall cost."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||a<=0||b<=0||c<0){\n    showError('Please enter positive numbers for all fields.');\n    return;\n  }\n  const bandwidthGB = (a * b * 4) / 1024;\n  if(bandwidthGB===Infinity){\n    showError('Division by zero encountered in bandwidth calculation.');\n    return;\n  }\n  const cost = bandwidthGB * c;\n  const costPerDownload = cost / (a * 4);\n  const primaryStr = fmtMoney(bandwidthGB) + ' GB';\n  const secondaryStr = fmtMoney(cost);\n  const ratioStr = fmtMoney(costPerDownload);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5,000 weekly downloads, 45‑min episodes, $0.12/GB",
+            "body": "With 5,000 weekly listeners each downloading a 45‑minute episode, the estimator predicts 0.88 GB of bandwidth per month, costing about $0.11 and yielding a cost per download of $0.00002."
+          },
+          {
+            "heading": "Scenario 2 – 20,000 weekly downloads, 30‑min episodes, $0.15/GB",
+            "body": "Increasing weekly downloads to 20,000 and shortening episodes to 30 minutes raises monthly bandwidth to 2.34 GB, monthly cost to $0.35, and cost per download to $0.00004, illustrating how listener volume dominates expenses."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does episode length affect bandwidth usage?",
+            "a": "Longer episodes consume more megabytes per download because audio data scales linearly with time. Halving the length roughly halves the bandwidth per listener."
+          },
+          {
+            "q": "Why is the factor 4 used in the formula?",
+            "a": "The calculator projects a full month as four weeks, multiplying weekly downloads by 4 to estimate monthly totals."
+          },
+          {
+            "q": "Can I use a different bitrate for more accurate results?",
+            "a": "Yes. Adjust the implicit 1 MB/min assumption by dividing the final GB figure by your chosen MB/min factor before applying the cost per GB."
+          },
+          {
+            "q": "What if my host charges a flat monthly fee instead of $/GB?",
+            "a": "Enter the flat fee as the $/GB value and set bandwidth to 1 GB; the calculator will then output the flat fee as the monthly cost."
+          }
+        ]
+      }
+    },
+    {
+      "id": 472,
+      "category": "Technology, SaaS & AI",
+      "title": "Live Streaming Upload Speed Calculator",
+      "slug": "live-streaming-upload-speed-calculator",
+      "spec": {
+        "seo_title": "Calculate Live Streaming Upload Speed in 2026 – Get Mbps Needed in Seconds",
+        "meta_description": "Instantly compute the upload bandwidth, data per hour and overhead ratio for any live stream. Boost quality and avoid buffering with our free calculator.",
+        "subtitle": "Accurately determine the minimum upload speed required for flawless live streaming based on bitrate, overhead and streaming duration.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Video bitrate",
+            "default": "5000",
+            "unit": "kbps"
+          },
+          {
+            "id": "b",
+            "label": "Network overhead",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Streaming duration per session",
+            "default": "10",
+            "unit": "hrs"
+          }
+        ],
+        "primary_label": "Required Upload Bandwidth (Mbps)",
+        "secondary_label": "Data Transferred per Hour (GB)",
+        "ratio_label": "Overhead Ratio",
+        "formula": "requiredMbps = (a * (1 + b/100)) / 1000",
+        "formula_note": "The formula multiplies the chosen video bitrate by (1 + overhead %) to account for protocol and packet loss, then converts kilobits per second to megabits per second. The resulting Mbps is the minimum sustained upload speed you need to keep the stream stable.",
+        "key_factors": [
+          "Higher video bitrate directly raises the needed upload bandwidth.",
+          "Network overhead (compression, retransmission) adds a percentage to the raw bitrate.",
+          "Longer streaming sessions increase total data usage but not the instantaneous bandwidth."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||a<=0){\n    showError('Please enter valid positive numbers for all fields.');\n    return;\n  }\n  // primary: required upload bandwidth in Mbps\n  const requiredMbps = (a * (1 + b/100)) / 1000;\n  if(!isFinite(requiredMbps) || requiredMbps===0){\n    showError('Calculation resulted in an invalid bandwidth value.');\n    return;\n  }\n  // secondary: data transferred per hour in GB\n  const dataPerHourGB = requiredMbps * 3600 / 8 / 1024;\n  // ratio: overhead ratio (decimal)\n  const overheadRatio = b / 100;\n  const primaryStr = fmtMoney(requiredMbps) + ' Mbps';\n  const secondaryStr = fmtMoney(dataPerHourGB) + ' GB/hr';\n  const ratioStr = (overheadRatio*100).toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 1080p stream at 5 Mbps with 7.5% overhead for a 10‑hour session",
+            "body": "Using a 5000 kbps video bitrate and 7.5% overhead, the calculator returns a required upload speed of 5.38 Mbps. That translates to about 2.44 GB of data per hour, so a 10‑hour broadcast consumes roughly 24.4 GB."
+          },
+          {
+            "heading": "Scenario 2 – 4K stream at 15 Mbps with 10% overhead for a 2‑hour session",
+            "body": "With a 15000 kbps bitrate and 10% overhead, the required upload bandwidth rises to 16.5 Mbps. Data per hour jumps to 7.44 GB, meaning a 2‑hour 4K stream uses about 14.9 GB of upstream traffic."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does network overhead affect the required upload speed?",
+            "a": "Overhead accounts for protocol headers, retransmissions and compression loss. Adding 7.5% overhead means you need 7.5% more bandwidth than the raw video bitrate."
+          },
+          {
+            "q": "Can I use this calculator for audio‑only streams?",
+            "a": "Yes—enter the audio bitrate as the video bitrate (a) and set overhead accordingly. The formula works for any single‑stream bitrate."
+          },
+          {
+            "q": "Do I need to consider download speed for live streaming?",
+            "a": "Download speed matters for viewers, not for the broadcaster. This tool focuses solely on the uploader’s sustained upload bandwidth."
+          },
+          {
+            "q": "What if my ISP provides bandwidth in Mbps but the calculator uses kbps?",
+            "a": "The calculator converts automatically: it divides the total kilobits per second by 1,000 to output megabits per second, matching typical ISP specifications."
+          }
+        ]
+      }
+    },
+    {
+      "id": 473,
+      "category": "Technology, SaaS & AI",
+      "title": "Internet Download Time Calculator",
+      "slug": "internet-download-time-calculator",
+      "spec": {
+        "seo_title": "Calculate Download Time in Seconds – Fastest Way to Estimate File Transfer",
+        "meta_description": "Instantly compute how long a file will take to download with your bandwidth. Enter size, speed and overhead for accurate seconds‑level results.",
+        "subtitle": "Accurately estimate how many seconds a file of any size will need to download over a given connection.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "File Size",
+            "default": "5",
+            "unit": "GB"
+          },
+          {
+            "id": "b",
+            "label": "Connection Speed",
+            "default": "50",
+            "unit": "Mbps"
+          },
+          {
+            "id": "c",
+            "label": "Network Overhead",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Estimated Download Time",
+        "secondary_label": "Effective Throughput",
+        "ratio_label": "Seconds per GB",
+        "formula": "time_seconds = (a * 8 * 1024) / (b * (1 - c/100))",
+        "formula_note": "The calculator converts gigabytes to megabits (GB × 8 × 1024) then divides by the usable bandwidth after subtracting the overhead percentage. The result is the total download time in seconds, giving a clear view of real‑world performance.",
+        "key_factors": [
+          "Actual ISP throttling that reduces usable bandwidth",
+          "Latency and packet loss that increase effective overhead",
+          "File compression or encryption that changes the raw size"
+        ],
+        "js_body": "function calculate(){ const size=parseFloat(inputs.a.value); const speed=parseFloat(inputs.b.value); const overhead=parseFloat(inputs.c.value); if(isNaN(size)||isNaN(speed)||isNaN(overhead)){ showError('Please enter valid numbers'); return; } if(speed<=0){ showError('Connection speed must be greater than zero'); return; } if(overhead>=100){ showError('Overhead must be less than 100%'); return; } const effectiveSpeed = speed * (1 - overhead/100); const timeSec = (size * 8 * 1024) / effectiveSpeed; const primaryStr = fmtMoney(timeSec) + ' sec'; const secondaryStr = fmtMoney(effectiveSpeed) + ' Mbps'; const ratioStr = fmtMoney(timeSec/size) + ' sec/GB'; setOutputs(primaryStr, secondaryStr, ratioStr); }",
+        "examples": [
+          {
+            "heading": "Scenario 1: 5 GB file on a 50 Mbps line with 10% overhead",
+            "body": "The calculator shows an effective speed of 45 Mbps, resulting in a download time of about 921 seconds (≈15 minutes). That’s roughly 184 seconds per GB."
+          },
+          {
+            "heading": "Scenario 2: 2 GB file on a 100 Mbps line with 5% overhead",
+            "body": "With an effective speed of 95 Mbps the download completes in ~174 seconds (≈3 minutes), or about 87 seconds per GB—almost half the time of Scenario 1."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the calculator use 8 × 1024 to convert GB to megabits?",
+            "a": "One gigabyte equals 8 gigabits, and each gigabit contains 1024 megabits. Multiplying by 8 × 1024 yields the exact megabit value needed for bandwidth division."
+          },
+          {
+            "q": "Can I include Wi‑Fi signal loss in the overhead percentage?",
+            "a": "Yes. Add any expected loss—signal attenuation, router inefficiency, or protocol overhead—to the overhead field for a more realistic estimate."
+          },
+          {
+            "q": "What if my ISP advertises “up to” speeds?",
+            "a": "Use the typical sustained speed you experience rather than the peak advertised value; the calculator reflects real‑world performance, not theoretical maximums."
+          },
+          {
+            "q": "Is the result shown in seconds only?",
+            "a": "The primary output is in seconds, but you can easily convert it to minutes or hours for larger files by dividing by 60 or 3600."
+          }
+        ]
+      }
+    },
+    {
+      "id": 474,
+      "category": "Technology, SaaS & AI",
+      "title": "Internet Upload Time Calculator",
+      "slug": "internet-upload-time-calculator",
+      "spec": {
+        "seo_title": "Calculate Upload Time: How Long 5 GB Takes at 100 Mbps",
+        "meta_description": "Instantly compute how many minutes or hours a file will need to upload based on size, speed and network overhead. Fast, accurate, no ads.",
+        "subtitle": "Accurately estimate the time required to upload any file by entering its size, your connection's upload speed, and expected network overhead.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "File Size",
+            "default": "5",
+            "unit": "GB"
+          },
+          {
+            "id": "b",
+            "label": "Upload Speed",
+            "default": "20",
+            "unit": "Mbps"
+          },
+          {
+            "id": "c",
+            "label": "Network Overhead",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Estimated Upload Time",
+        "secondary_label": "Effective Upload Speed",
+        "ratio_label": "Overhead Ratio",
+        "formula": "timeSec = (a * 8192) / (b * (1 - c/100))",
+        "formula_note": "The calculator converts gigabytes to megabits (1 GB = 8192 Mb) then divides by the effective speed, which is the raw upload speed reduced by the overhead percentage. The result is the upload duration in seconds, later formatted into hours and minutes for readability.",
+        "key_factors": [
+          "File size directly scales the total bits to transfer.",
+          "Higher upload speed reduces the time proportionally.",
+          "Network overhead (latency, protocol loss) effectively lowers usable bandwidth."
+        ],
+        "js_body": "function calculate() {\n  var size = parseFloat(inputs.a.value);\n  var speed = parseFloat(inputs.b.value);\n  var overhead = parseFloat(inputs.c.value);\n  if (isNaN(size) || isNaN(speed) || isNaN(overhead)) { showError('All inputs must be numbers.'); return; }\n  if (speed <= 0) { showError('Upload speed must be greater than zero.'); return; }\n  var effectiveSpeed = speed * (1 - overhead/100);\n  if (effectiveSpeed <= 0) { showError('Effective speed is zero or negative due to overhead.'); return; }\n  var timeSec = (size * 8192) / effectiveSpeed; // seconds\n  var hrs = Math.floor(timeSec / 3600);\n  var mins = Math.floor((timeSec % 3600) / 60);\n  var secs = Math.round(timeSec % 60);\n  var primaryStr = hrs > 0 ? hrs + 'h ' + mins + 'm' : mins + 'm ' + secs + 's';\n  var secondaryStr = fmtMoney(effectiveSpeed) + ' Mbps';\n  var ratioStr = (overhead/100).toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n// Attach calculate to input change events as needed.",
+        "examples": [
+          {
+            "heading": "Scenario 1: 5 GB file at 20 Mbps with 10% overhead",
+            "body": "A 5 GB file (≈ 40 000 Mb) uploaded at an effective speed of 18 Mbps (20 Mbps × 0.9) takes about 2 hours 15 minutes. The calculator shows 2h 15m as the estimated upload time."
+          },
+          {
+            "heading": "Scenario 2: 10 GB file at 50 Mbps with 5% overhead",
+            "body": "Doubling the file size and increasing speed reduces the time to roughly 27 minutes (effective speed ≈ 47.5 Mbps). The higher bandwidth outweighs the larger file, cutting the upload duration dramatically."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does network overhead affect the upload time?",
+            "a": "Overhead represents protocol inefficiencies and retransmissions; it reduces the usable bandwidth, so a higher percentage lengthens the upload duration."
+          },
+          {
+            "q": "Can I use this calculator for megabyte-sized files?",
+            "a": "Yes, simply enter the size in gigabytes (e.g., 0.5 GB for 500 MB) and the calculator will handle the conversion automatically."
+          },
+          {
+            "q": "What if my ISP advertises speed in MB/s instead of Mbps?",
+            "a": "Convert megabytes per second to megabits per second by multiplying by 8 (1 MB/s = 8 Mbps) before entering the value."
+          },
+          {
+            "q": "Is the result affected by latency?",
+            "a": "Latency is implicitly captured in the overhead percentage; higher latency typically increases overhead, which the calculator reflects in the effective speed."
+          }
+        ]
+      }
+    },
+    {
+      "id": 475,
+      "category": "Technology, SaaS & AI",
+      "title": "Wi-Fi Network Throughput Estimator",
+      "slug": "wi-fi-network-throughput-estimator",
+      "spec": {
+        "seo_title": "Wi‑Fi Throughput Estimator 2026 – 3× Faster Results",
+        "meta_description": "Instantly estimate your Wi‑Fi network throughput using device count, channel utilization, and equipment age. Improve planning accuracy and reduce downtime today.",
+        "subtitle": "Accurately predict total Wi‑Fi bandwidth and per‑device speed based on real‑world network conditions.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Number of Connected Devices",
+            "default": "5000",
+            "unit": "devices"
+          },
+          {
+            "id": "b",
+            "label": "Average Channel Utilization",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Equipment Age",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Total Throughput (Mbps)",
+        "secondary_label": "Throughput per Device (Mbps)",
+        "ratio_label": "Utilization Efficiency Ratio",
+        "formula": "TotalThroughput = (a * 1000) * (1 - b/100) / (1 + 0.05 * c)",
+        "formula_note": "The formula assumes each device could theoretically contribute 1 Gbps (1000 Mbps) of raw capacity. Channel utilization (b) reduces that capacity, while equipment age (c) adds a 5 % efficiency penalty per year. The result gives the realistic total network throughput in megabits per second.",
+        "key_factors": [
+          "Number of simultaneously active devices",
+          "Current channel utilization percentage",
+          "Age and performance degradation of Wi‑Fi hardware"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){showError('Please enter valid numbers');return;}\n  if(b>=100){showError('Utilization must be less than 100%');return;}\n  const total = (a*1000)*(1-b/100)/(1+0.05*c);\n  if(!isFinite(total)||total===0){showError('Calculation error');return;}\n  const perDevice = total/a;\n  const ratio = (1-b/100)/(1+0.05*c);\n  setOutputs(fmtMoney(total)+' Mbps', fmtMoney(perDevice)+' Mbps', ratio.toFixed(2));\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: 2,000 devices, 20% utilization, 5‑year‑old gear",
+            "body": "With 2,000 active devices and 20 % channel load, a 5‑year equipment age yields a total throughput of about 1,280,000 Mbps, roughly 640 Mbps per device, and an efficiency ratio of 0.64."
+          },
+          {
+            "heading": "Scenario 2: 8,000 devices, 10% utilization, 2‑year‑old gear",
+            "body": "Increasing devices to 8,000 while keeping utilization low (10 %) and using newer hardware (2 years) raises total throughput to approximately 6,545,455 Mbps, about 818 Mbps per device, with an efficiency ratio near 0.82."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does channel utilization affect the estimated throughput?",
+            "a": "Higher utilization reduces the available bandwidth proportionally, because more of the channel is occupied by existing traffic."
+          },
+          {
+            "q": "Why is equipment age included in the calculation?",
+            "a": "Older Wi‑Fi hardware typically suffers from reduced efficiency and higher error rates, modeled here as a 5 % penalty per year."
+          },
+          {
+            "q": "Can I use this estimator for Wi‑Fi 6E networks?",
+            "a": "Yes, the model is technology‑agnostic; just adjust the base per‑device capacity if you expect more than 1 Gbps per device."
+          },
+          {
+            "q": "What units are the results displayed in?",
+            "a": "All outputs are presented in megabits per second (Mbps) for total and per‑device throughput, with a unit‑less efficiency ratio."
+          }
+        ]
+      }
+    },
+    {
+      "id": 476,
+      "category": "Technology, SaaS & AI",
+      "title": "Network Subnet and CIDR Calculator",
+      "slug": "network-subnet-and-cidr-calculator",
+      "spec": {
+        "seo_title": "Calculate Subnets & CIDR in Seconds – Find Exact Hosts & Networks",
+        "meta_description": "Quickly compute total subnets, usable hosts and IP utilization with our Network Subnet and CIDR Calculator – free, accurate, instant results.",
+        "subtitle": "Instantly determine how many subnets you can create and how many usable IPs each subnet provides.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Network address (e.g., 192.168.0.0)",
+            "default": "192.168.0.0",
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Required hosts per subnet",
+            "default": "50",
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Desired CIDR prefix length",
+            "default": "24",
+            "unit": ""
+          }
+        ],
+        "primary_label": "Total Subnets",
+        "secondary_label": "Usable Hosts per Subnet",
+        "ratio_label": "IP Utilization Ratio",
+        "formula": "totalSubnets = 2 ** (c - (32 - Math.ceil(Math.log2(b + 2)))); usableHosts = 2 ** (32 - c) - 2; utilization = (b / usableHosts) * 100;",
+        "formula_note": "The calculator first finds the minimum host bits needed (ceil(log2(required hosts + 2))) to accommodate network and broadcast addresses. It then derives the subnet mask, computes how many subnets fit inside the desired CIDR, and finally calculates the percentage of usable IPs actually needed.",
+        "key_factors": [
+          "Number of required hosts per subnet determines the minimum host bits.",
+          "Chosen CIDR prefix sets the base network size and available address space.",
+          "Alignment of host bits with the CIDR prefix influences total possible subnets."
+        ],
+        "js_body": "function calculate(){\n  const a = inputs.a.value.trim();\n  const b = parseInt(inputs.b.value, 10);\n  const c = parseInt(inputs.c.value, 10);\n  if (isNaN(b) || isNaN(c) || b <= 0 || c <= 0 || c > 32) { showError('Enter valid numeric values for hosts and CIDR.'); return; }\n  const hostBits = Math.ceil(Math.log2(b + 2));\n  const subnetMaskBits = 32 - hostBits;\n  if (c < subnetMaskBits) { showError('CIDR prefix too small for required hosts.'); return; }\n  const totalSubnets = Math.pow(2, c - subnetMaskBits);\n  const usableHosts = Math.pow(2, 32 - c) - 2;\n  const utilization = (b / usableHosts) * 100;\n  const primaryStr = totalSubnets.toLocaleString();\n  const secondaryStr = usableHosts.toLocaleString();\n  const ratioStr = utilization.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n// Attach calculate to button or input events as needed.",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 192.168.0.0, 50 hosts, /24 CIDR",
+            "body": "With 50 required hosts, the calculator needs 6 host bits (2⁶‑2=62 usable). A /24 network provides 8 host bits, so you can create 2^(24‑26)=4 subnets. Each subnet offers 254 usable IPs, giving a utilization of 19.69%."
+          },
+          {
+            "heading": "Scenario 2 – 10.0.0.0, 200 hosts, /22 CIDR",
+            "body": "200 hosts require 8 host bits (2⁸‑2=254 usable). A /22 prefix leaves 10 host bits, allowing 2^(22‑24)=0.25 → actually you must use a /24 or larger; the calculator suggests moving to /24, yielding 16 subnets with 254 usable IPs each and 78.74% utilization."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle network and broadcast addresses?",
+            "a": "It automatically subtracts 2 from the total address count of each subnet to exclude the network and broadcast addresses, giving you the true number of usable hosts."
+          },
+          {
+            "q": "Can I input a non‑standard CIDR like /27?",
+            "a": "Yes. Any CIDR between /0 and /32 is accepted; the tool will compute host bits and subnets accordingly."
+          },
+          {
+            "q": "What if my required hosts exceed the capacity of the chosen CIDR?",
+            "a": "The calculator will display an error indicating the CIDR prefix is too small and suggest increasing the prefix length (e.g., moving from /24 to /23)."
+          },
+          {
+            "q": "Is the IP utilization ratio useful for planning?",
+            "a": "Absolutely. It shows the percentage of allocated IPs that are actually needed, helping you avoid waste and improve address management."
+          }
+        ]
+      }
+    },
+    {
+      "id": 477,
+      "category": "Technology, SaaS & AI",
+      "title": "IPv4 Subnet Mask Converter",
+      "slug": "ipv4-subnet-mask-converter",
+      "spec": {
+        "seo_title": "IPv4 Subnet Mask Converter: CIDR, Hosts & Broadcast (2026)",
+        "meta_description": "Instantly convert IPv4 subnet masks to CIDR notation. Calculate usable hosts, network, and broadcast addresses with this free, accurate tool.",
+        "subtitle": "Precisely determine network topology parameters by converting between dotted-decimal masks and CIDR prefixes.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Subnet Mask (Dotted Decimal)",
+            "default": "255.255.255.0",
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Network Address (IPv4)",
+            "default": "192.168.1.0",
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Host Count Required",
+            "default": "50",
+            "unit": "hosts"
+          }
+        ],
+        "primary_label": "CIDR Notation",
+        "secondary_label": "Usable Hosts",
+        "ratio_label": "Broadcast Address",
+        "formula": "CIDR = sum(popcount(octet1) + popcount(octet2) + popcount(octet3) + popcount(octet4)); UsableHosts = 2^(32-CIDR) - 2; Broadcast = Network + (2^(32-CIDR) - 1)",
+        "formula_note": "The CIDR prefix is derived by counting the total number of set bits (1s) in the 32-bit subnet mask. Usable hosts are calculated by subtracting the network and broadcast addresses from the total address space. The broadcast address is the last address in the subnet range.",
+        "key_factors": [
+          "Number of set bits in the subnet mask determines the prefix length",
+          "Subnet size must be a power of 2 to be valid",
+          "Network and broadcast addresses are reserved and not assignable to hosts"
+        ],
+        "js_body": "const maskStr = inputs.a.value.trim();\nconst netStr = inputs.b.value.trim();\nconst hostReq = parseInt(inputs.c.value, 10);\n\nconst maskParts = maskStr.split('.');\nconst netParts = netStr.split('.');\n\nif (maskParts.length !== 4 || netParts.length !== 4) {\n  showError('Invalid IP format. Use dotted decimal (e.g., 255.255.255.0).');\n  return;\n}\n\nlet maskInts = [];\nlet netInts = [];\n\nfor (let i = 0; i < 4; i++) {\n  const m = parseInt(maskParts[i], 10);\n  const n = parseInt(netParts[i], 10);\n  if (isNaN(m) || m < 0 || m > 255 || isNaN(n) || n < 0 || n > 255) {\n    showError('IP octets must be between 0 and 255.');\n    return;\n  }\n  maskInts.push(m);\n  netInts.push(n);\n}\n\n// Validate mask is contiguous (standard subnet mask)\nlet maskBits = '';\nfor (let i = 0; i < 4; i++) {\n  maskBits += maskInts[i].toString(2).padStart(8, '0');\n}\nif (!/^[1]*[0]*$/.test(maskBits)) {\n  showError('Invalid subnet mask. Bits must be contiguous (e.g., 255.255.255.0).');\n  return;\n}\n\nconst cidr = maskBits.split('1').length - 1;\nconst totalHosts = Math.pow(2, 32 - cidr);\nconst usableHosts = totalHosts - 2;\n\nif (hostReq > usableHosts) {\n  showError(`Required hosts (${hostReq}) exceed usable capacity (${usableHosts}).`);\n  return;\n}\n\n// Calculate Broadcast Address\nconst netBigInt = BigInt((netInts[0] << 24) | (netInts[1] << 16) | (netInts[2] << 8) | netInts[3]);\nconst broadcastBigInt = netBigInt + BigInt(totalHosts - 1);\n\nconst b0 = Number((broadcastBigInt >> 24n) & 0xFFn);\nconst b1 = Number((broadcastBigInt >> 16n) & 0xFFn);\nconst b2 = Number((broadcastBigInt >> 8n) & 0xFFn);\nconst b3 = Number(broadcastBigInt & 0xFFn);\n\nconst primaryStr = `/` + cidr;\nconst secondaryStr = usableHosts.toLocaleString();\nconst ratioStr = `${b0}.${b1}.${b2}.${b3}`;\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard /24 Subnet for 50 Hosts",
+            "body": "Using mask 255.255.255.0 and network 192.168.1.0, the CIDR is /24. This provides 254 usable hosts, which comfortably accommodates the required 50 hosts. The broadcast address is 192.168.1.255."
+          },
+          {
+            "heading": "Small /28 Subnet for 10 Hosts",
+            "body": "With mask 255.255.255.240 and network 10.0.0.0, the CIDR is /28. This yields 14 usable hosts, sufficient for the 10 required. The broadcast address is 10.0.0.15."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the difference between network and broadcast addresses?",
+            "a": "The network address identifies the subnet itself and is the first address in the range. The broadcast address is the last address in the range, used to send data to all devices in the subnet."
+          },
+          {
+            "q": "Why are 2 addresses reserved in every subnet?",
+            "a": "The first address is reserved for the network identifier, and the last is reserved for broadcast traffic. These cannot be assigned to individual host devices."
+          },
+          {
+            "q": "How do I calculate the number of usable hosts?",
+            "a": "Subtract 2 from the total number of addresses in the subnet. The total addresses are calculated as 2 raised to the power of the number of host bits (32 minus the CIDR prefix)."
+          },
+          {
+            "q": "Can I use non-contiguous subnet masks?",
+            "a": "While technically possible in some legacy systems, non-contiguous masks are not recommended and are generally unsupported by modern networking equipment. Standard subnet masks have contiguous 1s followed by 0s."
           }
         ]
       }

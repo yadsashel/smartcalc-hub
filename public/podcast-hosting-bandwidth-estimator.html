@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estimate Podcast Hosting Bandwidth &amp; Cost – 2026 Calculator</title>
+    <meta name="description" content="Quickly calculate monthly bandwidth, hosting cost, and cost‑per‑download for your podcast using weekly listeners, episode length, and $/GB price. Get instant re">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MetricBench">
+    <meta property="og:title" content="Estimate Podcast Hosting Bandwidth &amp; Cost – 2026 Calculator">
+    <meta property="og:description" content="Quickly calculate monthly bandwidth, hosting cost, and cost‑per‑download for your podcast using weekly listeners, episode length, and $/GB price. Get instant re">
+    <meta property="og:url" content="https://metricbench.vercel.app/podcast-hosting-bandwidth-estimator.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Estimate Podcast Hosting Bandwidth &amp; Cost – 2026 Calculator">
+    <meta name="twitter:description" content="Quickly calculate monthly bandwidth, hosting cost, and cost‑per‑download for your podcast using weekly listeners, episode length, and $/GB price. Get instant re">
+    <link rel="canonical" href="https://metricbench.vercel.app/podcast-hosting-bandwidth-estimator.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        code, pre, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+        .bg-grid {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        @media print {
+            header, footer, #btn-calc, #btn-reset, #btn-copy, #btn-csv, #btn-print, .no-print { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+        }
+    </style>
+    <meta name="google-adsense-account" content="ca-pub-7242792030118264">
+    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Podcast Hosting Bandwidth Estimator", "url": "https://metricbench.vercel.app/podcast-hosting-bandwidth-estimator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "description": "Quickly calculate monthly bandwidth, hosting cost, and cost‑per‑download for your podcast using weekly listeners, episode length, and $/GB price. Get instant re", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://metricbench.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Technology, SaaS & AI", "item": "https://metricbench.vercel.app/"}, {"@type": "ListItem", "position": 3, "name": "Podcast Hosting Bandwidth Estimator", "item": "https://metricbench.vercel.app/podcast-hosting-bandwidth-estimator.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does episode length affect bandwidth usage?", "acceptedAnswer": {"@type": "Answer", "text": "Longer episodes consume more megabytes per download because audio data scales linearly with time. Halving the length roughly halves the bandwidth per listener."}}, {"@type": "Question", "name": "Why is the factor 4 used in the formula?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator projects a full month as four weeks, multiplying weekly downloads by 4 to estimate monthly totals."}}, {"@type": "Question", "name": "Can I use a different bitrate for more accurate results?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Adjust the implicit 1 MB/min assumption by dividing the final GB figure by your chosen MB/min factor before applying the cost per GB."}}, {"@type": "Question", "name": "What if my host charges a flat monthly fee instead of $/GB?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the flat fee as the $/GB value and set bandwidth to 1 GB; the calculator will then output the flat fee as the monthly cost."}}]}]</script>
+    <meta name="google-adsense-account" content="ca-pub-7242792030118264">
+</head>
+<body class="bg-[#09090b] bg-grid text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800/80 bg-[#09090b]/90 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-extrabold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.85)]"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">Calculators</a>
+                <a href="/methodology.html" class="hover:text-emerald-400 transition hidden sm:inline">Methodology</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/contact.html" class="hover:text-emerald-400 transition">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-5 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Technology, SaaS &amp; AI</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Podcast Hosting Bandwidth Estimator</span>
+        </div>
+
+        <div class="max-w-3xl mb-8">
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    Technology, SaaS &amp; AI
+                </span>
+                <span class="inline-block text-[11px] font-medium px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">
+                    Reviewed December 2026
+                </span>
+                <span class="inline-block text-[11px] font-medium px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">
+                    100% Client-Side
+                </span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
+                Podcast Hosting Bandwidth Estimator
+            </h1>
+            <p class="text-zinc-300 mt-4 text-base sm:text-lg leading-relaxed">
+                Accurately forecast the data transfer and expenses of any podcast hosting plan based on listener volume and episode size.
+            </p>
+        </div>
+
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 shadow-xl shadow-black/30">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-lg font-bold text-white">Calculator Inputs</h2>
+                    <span class="text-[11px] text-zinc-400">Instant recalc</span>
+                </div>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Average weekly downloads</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="5000"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">downloads</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Average episode length (minutes)</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="45"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">min</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Hosting cost per GB ($)</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="0.12"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
+
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                    <button id="btn-print" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Print
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
+
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-[#111115] to-[#0d1412] border border-zinc-800 shadow-xl shadow-black/30">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-zinc-300">Monthly bandwidth (GB)</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Output</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically whenever you modify any field.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800/80">
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Estimated monthly cost ($)</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Cost per download ($)</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-5xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <h2 class="text-xl font-bold text-white">Scenario Sensitivity Table</h2>
+                <span class="text-xs text-zinc-400">Compares -20%, -10%, Base, +10%, and +20% of Average weekly downloads</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-zinc-800 text-xs uppercase tracking-wider text-zinc-400">
+                            <th class="py-3 pr-4">Scenario</th>
+                            <th class="py-3 pr-4">Average weekly downloads</th>
+                            <th class="py-3 pr-4">Monthly bandwidth (GB)</th>
+                            <th class="py-3">Estimated monthly cost ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sensitivity-body" class="divide-y divide-zinc-800/70 text-zinc-200"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <article class="mt-8 max-w-5xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    The calculator assumes 1 MB of data per minute of audio (≈128 kbps). Multiply weekly downloads by episode length and four weeks, then divide by 1024 to convert MB to GB. The resulting GB is multiplied by the host&#x27;s $/GB rate to get monthly cost, and that cost divided by total monthly downloads yields cost per download.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    bandwidthGB = (a * b * 4) / 1024; cost = bandwidthGB * c; costPerDownload = cost / (a * 4)
+                </div>
+                <h3 class="text-base font-bold text-white mt-6 mb-2.5">Key Variables &amp; Real-World Factors</h3>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li class="text-sm text-zinc-300 leading-relaxed">Weekly download count drives total data transferred.</li>
+<li class="text-sm text-zinc-300 leading-relaxed">Longer episodes increase per‑download bandwidth consumption.</li>
+<li class="text-sm text-zinc-300 leading-relaxed">The host&#x27;s price per GB directly scales the overall cost.</li>
+                </ul>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-5 rounded-xl bg-[#09090b] border border-zinc-800/90 space-y-2"><div class="font-bold text-white flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Scenario 1 – 5,000 weekly downloads, 45‑min episodes, $0.12/GB</div><p class="text-zinc-300 leading-relaxed">With 5,000 weekly listeners each downloading a 45‑minute episode, the estimator predicts 0.88 GB of bandwidth per month, costing about $0.11 and yielding a cost per download of $0.00002.</p></div>
+<div class="p-5 rounded-xl bg-[#09090b] border border-zinc-800/90 space-y-2"><div class="font-bold text-white flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Scenario 2 – 20,000 weekly downloads, 30‑min episodes, $0.15/GB</div><p class="text-zinc-300 leading-relaxed">Increasing weekly downloads to 20,000 and shortening episodes to 30 minutes raises monthly bandwidth to 2.34 GB, monthly cost to $0.35, and cost per download to $0.00004, illustrating how listener volume dominates expenses.</p></div>
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0"><h3 class="font-bold text-white">How does episode length affect bandwidth usage?</h3><p class="text-zinc-300 mt-1.5 leading-relaxed">Longer episodes consume more megabytes per download because audio data scales linearly with time. Halving the length roughly halves the bandwidth per listener.</p></div>
+<div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0"><h3 class="font-bold text-white">Why is the factor 4 used in the formula?</h3><p class="text-zinc-300 mt-1.5 leading-relaxed">The calculator projects a full month as four weeks, multiplying weekly downloads by 4 to estimate monthly totals.</p></div>
+<div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0"><h3 class="font-bold text-white">Can I use a different bitrate for more accurate results?</h3><p class="text-zinc-300 mt-1.5 leading-relaxed">Yes. Adjust the implicit 1 MB/min assumption by dividing the final GB figure by your chosen MB/min factor before applying the cost per GB.</p></div>
+<div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0"><h3 class="font-bold text-white">What if my host charges a flat monthly fee instead of $/GB?</h3><p class="text-zinc-300 mt-1.5 leading-relaxed">Enter the flat fee as the $/GB value and set bandwidth to 1 GB; the calculator will then output the flat fee as the monthly cost.</p></div>
+                </div>
+            </section>
+        </article>
+
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-5xl no-print">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators &amp; Benchmarks</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <a href="/cloud-hosting-monthly-cost-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">Cloud Hosting Monthly Cost Calculator</div></a>
+<a href="/aws-ec2-instance-cost-estimator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">AWS EC2 Instance Cost Estimator</div></a>
+<a href="/aws-s3-storage-cost-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">AWS S3 Storage Cost Calculator</div></a>
+<a href="/cloud-data-transfer-egress-cost-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">Cloud Data Transfer Egress Cost Calculator</div></a>
+<a href="/cloud-database-hosting-cost-estimator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">Cloud Database Hosting Cost Estimator</div></a>
+<a href="/kubernetes-cluster-cost-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">Kubernetes Cluster Cost Calculator</div></a>
+            </div>
+        </section>
+    
+    </main>
+
+    <footer class="border-t border-zinc-800/80 bg-[#09090b] py-10 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid sm:grid-cols-3 gap-8 pb-8 border-b border-zinc-800/60">
+                <div>
+                    <div class="flex items-center gap-2 font-bold text-white text-sm mb-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        MetricBench
+                    </div>
+                    <p class="text-zinc-400 leading-relaxed max-w-xs">
+                        Independent quantitative utility index providing transparent browser-based calculators, verified formulas, and scenario modeling.
+                    </p>
+                </div>
+                <div>
+                    <div class="font-semibold text-zinc-200 mb-2">Resources</div>
+                    <ul class="space-y-1.5">
+                        <li><a href="/" class="hover:text-emerald-400 transition">All Calculators</a></li>
+                        <li><a href="/methodology.html" class="hover:text-emerald-400 transition">Editorial Methodology</a></li>
+                        <li><a href="/sitemap.xml" class="hover:text-emerald-400 transition">XML Sitemap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="font-semibold text-zinc-200 mb-2">Trust &amp; Legal</div>
+                    <ul class="space-y-1.5">
+                        <li><a href="/about.html" class="hover:text-emerald-400 transition">About Us</a></li>
+                        <li><a href="/contact.html" class="hover:text-emerald-400 transition">Contact</a></li>
+                        <li><a href="/privacy-policy.html" class="hover:text-emerald-400 transition">Privacy Policy</a></li>
+                        <li><a href="/disclaimer.html" class="hover:text-emerald-400 transition">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p>&copy; 2026 MetricBench. All calculations are performed locally in your browser for informational purposes only.</p>
+                <p class="text-zinc-500">Updated 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "5000", "b": "45", "c": "0.12"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
+
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const btnPrint = document.getElementById("btn-print");
+            const statusBox = document.getElementById("action-status");
+            const sensBody = document.getElementById("sensitivity-body");
+
+            const toolTitle = "Podcast Hosting Bandwidth Estimator";
+            const toolSlug = "podcast-hosting-bandwidth-estimator";
+            let captureMode = false;
+            let captured = { primary: "", secondary: "", ratio: "" };
+
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
+
+            function showError(msg) {
+                if (captureMode) return;
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
+
+            function clearError() {
+                if (captureMode || !errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
+
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
+
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                const pStr = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                const sStr = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                const rStr = String(ratioText);
+                if (captureMode) {
+                    captured = { primary: pStr, secondary: sStr, ratio: rStr };
+                    return;
+                }
+                clearError();
+                outPrimary.textContent = pStr;
+                outSecondary.textContent = sStr;
+                outRatio.textContent = rStr;
+            }
+
+            function runCore() {
+                function calculate(){
+  const a = parseFloat(inputs.a.value);
+  const b = parseFloat(inputs.b.value);
+  const c = parseFloat(inputs.c.value);
+  if(isNaN(a)||isNaN(b)||isNaN(c)||a<=0||b<=0||c<0){
+    showError('Please enter positive numbers for all fields.');
+    return;
+  }
+  const bandwidthGB = (a * b * 4) / 1024;
+  if(bandwidthGB===Infinity){
+    showError('Division by zero encountered in bandwidth calculation.');
+    return;
+  }
+  const cost = bandwidthGB * c;
+  const costPerDownload = cost / (a * 4);
+  const primaryStr = fmtMoney(bandwidthGB) + ' GB';
+  const secondaryStr = fmtMoney(cost);
+  const ratioStr = fmtMoney(costPerDownload);
+  setOutputs(primaryStr, secondaryStr, ratioStr);
+}
+            }
+
+            function updateSensitivity() {
+                if (!sensBody || !fieldIds.length) return;
+                const firstId = fieldIds[0];
+                const el = inputs[firstId];
+                if (!el) return;
+                const baseVal = parseFloat(el.value);
+                if (!Number.isFinite(baseVal) || baseVal <= 0) {
+                    sensBody.innerHTML = "";
+                    return;
+                }
+                const multipliers = [
+                    { label: "-20%", m: 0.8 },
+                    { label: "-10%", m: 0.9 },
+                    { label: "Base", m: 1.0 },
+                    { label: "+10%", m: 1.1 },
+                    { label: "+20%", m: 1.2 }
+                ];
+                const original = el.value;
+                let rowsHtml = "";
+                captureMode = true;
+                multipliers.forEach((step) => {
+                    const testVal = (baseVal * step.m);
+                    el.value = String(Number(testVal.toFixed(2)));
+                    captured = { primary: "—", secondary: "—", ratio: "—" };
+                    try {
+                        runCore();
+                    } catch (_) {}
+                    const isBase = step.m === 1.0;
+                    rowsHtml += '<tr class="' + (isBase ? 'bg-emerald-500/10 font-semibold text-white' : '') + '">'
+                        + '<td class="py-2.5 pr-4">' + step.label + (isBase ? ' (Current)' : '') + '</td>'
+                        + '<td class="py-2.5 pr-4 font-mono text-xs">' + Number(testVal.toFixed(2)).toLocaleString("en-US") + '</td>'
+                        + '<td class="py-2.5 pr-4 text-emerald-300">' + captured.primary + '</td>'
+                        + '<td class="py-2.5">' + captured.secondary + '</td>'
+                        + '</tr>';
+                });
+                el.value = original;
+                captureMode = false;
+                sensBody.innerHTML = rowsHtml;
+            }
+
+            function calculate() {
+                try {
+                    runCore();
+                    updateSensitivity();
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
+
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
+
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
+
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
+
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
+
+            if (btnPrint) {
+                btnPrint.addEventListener("click", () => window.print());
+            }
+
+            calculate();
+        })();
+    </script>
+</body>
+</html>

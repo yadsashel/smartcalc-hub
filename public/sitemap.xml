@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://metricbench.vercel.app/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority></url>
-<url><loc>https://metricbench.vercel.app/about.html</loc><lastmod>2026-12-21</lastmod><priority>0.5</priority></url>
-<url><loc>https://metricbench.vercel.app/privacy-policy.html</loc><lastmod>2026-12-21</lastmod><priority>0.5</priority></url>
-<url><loc>https://metricbench.vercel.app/disclaimer.html</loc><lastmod>2026-12-21</lastmod><priority>0.5</priority></url>
+<url><loc>https://metricbench.vercel.app/about.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://metricbench.vercel.app/methodology.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://metricbench.vercel.app/contact.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://metricbench.vercel.app/privacy-policy.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+<url><loc>https://metricbench.vercel.app/disclaimer.html</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
 <url><loc>https://metricbench.vercel.app/credit-card-minimum-payment-payoff-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/credit-card-interest-cost-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/simple-interest-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -14,7 +16,7 @@
 <url><loc>https://metricbench.vercel.app/debt-consolidation-savings-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/personal-loan-monthly-payment-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/loan-early-repayment-savings-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-<url><loc>https://metricbench.vercel.app/apr-to-monthly-interest-rate-converter.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/apr-to-monthly-interest-rate-converter.html</loc><lastmod>2026-12-21</lastmod><priority>0.95</priority></url>
 <url><loc>https://metricbench.vercel.app/effective-annual-interest-rate-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/savings-account-growth-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/emergency-fund-target-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -47,7 +49,7 @@
 <url><loc>https://metricbench.vercel.app/credit-utilization-ratio-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/credit-card-balance-transfer-savings-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/credit-card-payoff-date-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-<url><loc>https://metricbench.vercel.app/credit-card-rewards-value-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/credit-card-rewards-value-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.95</priority></url>
 <url><loc>https://metricbench.vercel.app/cash-back-vs-travel-points-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/credit-card-annual-fee-break-even-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/credit-score-utilization-impact-estimator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -110,7 +112,7 @@
 <url><loc>https://metricbench.vercel.app/mortgage-amortization-schedule-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/mortgage-early-payoff-and-interest-savings-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/mortgage-extra-payment-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-<url><loc>https://metricbench.vercel.app/15-year-vs-30-year-mortgage-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/15-year-vs-30-year-mortgage-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.95</priority></url>
 <url><loc>https://metricbench.vercel.app/fixed-vs-adjustable-rate-mortgage-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/mortgage-refinance-break-even-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/mortgage-refinance-savings-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -121,7 +123,7 @@
 <url><loc>https://metricbench.vercel.app/private-mortgage-insurance-cost-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/mortgage-escrow-payment-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/property-tax-monthly-payment-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-<url><loc>https://metricbench.vercel.app/homeowners-insurance-cost-estimator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/homeowners-insurance-cost-estimator.html</loc><lastmod>2026-12-21</lastmod><priority>0.95</priority></url>
 <url><loc>https://metricbench.vercel.app/total-homeownership-cost-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/home-equity-loan-payment-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/home-equity-line-of-credit-payment-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -130,7 +132,7 @@
 <url><loc>https://metricbench.vercel.app/home-equity-growth-estimator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/home-appreciation-value-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/home-depreciation-and-resale-value-estimator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-<url><loc>https://metricbench.vercel.app/home-selling-net-proceeds-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/home-selling-net-proceeds-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.95</priority></url>
 <url><loc>https://metricbench.vercel.app/real-estate-agent-commission-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/home-purchase-closing-cost-estimator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/buyer-vs-seller-closing-cost-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -183,7 +185,7 @@
 <url><loc>https://metricbench.vercel.app/bathroom-remodel-cost-estimator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/cabinet-replacement-cost-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/countertop-material-cost-estimator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-<url><loc>https://metricbench.vercel.app/window-replacement-cost-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/window-replacement-cost-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.95</priority></url>
 <url><loc>https://metricbench.vercel.app/door-replacement-cost-estimator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/insulation-installation-cost-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/attic-insulation-r-value-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
@@ -473,4 +475,12 @@
 <url><loc>https://metricbench.vercel.app/video-file-size-estimator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/video-streaming-bandwidth-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://metricbench.vercel.app/video-encoding-bitrate-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/audio-file-size-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/podcast-hosting-bandwidth-estimator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/live-streaming-upload-speed-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/internet-download-time-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/internet-upload-time-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/wi-fi-network-throughput-estimator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/network-subnet-and-cidr-calculator.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+<url><loc>https://metricbench.vercel.app/ipv4-subnet-mask-converter.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 </urlset>

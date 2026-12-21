@@ -5,26 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2026 Cloud Hosting Monthly Cost Calculator – Quick Estimate</title>
     <meta name="description" content="Calculate your cloud hosting monthly expense based on data transfer, CPU usage, and contract length, with instant savings and cost‑per‑GB insights.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MetricBench">
+    <meta property="og:title" content="2026 Cloud Hosting Monthly Cost Calculator – Quick Estimate">
+    <meta property="og:description" content="Calculate your cloud hosting monthly expense based on data transfer, CPU usage, and contract length, with instant savings and cost‑per‑GB insights.">
+    <meta property="og:url" content="https://metricbench.vercel.app/cloud-hosting-monthly-cost-calculator.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2026 Cloud Hosting Monthly Cost Calculator – Quick Estimate">
+    <meta name="twitter:description" content="Calculate your cloud hosting monthly expense based on data transfer, CPU usage, and contract length, with instant savings and cost‑per‑GB insights.">
     <link rel="canonical" href="https://metricbench.vercel.app/cloud-hosting-monthly-cost-calculator.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        code, pre, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+        .bg-grid {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        @media print {
+            header, footer, #btn-calc, #btn-reset, #btn-copy, #btn-csv, #btn-print, .no-print { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+        }
+    </style>
+    <meta name="google-adsense-account" content="ca-pub-7242792030118264">
+    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cloud Hosting Monthly Cost Calculator", "url": "https://metricbench.vercel.app/cloud-hosting-monthly-cost-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "description": "Calculate your cloud hosting monthly expense based on data transfer, CPU usage, and contract length, with instant savings and cost‑per‑GB insights.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://metricbench.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Technology, SaaS & AI", "item": "https://metricbench.vercel.app/"}, {"@type": "ListItem", "position": 3, "name": "Cloud Hosting Monthly Cost Calculator", "item": "https://metricbench.vercel.app/cloud-hosting-monthly-cost-calculator.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the CPU utilization percentage affect the cost?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator adds a surcharge equal to the utilization percent of the base data‑transfer cost. Higher CPU usage therefore raises the monthly fee proportionally."}}, {"@type": "Question", "name": "What discount is applied for longer contracts?", "acceptedAnswer": {"@type": "Answer", "text": "Each contract year grants a 1% discount on the adjusted cost. A 10‑year term yields a 10% reduction, while a 2‑year term gives a 2% discount."}}, {"@type": "Question", "name": "Can I change the $0.02 per GB rate?", "acceptedAnswer": {"@type": "Answer", "text": "The rate is fixed in this model for simplicity, but you can modify the formula to reflect your provider’s specific pricing tiers."}}]}]</script>
+    <meta name="google-adsense-account" content="ca-pub-7242792030118264">
 </head>
-<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
+<body class="bg-[#09090b] bg-grid text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800/80 bg-[#09090b]/90 backdrop-blur-md sticky top-0 z-30">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <a href="/" class="flex items-center gap-2.5 font-extrabold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.85)]"></span>
                 <span>MetricBench</span>
             </a>
-            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
-                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
+            <nav class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">Calculators</a>
+                <a href="/methodology.html" class="hover:text-emerald-400 transition hidden sm:inline">Methodology</a>
                 <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
-                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
+                <a href="/contact.html" class="hover:text-emerald-400 transition">Contact</a>
             </nav>
         </div>
     </header>
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
-        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+        <div class="text-xs text-zinc-400 mb-5 flex flex-wrap items-center gap-2">
             <a href="/" class="hover:text-white transition">Home</a>
             <span class="text-zinc-600">/</span>
             <span class="text-zinc-300">Technology, SaaS &amp; AI</span>
@@ -33,46 +62,55 @@
         </div>
 
         <div class="max-w-3xl mb-8">
-            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
-                Technology, SaaS &amp; AI
-            </span>
-            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    Technology, SaaS &amp; AI
+                </span>
+                <span class="inline-block text-[11px] font-medium px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">
+                    Reviewed December 2026
+                </span>
+                <span class="inline-block text-[11px] font-medium px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">
+                    100% Client-Side
+                </span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
                 Cloud Hosting Monthly Cost Calculator
             </h1>
-            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+            <p class="text-zinc-300 mt-4 text-base sm:text-lg leading-relaxed">
                 Enter your usage and contract details to see the precise monthly hosting cost and yearly savings.
             </p>
         </div>
 
-        
-
         <section class="grid lg:grid-cols-12 gap-6 items-start">
-            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
-                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 shadow-xl shadow-black/30">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-lg font-bold text-white">Calculator Inputs</h2>
+                    <span class="text-[11px] text-zinc-400">Instant recalc</span>
+                </div>
                 <div class="space-y-4">
                     
                     <div>
                         <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Monthly Data Transfer (GB)</label>
                         <div class="relative">
                             <input id="input-a" type="number" step="any" value="5000"
-                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">$</span>
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">$</span>
                         </div>
                     </div>
                     <div>
                         <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Average CPU Utilization (%)</label>
                         <div class="relative">
                             <input id="input-b" type="number" step="any" value="7.5"
-                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">%</span>
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">%</span>
                         </div>
                     </div>
                     <div>
                         <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Contract Length (years)</label>
                         <div class="relative">
                             <input id="input-c" type="number" step="any" value="10"
-                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">yrs</span>
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">yrs</span>
                         </div>
                     </div>
                 </div>
@@ -96,24 +134,28 @@
                         class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
                         CSV
                     </button>
+                    <button id="btn-print" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Print
+                    </button>
                 </div>
                 <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
             </div>
 
-            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-[#111115] to-[#0d1412] border border-zinc-800 shadow-xl shadow-black/30">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Estimated Monthly Cost</span>
-                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-zinc-300">Estimated Monthly Cost</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Output</span>
                 </div>
-                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
-                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically whenever you modify any field.</p>
 
-                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800/80">
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-zinc-800">
                         <div class="text-xs text-zinc-400">Projected Annual Cost</div>
                         <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
                     </div>
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-zinc-800">
                         <div class="text-xs text-zinc-400">Cost per GB</div>
                         <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
                     </div>
@@ -121,9 +163,27 @@
             </div>
         </section>
 
-        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-5xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <h2 class="text-xl font-bold text-white">Scenario Sensitivity Table</h2>
+                <span class="text-xs text-zinc-400">Compares -20%, -10%, Base, +10%, and +20% of Monthly Data Transfer (GB)</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-zinc-800 text-xs uppercase tracking-wider text-zinc-400">
+                            <th class="py-3 pr-4">Scenario</th>
+                            <th class="py-3 pr-4">Monthly Data Transfer (GB)</th>
+                            <th class="py-3 pr-4">Estimated Monthly Cost</th>
+                            <th class="py-3">Projected Annual Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sensitivity-body" class="divide-y divide-zinc-800/70 text-zinc-200"></tbody>
+                </table>
+            </div>
+        </section>
 
-        <article class="mt-8 max-w-4xl space-y-8">
+        <article class="mt-8 max-w-5xl space-y-8">
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
@@ -132,7 +192,7 @@
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
                     final_monthly = ((a * 0.02) * (1 + b/100)) * (1 - (c * 0.01))
                 </div>
-                <h3 class="text-base font-bold text-white mt-5 mb-2">Key Factors to Watch</h3>
+                <h3 class="text-base font-bold text-white mt-6 mb-2.5">Key Variables &amp; Real-World Factors</h3>
                 <ul class="list-disc pl-5 space-y-1.5">
                     <li class="text-sm text-zinc-300 leading-relaxed">Data transfer volume directly scales the base price.</li>
 <li class="text-sm text-zinc-300 leading-relaxed">Higher CPU utilization adds a proportional surcharge.</li>
@@ -143,50 +203,72 @@
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
                 <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 1 – 5,000 GB, 7.5 % CPU, 10‑year contract</div><p class="text-zinc-300 leading-relaxed">With 5,000 GB transfer, 7.5 % CPU use and a 10‑year contract, the calculator shows a monthly cost of $96.75, an annual cost of $1,161.00, and $0.02 per GB.</p></div>
-<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2"><div class="font-bold text-white">Scenario 2 – 2,000 GB, 15 % CPU, 2‑year contract</div><p class="text-zinc-300 leading-relaxed">If you transfer 2,000 GB, run at 15 % CPU and sign a 2‑year term, the monthly cost rises to $45.08, yearly $540.96, and $0.0225 per GB.</p></div>
+                    <div class="p-5 rounded-xl bg-[#09090b] border border-zinc-800/90 space-y-2"><div class="font-bold text-white flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Scenario 1 – 5,000 GB, 7.5 % CPU, 10‑year contract</div><p class="text-zinc-300 leading-relaxed">With 5,000 GB transfer, 7.5 % CPU use and a 10‑year contract, the calculator shows a monthly cost of $96.75, an annual cost of $1,161.00, and $0.02 per GB.</p></div>
+<div class="p-5 rounded-xl bg-[#09090b] border border-zinc-800/90 space-y-2"><div class="font-bold text-white flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Scenario 2 – 2,000 GB, 15 % CPU, 2‑year contract</div><p class="text-zinc-300 leading-relaxed">If you transfer 2,000 GB, run at 15 % CPU and sign a 2‑year term, the monthly cost rises to $45.08, yearly $540.96, and $0.0225 per GB.</p></div>
                 </div>
             </section>
 
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-sm">
-                    <div><h3 class="font-bold text-white">How does the CPU utilization percentage affect the cost?</h3><p class="text-zinc-300 mt-1 leading-relaxed">The calculator adds a surcharge equal to the utilization percent of the base data‑transfer cost. Higher CPU usage therefore raises the monthly fee proportionally.</p></div>
-<div><h3 class="font-bold text-white">What discount is applied for longer contracts?</h3><p class="text-zinc-300 mt-1 leading-relaxed">Each contract year grants a 1% discount on the adjusted cost. A 10‑year term yields a 10% reduction, while a 2‑year term gives a 2% discount.</p></div>
-<div><h3 class="font-bold text-white">Can I change the $0.02 per GB rate?</h3><p class="text-zinc-300 mt-1 leading-relaxed">The rate is fixed in this model for simplicity, but you can modify the formula to reflect your provider’s specific pricing tiers.</p></div>
+                    <div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0"><h3 class="font-bold text-white">How does the CPU utilization percentage affect the cost?</h3><p class="text-zinc-300 mt-1.5 leading-relaxed">The calculator adds a surcharge equal to the utilization percent of the base data‑transfer cost. Higher CPU usage therefore raises the monthly fee proportionally.</p></div>
+<div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0"><h3 class="font-bold text-white">What discount is applied for longer contracts?</h3><p class="text-zinc-300 mt-1.5 leading-relaxed">Each contract year grants a 1% discount on the adjusted cost. A 10‑year term yields a 10% reduction, while a 2‑year term gives a 2% discount.</p></div>
+<div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0"><h3 class="font-bold text-white">Can I change the $0.02 per GB rate?</h3><p class="text-zinc-300 mt-1.5 leading-relaxed">The rate is fixed in this model for simplicity, but you can modify the formula to reflect your provider’s specific pricing tiers.</p></div>
                 </div>
             </section>
         </article>
 
         
-        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
-            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-5xl no-print">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators &amp; Benchmarks</h2>
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                <a href="/aws-ec2-instance-cost-estimator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">AWS EC2 Instance Cost Estimator</div></a>
-<a href="/aws-s3-storage-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">AWS S3 Storage Cost Calculator</div></a>
-<a href="/cloud-data-transfer-egress-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">Cloud Data Transfer Egress Cost Calculator</div></a>
-<a href="/cloud-database-hosting-cost-estimator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">Cloud Database Hosting Cost Estimator</div></a>
-<a href="/kubernetes-cluster-cost-calculator.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-bold text-white leading-snug">Kubernetes Cluster Cost Calculator</div></a>
+                <a href="/aws-ec2-instance-cost-estimator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">AWS EC2 Instance Cost Estimator</div></a>
+<a href="/aws-s3-storage-cost-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">AWS S3 Storage Cost Calculator</div></a>
+<a href="/cloud-data-transfer-egress-cost-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">Cloud Data Transfer Egress Cost Calculator</div></a>
+<a href="/cloud-database-hosting-cost-estimator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">Cloud Database Hosting Cost Estimator</div></a>
+<a href="/kubernetes-cluster-cost-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">Kubernetes Cluster Cost Calculator</div></a>
+<a href="/serverless-function-execution-cost-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Technology, SaaS &amp; AI</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">Serverless Function Execution Cost Calculator</div></a>
             </div>
         </section>
     
-
-        
     </main>
 
-    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; 2026 MetricBench. All calculations are provided for informational purposes only.</p>
-            <div class="flex flex-wrap items-center gap-5">
-                <a href="/" class="hover:text-white transition">Home</a>
-                <a href="/about.html" class="hover:text-white transition">About</a>
-                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
-                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
-                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+    <footer class="border-t border-zinc-800/80 bg-[#09090b] py-10 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid sm:grid-cols-3 gap-8 pb-8 border-b border-zinc-800/60">
+                <div>
+                    <div class="flex items-center gap-2 font-bold text-white text-sm mb-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        MetricBench
+                    </div>
+                    <p class="text-zinc-400 leading-relaxed max-w-xs">
+                        Independent quantitative utility index providing transparent browser-based calculators, verified formulas, and scenario modeling.
+                    </p>
+                </div>
+                <div>
+                    <div class="font-semibold text-zinc-200 mb-2">Resources</div>
+                    <ul class="space-y-1.5">
+                        <li><a href="/" class="hover:text-emerald-400 transition">All Calculators</a></li>
+                        <li><a href="/methodology.html" class="hover:text-emerald-400 transition">Editorial Methodology</a></li>
+                        <li><a href="/sitemap.xml" class="hover:text-emerald-400 transition">XML Sitemap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="font-semibold text-zinc-200 mb-2">Trust &amp; Legal</div>
+                    <ul class="space-y-1.5">
+                        <li><a href="/about.html" class="hover:text-emerald-400 transition">About Us</a></li>
+                        <li><a href="/contact.html" class="hover:text-emerald-400 transition">Contact</a></li>
+                        <li><a href="/privacy-policy.html" class="hover:text-emerald-400 transition">Privacy Policy</a></li>
+                        <li><a href="/disclaimer.html" class="hover:text-emerald-400 transition">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p>&copy; 2026 MetricBench. All calculations are performed locally in your browser for informational purposes only.</p>
+                <p class="text-zinc-500">Updated 2026</p>
             </div>
         </div>
     </footer>
-
 
     <script>
         (function () {
@@ -205,10 +287,14 @@
             const btnReset = document.getElementById("btn-reset");
             const btnCopy = document.getElementById("btn-copy");
             const btnCsv = document.getElementById("btn-csv");
+            const btnPrint = document.getElementById("btn-print");
             const statusBox = document.getElementById("action-status");
+            const sensBody = document.getElementById("sensitivity-body");
 
             const toolTitle = "Cloud Hosting Monthly Cost Calculator";
             const toolSlug = "cloud-hosting-monthly-cost-calculator";
+            let captureMode = false;
+            let captured = { primary: "", secondary: "", ratio: "" };
 
             function fmtMoney(n) {
                 return new Intl.NumberFormat("en-US", {
@@ -219,13 +305,14 @@
             }
 
             function showError(msg) {
+                if (captureMode) return;
                 if (!errBox) return;
                 errBox.textContent = msg;
                 errBox.classList.remove("hidden");
             }
 
             function clearError() {
-                if (!errBox) return;
+                if (captureMode || !errBox) return;
                 errBox.textContent = "";
                 errBox.classList.add("hidden");
             }
@@ -239,15 +326,21 @@
             }
 
             function setOutputs(primaryVal, secondaryVal, ratioText) {
+                const pStr = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                const sStr = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                const rStr = String(ratioText);
+                if (captureMode) {
+                    captured = { primary: pStr, secondary: sStr, ratio: rStr };
+                    return;
+                }
                 clearError();
-                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
-                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
-                outRatio.textContent = String(ratioText);
+                outPrimary.textContent = pStr;
+                outSecondary.textContent = sStr;
+                outRatio.textContent = rStr;
             }
 
-            function calculate() {
-                try {
-                    function calculate(){
+            function runCore() {
+                function calculate(){
   const a = parseFloat(inputs.a.value);
   const b = parseFloat(inputs.b.value);
   const c = parseFloat(inputs.c.value);
@@ -264,6 +357,52 @@
   const ratioStr = fmtMoney(costPerGB) + '/GB';
   setOutputs(primaryStr, secondaryStr, ratioStr);
 }
+            }
+
+            function updateSensitivity() {
+                if (!sensBody || !fieldIds.length) return;
+                const firstId = fieldIds[0];
+                const el = inputs[firstId];
+                if (!el) return;
+                const baseVal = parseFloat(el.value);
+                if (!Number.isFinite(baseVal) || baseVal <= 0) {
+                    sensBody.innerHTML = "";
+                    return;
+                }
+                const multipliers = [
+                    { label: "-20%", m: 0.8 },
+                    { label: "-10%", m: 0.9 },
+                    { label: "Base", m: 1.0 },
+                    { label: "+10%", m: 1.1 },
+                    { label: "+20%", m: 1.2 }
+                ];
+                const original = el.value;
+                let rowsHtml = "";
+                captureMode = true;
+                multipliers.forEach((step) => {
+                    const testVal = (baseVal * step.m);
+                    el.value = String(Number(testVal.toFixed(2)));
+                    captured = { primary: "—", secondary: "—", ratio: "—" };
+                    try {
+                        runCore();
+                    } catch (_) {}
+                    const isBase = step.m === 1.0;
+                    rowsHtml += '<tr class="' + (isBase ? 'bg-emerald-500/10 font-semibold text-white' : '') + '">'
+                        + '<td class="py-2.5 pr-4">' + step.label + (isBase ? ' (Current)' : '') + '</td>'
+                        + '<td class="py-2.5 pr-4 font-mono text-xs">' + Number(testVal.toFixed(2)).toLocaleString("en-US") + '</td>'
+                        + '<td class="py-2.5 pr-4 text-emerald-300">' + captured.primary + '</td>'
+                        + '<td class="py-2.5">' + captured.secondary + '</td>'
+                        + '</tr>';
+                });
+                el.value = original;
+                captureMode = false;
+                sensBody.innerHTML = rowsHtml;
+            }
+
+            function calculate() {
+                try {
+                    runCore();
+                    updateSensitivity();
                 } catch (e) {
                     showError("Check your input values and try again.");
                 }
@@ -320,6 +459,10 @@
                     URL.revokeObjectURL(url);
                     setStatus("CSV downloaded.");
                 });
+            }
+
+            if (btnPrint) {
+                btnPrint.addEventListener("click", () => window.print());
             }
 
             calculate();
