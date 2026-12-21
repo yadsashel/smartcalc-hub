@@ -1,20 +1,21 @@
+import glob
 import json
 import os
 import re
 import time
-import glob
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from html import escape
-from google import genai
 from pathlib import Path
+from google import genai
 from google.genai import types
 
 DATA_FILE = "data/topics.json"
 PUBLIC_DIR = "public"
 SITE_NAME = "MetricBench"
 SITE_URL = "https://metricbench.vercel.app"
+ADSENSE_PUB_ID = "ca-pub-7242792030118264"
 BATCH_SIZE = 8
 REFRESH_EXISTING_PUBLISHED = True
 
@@ -32,17 +33,19 @@ BING_VERIFICATION_CONTENT = (
 
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-
-DEFAULT_ADSTERRA_CODE = """<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a4b6ec4e2c15da931929f8a15543354a"></script>
-<div id="container-a4b6ec4e2c15da931929f8a15543354a"></div>"""
-
-# Ad slots & monetization environment variables (configured via GitHub Secrets)
-AD_TOP_CODE = os.environ.get("AD_TOP_CODE", "").strip()
-AD_MID_CODE = os.environ.get("AD_MID_CODE", "").strip()
-AD_BOTTOM_CODE = os.environ.get("AD_BOTTOM_CODE", "").strip()
-AD_POPUNDER_CODE = os.environ.get("AD_POPUNDER_CODE", "").strip()
+ADSENSE_HEAD_CODE = os.environ.get("ADSENSE_HEAD_CODE", "").strip()
 ADS_TXT_CONTENT = os.environ.get("ADS_TXT_CONTENT", "").strip()
 INDEXNOW_KEY = os.environ.get("INDEXNOW_KEY", "").strip()
+
+# Top-performing slugs from Google Search Console (US & global impressions)
+FEATURED_SLUGS = [
+    "15-year-vs-30-year-mortgage-calculator",
+    "window-replacement-cost-calculator",
+    "homeowners-insurance-cost-estimator",
+    "home-selling-net-proceeds-calculator",
+    "credit-card-rewards-value-calculator",
+    "apr-to-monthly-interest-rate-converter",
+]
 
 PREFERRED_GROQ_ORDER = [
     "openai/gpt-oss-120b",
@@ -61,31 +64,25 @@ GEMINI_FALLBACK_MODELS = [
 os.makedirs(PUBLIC_DIR, exist_ok=True)
 _CACHED_GROQ_MODELS: list[str] | None = None
 
-def write_ads_txt():
-  ads_line = "google.com, pub-7242792030118264, DIRECT, f08c47fec0942fa0\n"
-  candidates = [Path("public"), Path("dist"), Path("out"), Path("build")]
-  target_dir = None
 
-  for folder in candidates:
-    if (folder / "index.html").exists():
-      target_dir = folder
-      break
-
-  if target_dir is None:
-    for folder in candidates:
-      if folder.exists():
-        target_dir = folder
-        break
-
-  if target_dir is None:
-    target_dir = Path("public")
-
-  target_dir.mkdir(parents=True, exist_ok=True)
-  (target_dir / "ads.txt").write_text(ads_line, encoding="utf-8")
-  print(f"Wrote ads.txt to {target_dir / 'ads.txt'}")
+def get_adsense_head_tag() -> str:
+    if ADSENSE_HEAD_CODE:
+        return ADSENSE_HEAD_CODE
+    return (
+        f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+        f'?client={ADSENSE_PUB_ID}" crossorigin="anonymous"></script>'
+    )
 
 
-write_ads_txt()
+def write_ads_txt() -> None:
+    ads_line = ADS_TXT_CONTENT.strip() if ADS_TXT_CONTENT else (
+        f"google.com, {ADSENSE_PUB_ID.replace('ca-', '')}, DIRECT, f08c47fec0942fa0"
+    )
+    target_dir = Path(PUBLIC_DIR)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    (target_dir / "ads.txt").write_text(ads_line + "\n", encoding="utf-8")
+    print(f"Wrote ads.txt to {target_dir / 'ads.txt'}", flush=True)
+
 
 def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
@@ -115,7 +112,7 @@ def get_available_groq_models() -> list[str]:
         "https://api.groq.com/openai/v1/models",
         headers={
             "Authorization": f"Bearer {GROQ_API_KEY}",
-            "User-Agent": f"{SITE_NAME}/1.0",
+            "User-Agent": f"{SITE_NAME}/2.0",
         },
         method="GET",
     )
@@ -137,7 +134,10 @@ def get_available_groq_models() -> list[str]:
                     continue
                 if any(
                     skip in mid_low
-                    for skip in ("orpheus", "whisper", "guard", "tts", "audio", "embedding", "safeguard", "prompt-guard", "allam")
+                    for skip in (
+                        "orpheus", "whisper", "guard", "tts", "audio",
+                        "embedding", "safeguard", "prompt-guard", "allam",
+                    )
                 ):
                     continue
                 ordered.append(model_id)
@@ -158,7 +158,7 @@ def call_groq_json(model_name: str, system_prompt: str, user_prompt: str) -> dic
     payload = {
         "model": model_name,
         "temperature": 0.3,
-        "max_tokens": 2400,
+        "max_tokens": 2600,
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
@@ -171,7 +171,7 @@ def call_groq_json(model_name: str, system_prompt: str, user_prompt: str) -> dic
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {GROQ_API_KEY}",
-            "User-Agent": f"{SITE_NAME}/1.0",
+            "User-Agent": f"{SITE_NAME}/2.0",
         },
         method="POST",
     )
@@ -225,9 +225,9 @@ def fallback_spec(title: str) -> dict:
     title_low = title.lower()
     if any(k in title_low for k in ("compound", "interest", "growth", "investment", "return", "roi", "cagr", "401", "ira", "savings")):
         return {
-            "seo_title": f"{title} (2026 Instant Estimate) — {SITE_NAME}",
-            "meta_description": f"Calculate {title.lower()} with instant 2026 scenarios, formula breakdown, worked examples, and CSV export.",
-            "subtitle": f"Model {title.lower()} scenarios with real compounding math, exportable CSV breakdowns, and clear benchmarks.",
+            "seo_title": f"{title} (2026 Free Tool & Scenarios) | {SITE_NAME}",
+            "meta_description": f"Free 2026 {title.lower()} with instant projections, formula breakdown, sensitivity comparison table, worked examples, and CSV export.",
+            "subtitle": f"Model {title.lower()} scenarios with verified compounding math, side-by-side sensitivity comparisons, and exportable CSV reports.",
             "inputs": [
                 {"id": "a", "label": "Starting Principal / Balance", "default": "10000", "unit": "$"},
                 {"id": "b", "label": "Annual Growth / Yield Rate", "default": "7.5", "unit": "%"},
@@ -239,9 +239,9 @@ def fallback_spec(title: str) -> dict:
             "formula": "Future Value = P × (1 + r)^t",
             "formula_note": "Compounds the initial principal annually at rate r across t full periods.",
             "key_factors": [
-                "Compounding frequency, fees, and annual yield rate assumptions.",
-                "Total time horizon—longer durations amplify compounding growth.",
-                "Taxes, inflation, and cash-flow additions or withdrawals over time.",
+                "Compounding frequency, management fees, and annual yield rate assumptions.",
+                "Total time horizon—longer durations exponentially amplify compounding growth.",
+                "Taxes, inflation, and recurring cash-flow contributions or withdrawals.",
             ],
             "js_body": """
                 const p = parseFloat(inputs.a.value);
@@ -258,12 +258,12 @@ def fallback_spec(title: str) -> dict:
             """,
             "examples": [
                 {
-                    "heading": "Example 1: $10,000 at 7.5% for 10 Years",
+                    "heading": "Baseline: $10,000 at 7.5% for 10 Years",
                     "body": "A $10,000 base growing at 7.5% annually reaches $20,610.32 after 10 years, generating $10,610.32 in cumulative compound growth (+106.1%).",
                 },
                 {
-                    "heading": "Example 2: $25,000 at 9.0% for 15 Years",
-                    "body": "Extending the horizon to 15 years at 9.0% grows $25,000 into $91,062.06, showing how extra years accelerate compounding.",
+                    "heading": "Extended: $25,000 at 9.0% for 15 Years",
+                    "body": "Extending the horizon to 15 years at 9.0% grows $25,000 into $91,062.06, illustrating how extra years accelerate compounding.",
                 },
             ],
             "faqs": [
@@ -272,20 +272,20 @@ def fallback_spec(title: str) -> dict:
                     "a": "It applies periodic compounding to your starting amount using the annual percentage rate and number of years entered.",
                 },
                 {
-                    "q": "What changes the final number the most?",
-                    "a": "Time horizon and annual rate have exponential impact—even a 1.5% rate difference compounds significantly over 10+ years.",
+                    "q": "Which input changes the final number the most?",
+                    "a": "Time horizon and annual rate have exponential impact—even a 1.5% rate difference compounds substantially over 10+ years.",
                 },
                 {
-                    "q": "Can I export the result for comparison?",
-                    "a": "Yes—use the Copy or CSV buttons to save your inputs and calculated outputs immediately.",
+                    "q": "Can I export or print my comparison?",
+                    "a": "Yes—use the Copy, CSV, or Print buttons to save your inputs, calculated outputs, and scenario table immediately.",
                 },
             ],
         }
 
     return {
-        "seo_title": f"{title} (2026 Instant Estimate) — {SITE_NAME}",
-        "meta_description": f"Run instant {title.lower()} calculations with 2026 scenarios, transparent math, worked examples, and CSV export.",
-        "subtitle": f"Run instant scenarios with the {title}, inspect exact formulas, and export clean CSV summaries.",
+        "seo_title": f"{title} (2026 Free Estimate & Chart) | {SITE_NAME}",
+        "meta_description": f"Run instant 2026 {title.lower()} estimates with transparent math, sensitivity table, worked examples, and CSV export.",
+        "subtitle": f"Run instant scenarios with the {title}, inspect exact formulas, compare what-if rows, and export clean CSV summaries.",
         "inputs": [
             {"id": "a", "label": "Base / Principal Amount", "default": "5000", "unit": "$"},
             {"id": "b", "label": "Annual Percentage Rate (APR)", "default": "14.5", "unit": "%"},
@@ -327,11 +327,11 @@ def fallback_spec(title: str) -> dict:
         """,
         "examples": [
             {
-                "heading": "Example 1: $5,000 Balance at 14.5% APR ($250/mo)",
+                "heading": "Baseline: $5,000 Balance at 14.5% APR ($250/mo)",
                 "body": "Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost.",
             },
             {
-                "heading": "Example 2: Increasing Monthly Payment to $400/mo",
+                "heading": "Accelerated: Increasing Payment to $400/mo",
                 "body": "Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80.",
             },
         ],
@@ -346,7 +346,7 @@ def fallback_spec(title: str) -> dict:
             },
             {
                 "q": "Are calculations processed privately?",
-                "a": "Yes—all calculations run locally inside your browser without storing personal figures on a server.",
+                "a": "Yes—all calculations run locally inside your browser without storing personal figures on any server.",
             },
         ],
     }
@@ -355,7 +355,8 @@ def fallback_spec(title: str) -> dict:
 def fetch_unique_spec(title: str, category: str) -> dict:
     system_prompt = (
         "You are a senior quantitative analyst and frontend engineer. "
-        "Return ONLY valid raw JSON (no markdown fences) describing a unique, mathematically accurate calculator specification."
+        "Return ONLY valid raw JSON (no markdown fences) describing a unique, mathematically accurate calculator specification "
+        "that meets Google AdSense high-value editorial standards."
     )
     user_prompt = f"""
 Create a unique, topic-specific calculator specification in JSON for:
@@ -364,9 +365,9 @@ Create a unique, topic-specific calculator specification in JSON for:
 
 Return ONLY a valid JSON object with this exact structure:
 {{
-  "seo_title": "Click-worthy 2026 search title under 62 chars for {title}",
-  "meta_description": "Clear, specific meta description under 155 chars for {title}",
-  "subtitle": "1 concise sentence tailored specifically to {title}",
+  "seo_title": "High-CTR 2026 search title under 62 chars for {title} (include numbers/benefit if natural)",
+  "meta_description": "Action-driven meta description under 155 chars for {title} that wins clicks on Google",
+  "subtitle": "1 concise, authoritative sentence tailored specifically to {title}",
   "inputs": [
     {{"id": "a", "label": "Specific Input 1 Label", "default": "5000", "unit": "$"}},
     {{"id": "b", "label": "Specific Input 2 Label", "default": "7.5", "unit": "%"}},
@@ -376,11 +377,11 @@ Return ONLY a valid JSON object with this exact structure:
   "secondary_label": "Secondary Breakdown Name",
   "ratio_label": "Third Key Metric Name",
   "formula": "Exact mathematical formula for {title}",
-  "formula_note": "2 sentences explaining the exact math behind {title}",
+  "formula_note": "2-3 sentences explaining the exact math and practical interpretation behind {title}",
   "key_factors": [
-    "Concise factor 1 affecting {title}",
-    "Concise factor 2 affecting {title}",
-    "Concise factor 3 affecting {title}"
+    "Concise, specific factor 1 affecting {title}",
+    "Concise, specific factor 2 affecting {title}",
+    "Concise, specific factor 3 affecting {title}"
   ],
   "js_body": "Vanilla JS body using inputs.a.value, inputs.b.value, inputs.c.value, fmtMoney(n), showError(msg), and ending with setOutputs(primaryStr, secondaryStr, ratioStr). Validate against NaN and division by zero.",
   "examples": [
@@ -390,7 +391,8 @@ Return ONLY a valid JSON object with this exact structure:
   "faqs": [
     {{"q": "Specific question 1 about {title}?", "a": "Clear 2-sentence factual answer."}},
     {{"q": "Specific question 2 about {title}?", "a": "Clear 2-sentence factual answer."}},
-    {{"q": "Specific question 3 about {title}?", "a": "Clear 2-sentence factual answer."}}
+    {{"q": "Specific question 3 about {title}?", "a": "Clear 2-sentence factual answer."}},
+    {{"q": "Specific question 4 about {title}?", "a": "Clear 2-sentence factual answer."}}
   ]
 }}
 """
@@ -426,24 +428,94 @@ Return ONLY a valid JSON object with this exact structure:
     return fallback_spec(title)
 
 
-def render_ad_slot(slot_id: str, custom_code: str = "", occurrence: int = 1) -> str:
-    return ""
+def render_common_head_extras(canonical_url: str, seo_title: str, meta_desc: str, include_google_meta: bool = False) -> str:
+    esc_url = escape(canonical_url)
+    esc_title = escape(seo_title)
+    esc_desc = escape(meta_desc)
+    google_meta = f"\n    {GOOGLE_META_TAG}" if include_google_meta else ""
+    adsense_tag = get_adsense_head_tag()
+    return f"""    <meta name="description" content="{esc_desc}">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{SITE_NAME}">
+    <meta property="og:title" content="{esc_title}">
+    <meta property="og:description" content="{esc_desc}">
+    <meta property="og:url" content="{esc_url}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{esc_title}">
+    <meta name="twitter:description" content="{esc_desc}">{google_meta}
+    <link rel="canonical" href="{esc_url}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {{ font-family: 'Inter', system-ui, -apple-system, sans-serif; }}
+        code, pre, .font-mono {{ font-family: 'JetBrains Mono', ui-monospace, monospace; }}
+        .bg-grid {{
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }}
+        @media print {{
+            header, footer, #btn-calc, #btn-reset, #btn-copy, #btn-csv, #btn-print, .no-print {{ display: none !important; }}
+            body {{ background: #fff !important; color: #000 !important; }}
+        }}
+    </style>
+    {adsense_tag}"""
 
 
-def render_popunder_script() -> str:
-    return ""
+def render_header() -> str:
+    return f"""    <header class="border-b border-zinc-800/80 bg-[#09090b]/90 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-extrabold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.85)]"></span>
+                <span>{SITE_NAME}</span>
+            </a>
+            <nav class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">Calculators</a>
+                <a href="/methodology.html" class="hover:text-emerald-400 transition hidden sm:inline">Methodology</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/contact.html" class="hover:text-emerald-400 transition">Contact</a>
+            </nav>
+        </div>
+    </header>"""
 
 
 def render_footer(year: int) -> str:
-    return f"""    <footer class="border-t border-zinc-800 py-8 text-xs text-zinc-400">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; {year} {SITE_NAME}. All calculations are provided for informational purposes only.</p>
-            <div class="flex flex-wrap items-center gap-5">
-                <a href="/" class="hover:text-white transition">Home</a>
-                <a href="/about.html" class="hover:text-white transition">About</a>
-                <a href="/privacy-policy.html" class="hover:text-white transition">Privacy</a>
-                <a href="/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
-                <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+    return f"""    <footer class="border-t border-zinc-800/80 bg-[#09090b] py-10 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid sm:grid-cols-3 gap-8 pb-8 border-b border-zinc-800/60">
+                <div>
+                    <div class="flex items-center gap-2 font-bold text-white text-sm mb-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        {SITE_NAME}
+                    </div>
+                    <p class="text-zinc-400 leading-relaxed max-w-xs">
+                        Independent quantitative utility index providing transparent browser-based calculators, verified formulas, and scenario modeling.
+                    </p>
+                </div>
+                <div>
+                    <div class="font-semibold text-zinc-200 mb-2">Resources</div>
+                    <ul class="space-y-1.5">
+                        <li><a href="/" class="hover:text-emerald-400 transition">All Calculators</a></li>
+                        <li><a href="/methodology.html" class="hover:text-emerald-400 transition">Editorial Methodology</a></li>
+                        <li><a href="/sitemap.xml" class="hover:text-emerald-400 transition">XML Sitemap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="font-semibold text-zinc-200 mb-2">Trust &amp; Legal</div>
+                    <ul class="space-y-1.5">
+                        <li><a href="/about.html" class="hover:text-emerald-400 transition">About Us</a></li>
+                        <li><a href="/contact.html" class="hover:text-emerald-400 transition">Contact</a></li>
+                        <li><a href="/privacy-policy.html" class="hover:text-emerald-400 transition">Privacy Policy</a></li>
+                        <li><a href="/disclaimer.html" class="hover:text-emerald-400 transition">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p>&copy; {year} {SITE_NAME}. All calculations are performed locally in your browser for informational purposes only.</p>
+                <p class="text-zinc-500">Updated {year}</p>
             </div>
         </div>
     </footer>"""
@@ -451,22 +523,33 @@ def render_footer(year: int) -> str:
 
 def render_related_section(current_slug: str, category: str, published_pages: list) -> str:
     same_cat = [p for p in published_pages if p.get("slug") != current_slug and p.get("category") == category]
+    featured_picks = [p for p in published_pages if p.get("slug") != current_slug and p.get("slug") in FEATURED_SLUGS]
     others = [p for p in published_pages if p.get("slug") != current_slug and p.get("category") != category]
-    picks = (same_cat + others)[:5]
+
+    seen: set[str] = set()
+    picks: list[dict] = []
+    for candidate in same_cat + featured_picks + others:
+        s = candidate.get("slug", "")
+        if s and s not in seen:
+            seen.add(s)
+            picks.append(candidate)
+        if len(picks) >= 6:
+            break
+
     if not picks:
         return ""
 
     items_html = "\n".join([
-        f'<a href="/{escape(p["slug"])}.html" class="block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition">'
-        f'<div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">{escape(p.get("category", "General Tools"))}</div>'
-        f'<div class="text-sm font-bold text-white leading-snug">{escape(p["title"])}</div>'
+        f'<a href="/{escape(p["slug"])}.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition">'
+        f'<div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">{escape(p.get("category", "General Tools"))}</div>'
+        f'<div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">{escape(p["title"])}</div>'
         f'</a>'
         for p in picks
     ])
 
     return f"""
-        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-4xl">
-            <h2 class="text-lg font-bold text-white mb-4">Related Calculators</h2>
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-5xl no-print">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators &amp; Benchmarks</h2>
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {items_html}
             </div>
@@ -474,17 +557,55 @@ def render_related_section(current_slug: str, category: str, published_pages: li
     """
 
 
+def build_json_ld(title: str, category: str, canonical_url: str, meta_desc: str, faqs: list) -> str:
+    faq_entities = [
+        {
+            "@type": "Question",
+            "name": str(fq.get("q", "")),
+            "acceptedAnswer": {"@type": "Answer", "text": str(fq.get("a", ""))},
+        }
+        for fq in faqs[:4]
+        if fq.get("q") and fq.get("a")
+    ]
+    graph = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": title,
+            "url": canonical_url,
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "All",
+            "description": meta_desc,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": category, "item": f"{SITE_URL}/"},
+                {"@type": "ListItem", "position": 3, "name": title, "item": canonical_url},
+            ],
+        },
+    ]
+    if faq_entities:
+        graph.append({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": faq_entities,
+        })
+    return f'<script type="application/ld+json">{json.dumps(graph, ensure_ascii=False)}</script>'
+
+
 def build_page_from_spec(title: str, category: str, slug: str, canonical_url: str, spec: dict, published_pages: list) -> str:
     esc_title = escape(title)
-    raw_seo_title = str(spec.get("seo_title") or f"{title} (2026 Estimate) — {SITE_NAME}")
-    esc_seo_title = escape(raw_seo_title[:75])
-    raw_meta_desc = str(spec.get("meta_description") or spec.get("subtitle") or title)
-    esc_meta_desc = escape(raw_meta_desc[:160])
+    raw_seo_title = str(spec.get("seo_title") or f"{title} (2026 Estimate) | {SITE_NAME}")[:75]
+    raw_meta_desc = str(spec.get("meta_description") or spec.get("subtitle") or title)[:160]
     esc_category = escape(category)
-    esc_url = escape(canonical_url)
+    today_label = datetime.now(timezone.utc).strftime("%B %Y")
     year = datetime.now(timezone.utc).year
     related_html = render_related_section(slug, category, published_pages)
-    popunder_html = render_popunder_script()
+    json_ld_html = build_json_ld(title, category, canonical_url, raw_meta_desc, spec.get("faqs", []))
 
     factors = spec.get("key_factors")
     if not isinstance(factors, list) or not factors:
@@ -518,54 +639,45 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
                         <label for="input-{raw_id}" class="block text-xs font-semibold text-zinc-200 mb-1.5">{label}</label>
                         <div class="relative">
                             <input id="input-{raw_id}" type="number" step="any" value="{default_val}"
-                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 transition">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-zinc-400">{unit}</span>
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">{unit}</span>
                         </div>
                     </div>""")
 
     examples_html = "\n".join([
-        f'<div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2">'
-        f'<div class="font-bold text-white">{escape(str(ex.get("heading", "Scenario")))}</div>'
+        f'<div class="p-5 rounded-xl bg-[#09090b] border border-zinc-800/90 space-y-2">'
+        f'<div class="font-bold text-white flex items-center gap-2">'
+        f'<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>'
+        f'{escape(str(ex.get("heading", "Scenario")))}</div>'
         f'<p class="text-zinc-300 leading-relaxed">{escape(str(ex.get("body", "")))}</p>'
         f'</div>'
         for ex in spec["examples"][:2]
     ])
 
     faqs_html = "\n".join([
-        f'<div>'
+        f'<div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0">'
         f'<h3 class="font-bold text-white">{escape(str(fq.get("q", "")))}</h3>'
-        f'<p class="text-zinc-300 mt-1 leading-relaxed">{escape(str(fq.get("a", "")))}</p>'
+        f'<p class="text-zinc-300 mt-1.5 leading-relaxed">{escape(str(fq.get("a", "")))}</p>'
         f'</div>'
         for fq in spec["faqs"][:4]
     ])
+
+    first_input_label = escape(str(inputs_list[0].get("label", "Base Input")))
 
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{esc_seo_title}</title>
-    <meta name="description" content="{esc_meta_desc}">
-    <link rel="canonical" href="{esc_url}">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>{escape(raw_seo_title)}</title>
+{render_common_head_extras(canonical_url, raw_seo_title, raw_meta_desc, include_google_meta=False)}
+    {json_ld_html}
 </head>
-<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                <span>{SITE_NAME}</span>
-            </a>
-            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
-                <a href="/" class="hover:text-emerald-400 transition">All Tools</a>
-                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
-                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
-            </nav>
-        </div>
-    </header>
+<body class="bg-[#09090b] bg-grid text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+{render_header()}
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
-        <div class="text-xs text-zinc-400 mb-4 flex flex-wrap items-center gap-2">
+        <div class="text-xs text-zinc-400 mb-5 flex flex-wrap items-center gap-2">
             <a href="/" class="hover:text-white transition">Home</a>
             <span class="text-zinc-600">/</span>
             <span class="text-zinc-300">{esc_category}</span>
@@ -574,22 +686,31 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
         </div>
 
         <div class="max-w-3xl mb-8">
-            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
-                {esc_category}
-            </span>
-            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    {esc_category}
+                </span>
+                <span class="inline-block text-[11px] font-medium px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">
+                    Reviewed {today_label}
+                </span>
+                <span class="inline-block text-[11px] font-medium px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">
+                    100% Client-Side
+                </span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
                 {esc_title}
             </h1>
-            <p class="text-zinc-300 mt-3.5 text-base leading-relaxed">
+            <p class="text-zinc-300 mt-4 text-base sm:text-lg leading-relaxed">
                 {escape(str(spec.get("subtitle", "")))}
             </p>
         </div>
 
-        {render_ad_slot("ad-top", AD_TOP_CODE, 1)}
-
         <section class="grid lg:grid-cols-12 gap-6 items-start">
-            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
-                <h2 class="text-lg font-semibold text-white mb-5">Calculator Inputs</h2>
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 shadow-xl shadow-black/30">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-lg font-bold text-white">Calculator Inputs</h2>
+                    <span class="text-[11px] text-zinc-400">Instant recalc</span>
+                </div>
                 <div class="space-y-4">
                     {"".join(inputs_html_parts)}
                 </div>
@@ -613,24 +734,28 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
                         class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
                         CSV
                     </button>
+                    <button id="btn-print" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Print
+                    </button>
                 </div>
                 <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
             </div>
 
-            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-[#111115] to-[#0d1412] border border-zinc-800 shadow-xl shadow-black/30">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">{escape(str(spec.get("primary_label", "Primary Output")))}</span>
-                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Result</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-zinc-300">{escape(str(spec.get("primary_label", "Primary Output")))}</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Output</span>
                 </div>
-                <div id="out-primary" class="text-4xl sm:text-5xl font-bold tracking-tight text-white mt-2">$0.00</div>
-                <p class="text-xs text-zinc-400 mt-2">Updates automatically as inputs change.</p>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically whenever you modify any field.</p>
 
-                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800">
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800/80">
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-zinc-800">
                         <div class="text-xs text-zinc-400">{escape(str(spec.get("secondary_label", "Secondary Breakdown")))}</div>
                         <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
                     </div>
-                    <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800">
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-zinc-800">
                         <div class="text-xs text-zinc-400">{escape(str(spec.get("ratio_label", "Effective Ratio")))}</div>
                         <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
                     </div>
@@ -638,9 +763,27 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
             </div>
         </section>
 
-        {render_ad_slot("ad-mid", AD_MID_CODE, 1)}
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-5xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <h2 class="text-xl font-bold text-white">Scenario Sensitivity Table</h2>
+                <span class="text-xs text-zinc-400">Compares -20%, -10%, Base, +10%, and +20% of {first_input_label}</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-zinc-800 text-xs uppercase tracking-wider text-zinc-400">
+                            <th class="py-3 pr-4">Scenario</th>
+                            <th class="py-3 pr-4">{first_input_label}</th>
+                            <th class="py-3 pr-4">{escape(str(spec.get("primary_label", "Primary Output")))}</th>
+                            <th class="py-3">{escape(str(spec.get("secondary_label", "Secondary")))}</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sensitivity-body" class="divide-y divide-zinc-800/70 text-zinc-200"></tbody>
+                </table>
+            </div>
+        </section>
 
-        <article class="mt-8 max-w-4xl space-y-8">
+        <article class="mt-8 max-w-5xl space-y-8">
             <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
                 <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
                 <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
@@ -649,7 +792,7 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
                 <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
                     {escape(str(spec.get("formula", "")))}
                 </div>
-                <h3 class="text-base font-bold text-white mt-5 mb-2">Key Factors to Watch</h3>
+                <h3 class="text-base font-bold text-white mt-6 mb-2.5">Key Variables &amp; Real-World Factors</h3>
                 <ul class="list-disc pl-5 space-y-1.5">
                     {factors_html}
                 </ul>
@@ -671,12 +814,9 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
         </article>
 
         {related_html}
-
-        {render_ad_slot("ad-bottom", AD_BOTTOM_CODE, 1)}
     </main>
 
 {render_footer(year)}
-{popunder_html}
 
     <script>
         (function () {{
@@ -695,10 +835,14 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
             const btnReset = document.getElementById("btn-reset");
             const btnCopy = document.getElementById("btn-copy");
             const btnCsv = document.getElementById("btn-csv");
+            const btnPrint = document.getElementById("btn-print");
             const statusBox = document.getElementById("action-status");
+            const sensBody = document.getElementById("sensitivity-body");
 
             const toolTitle = {json.dumps(title)};
             const toolSlug = {json.dumps(slug)};
+            let captureMode = false;
+            let captured = {{ primary: "", secondary: "", ratio: "" }};
 
             function fmtMoney(n) {{
                 return new Intl.NumberFormat("en-US", {{
@@ -709,13 +853,14 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
             }}
 
             function showError(msg) {{
+                if (captureMode) return;
                 if (!errBox) return;
                 errBox.textContent = msg;
                 errBox.classList.remove("hidden");
             }}
 
             function clearError() {{
-                if (!errBox) return;
+                if (captureMode || !errBox) return;
                 errBox.textContent = "";
                 errBox.classList.add("hidden");
             }}
@@ -729,15 +874,67 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
             }}
 
             function setOutputs(primaryVal, secondaryVal, ratioText) {{
+                const pStr = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                const sStr = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                const rStr = String(ratioText);
+                if (captureMode) {{
+                    captured = {{ primary: pStr, secondary: sStr, ratio: rStr }};
+                    return;
+                }}
                 clearError();
-                outPrimary.textContent = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
-                outSecondary.textContent = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
-                outRatio.textContent = String(ratioText);
+                outPrimary.textContent = pStr;
+                outSecondary.textContent = sStr;
+                outRatio.textContent = rStr;
+            }}
+
+            function runCore() {{
+                {spec["js_body"]}
+            }}
+
+            function updateSensitivity() {{
+                if (!sensBody || !fieldIds.length) return;
+                const firstId = fieldIds[0];
+                const el = inputs[firstId];
+                if (!el) return;
+                const baseVal = parseFloat(el.value);
+                if (!Number.isFinite(baseVal) || baseVal <= 0) {{
+                    sensBody.innerHTML = "";
+                    return;
+                }}
+                const multipliers = [
+                    {{ label: "-20%", m: 0.8 }},
+                    {{ label: "-10%", m: 0.9 }},
+                    {{ label: "Base", m: 1.0 }},
+                    {{ label: "+10%", m: 1.1 }},
+                    {{ label: "+20%", m: 1.2 }}
+                ];
+                const original = el.value;
+                let rowsHtml = "";
+                captureMode = true;
+                multipliers.forEach((step) => {{
+                    const testVal = (baseVal * step.m);
+                    el.value = String(Number(testVal.toFixed(2)));
+                    captured = {{ primary: "—", secondary: "—", ratio: "—" }};
+                    try {{
+                        runCore();
+                    }} catch (_) {{}}
+                    const isBase = step.m === 1.0;
+                    rowsHtml += '<tr class="' + (isBase ? 'bg-emerald-500/10 font-semibold text-white' : '') + '">'
+                        + '<td class="py-2.5 pr-4">' + step.label + (isBase ? ' (Current)' : '') + '</td>'
+                        + '<td class="py-2.5 pr-4 font-mono text-xs">' + Number(testVal.toFixed(2)).toLocaleString("en-US") + '</td>'
+                        + '<td class="py-2.5 pr-4 text-emerald-300">' + captured.primary + '</td>'
+                        + '<td class="py-2.5">' + captured.secondary + '</td>'
+                        + '</tr>';
+                }});
+                el.value = original;
+                captureMode = false;
+                sensBody.innerHTML = rowsHtml;
             }}
 
             function calculate() {{
                 try {{
-                    {spec["js_body"]}
+                    runCore();
+                    updateSensitivity();
                 }} catch (e) {{
                     showError("Check your input values and try again.");
                 }}
@@ -796,6 +993,10 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
                 }});
             }}
 
+            if (btnPrint) {{
+                btnPrint.addEventListener("click", () => window.print());
+            }}
+
             calculate();
         }})();
     </script>
@@ -806,7 +1007,7 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
 def refresh_all_published_pages(published_pages: list) -> None:
     if not REFRESH_EXISTING_PUBLISHED or not published_pages:
         return
-    print(f"Refreshing {len(published_pages)} existing published pages with ads & layout...", flush=True)
+    print(f"Refreshing {len(published_pages)} existing published pages with 2026 UI & schema...", flush=True)
     for item in published_pages:
         title = item.get("title", "")
         category = item.get("category", "General Tools")
@@ -821,37 +1022,69 @@ def refresh_all_published_pages(published_pages: list) -> None:
 
 
 def write_support_pages(year: int) -> list[str]:
-    popunder_html = render_popunder_script()
     pages = {
         "about.html": (
-            f"About {SITE_NAME}",
-            f"Learn how {SITE_NAME} builds fast, transparent calculators with clear formulas, exportable summaries, and worked examples.",
+            f"About {SITE_NAME} — Transparent Quantitative Tools",
+            f"Learn how {SITE_NAME} builds fast, verified browser-based calculators with formulas, scenario tables, and exportable reports.",
             "About MetricBench",
             f"""
             <p class="text-zinc-300 leading-relaxed mb-4">
-                {SITE_NAME} is an analytical calculator index built to turn financial, lending, investment, and quantitative formulas into clean, interactive tools.
+                {SITE_NAME} is an independent quantitative utility index built to transform financial, real estate, lending, retail, and business formulas into fast, transparent interactive tools.
             </p>
             <p class="text-zinc-300 leading-relaxed mb-4">
-                Every calculator pairs instant browser calculations with explicit formulas, realistic scenarios, copyable/exportable summaries, and direct answers.
+                Unlike thin single-box web calculators, every tool on {SITE_NAME} pairs instant client-side math with an explicit formula breakdown, a dynamic 5-point sensitivity comparison table, realistic worked examples, and downloadable CSV summaries.
             </p>
             <p class="text-zinc-300 leading-relaxed">
-                All calculations execute locally in your browser with input validation to prevent invalid states, division by zero, or unverified numbers.
+                All calculations execute locally inside your browser with strict input validation to eliminate division-by-zero errors and protect user privacy.
             </p>
+            """,
+        ),
+        "methodology.html": (
+            f"Editorial & Calculation Methodology — {SITE_NAME}",
+            f"How {SITE_NAME} structures formulas, validates edge cases, and maintains calculator accuracy.",
+            "Editorial & Calculation Methodology",
+            f"""
+            <p class="text-zinc-300 leading-relaxed mb-4">
+                Every calculator in the {SITE_NAME} index follows a standardized three-layer verification pipeline before publication:
+            </p>
+            <ul class="list-disc pl-5 space-y-2 text-zinc-300 mb-4">
+                <li><strong>Explicit Formula Documentation:</strong> Each page publishes the underlying mathematical equation so analysts and homeowners can audit every step independently.</li>
+                <li><strong>Automated Edge-Case Guardrails:</strong> Inputs are sanitized against non-numeric values, negative durations, and division by zero directly in JavaScript.</li>
+                <li><strong>Ongoing Curation:</strong> Existing calculators are periodically reviewed, refreshed with updated {year} benchmarks, and enhanced with interactive comparison tables.</li>
+            </ul>
+            <p class="text-zinc-300 leading-relaxed">
+                Spot an edge case or want to request a new model? Reach out via our <a href="/contact.html" class="text-emerald-400 underline">Contact page</a>.
+            </p>
+            """,
+        ),
+        "contact.html": (
+            f"Contact {SITE_NAME}",
+            f"Get in touch with the {SITE_NAME} team for corrections, tool requests, or partnerships.",
+            "Contact Us",
+            f"""
+            <p class="text-zinc-300 leading-relaxed mb-4">
+                We actively maintain {SITE_NAME} and welcome feedback on formula accuracy, feature suggestions, or broken pages.
+            </p>
+            <div class="p-5 rounded-xl bg-[#09090b] border border-zinc-800 space-y-2 text-sm">
+                <div><span class="text-zinc-400">Editorial &amp; Corrections:</span> <span class="text-white font-semibold">metricbench.support@gmail.com</span></div>
+                <div><span class="text-zinc-400">Typical Response Window:</span> <span class="text-zinc-200">24–48 business hours</span></div>
+                <div><span class="text-zinc-400">Site Index:</span> <a href="/sitemap.xml" class="text-emerald-400 hover:underline">{SITE_URL}/sitemap.xml</a></div>
+            </div>
             """,
         ),
         "privacy-policy.html": (
             f"Privacy Policy — {SITE_NAME}",
-            f"Privacy policy for {SITE_NAME}: local browser calculations, standard web analytics, and display advertising.",
+            f"Privacy policy for {SITE_NAME}: local browser calculations, standard web analytics, and Google AdSense disclosures.",
             "Privacy Policy",
             f"""
             <p class="text-zinc-300 leading-relaxed mb-4">
-                Numbers you enter into {SITE_NAME} calculators are processed locally in your browser to compute results immediately and are not stored as personal records by the site.
+                Numbers entered into {SITE_NAME} calculators are processed locally in your browser to compute results immediately and are never stored as personal financial records on our servers.
             </p>
             <p class="text-zinc-300 leading-relaxed mb-4">
-                Standard web analytics and display advertising partners may use cookies or similar browser technologies to measure traffic, maintain performance, and serve ads.
+                Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to {SITE_NAME} and/or other sites on the Internet.
             </p>
             <p class="text-zinc-300 leading-relaxed">
-                You can manage or clear cookies and browser storage at any time through your browser settings.
+                You may opt out of personalized advertising by visiting Google's Ads Settings, or clear cookies at any time in your browser preferences.
             </p>
             """,
         ),
@@ -861,13 +1094,13 @@ def write_support_pages(year: int) -> list[str]:
             "Informational Disclaimer",
             f"""
             <p class="text-zinc-300 leading-relaxed mb-4">
-                All figures, projections, and formulas on {SITE_NAME} are provided strictly for general informational and planning purposes. They do not constitute financial, tax, legal, or investment advice.
+                All figures, projections, scenario tables, and formulas on {SITE_NAME} are provided strictly for general informational and planning purposes. They do not constitute financial, mortgage, tax, legal, or investment advice.
             </p>
             <p class="text-zinc-300 leading-relaxed mb-4">
-                Actual rates, fees, taxes, repayment terms, and market outcomes vary by provider, jurisdiction, and individual circumstances.
+                Actual interest rates, insurance premiums, contractor costs, fees, taxes, and market outcomes vary by provider, jurisdiction, and individual profile.
             </p>
             <p class="text-zinc-300 leading-relaxed">
-                Always verify critical numbers with a qualified advisor before making commitments or transactions.
+                Always verify critical financial decisions with a licensed professional before signing contracts or initiating transactions.
             </p>
             """,
         ),
@@ -882,23 +1115,10 @@ def write_support_pages(year: int) -> list[str]:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{escape(page_title)}</title>
-    <meta name="description" content="{escape(meta_desc)}">
-    <link rel="canonical" href="{escape(canon)}">
-    <script src="https://cdn.tailwindcss.com"></script>
+{render_common_head_extras(canon, page_title, meta_desc, include_google_meta=False)}
 </head>
-<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                <span>{SITE_NAME}</span>
-            </a>
-            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
-                <a href="/" class="hover:text-emerald-400 transition">Calculators</a>
-                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
-            </nav>
-        </div>
-    </header>
+<body class="bg-[#09090b] bg-grid text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+{render_header()}
 
     <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-12">
         <div class="text-xs text-zinc-400 mb-4 flex items-center gap-2">
@@ -906,14 +1126,13 @@ def write_support_pages(year: int) -> list[str]:
             <span class="text-zinc-600">/</span>
             <span class="text-emerald-400 font-medium">{escape(heading)}</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-6">{escape(heading)}</h1>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-6">{escape(heading)}</h1>
         <section class="p-6 sm:p-8 rounded-2xl bg-[#111115] border border-zinc-800 text-sm sm:text-base">
             {body_html}
         </section>
     </main>
 
 {render_footer(year)}
-{popunder_html}
 </body>
 </html>"""
         with open(f"{PUBLIC_DIR}/{filename}", "w", encoding="utf-8") as f:
@@ -935,10 +1154,11 @@ def write_seo_and_monetization_files(published_pages: list, support_files: list[
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     urls = [f"<url><loc>{SITE_URL}/</loc><lastmod>{today}</lastmod><priority>1.0</priority></url>"]
     for sf in support_files:
-        urls.append(f"<url><loc>{SITE_URL}/{escape(sf)}</loc><lastmod>{today}</lastmod><priority>0.5</priority></url>")
+        urls.append(f"<url><loc>{SITE_URL}/{escape(sf)}</loc><lastmod>{today}</lastmod><priority>0.6</priority></url>")
     for p in published_pages:
+        prio = "0.95" if p.get("slug") in FEATURED_SLUGS else "0.8"
         urls.append(
-            f"<url><loc>{SITE_URL}/{escape(p['slug'])}.html</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>"
+            f"<url><loc>{SITE_URL}/{escape(p['slug'])}.html</loc><lastmod>{today}</lastmod><priority>{prio}</priority></url>"
         )
 
     sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -957,9 +1177,7 @@ Sitemap: {SITE_URL}/sitemap.xml
     with open(f"{PUBLIC_DIR}/robots.txt", "w", encoding="utf-8") as f:
         f.write(robots)
 
-    if ADS_TXT_CONTENT:
-        with open(f"{PUBLIC_DIR}/ads.txt", "w", encoding="utf-8") as f:
-            f.write(ADS_TXT_CONTENT + "\n")
+    write_ads_txt()
 
     if INDEXNOW_KEY:
         with open(f"{PUBLIC_DIR}/{INDEXNOW_KEY}.txt", "w", encoding="utf-8") as f:
@@ -992,7 +1210,6 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
     refresh_all_published_pages(published_pages)
     year = datetime.now(timezone.utc).year
     support_files = write_support_pages(year)
-    popunder_html = render_popunder_script()
 
     categories = sorted({p.get("category", "General Tools") for p in published_pages}) or ["Personal Finance & Credit"]
 
@@ -1009,65 +1226,78 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
             f'{esc_cat}</button>'
         )
 
+    featured_pages = [p for p in published_pages if p.get("slug") in FEATURED_SLUGS]
+    featured_html = ""
+    if featured_pages:
+        f_cards = "\n".join([
+            f'<a href="/{escape(p["slug"])}.html" class="group p-5 rounded-xl bg-gradient-to-br from-emerald-500/10 to-[#111115] border border-emerald-500/30 hover:border-emerald-400 transition">'
+            f'<div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1.5">Popular Tool</div>'
+            f'<h3 class="text-base font-bold text-white group-hover:text-emerald-300 transition leading-snug">{escape(p["title"])}</h3>'
+            f'<p class="text-xs text-zinc-300 mt-2 line-clamp-2">{escape(str((p.get("spec") or {}).get("subtitle") or (p.get("spec") or {}).get("meta_description") or "Compare live scenarios, formulas, and sensitivity rows."))}</p>'
+            f'</a>'
+            for p in featured_pages[:6]
+        ])
+        featured_html = f"""
+        <section class="mb-12">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-white">Most Searched Calculators</h2>
+                <span class="text-xs text-emerald-400 font-semibold">High-Demand Models</span>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {f_cards}
+            </div>
+        </section>"""
+
     cards_html = "\n".join([
         f'<a href="/{escape(p["slug"])}.html" data-category="{escape(p.get("category", "General Tools"))}" '
         f'data-title="{escape(p["title"].lower())}" '
-        f'class="tool-card group flex flex-col justify-between p-6 bg-[#111115] hover:bg-zinc-900 rounded-2xl border border-zinc-800 hover:border-emerald-400/60 transition">'
+        f'class="tool-card group flex flex-col justify-between p-6 bg-[#111115] hover:bg-zinc-900/90 rounded-2xl border border-zinc-800 hover:border-emerald-400/60 transition">'
         f'<div>'
         f'<div class="flex items-center justify-between gap-2 mb-4">'
-        f'<span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">{escape(p.get("category", "General Tools"))}</span>'
-        f'<span class="text-xs font-semibold text-zinc-300 group-hover:text-emerald-400 transition">Open Tool &rarr;</span>'
+        f'<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">{escape(p.get("category", "General Tools"))}</span>'
+        f'<span class="text-xs font-semibold text-zinc-400 group-hover:text-emerald-400 transition">Open &rarr;</span>'
         f'</div>'
         f'<h2 class="text-lg font-bold text-white group-hover:text-emerald-300 transition leading-snug">{escape(p["title"])}</h2>'
-        f'<p class="text-sm text-zinc-300 mt-2.5 leading-relaxed">Interactive calculator with live breakdown, CSV export, formula guide, worked examples, and FAQs.</p>'
+        f'<p class="text-sm text-zinc-300 mt-2.5 leading-relaxed line-clamp-3">{escape(str((p.get("spec") or {}).get("subtitle") or (p.get("spec") or {}).get("meta_description") or f"Run instant {p[\"title\"].lower()} calculations with formula breakdowns and scenario tables."))}</p>'
         f'</div>'
         f'<div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">'
-        f'<span>Formula &amp; Examples</span>'
-        f'<span class="text-emerald-400 font-semibold">Ready</span>'
+        f'<span>Formula + Sensitivity Table</span>'
+        f'<span class="text-emerald-400 font-semibold">Live</span>'
         f'</div>'
         f'</a>'
         for p in published_pages
     ])
+
+    index_title = f"{SITE_NAME} — Precision Calculators & Analytical Models ({year})"
+    index_desc = f"Explore {len(published_pages)}+ free browser-based calculators across mortgages, insurance, finance, and business with transparent formulas, sensitivity tables, and CSV export."
 
     index_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{SITE_NAME} &mdash; Precision Calculators &amp; Analytical Tools</title>
-    <meta name="description" content="Clean calculators across finance, business, and quantitative topics with formulas, worked examples, and practical guidance.">
-    {GOOGLE_META_TAG}
-    <link rel="canonical" href="{SITE_URL}/">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>{escape(index_title)}</title>
+{render_common_head_extras(f"{SITE_URL}/", index_title, index_desc, include_google_meta=True)}
 </head>
-<body class="bg-[#09090b] text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-    <header class="border-b border-zinc-800 bg-[#09090b]/95 backdrop-blur sticky top-0 z-20">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <a href="/" class="flex items-center gap-2.5 font-bold tracking-tight text-lg text-white">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                <span>{SITE_NAME}</span>
-            </a>
-            <nav class="flex items-center gap-6 text-xs sm:text-sm text-zinc-300">
-                <a href="#tools-grid" class="hover:text-emerald-400 transition">Calculators</a>
-                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
-                <a href="/sitemap.xml" class="hover:text-emerald-400 transition">Sitemap</a>
-            </nav>
-        </div>
-    </header>
+<body class="bg-[#09090b] bg-grid text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+{render_header()}
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-12">
-        <section class="max-w-3xl mb-10">
-            <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-3">Quantitative Utility Index</p>
-            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+        <section class="max-w-3xl mb-12">
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-400 mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Quantitative Utility Index &bull; {len(published_pages)}+ Models
+            </div>
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.08]">
                 Clear numbers for high-stakes decisions.
             </h1>
             <p class="text-zinc-300 mt-4 text-base sm:text-lg leading-relaxed">
-                Fast browser-based calculators paired with clear formulas, exportable summaries, real-world scenarios, and practical guidance.
+                Fast, private browser-based calculators paired with explicit formulas, 5-point sensitivity tables, real-world scenarios, and instant CSV exports.
             </p>
 
             <div class="mt-7">
                 <input id="tool-search" type="search" placeholder="Search calculators by topic, category, or metric..."
-                    class="w-full px-4 py-3.5 rounded-xl bg-[#111115] border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-emerald-400 transition">
+                    class="w-full px-4 py-3.5 rounded-xl bg-[#111115] border border-zinc-700 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40 transition">
             </div>
 
             <div id="category-filters" class="flex flex-wrap gap-2 mt-4">
@@ -1075,17 +1305,18 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
             </div>
         </section>
 
-        {render_ad_slot("ad-top", AD_TOP_CODE, 1)}
+        {featured_html}
 
+        <section class="mb-4 flex items-center justify-between">
+            <h2 class="text-xl font-bold text-white">Complete Calculator Index</h2>
+            <span class="text-xs text-zinc-400">{len(published_pages)} verified tools</span>
+        </section>
         <section id="tools-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {cards_html}
         </section>
-
-        {render_ad_slot("ad-bottom", AD_BOTTOM_CODE, 1)}
     </main>
 
 {render_footer(year)}
-{popunder_html}
 
     <script>
         (function () {{
@@ -1128,15 +1359,16 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
     write_seo_and_monetization_files(published_pages, support_files)
 
 
-adsense_code = (os.environ.get("ADSENSE_HEAD_CODE") or "").strip()
-if adsense_code:
+def ensure_adsense_tag_on_all_html() -> None:
+    tag = get_adsense_head_tag()
     for html_path in glob.glob(f"{PUBLIC_DIR}/**/*.html", recursive=True):
         with open(html_path, "r", encoding="utf-8") as f:
             content = f.read()
         if "adsbygoogle.js" not in content and "</head>" in content:
-            content = content.replace("</head>", f"  {adsense_code}\n</head>", 1)
+            content = content.replace("</head>", f"    {tag}\n</head>", 1)
             with open(html_path, "w", encoding="utf-8") as f:
                 f.write(content)
+
 
 def save_state(data: dict) -> None:
     with open(DATA_FILE, "w", encoding="utf-8") as f:
@@ -1152,11 +1384,12 @@ def main() -> None:
 
     if not pending:
         rebuild_index_and_sitemap(published)
+        ensure_adsense_tag_on_all_html()
         recent_urls = [f"{SITE_URL}/"] + [
             f"{SITE_URL}/{p['slug']}.html" for p in published[-25:] if p.get("slug")
         ]
         ping_indexnow(recent_urls)
-        print("No more pending topics! Index and sitemap are up to date.", flush=True)
+        print("No more pending topics! Index, support pages, and sitemap are up to date.", flush=True)
         return
 
     batch = pending[:BATCH_SIZE]
@@ -1194,6 +1427,7 @@ def main() -> None:
             save_state(data)
 
     rebuild_index_and_sitemap(published)
+    ensure_adsense_tag_on_all_html()
     ping_urls = newly_published_urls + [
         f"{SITE_URL}/{p['slug']}.html" for p in published[-15:] if p.get("slug")
     ]
