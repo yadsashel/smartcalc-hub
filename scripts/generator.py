@@ -37,7 +37,6 @@ ADSENSE_HEAD_CODE = os.environ.get("ADSENSE_HEAD_CODE", "").strip()
 ADS_TXT_CONTENT = os.environ.get("ADS_TXT_CONTENT", "").strip()
 INDEXNOW_KEY = os.environ.get("INDEXNOW_KEY", "").strip()
 
-# Top-performing slugs from Google Search Console (US & global impressions)
 FEATURED_SLUGS = [
     "15-year-vs-30-year-mortgage-calculator",
     "window-replacement-cost-calculator",
@@ -75,8 +74,10 @@ def get_adsense_head_tag() -> str:
 
 
 def write_ads_txt() -> None:
-    ads_line = ADS_TXT_CONTENT.strip() if ADS_TXT_CONTENT else (
-        f"google.com, {ADSENSE_PUB_ID.replace('ca-', '')}, DIRECT, f08c47fec0942fa0"
+    ads_line = (
+        ADS_TXT_CONTENT.strip()
+        if ADS_TXT_CONTENT
+        else f"google.com, {ADSENSE_PUB_ID.replace('ca-', '')}, DIRECT, f08c47fec0942fa0"
     )
     target_dir = Path(PUBLIC_DIR)
     target_dir.mkdir(parents=True, exist_ok=True)
@@ -539,13 +540,18 @@ def render_related_section(current_slug: str, category: str, published_pages: li
     if not picks:
         return ""
 
-    items_html = "\n".join([
-        f'<a href="/{escape(p["slug"])}.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition">'
-        f'<div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">{escape(p.get("category", "General Tools"))}</div>'
-        f'<div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">{escape(p["title"])}</div>'
-        f'</a>'
-        for p in picks
-    ])
+    items_list = []
+    for p in picks:
+        p_slug = escape(p["slug"])
+        p_cat = escape(p.get("category", "General Tools"))
+        p_title = escape(p["title"])
+        items_list.append(
+            f'<a href="/{p_slug}.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition">'
+            f'<div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">{p_cat}</div>'
+            f'<div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">{p_title}</div>'
+            f'</a>'
+        )
+    items_html = "\n".join(items_list)
 
     return f"""
         <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-5xl no-print">
@@ -644,23 +650,30 @@ def build_page_from_spec(title: str, category: str, slug: str, canonical_url: st
                         </div>
                     </div>""")
 
-    examples_html = "\n".join([
-        f'<div class="p-5 rounded-xl bg-[#09090b] border border-zinc-800/90 space-y-2">'
-        f'<div class="font-bold text-white flex items-center gap-2">'
-        f'<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>'
-        f'{escape(str(ex.get("heading", "Scenario")))}</div>'
-        f'<p class="text-zinc-300 leading-relaxed">{escape(str(ex.get("body", "")))}</p>'
-        f'</div>'
-        for ex in spec["examples"][:2]
-    ])
+    examples_html_list = []
+    for ex in spec["examples"][:2]:
+        ex_h = escape(str(ex.get("heading", "Scenario")))
+        ex_b = escape(str(ex.get("body", "")))
+        examples_html_list.append(
+            f'<div class="p-5 rounded-xl bg-[#09090b] border border-zinc-800/90 space-y-2">'
+            f'<div class="font-bold text-white flex items-center gap-2">'
+            f'<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>{ex_h}</div>'
+            f'<p class="text-zinc-300 leading-relaxed">{ex_b}</p>'
+            f'</div>'
+        )
+    examples_html = "\n".join(examples_html_list)
 
-    faqs_html = "\n".join([
-        f'<div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0">'
-        f'<h3 class="font-bold text-white">{escape(str(fq.get("q", "")))}</h3>'
-        f'<p class="text-zinc-300 mt-1.5 leading-relaxed">{escape(str(fq.get("a", "")))}</p>'
-        f'</div>'
-        for fq in spec["faqs"][:4]
-    ])
+    faqs_html_list = []
+    for fq in spec["faqs"][:4]:
+        fq_q = escape(str(fq.get("q", "")))
+        fq_a = escape(str(fq.get("a", "")))
+        faqs_html_list.append(
+            f'<div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0">'
+            f'<h3 class="font-bold text-white">{fq_q}</h3>'
+            f'<p class="text-zinc-300 mt-1.5 leading-relaxed">{fq_a}</p>'
+            f'</div>'
+        )
+    faqs_html = "\n".join(faqs_html_list)
 
     first_input_label = escape(str(inputs_list[0].get("label", "Base Input")))
 
@@ -1229,14 +1242,26 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
     featured_pages = [p for p in published_pages if p.get("slug") in FEATURED_SLUGS]
     featured_html = ""
     if featured_pages:
-        f_cards = "\n".join([
-            f'<a href="/{escape(p["slug"])}.html" class="group p-5 rounded-xl bg-gradient-to-br from-emerald-500/10 to-[#111115] border border-emerald-500/30 hover:border-emerald-400 transition">'
-            f'<div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1.5">Popular Tool</div>'
-            f'<h3 class="text-base font-bold text-white group-hover:text-emerald-300 transition leading-snug">{escape(p["title"])}</h3>'
-            f'<p class="text-xs text-zinc-300 mt-2 line-clamp-2">{escape(str((p.get("spec") or {}).get("subtitle") or (p.get("spec") or {}).get("meta_description") or "Compare live scenarios, formulas, and sensitivity rows."))}</p>'
-            f'</a>'
-            for p in featured_pages[:6]
-        ])
+        f_items = []
+        for p in featured_pages[:6]:
+            fp_slug = escape(p["slug"])
+            fp_title = escape(p["title"])
+            fp_spec = p.get("spec") or {}
+            fp_desc = escape(
+                str(
+                    fp_spec.get("subtitle")
+                    or fp_spec.get("meta_description")
+                    or "Compare live scenarios, formulas, and sensitivity rows."
+                )
+            )
+            f_items.append(
+                f'<a href="/{fp_slug}.html" class="group p-5 rounded-xl bg-gradient-to-br from-emerald-500/10 to-[#111115] border border-emerald-500/30 hover:border-emerald-400 transition">'
+                f'<div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1.5">Popular Tool</div>'
+                f'<h3 class="text-base font-bold text-white group-hover:text-emerald-300 transition leading-snug">{fp_title}</h3>'
+                f'<p class="text-xs text-zinc-300 mt-2 line-clamp-2">{fp_desc}</p>'
+                f'</a>'
+            )
+        f_cards = "\n".join(f_items)
         featured_html = f"""
         <section class="mb-12">
             <div class="flex items-center justify-between mb-4">
@@ -1248,25 +1273,39 @@ def rebuild_index_and_sitemap(published_pages: list) -> None:
             </div>
         </section>"""
 
-    cards_html = "\n".join([
-        f'<a href="/{escape(p["slug"])}.html" data-category="{escape(p.get("category", "General Tools"))}" '
-        f'data-title="{escape(p["title"].lower())}" '
-        f'class="tool-card group flex flex-col justify-between p-6 bg-[#111115] hover:bg-zinc-900/90 rounded-2xl border border-zinc-800 hover:border-emerald-400/60 transition">'
-        f'<div>'
-        f'<div class="flex items-center justify-between gap-2 mb-4">'
-        f'<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">{escape(p.get("category", "General Tools"))}</span>'
-        f'<span class="text-xs font-semibold text-zinc-400 group-hover:text-emerald-400 transition">Open &rarr;</span>'
-        f'</div>'
-        f'<h2 class="text-lg font-bold text-white group-hover:text-emerald-300 transition leading-snug">{escape(p["title"])}</h2>'
-        f'<p class="text-sm text-zinc-300 mt-2.5 leading-relaxed line-clamp-3">{escape(str((p.get("spec") or {}).get("subtitle") or (p.get("spec") or {}).get("meta_description") or f"Run instant {p[\"title\"].lower()} calculations with formula breakdowns and scenario tables."))}</p>'
-        f'</div>'
-        f'<div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">'
-        f'<span>Formula + Sensitivity Table</span>'
-        f'<span class="text-emerald-400 font-semibold">Live</span>'
-        f'</div>'
-        f'</a>'
-        for p in published_pages
-    ])
+    card_items = []
+    for p in published_pages:
+        p_slug = escape(p["slug"])
+        p_cat = escape(p.get("category", "General Tools"))
+        p_title_raw = p["title"]
+        p_title = escape(p_title_raw)
+        p_title_low = escape(p_title_raw.lower())
+        p_spec = p.get("spec") or {}
+        p_desc = escape(
+            str(
+                p_spec.get("subtitle")
+                or p_spec.get("meta_description")
+                or f"Run instant {p_title_raw.lower()} calculations with formula breakdowns and scenario tables."
+            )
+        )
+        card_items.append(
+            f'<a href="/{p_slug}.html" data-category="{p_cat}" data-title="{p_title_low}" '
+            f'class="tool-card group flex flex-col justify-between p-6 bg-[#111115] hover:bg-zinc-900/90 rounded-2xl border border-zinc-800 hover:border-emerald-400/60 transition">'
+            f'<div>'
+            f'<div class="flex items-center justify-between gap-2 mb-4">'
+            f'<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">{p_cat}</span>'
+            f'<span class="text-xs font-semibold text-zinc-400 group-hover:text-emerald-400 transition">Open &rarr;</span>'
+            f'</div>'
+            f'<h2 class="text-lg font-bold text-white group-hover:text-emerald-300 transition leading-snug">{p_title}</h2>'
+            f'<p class="text-sm text-zinc-300 mt-2.5 leading-relaxed line-clamp-3">{p_desc}</p>'
+            f'</div>'
+            f'<div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">'
+            f'<span>Formula + Sensitivity Table</span>'
+            f'<span class="text-emerald-400 font-semibold">Live</span>'
+            f'</div>'
+            f'</a>'
+        )
+    cards_html = "\n".join(card_items)
 
     index_title = f"{SITE_NAME} — Precision Calculators & Analytical Models ({year})"
     index_desc = f"Explore {len(published_pages)}+ free browser-based calculators across mortgages, insurance, finance, and business with transparent formulas, sensitivity tables, and CSV export."
