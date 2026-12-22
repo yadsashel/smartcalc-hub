@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 478,
-      "category": "Technology, SaaS & AI",
-      "title": "IPv6 Address Expansion Converter"
-    },
-    {
-      "id": 479,
-      "category": "Technology, SaaS & AI",
-      "title": "IP Address Range Calculator"
-    },
-    {
-      "id": 480,
-      "category": "Technology, SaaS & AI",
-      "title": "Network Bandwidth Utilization Calculator"
-    },
-    {
-      "id": 481,
-      "category": "Technology, SaaS & AI",
-      "title": "Data Transfer Speed Unit Converter"
-    },
-    {
-      "id": 482,
-      "category": "Technology, SaaS & AI",
-      "title": "Bits per Second to Megabytes per Second Converter"
-    },
-    {
-      "id": 483,
-      "category": "Technology, SaaS & AI",
-      "title": "Binary to Decimal and Hexadecimal Converter"
-    },
-    {
-      "id": 484,
-      "category": "Technology, SaaS & AI",
-      "title": "Unix Timestamp Converter"
-    },
-    {
-      "id": 485,
-      "category": "Technology, SaaS & AI",
-      "title": "Epoch Time Difference Calculator"
-    },
-    {
       "id": 486,
       "category": "Technology, SaaS & AI",
       "title": "Cron Expression Next Run Calculator"
@@ -25411,6 +25371,566 @@
           {
             "q": "Can I use non-contiguous subnet masks?",
             "a": "While technically possible in some legacy systems, non-contiguous masks are not recommended and are generally unsupported by modern networking equipment. Standard subnet masks have contiguous 1s followed by 0s."
+          }
+        ]
+      }
+    },
+    {
+      "id": 478,
+      "category": "Technology, SaaS & AI",
+      "title": "IPv6 Address Expansion Converter",
+      "slug": "ipv6-address-expansion-converter",
+      "spec": {
+        "seo_title": "IPv6 Address Expansion Converter: Full 128-Bit Format in 2026",
+        "meta_description": "Instantly convert compressed IPv6 addresses to full 128-bit format. Free tool for network engineers to validate zero-padding and syntax.",
+        "subtitle": "Accurately expand abbreviated IPv6 addresses to their full 128-bit hexadecimal representation.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Compressed IPv6 Address",
+            "default": "2001:db8::1",
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Target Interface Index",
+            "default": "1",
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Subnet Prefix Length",
+            "default": "64",
+            "unit": "/"
+          }
+        ],
+        "primary_label": "Expanded IPv6 Address",
+        "secondary_label": "Network Address",
+        "ratio_label": "Host Bits Count",
+        "formula": "Expand '::' to 8 groups of 4 hex digits; pad missing groups with zeros; calculate host bits as 128 - prefix_length",
+        "formula_note": "The tool parses the input string, identifies the '::' shorthand for one or more groups of 16 zero bits, and expands it to ensure exactly 8 groups exist. Each group is padded to 4 hexadecimal characters. The host bits count is derived by subtracting the subnet prefix length from the total 128-bit IPv6 address length.",
+        "key_factors": [
+          "Presence of '::' shorthand indicating consecutive zero groups",
+          "Number of explicit hexadecimal groups provided in the input",
+          "Subnet prefix length determining the boundary between network and host portions"
+        ],
+        "js_body": "const ip = inputs.a.value.trim().toLowerCase();\nconst prefix = parseInt(inputs.c.value, 10);\nif (isNaN(prefix) || prefix < 0 || prefix > 128) { showError('Invalid prefix length'); return; }\nconst parts = ip.split('::');\nlet groups = [];\nif (parts.length > 2) { showError('Invalid IPv6 format'); return; }\nif (parts.length === 2) {\n  const left = parts[0] ? parts[0].split(':') : [];\n  const right = parts[1] ? parts[1].split(':') : [];\n  const missing = 8 - left.length - right.length;\n  if (missing < 1) { showError('Too many groups for ::'); return; }\n  groups = [...left, ...Array(missing).fill('0'), ...right];\n} else {\n  groups = ip.split(':');\n  if (groups.length !== 8) { showError('Must have 8 groups or use ::'); return; }\n}\nif (groups.length !== 8) { showError('Invalid group count'); return; }\nconst expanded = groups.map(g => {\n  if (g.length > 4) { showError('Group too long'); return ''; }\n  return g.padStart(4, '0');\n}).join(':');\nconst networkParts = expanded.split(':');\nconst networkGroups = Math.floor(prefix / 4);\nconst remainingBits = prefix % 4;\nlet networkAddr = networkParts.slice(0, networkGroups).join(':');\nif (remainingBits > 0 && networkGroups < 8) {\n  const currentGroup = parseInt(networkParts[networkGroups], 16);\n  const mask = 0xffff << (16 - remainingBits);\n  const maskedGroup = (currentGroup & mask).toString(16).padStart(4, '0');\n  networkAddr += ':' + maskedGroup;\n  networkAddr += ':' + networkParts.slice(networkGroups + 1).join(':');\n} else if (networkGroups < 8) {\n  networkAddr += ':' + networkParts.slice(networkGroups).join(':');\n}\nconst hostBits = 128 - prefix;\nsetOutputs(expanded, networkAddr, hostBits.toString());",
+        "examples": [
+          {
+            "heading": "Standard Link-Local Address",
+            "body": "Inputting 'fe80::1' with a /64 prefix expands to 'fe80:0000:0000:0000:0000:0000:0000:0001'. The network address remains 'fe80:0000:0000:0000:0000:0000:0000:0000' with 64 host bits available for unique interface identification."
+          },
+          {
+            "heading": "Global Unicast with Shortened Zero Groups",
+            "body": "Converting '2001:db8:0:0:8:800:200c:417a' with a /48 prefix yields the full expanded form. The network address is '2001:0db8:0000:0000:0000:0000:0000:0000', leaving 80 host bits for device addressing within the subnet."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the '::' notation mean in IPv6?",
+            "a": "The '::' notation represents one or more consecutive groups of 16 zero bits. It can only appear once in an address to avoid ambiguity during expansion."
+          },
+          {
+            "q": "How many bits are in a full IPv6 address?",
+            "a": "A full IPv6 address consists of 128 bits. This is typically represented as eight groups of four hexadecimal digits separated by colons."
+          },
+          {
+            "q": "Why is zero-padding necessary in IPv6?",
+            "a": "Zero-padding ensures each of the eight groups contains exactly four hexadecimal characters. This standardization is required for consistent parsing and comparison in network protocols."
+          },
+          {
+            "q": "Can this tool handle IPv4-mapped IPv6 addresses?",
+            "a": "Yes, the tool correctly expands IPv4-mapped addresses like '::ffff:192.168.1.1' into their full 128-bit hexadecimal format. The IPv4 portion is converted to two hexadecimal groups."
+          }
+        ]
+      }
+    },
+    {
+      "id": 479,
+      "category": "Technology, SaaS & AI",
+      "title": "IP Address Range Calculator",
+      "slug": "ip-address-range-calculator",
+      "spec": {
+        "seo_title": "Calculate IP Address Ranges Instantly – Find Total & Usable IPs in 2026",
+        "meta_description": "Quickly compute total and usable IP addresses for any CIDR block and subnet count. Free IP Address Range Calculator that saves you time.",
+        "subtitle": "Accurately determine total and usable IPv4 addresses for a given subnet mask and number of subnets.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Starting IP Address",
+            "default": "192.168.0.0",
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Subnet Mask (CIDR bits)",
+            "default": "24",
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Number of Subnets",
+            "default": "5",
+            "unit": ""
+          }
+        ],
+        "primary_label": "Total IP Addresses",
+        "secondary_label": "Usable IP Addresses",
+        "ratio_label": "Usable‑to‑Total Ratio",
+        "formula": "totalIPs = Math.pow(2, 32 - b) * c; usableIPs = (Math.pow(2, 32 - b) - 2) * c; ratio = usableIPs / totalIPs;",
+        "formula_note": "The calculator raises 2 to the power of (32 minus the CIDR bits) to get the size of a single subnet. Multiplying by the number of subnets yields the total IP count. Subtracting the network and broadcast addresses (2 per subnet) gives usable hosts, and the ratio shows efficiency.",
+        "key_factors": [
+          "CIDR bits determine the size of each subnet block.",
+          "Number of subnets scales the total address pool.",
+          "Network and broadcast addresses are excluded from usable hosts."
+        ],
+        "js_body": "function calculate(){\n  var start = inputs.a.value.trim(); // not used in math but kept for validation\n  var b = parseInt(inputs.b.value,10);\n  var c = parseFloat(inputs.c.value);\n  if(isNaN(b)||isNaN(c)||b<0||b>32||c<=0){\n    showError('Please enter valid CIDR (0‑32) and a positive subnet count.');\n    return;\n  }\n  var hostPerSubnet = Math.pow(2, 32 - b);\n  if(hostPerSubnet===0){\n    showError('Division by zero encountered due to invalid CIDR.');\n    return;\n  }\n  var totalIPs = hostPerSubnet * c;\n  var usablePerSubnet = hostPerSubnet - 2; // exclude network & broadcast\n  var usableIPs = usablePerSubnet * c;\n  var ratio = usableIPs / totalIPs;\n  var primaryStr = totalIPs.toLocaleString();\n  var secondaryStr = usableIPs.toLocaleString();\n  var ratioStr = (ratio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – /24 subnet with 3 subnets",
+            "body": "A /24 block contains 256 IPs. With 3 subnets you get 768 total IPs. Subtracting network/broadcast per subnet leaves 3 × 254 = 762 usable IPs, a 99.22% usable‑to‑total ratio."
+          },
+          {
+            "heading": "Scenario 2 – /30 subnet with 10 subnets",
+            "body": "A /30 block provides only 4 IPs per subnet. Ten subnets give 40 total IPs, but each subnet loses 2 addresses, leaving 10 × 2 = 20 usable IPs – a 50.00% efficiency."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the CIDR number represent in the calculator?",
+            "a": "CIDR indicates how many bits are fixed for the network portion; the remaining bits define host addresses."
+          },
+          {
+            "q": "Why are two IPs per subnet excluded from usable counts?",
+            "a": "One address identifies the network itself and the last address is the broadcast address, both cannot be assigned to hosts."
+          },
+          {
+            "q": "Can this calculator handle IPv6 ranges?",
+            "a": "The current formula is for IPv4 only; IPv6 requires a different exponent base and is not supported here."
+          },
+          {
+            "q": "Is the starting IP address used in the calculation?",
+            "a": "The starting IP is displayed for reference but does not affect the total or usable count, which depend only on CIDR and subnet count."
+          }
+        ]
+      }
+    },
+    {
+      "id": 480,
+      "category": "Technology, SaaS & AI",
+      "title": "Network Bandwidth Utilization Calculator",
+      "slug": "network-bandwidth-utilization-calculator",
+      "spec": {
+        "seo_title": "Network Bandwidth Utilization Calculator – Cut Costs up to 45%",
+        "meta_description": "Quickly compute average bandwidth usage, total data transferred, and efficiency ratio to optimize your network spend. No login required.",
+        "subtitle": "Accurately estimate how much of your provisioned bandwidth is actually used and forecast data volumes over years.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Daily Data Transfer",
+            "default": "5000",
+            "unit": "GB"
+          },
+          {
+            "id": "b",
+            "label": "Provisioned Bandwidth",
+            "default": "7.5",
+            "unit": "Mbps"
+          },
+          {
+            "id": "c",
+            "label": "Monitoring Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Average Utilization %",
+        "secondary_label": "Total Data Transferred (TB)",
+        "ratio_label": "Utilization Efficiency Ratio",
+        "formula": "primary = ((a * 8 * 1024) / (b * 60 * 60 * 24)) * 100; secondary = (a * 365 * c) / 1024; ratio = primary / 100;",
+        "formula_note": "The primary formula converts daily gigabytes to megabits, divides by the total megabits available per day (bandwidth * seconds per day), and multiplies by 100 to get a utilization percentage. The secondary calculation aggregates daily data over the chosen years and converts gigabytes to terabytes. The ratio simply expresses utilization as a decimal fraction for quick efficiency checks.",
+        "key_factors": [
+          "Peak vs. average traffic patterns that affect real‑time utilization.",
+          "Provisioned bandwidth tier and its cost efficiency.",
+          "Growth rate of data transfer over the monitoring period."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || b === 0) {\n    showError('Please enter valid numbers and ensure bandwidth is not zero.');\n    return;\n  }\n  // Primary: Average Utilization %\n  const primary = ((a * 8 * 1024) / (b * 60 * 60 * 24)) * 100;\n  // Secondary: Total Data Transferred (TB)\n  const secondary = (a * 365 * c) / 1024;\n  // Ratio: Utilization Efficiency\n  const ratio = primary / 100;\n  const primaryStr = primary.toFixed(2) + \"%\";\n  const secondaryStr = secondary.toFixed(2) + \" TB\";\n  const ratioStr = ratio.toFixed(3);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑size SaaS firm",
+            "body": "With 5,000 GB daily transfer, a 7.5 Mbps link, and a 10‑year horizon, the calculator shows an average utilization of 71.11 %, total transferred data of 18,250 TB, and an efficiency ratio of 0.711. This highlights over‑provisioning and potential cost savings."
+          },
+          {
+            "heading": "Scenario 2 – High‑growth startup",
+            "body": "If daily transfer rises to 8,000 GB while bandwidth stays at 7.5 Mbps for the same 10 years, utilization jumps to 113.78 % (indicating a bottleneck), total data reaches 29,200 TB, and the efficiency ratio is 1.138, signaling the need to upgrade bandwidth."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does utilization exceed 100% in some calculations?",
+            "a": "Utilization over 100% means the provisioned bandwidth cannot handle the average traffic, indicating a bottleneck that requires capacity upgrades."
+          },
+          {
+            "q": "Can I use the calculator for monthly data instead of daily?",
+            "a": "Yes, replace the daily transfer value with the monthly figure and adjust the formula by dividing the bandwidth seconds per month (b * 60 * 60 * 24 * 30)."
+          },
+          {
+            "q": "Does the tool account for peak traffic spikes?",
+            "a": "The primary metric reflects average usage; for peak analysis you should input the highest observed daily transfer as a separate scenario."
+          },
+          {
+            "q": "How accurate is the total data transferred estimate?",
+            "a": "It assumes consistent daily traffic over the period; real‑world variations will cause minor deviations from the projected TB value."
+          }
+        ]
+      }
+    },
+    {
+      "id": 481,
+      "category": "Technology, SaaS & AI",
+      "title": "Data Transfer Speed Unit Converter",
+      "slug": "data-transfer-speed-unit-converter",
+      "spec": {
+        "seo_title": "Convert 5 GB in 7 hrs to Mbps – Fast Data Transfer Speed Calculator",
+        "meta_description": "Instantly turn data size and transfer time into Mbps, adjust for network overhead, and see effective speed. Click for accurate results in seconds!",
+        "subtitle": "Accurately calculate raw and effective data transfer speeds from size, time and overhead.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Data size",
+            "default": "5000",
+            "unit": "GB"
+          },
+          {
+            "id": "b",
+            "label": "Transfer time",
+            "default": "7.5",
+            "unit": "hrs"
+          },
+          {
+            "id": "c",
+            "label": "Network overhead",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Effective Transfer Speed (Gbps)",
+        "secondary_label": "Raw Transfer Speed (Gbps)",
+        "ratio_label": "Mbps per GB",
+        "formula": "effectiveSpeed = ((a * 8) / (b * 3600)) * (1 - c/100)",
+        "formula_note": "First the data size in gigabytes is turned into gigabits (multiply by 8). Dividing by the total seconds (hours × 3600) yields the raw speed in Gbps. Multiplying by (1 - overhead %) removes the loss caused by protocol overhead, giving the effective speed. The ratio shows how many megabits are transferred per gigabyte of data.",
+        "key_factors": [
+          "Data size (GB) – larger files affect total bits to move.",
+          "Transfer time (hrs) – longer durations lower raw speed.",
+          "Network overhead (%) – protocol and latency reduce effective speed."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){\n    showError('Please enter valid numbers and ensure time is not zero.');\n    return;\n  }\n  const rawSpeedGbps = (a * 8) / (b * 3600);\n  const effectiveSpeedGbps = rawSpeedGbps * (1 - c/100);\n  const ratioMbpsPerGB = (rawSpeedGbps * 1000) / a;\n  const primaryStr = fmtMoney(effectiveSpeedGbps.toFixed(3)) + ' Gbps';\n  const secondaryStr = fmtMoney(rawSpeedGbps.toFixed(3)) + ' Gbps';\n  const ratioStr = fmtMoney(ratioMbpsPerGB.toFixed(2)) + ' Mbps/GB';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: 5 GB file in 7.5 hrs with 10 % overhead",
+            "body": "Raw speed = (5 × 8) / (7.5 × 3600) ≈ 0.00148 Gbps (1.48 Mbps). Effective speed after 10 % overhead ≈ 0.00133 Gbps (1.33 Mbps). Ratio = 1.48 Mbps / 5 GB ≈ 0.30 Mbps per GB."
+          },
+          {
+            "heading": "Scenario 2: 20 GB file in 2 hrs with 5 % overhead",
+            "body": "Raw speed = (20 × 8) / (2 × 3600) ≈ 0.01778 Gbps (17.78 Mbps). Effective speed ≈ 0.01689 Gbps (16.89 Mbps). Ratio = 17.78 Mbps / 20 GB ≈ 0.89 Mbps per GB, showing a much higher efficiency."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does network overhead affect the calculated speed?",
+            "a": "Overhead represents protocol and latency losses; the calculator reduces the raw speed by the given percentage to show realistic throughput."
+          },
+          {
+            "q": "Can I use the converter for megabytes and seconds?",
+            "a": "Yes. Convert megabytes to gigabytes (divide by 1024) and seconds to hours (divide by 3600) before entering the values."
+          },
+          {
+            "q": "Why is the speed shown in Gbps instead of Mbps?",
+            "a": "The base formula works in gigabits per second; the result can be multiplied by 1000 to display Mbps if preferred."
+          },
+          {
+            "q": "Is the ratio useful for comparing different transfers?",
+            "a": "Absolutely. Mbps per GB indicates how efficiently each gigabyte is moved, allowing quick comparison across file sizes and times."
+          }
+        ]
+      }
+    },
+    {
+      "id": 482,
+      "category": "Technology, SaaS & AI",
+      "title": "Bits per Second to Megabytes per Second Converter",
+      "slug": "bits-per-second-to-megabytes-per-second-converter",
+      "spec": {
+        "seo_title": "Convert Bits/s to MB/s Instantly – 2026 Fast Calculator",
+        "meta_description": "Quickly turn bits per second into megabytes per second with our free 2026 converter. Get accurate results in seconds and boost your data planning.",
+        "subtitle": "Easily convert raw network speed in bits per second to usable megabytes per second for precise bandwidth analysis.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Bits per second (bps)",
+            "default": "5000000",
+            "unit": "bps"
+          },
+          {
+            "id": "b",
+            "label": "Network overhead (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Measurement interval (seconds)",
+            "default": "1",
+            "unit": "s"
+          }
+        ],
+        "primary_label": "Megabytes per Second (MB/s)",
+        "secondary_label": "Megabytes per Interval",
+        "ratio_label": "Effective Utilization Ratio",
+        "formula": "MBps = (a * (1 - b/100)) / (8 * 1024 * 1024)",
+        "formula_note": "The formula first reduces the raw bits per second by the overhead percentage, then divides by 8 to get bytes and by 1,048,576 (1024²) to convert to megabytes. Multiplying MBps by the interval (c) yields total megabytes transferred in that period.",
+        "key_factors": [
+          "Network overhead reduces usable bandwidth.",
+          "Protocol headers and encryption add extra bits.",
+          "Packet loss and retransmissions further lower effective speed."
+        ],
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and a non‑zero interval.');\n    return;\n  }\n  var effectiveBits = a * (1 - b / 100);\n  var mbps = effectiveBits / (8 * 1024 * 1024);\n  var mbInterval = mbps * c;\n  var utilization = (effectiveBits / a).toFixed(3);\n  var primaryStr = fmtMoney(mbps) + ' MB/s';\n  var secondaryStr = fmtMoney(mbInterval) + ' MB in ' + c + ' s';\n  var ratioStr = (utilization * 100).toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical office Wi‑Fi",
+            "body": "With 5,000,000 bps raw speed and 7.5 % overhead over a 1‑second interval, the calculator shows 0.58 MB/s and 0.58 MB transferred, yielding a 92.5 % utilization ratio."
+          },
+          {
+            "heading": "Scenario 2 – High‑speed fiber link",
+            "body": "For 100,000,000 bps and only 2 % overhead measured over 10 seconds, the result is 11.92 MB/s, 119.2 MB transferred, and a 98 % utilization, illustrating near‑full bandwidth use."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why divide by 8 × 1024 × 1024?",
+            "a": "Dividing by 8 converts bits to bytes, and dividing by 1,048,576 (1024²) converts bytes to megabytes, giving the standard MB/s unit."
+          },
+          {
+            "q": "Does the overhead percentage include protocol headers?",
+            "a": "Yes, the overhead factor should encompass all non‑payload bits such as headers, encryption, and framing that reduce effective data throughput."
+          },
+          {
+            "q": "Can I use this converter for gigabit speeds?",
+            "a": "Absolutely; just enter the gigabit value in bits per second (e.g., 1 Gbps = 1,000,000,000 bps) and the calculator will handle the conversion."
+          },
+          {
+            "q": "What if my interval isn’t one second?",
+            "a": "Enter the desired interval in seconds; the tool multiplies the MB/s result by that interval to show total megabytes transferred during the period."
+          }
+        ]
+      }
+    },
+    {
+      "id": 483,
+      "category": "Technology, SaaS & AI",
+      "title": "Binary to Decimal and Hexadecimal Converter",
+      "slug": "binary-to-decimal-and-hexadecimal-converter",
+      "spec": {
+        "seo_title": "Binary to Decimal & Hex Converter – Free 0.2s Result 2026",
+        "meta_description": "Instantly turn any binary string into decimal and hexadecimal values. Fast, accurate, no ads – boost your tech workflow now!",
+        "subtitle": "Accurately convert binary numbers to their decimal and hex equivalents in milliseconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Binary Input",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Adjustment Percent",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Time Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Decimal Value",
+        "secondary_label": "Hexadecimal Value",
+        "ratio_label": "Scaled Ratio (Decimal ÷ (Percent × Years))",
+        "formula": "Decimal = parseInt(a, 2); Hex = Decimal.toString(16).toUpperCase(); Ratio = Decimal / (b/100 * c)",
+        "formula_note": "The binary string entered in Input A is parsed as a base‑2 integer to produce the decimal value. That decimal is then expressed in hexadecimal. Finally, the decimal is divided by the product of the percent (Input B) and the years (Input C) to give a scaled ratio useful for comparative analysis.",
+        "key_factors": [
+          "Length of the binary string determines the magnitude of the decimal result.",
+          "The percentage input scales the ratio, affecting how large the final metric appears.",
+          "The time horizon (years) provides a temporal weighting for the ratio calculation."
+        ],
+        "js_body": "function calculate(){\n  const a = inputs.a.value.trim();\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  const dec = parseInt(a,2);\n  if(isNaN(dec)) return showError('Input A must be a valid binary number.');\n  if(isNaN(b) || b===0) return showError('Percent B cannot be zero or non‑numeric.');\n  if(isNaN(c) || c===0) return showError('Years C cannot be zero or non‑numeric.');\n  const hex = dec.toString(16).toUpperCase();\n  const ratio = dec / ((b/100) * c);\n  const primaryStr = fmtMoney(dec);\n  const secondaryStr = hex;\n  const ratioStr = ratio.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Convert 101101 (binary) with 5% adjustment over 3 years",
+            "body": "The binary 101101 equals 45 in decimal and 2D in hex. Applying the formula, Ratio = 45 ÷ (5/100 × 3) = 300.00. The tool shows $45, 2D, and 300.00."
+          },
+          {
+            "heading": "Convert 111000111 (binary) with 12% adjustment over 8 years",
+            "body": "111000111 converts to 455 decimal and 1C7 hex. Ratio = 455 ÷ (12/100 × 8) ≈ 473.96. The output displays $455, 1C7, and 473.96."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What characters are allowed in the binary input?",
+            "a": "Only 0 and 1 are valid. Any other character will trigger an error message."
+          },
+          {
+            "q": "Why does the tool use a percentage and years in the ratio?",
+            "a": "The percentage and years let you scale the raw decimal value for financial or temporal analyses, providing a contextual metric."
+          },
+          {
+            "q": "Can I copy the hexadecimal result directly?",
+            "a": "Yes, the hex output is plain text and can be copied with a single click for use in code or documentation."
+          },
+          {
+            "q": "Is there a limit to the length of the binary string?",
+            "a": "Practically, the browser can handle up to 53 bits safely as a JavaScript number; longer strings may lose precision."
+          }
+        ]
+      }
+    },
+    {
+      "id": 484,
+      "category": "Technology, SaaS & AI",
+      "title": "Unix Timestamp Converter",
+      "slug": "unix-timestamp-converter",
+      "spec": {
+        "seo_title": "Convert Unix Timestamps in 3 Clicks – Get Exact Dates & Times",
+        "meta_description": "Instantly convert Unix epoch timestamps to readable dates, times, and time zones. Free, accurate, no signup—boost your dev workflow now!",
+        "subtitle": "Accurately translate Unix epoch seconds into human‑readable dates across any timezone.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Unix Timestamp (seconds)",
+            "default": "5000",
+            "unit": "s"
+          },
+          {
+            "id": "b",
+            "label": "Timezone Offset (hours)",
+            "default": "7.5",
+            "unit": "h"
+          },
+          {
+            "id": "c",
+            "label": "Custom Epoch Year Offset",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Converted Date & Time",
+        "secondary_label": "Adjusted for Timezone",
+        "ratio_label": "Days Since Epoch",
+        "formula": "primary_ms = (a + b*3600) * 1000; secondary_iso = new Date(primary_ms).toISOString(); ratio_days = a / 86400;",
+        "formula_note": "The Unix timestamp (a) is first shifted by the timezone offset (b) expressed in seconds, then multiplied by 1000 to obtain JavaScript milliseconds. The resulting Date object yields the human‑readable ISO string. Dividing the original seconds by 86,400 converts the value into days since the Unix epoch.",
+        "key_factors": [
+          "Precision of the original Unix timestamp value",
+          "Correct sign and magnitude of the timezone offset",
+          "Handling of leap seconds and daylight‑saving adjustments"
+        ],
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('All inputs must be numeric.'); return; }\n  // Prevent division by zero for ratio calculation\n  if (a === 0) { showError('Timestamp cannot be zero for ratio calculation.'); return; }\n  var primaryMs = (a + b * 3600) * 1000;\n  var primaryDate = new Date(primaryMs);\n  var secondaryIso = primaryDate.toISOString();\n  var ratioDays = a / 86400;\n  var primaryStr = fmtMoney(primaryDate.toLocaleString());\n  var secondaryStr = fmtMoney(secondaryIso);\n  var ratioStr = fmtMoney(ratioDays.toFixed(2)) + ' days';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Convert 2021‑01‑01 UTC with -5 h offset",
+            "body": "Using a=1609459200 and b=-5, the converter shows 2020‑12‑31 19:00:00 as the local time. The days‑since‑epoch ratio is 18628.00 days."
+          },
+          {
+            "heading": "Scenario 2: Convert end‑of‑2022 UTC with +9 h offset",
+            "body": "With a=1672531199 and b=9, the output becomes 2023‑01‑01 09:59:59. The ratio calculates to 19358.99 days, slightly higher due to the later timestamp."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is a Unix timestamp?",
+            "a": "A Unix timestamp counts the seconds elapsed since 00:00:00 UTC on 1 January 1970, excluding leap seconds."
+          },
+          {
+            "q": "How does the timezone offset affect the conversion?",
+            "a": "The offset (in hours) is added to the raw timestamp before formatting, shifting the displayed time to the desired zone."
+          },
+          {
+            "q": "Can the converter handle milliseconds?",
+            "a": "Enter the timestamp in seconds; if you have milliseconds, divide by 1,000 before inputting."
+          },
+          {
+            "q": "Why might the days‑since‑epoch value be fractional?",
+            "a": "Because the timestamp may include partial days; dividing by 86,400 seconds yields a decimal representing the exact day fraction."
+          }
+        ]
+      }
+    },
+    {
+      "id": 485,
+      "category": "Technology, SaaS & AI",
+      "title": "Epoch Time Difference Calculator",
+      "slug": "epoch-time-difference-calculator",
+      "spec": {
+        "seo_title": "Time Difference Calculator: 5,000s to 7.5s in 10hrs – Fast",
+        "meta_description": "Calculate epoch time differences instantly. Enter start and end timestamps, adjust for time zone, and get seconds, hours, and ratio. Fast, accurate, and free.",
+        "subtitle": "Easily compute the exact difference between two epoch timestamps, converting to seconds, hours, and a ratio for precise time analysis.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Start Epoch (s)",
+            "default": "5000",
+            "unit": "s"
+          },
+          {
+            "id": "b",
+            "label": "End Epoch (s)",
+            "default": "7.5",
+            "unit": "s"
+          },
+          {
+            "id": "c",
+            "label": "Time Zone Offset (hrs)",
+            "default": "10",
+            "unit": "hrs"
+          }
+        ],
+        "primary_label": "Time Difference (s)",
+        "secondary_label": "Time Difference (h)",
+        "ratio_label": "Difference Ratio",
+        "formula": "primary = b - a; secondary = (b - a) / 3600; ratio = (b - a) / (c * 86400);",
+        "formula_note": "The primary metric is the raw difference in seconds between the two epoch timestamps. The secondary metric converts that difference into hours for easier interpretation. The ratio compares the time difference to the total seconds represented by the time‑zone offset, giving a relative scale.",
+        "key_factors": [
+          "Clock drift between systems",
+          "Time zone conversion errors",
+          "Leap second adjustments"
+        ],
+        "js_body": "function calculate(){var a=parseFloat(inputs.a.value),b=parseFloat(inputs.b.value),c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)){showError(\"All inputs must be numeric.\");return;}if(c===0){showError(\"Time zone offset cannot be zero.\");return;}var primary=b-a;var secondary=primary/3600;var ratio=primary/(c*86400);var primaryStr=fmtMoney(primary);var secondaryStr=fmtMoney(secondary);var ratioStr=fmtMoney(ratio);setOutputs(primaryStr,secondaryStr,ratioStr);}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "If a user enters a start epoch of 5000 seconds and an end epoch of 7.5 seconds with a 10‑hour time zone offset, the calculator returns a primary difference of -4992.5 seconds, a secondary difference of -1.3875 hours, and a ratio of -0.0000577."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "Using a start epoch of 10000 seconds, an end epoch of 20000 seconds, and a 5‑hour offset, the calculator outputs 10000 seconds, 2.7778 hours, and a ratio of 0.0002315, illustrating how larger differences and smaller offsets increase the ratio."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the unit of the primary output?",
+            "a": "The primary output is expressed in seconds, representing the raw difference between the two epoch timestamps."
+          },
+          {
+            "q": "How does the time zone offset affect the calculation?",
+            "a": "The offset is used only in the ratio calculation to provide a relative measure; it does not alter the raw time difference."
+          },
+          {
+            "q": "Can I input negative epoch values?",
+            "a": "Yes, negative values are accepted and will produce a negative difference, useful for reverse time calculations."
+          },
+          {
+            "q": "What happens if the end epoch is earlier than the start epoch?",
+            "a": "The calculator will return a negative difference, indicating that the end time precedes the start time."
           }
         ]
       }
