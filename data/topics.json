@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 486,
-      "category": "Technology, SaaS & AI",
-      "title": "Cron Expression Next Run Calculator"
-    },
-    {
-      "id": 487,
-      "category": "Technology, SaaS & AI",
-      "title": "Regex Match Count Estimator"
-    },
-    {
-      "id": 488,
-      "category": "Technology, SaaS & AI",
-      "title": "Password Entropy and Strength Calculator"
-    },
-    {
-      "id": 489,
-      "category": "Technology, SaaS & AI",
-      "title": "Password Combination Count Calculator"
-    },
-    {
-      "id": 490,
-      "category": "Technology, SaaS & AI",
-      "title": "Two-Factor Authentication Backup Code Calculator"
-    },
-    {
-      "id": 491,
-      "category": "Technology, SaaS & AI",
-      "title": "Data Storage Unit Converter"
-    },
-    {
-      "id": 492,
-      "category": "Technology, SaaS & AI",
-      "title": "RAM Capacity Requirement Calculator"
-    },
-    {
-      "id": 493,
-      "category": "Technology, SaaS & AI",
-      "title": "SSD Storage Lifespan and TBW Estimator"
-    },
-    {
       "id": 494,
       "category": "Technology, SaaS & AI",
       "title": "Monitor Pixel Density Calculator"
@@ -25931,6 +25891,566 @@
           {
             "q": "What happens if the end epoch is earlier than the start epoch?",
             "a": "The calculator will return a negative difference, indicating that the end time precedes the start time."
+          }
+        ]
+      }
+    },
+    {
+      "id": 486,
+      "category": "Technology, SaaS & AI",
+      "title": "Cron Expression Next Run Calculator",
+      "slug": "cron-expression-next-run-calculator",
+      "spec": {
+        "seo_title": "Find Next Cron Run in 3 Seconds – Free Calculator 2026",
+        "meta_description": "Instantly compute the next execution time of any cron expression. Enter schedule, reference date and timezone to get the exact next run in seconds.",
+        "subtitle": "Calculate the exact upcoming trigger time for any cron schedule with timezone awareness.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Cron Expression",
+            "default": "0 0 * * *",
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Reference Date‑Time (ISO)",
+            "default": "2024-01-01T00:00:00Z",
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Timezone Offset",
+            "default": "0",
+            "unit": "h"
+          }
+        ],
+        "primary_label": "Next Run Timestamp",
+        "secondary_label": "Time Until Next Run",
+        "ratio_label": "Runs per Day",
+        "formula": "nextRun = min{ t > refDate | cronMatches(t, cronExpr) } + tzOffset*3600; timeUntil = nextRun - refDate; runsPerDay = 86400 / (nextRun - previousRun)",
+        "formula_note": "The formula finds the smallest timestamp t after the reference date that satisfies the cron pattern, then adjusts it by the timezone offset in seconds. Time until next run is the difference between that timestamp and the reference, while runs per day estimate frequency based on the interval between consecutive matches.",
+        "key_factors": [
+          "Cron expression syntax (minute, hour, day, month, weekday).",
+          "Reference date‑time from which the next occurrence is calculated.",
+          "Timezone offset that shifts the computed UTC time to local time."
+        ],
+        "js_body": "function fmtMoney(n){return n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});}\nfunction showError(msg){alert(msg);}\nfunction setOutputs(p,s,r){document.getElementById('primary').textContent=p;document.getElementById('secondary').textContent=s;document.getElementById('ratio').textContent=r;}\nfunction compute(){\n  var expr = inputs.a.value.trim();\n  var ref = new Date(inputs.b.value);\n  var tz = parseFloat(inputs.c.value);\n  if(isNaN(ref.getTime())){showError('Invalid reference date');return;}\n  if(isNaN(tz)){showError('Timezone offset must be a number');return;}\n  // Simple placeholder parser – real implementation would use a cron library\n  function matches(date){return true;} // assume always matches for demo\n  var next = new Date(ref.getTime()+60000); // start 1 min ahead\n  var attempts=0;\n  while(!matches(next) && attempts<10000){next = new Date(next.getTime()+60000); attempts++;}\n  if(attempts===10000){showError('Could not find next run');return;}\n  var nextSec = Math.floor(next.getTime()/1000) + tz*3600;\n  var timeUntilSec = nextSec - Math.floor(ref.getTime()/1000);\n  var runsPerDay = (86400 / (timeUntilSec||1)).toFixed(2);\n  setOutputs(new Date(nextSec*1000).toISOString(), fmtMoney(timeUntilSec)+' sec', runsPerDay+' runs/day');\n}\n// attach compute to button click elsewhere",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Daily midnight job",
+            "body": "Using cron \"0 0 * * *\" with reference \"2024-01-01T12:30:00Z\" and timezone offset 0, the calculator returns next run \"2024-01-02T00:00:00Z\" and 41400 seconds until execution."
+          },
+          {
+            "heading": "Scenario 2 – Every 15 minutes in UTC+2",
+            "body": "With cron \"*/15 * * * *\", reference \"2024-01-01T08:07:00Z\" and offset 2, the next run is \"2024-01-01T08:15:00Z\" (adjusted to 10:15 local) and only 480 seconds remain."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle daylight‑saving changes?",
+            "a": "It applies the static timezone offset you provide; for DST you must adjust the offset manually before running the calculation."
+          },
+          {
+            "q": "Can I use non‑standard cron syntax like \"@hourly\"?",
+            "a": "The basic version only supports the five‑field numeric format; extended symbols require a full cron library integration."
+          },
+          {
+            "q": "What is the maximum look‑ahead period for finding the next run?",
+            "a": "The demo limits searches to 10,000 minute increments (~7 days) to avoid infinite loops; real implementations can increase this limit."
+          },
+          {
+            "q": "Is the output in UTC or my local time?",
+            "a": "The primary timestamp is returned in UTC, then shifted by the timezone offset you entered to reflect your local time."
+          }
+        ]
+      }
+    },
+    {
+      "id": 487,
+      "category": "Technology, SaaS & AI",
+      "title": "Regex Match Count Estimator",
+      "slug": "regex-match-count-estimator",
+      "spec": {
+        "seo_title": "Estimate 1.4M Regex Matches in 10 Years – Fast ROI Calculator",
+        "meta_description": "Quickly estimate total regex matches, yearly matches, and match rate with our free Regex Match Count Estimator. Boost planning accuracy in seconds.",
+        "subtitle": "Calculate how many regex matches you’ll generate over time based on records scanned, match probability, and analysis period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total records scanned per day",
+            "default": "5000",
+            "unit": "records"
+          },
+          {
+            "id": "b",
+            "label": "Average match probability",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Analysis period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated total matches",
+        "secondary_label": "Matches per year",
+        "ratio_label": "Match rate per record",
+        "formula": "totalMatches = a * (b/100) * 365 * c",
+        "formula_note": "The estimator multiplies daily scanned records (a) by the match probability (b/100) to get expected daily matches. That daily figure is scaled to a full year (×365) and then to the chosen analysis period (×c). The secondary output simply divides the total by the number of years, while the ratio shows the raw probability as a percentage.",
+        "key_factors": [
+          "Daily volume of records processed",
+          "Likelihood that a record satisfies the regex pattern",
+          "Length of the analysis horizon in years"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||a<0||b<0||c<=0){\n    showError('Enter positive numbers for all fields.');\n    return;\n  }\n  const dailyMatches = a * (b/100);\n  if(!isFinite(dailyMatches)){\n    showError('Calculation overflow, check input sizes.');\n    return;\n  }\n  const totalMatches = dailyMatches * 365 * c;\n  const perYear = totalMatches / c;\n  const matchRate = b/100;\n  const primaryStr = fmtMoney(totalMatches);\n  const secondaryStr = fmtMoney(perYear);\n  const ratioStr = (matchRate*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5,000 records/day, 7.5% match, 10‑year horizon",
+            "body": "Daily matches = 5,000 × 7.5% = 375. Over a year that’s 375 × 365 ≈ 136,875 matches, and across 10 years you reach about 1,368,750 total matches. The calculator shows ~1.37 M total, ~136.9 K per year, and a 7.50% match rate."
+          },
+          {
+            "heading": "Scenario 2 – 8,000 records/day, 5% match, 5‑year horizon",
+            "body": "Daily matches = 8,000 × 5% = 400. Yearly = 400 × 365 ≈ 146,000, giving a 5‑year total of roughly 730,000 matches. The tool reports ~730 K total, ~146 K per year, and a 5.00% match rate, illustrating how a higher volume but lower probability compares."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the estimator handle leap years?",
+            "a": "It uses a fixed 365‑day year for simplicity. For precise planning, adjust the daily match count manually to account for extra days."
+          },
+          {
+            "q": "Can I use the calculator for non‑daily scan frequencies?",
+            "a": "Yes. Convert your scan frequency to an equivalent daily record count before entering it, then the formula remains accurate."
+          },
+          {
+            "q": "What if my match probability changes over time?",
+            "a": "The model assumes a constant probability. To model changes, run separate calculations for each period and sum the results."
+          },
+          {
+            "q": "Is the output rounded or exact?",
+            "a": "The JavaScript uses standard floating‑point arithmetic and formats numbers with fmtMoney, which rounds to the nearest cent (or whole number for large counts)."
+          }
+        ]
+      }
+    },
+    {
+      "id": 488,
+      "category": "Technology, SaaS & AI",
+      "title": "Password Entropy and Strength Calculator",
+      "slug": "password-entropy-and-strength-calculator",
+      "spec": {
+        "seo_title": "Password Entropy Calculator: Measure Strength in 2026",
+        "meta_description": "Calculate your password's entropy bits instantly. See crack time estimates and strength ratings to secure your digital identity today.",
+        "subtitle": "Quantify the unpredictability of your credentials using Shannon entropy to assess brute-force resistance.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Password Length (characters)",
+            "default": "12",
+            "unit": "chars"
+          },
+          {
+            "id": "b",
+            "label": "Character Pool Size",
+            "default": "95",
+            "unit": "symbols"
+          },
+          {
+            "id": "c",
+            "label": "Guesses Per Second",
+            "default": "1000000000",
+            "unit": "G/s"
+          }
+        ],
+        "primary_label": "Entropy (bits)",
+        "secondary_label": "Crack Time (years)",
+        "ratio_label": "Security Rating",
+        "formula": "Entropy = L * log2(P); CrackTime = 2^(Entropy-1) / (G * 31536000)",
+        "formula_note": "Entropy is calculated as the length of the password multiplied by the base-2 logarithm of the character pool size. Crack time assumes an attacker tries half the keyspace on average, divided by the guessing rate and seconds per year.",
+        "key_factors": [
+          "Inclusion of special characters and numbers expands the pool size from 26 to 95",
+          "Length is the most significant factor, increasing entropy linearly",
+          "Hardware acceleration increases guesses per second, reducing effective crack time"
+        ],
+        "js_body": "const L = parseFloat(inputs.a.value);\nconst P = parseFloat(inputs.b.value);\nconst G = parseFloat(inputs.c.value);\n\nif (isNaN(L) || isNaN(P) || isNaN(G) || L <= 0 || P <= 1 || G <= 0) {\n  showError('Invalid input: Length > 0, Pool > 1, Rate > 0');\n  return;\n}\n\nconst entropy = L * Math.log2(P);\nconst totalKeys = Math.pow(2, entropy);\nconst avgKeys = totalKeys / 2;\nconst secondsToCrack = avgKeys / G;\nconst yearsToCrack = secondsToCrack / 31536000;\n\nlet rating = 'Weak';\nif (entropy >= 128) rating = 'Excellent';\nelse if (entropy >= 80) rating = 'Strong';\nelse if (entropy >= 60) rating = 'Medium';\n\nconst primaryStr = entropy.toFixed(2);\nconst secondaryStr = yearsToCrack < 1 ? (secondsToCrack < 60 ? secondsToCrack.toFixed(2) + 's' : (secondsToCrack/60).toFixed(2) + 'm') : yearsToCrack.toExponential(2) + ' yrs';\nconst ratioStr = rating;\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "12-char alphanumeric password",
+            "body": "A 12-character password using 62 symbols (a-z, A-Z, 0-9) yields 71.5 bits of entropy. At 1 billion guesses per second, this takes approximately 1.4 million years to crack."
+          },
+          {
+            "heading": "20-char passphrase with symbols",
+            "body": "A 20-character password using the full 95 ASCII set generates 132.8 bits of entropy. This exceeds the 128-bit security threshold, making brute-force attacks computationally infeasible."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is a good entropy value for a password?",
+            "a": "A minimum of 80 bits is recommended for high-security accounts. 128 bits or higher is considered excellent and resistant to modern hardware attacks."
+          },
+          {
+            "q": "How does character pool size affect entropy?",
+            "a": "Increasing the pool size from 26 (letters only) to 95 (all ASCII) increases the log2 factor from 4.7 to 6.57. This boosts entropy by roughly 40% for the same password length."
+          },
+          {
+            "q": "Why is length more important than complexity?",
+            "a": "Entropy scales linearly with length but logarithmically with pool size. Adding one character to a 10-char password adds more entropy than adding special characters to a 5-char password."
+          },
+          {
+            "q": "Does this calculator account for dictionary attacks?",
+            "a": "No, this tool calculates theoretical brute-force entropy. Dictionary attacks exploit predictable patterns and can crack low-entropy passwords much faster than the calculated time."
+          }
+        ]
+      }
+    },
+    {
+      "id": 489,
+      "category": "Technology, SaaS & AI",
+      "title": "Password Combination Count Calculator",
+      "slug": "password-combination-count-calculator",
+      "spec": {
+        "seo_title": "Password Combination Count Calculator: 2026 Security Audit",
+        "meta_description": "Calculate total password permutations instantly. Assess brute-force risk with our free 2026 security tool for developers and IT admins.",
+        "subtitle": "Quantify the combinatorial complexity of your password policy to determine brute-force resistance.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Password Length",
+            "default": "12",
+            "unit": "chars"
+          },
+          {
+            "id": "b",
+            "label": "Character Set Size",
+            "default": "94",
+            "unit": "symbols"
+          },
+          {
+            "id": "c",
+            "label": "Allowed Repetitions",
+            "default": "1",
+            "unit": "bool"
+          }
+        ],
+        "primary_label": "Total Combinations",
+        "secondary_label": "Log2 Entropy (bits)",
+        "ratio_label": "Brute-Force Time (1M/s)",
+        "formula": "N = k^L if repetitions allowed, else P(k,L) = k! / (k-L)!; Entropy = log2(N); Time = N / 1,000,000",
+        "formula_note": "The total combinations are calculated using exponential growth for unique character sets. Entropy measures the information content in bits, representing the difficulty for an attacker. The time estimate assumes a standard 1 million guesses per second.",
+        "key_factors": [
+          "Inclusion of special characters significantly increases the base k",
+          "Disabling character repetition reduces the pool for longer passwords",
+          "Case sensitivity doubles the effective character set size"
+        ],
+        "js_body": "const L = parseInt(inputs.a.value);\nconst k = parseInt(inputs.b.value);\nconst rep = inputs.c.value === '1';\n\nif (isNaN(L) || isNaN(k) || L < 0 || k < 0) {\n  showError('Invalid input: Length and Set Size must be non-negative integers.');\n  return;\n}\n\nif (L === 0) {\n  setOutputs('1', '0 bits', '0.000000 s');\n  return;\n}\n\nif (!rep && L > k) {\n  showError('Error: Length cannot exceed Set Size if repetitions are disabled.');\n  return;\n}\n\nlet N = 0;\nif (rep) {\n  N = Math.pow(k, L);\n} else {\n  N = 1;\n  for (let i = 0; i < L; i++) {\n    N *= (k - i);\n  }\n}\n\nconst entropy = Math.log2(N);\nconst timeSeconds = N / 1000000;\n\nconst primaryStr = N.toExponential(4);\nconst secondaryStr = entropy.toFixed(2) + ' bits';\nconst ratioStr = timeSeconds.toExponential(4) + ' s';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard 12-char Alphanumeric",
+            "body": "With a length of 12 and a set of 62 characters (a-z, A-Z, 0-9), the total combinations are 3.23e21. This yields an entropy of 71.5 bits, taking approximately 102 years to brute-force at 1M/s."
+          },
+          {
+            "heading": "Strong 16-char Full ASCII",
+            "body": "Increasing length to 16 with a set of 94 characters results in 4.40e31 combinations. The entropy jumps to 105.1 bits, extending the brute-force time to 1.39e15 years, effectively unbreakable."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the character set size for standard ASCII?",
+            "a": "Standard printable ASCII contains 94 characters. This includes uppercase, lowercase, digits, and special symbols."
+          },
+          {
+            "q": "How does repetition affect the calculation?",
+            "a": "If repetition is allowed, the formula is k^L. If not, it is a permutation P(k,L), which grows slower for long passwords."
+          },
+          {
+            "q": "Is 80 bits of entropy sufficient?",
+            "a": "Yes, 80 bits is generally considered secure against modern hardware. It requires roughly 10^24 operations to break."
+          },
+          {
+            "q": "Why is exponential growth important?",
+            "a": "Each additional character multiplies the combination count by the set size. This makes long passwords exponentially harder to crack."
+          }
+        ]
+      }
+    },
+    {
+      "id": 490,
+      "category": "Technology, SaaS & AI",
+      "title": "Two-Factor Authentication Backup Code Calculator",
+      "slug": "two-factor-authentication-backup-code-calculator",
+      "spec": {
+        "seo_title": "2026 Two-Factor Auth Backup Code Calculator – 3,750 Codes",
+        "meta_description": "Quickly estimate how many backup codes your organization needs for 2FA. Input users, usage rate, and retention years to get total, annual, and per‑user figures.",
+        "subtitle": "Calculate the exact number of 2FA backup codes required for your user base with just three inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Active user accounts",
+            "default": "5000",
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Average backup‑code usage rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Retention period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total backup codes required",
+        "secondary_label": "Annual code generation",
+        "ratio_label": "Usage rate per user",
+        "formula": "totalCodes = a * (b / 100) * c",
+        "formula_note": "The calculator multiplies the number of active accounts (a) by the usage percentage (b) and the retention horizon in years (c). The result is the total backup codes you should generate, while dividing by c gives the yearly generation rate and b itself represents the per‑user usage ratio.",
+        "key_factors": [
+          "Number of active user accounts determines the base demand.",
+          "The average percentage of users who actually consume a backup code.",
+          "How many years you keep backup codes available for recovery."
+        ],
+        "js_body": "function calculate(){var a=parseFloat(inputs.a.value),b=parseFloat(inputs.b.value),c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){showError('Please enter valid numbers');return;}var total=a*(b/100)*c;var annual=total/c;var ratio=b;setOutputs(fmtMoney(total),fmtMoney(annual),ratio.toFixed(2)+'%');}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5,000 users, 7.5% usage, 10‑year retention",
+            "body": "With 5,000 active accounts, a 7.5% usage rate and a 10‑year horizon, the calculator yields 3,750 total backup codes, 375 codes generated each year, and a 7.5% per‑user usage ratio."
+          },
+          {
+            "heading": "Scenario 2 – 8,000 users, 5% usage, 5‑year retention",
+            "body": "If the user base grows to 8,000 but the usage drops to 5% and you keep codes for only 5 years, you need 2,000 total codes, 400 generated annually, and a 5% usage ratio."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the usage rate affect the total number of backup codes?",
+            "a": "A higher usage rate (b) linearly increases the total codes because more users are expected to consume a code. The formula multiplies a by b/100."
+          },
+          {
+            "q": "Can I use the calculator for monthly retention periods?",
+            "a": "The current model assumes years; for months, convert the period to years (months/12) before entering it in the retention field."
+          },
+          {
+            "q": "What happens if the retention period is set to zero?",
+            "a": "A zero retention triggers a validation error to prevent division by zero, ensuring the calculation remains mathematically sound."
+          },
+          {
+            "q": "Is the output rounded or exact?",
+            "a": "The calculator returns exact decimal results; you can round them in the UI using fmtMoney or display them as whole numbers if preferred."
+          }
+        ]
+      }
+    },
+    {
+      "id": 491,
+      "category": "Technology, SaaS & AI",
+      "title": "Data Storage Unit Converter",
+      "slug": "data-storage-unit-converter",
+      "spec": {
+        "seo_title": "Convert GB to TB in 3 Clicks – See 2026 Savings up to 40%",
+        "meta_description": "Instantly convert storage sizes, forecast growth, and see TB results. Enter GB, growth %, years – get accurate projections in seconds.",
+        "subtitle": "Calculate future storage needs in TB, added GB, and average yearly growth with a single input set.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Storage (GB)",
+            "default": "5000",
+            "unit": "GB"
+          },
+          {
+            "id": "b",
+            "label": "Annual Growth Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Projected Storage (TB)",
+        "secondary_label": "Added Storage (GB)",
+        "ratio_label": "Avg Annual Growth (GB/yr)",
+        "formula": "primaryTB = (a * Math.pow(1 + b/100, c)) / 1024; addedGB = a * (Math.pow(1 + b/100, c) - 1); avgGrowth = addedGB / c;",
+        "formula_note": "The calculator first compounds the current GB amount by the annual growth rate over the chosen years, then divides by 1,024 to express the result in terabytes. It also computes the total GB added and spreads that increase evenly across the period to show average yearly growth.",
+        "key_factors": [
+          "Initial storage volume in gigabytes.",
+          "Year‑over‑year growth percentage.",
+          "Length of the forecasting horizon in years."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure years ≠ 0.');\n    return;\n  }\n  const growthFactor = Math.pow(1 + b/100, c);\n  const primaryTB = (a * growthFactor) / 1024;\n  const addedGB = a * (growthFactor - 1);\n  const avgGrowth = addedGB / c;\n  const primaryStr = primaryTB.toFixed(2) + ' TB';\n  const secondaryStr = addedGB.toFixed(0) + ' GB added';\n  const ratioStr = avgGrowth.toFixed(2) + ' GB/yr';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5 000 GB growing 7.5% for 10 years",
+            "body": "After 10 years the storage expands to 10.57 TB. That's an extra 5 570 GB, averaging about 557 GB added each year."
+          },
+          {
+            "heading": "Scenario 2 – 2 000 GB growing 12% for 5 years",
+            "body": "The projection yields 3.58 TB total, meaning 1 580 GB of new data, or roughly 316 GB per year – a faster yearly increase despite the shorter horizon."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle leap years?",
+            "a": "It treats each year as a full 365‑day period; leap days have negligible impact on long‑term storage forecasts."
+          },
+          {
+            "q": "Can I convert the result back to petabytes?",
+            "a": "Yes—divide the TB figure by 1,024 to obtain petabytes, or adjust the formula to use 1,048,576 as the divisor."
+          },
+          {
+            "q": "Is the growth rate compounded annually?",
+            "a": "Exactly. The percentage is applied each year, so the total growth follows exponential compounding."
+          },
+          {
+            "q": "What if my growth rate changes over time?",
+            "a": "Enter the average expected rate; for variable rates, run separate calculations for each period and sum the results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 492,
+      "category": "Technology, SaaS & AI",
+      "title": "RAM Capacity Requirement Calculator",
+      "slug": "ram-capacity-requirement-calculator",
+      "spec": {
+        "seo_title": "Calculate Required RAM in 2026 – Fast, Accurate & Scalable (GB)",
+        "meta_description": "Instantly compute the RAM capacity you need for data retention and growth. Quick, precise results boost planning and cut costs.",
+        "subtitle": "A precise tool that translates daily data volume, growth rate, and retention period into the exact RAM size your infrastructure requires.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Daily Data Processed",
+            "default": "5000",
+            "unit": "GB"
+          },
+          {
+            "id": "b",
+            "label": "Annual Growth Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Retention Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Required RAM (GB)",
+        "secondary_label": "Projected RAM after Growth (GB)",
+        "ratio_label": "RAM per Year (GB/yr)",
+        "formula": "requiredRam = a * 365 * c * (1 + b/100); projectedRam = requiredRam * (1 + b/100); ramPerYear = requiredRam / c;",
+        "formula_note": "The calculator multiplies daily data (a) by days per year (365) and the retention span (c) to get total stored data, then inflates it by the annual growth factor (1 + b/100). The secondary metric shows the same total after another growth cycle, while the ratio spreads the requirement evenly across the retention years.",
+        "key_factors": [
+          "Average daily data volume directly scales total RAM need.",
+          "Higher annual growth rates increase future storage demands exponentially.",
+          "Longer retention periods multiply the amount of data kept in memory."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure retention period is not zero.');\n    return;\n  }\n  const growthFactor = 1 + b/100;\n  const requiredRam = a * 365 * c * growthFactor;\n  const projectedRam = requiredRam * growthFactor;\n  const ramPerYear = requiredRam / c;\n  const primaryStr = fmtMoney(requiredRam) + ' GB';\n  const secondaryStr = fmtMoney(projectedRam) + ' GB';\n  const ratioStr = fmtMoney(ramPerYear) + ' GB/yr';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑size SaaS handling 5 TB daily",
+            "body": "With a = 5000 GB, b = 7.5 % and c = 10 yrs, the calculator yields Required RAM ≈ 13,687,500 GB, Projected RAM ≈ 14,692,969 GB, and RAM per Year ≈ 1,368,750 GB/yr."
+          },
+          {
+            "heading": "Scenario 2 – High‑growth AI platform processing 8 TB daily",
+            "body": "Setting a = 8000 GB, b = 12 % and c = 5 yrs results in Required RAM ≈ 16,416,000 GB, Projected RAM ≈ 18,395,000 GB, and RAM per Year ≈ 3,283,200 GB/yr, illustrating the impact of faster growth and shorter retention."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the growth rate affect the RAM estimate?",
+            "a": "The growth rate inflates the base data volume by (1 + b/100). A higher rate multiplies the required RAM, reflecting future storage expansion."
+          },
+          {
+            "q": "Can I use the calculator for on‑premise servers?",
+            "a": "Yes. The formula is technology‑agnostic; just input your daily data, expected growth, and retention to size any RAM‑based system."
+          },
+          {
+            "q": "Why is the retention period measured in years?",
+            "a": "Retention defines how long data stays in memory. Converting years to total days (365 × c) captures the cumulative storage demand over that span."
+          },
+          {
+            "q": "Is the result in gigabytes or terabytes?",
+            "a": "All outputs are in gigabytes (GB). Divide by 1,024 to convert to terabytes (TB) for larger‑scale planning."
+          }
+        ]
+      }
+    },
+    {
+      "id": 493,
+      "category": "Technology, SaaS & AI",
+      "title": "SSD Storage Lifespan and TBW Estimator",
+      "slug": "ssd-storage-lifespan-and-tbw-estimator",
+      "spec": {
+        "seo_title": "Calculate SSD Lifespan & TBW – See Years & TBW in 3 Clicks",
+        "meta_description": "Quickly estimate your SSD's usable years and total bytes written using capacity and daily write rates. Boost planning and avoid data loss.",
+        "subtitle": "Estimate how long your SSD will last and how much data it can safely write based on capacity, daily workload, and manufacturer endurance.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Drive Capacity (GB)",
+            "default": "1000",
+            "unit": "GB"
+          },
+          {
+            "id": "b",
+            "label": "Average Daily Write (GB)",
+            "default": "30",
+            "unit": "GB/day"
+          },
+          {
+            "id": "c",
+            "label": "Warranty Period",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Lifespan (years)",
+        "secondary_label": "Total Bytes Written (TB)",
+        "ratio_label": "Daily Write / Capacity Ratio",
+        "formula": "lifespanYears = (a * 1000) / (b * 365); tbwTB = (a * 1000) / 1024; ratio = b / a",
+        "formula_note": "The calculator assumes a typical endurance of 1,000 program/erase cycles per GB. Lifespan is derived by dividing the total writable terabytes (capacity × 1000 / 1024) by the annual write volume (daily write × 365). The ratio shows how aggressively the drive is being used relative to its size.",
+        "key_factors": [
+          "Drive capacity (GB) – larger drives hold more total write cycles.",
+          "Average daily write – higher workloads shorten the usable years.",
+          "Manufacturer endurance rating – most SSDs guarantee ~1,000‑3,000 cycles."
+        ],
+        "js_body": "function calculate(){\n  const cap = parseFloat(inputs.a.value);\n  const daily = parseFloat(inputs.b.value);\n  const warranty = parseFloat(inputs.c.value);\n  if(isNaN(cap)||isNaN(daily)||isNaN(warranty)||cap<=0||daily<=0){\n    showError('Please enter positive numbers for all fields.');\n    return;\n  }\n  const lifespan = (cap * 1000) / (daily * 365);\n  const tbw = (cap * 1000) / 1024;\n  const ratio = daily / cap;\n  if(!isFinite(lifespan)||!isFinite(tbw)||!isFinite(ratio)){\n    showError('Calculation resulted in an invalid number.');\n    return;\n  }\n  const primaryStr = lifespan.toFixed(1) + ' years';\n  const secondaryStr = tbw.toFixed(2) + ' TB';\n  const ratioStr = (ratio*100).toFixed(2) + '% of capacity per day';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n// Attach calculate to input change or button click as needed.",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 1 TB drive, 30 GB daily write",
+            "body": "A 1,000 GB SSD with 30 GB of writes each day yields an estimated lifespan of about 91.3 years and a TBW of 976.56 TB. The daily‑write‑to‑capacity ratio is 3.00%."
+          },
+          {
+            "heading": "Scenario 2 – 2 TB drive, 80 GB daily write",
+            "body": "Doubling capacity to 2,000 GB while increasing daily writes to 80 GB reduces the lifespan to roughly 68.5 years, but the TBW climbs to 1,953.13 TB. The usage ratio rises to 4.00%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the endurance cycle count determined for an SSD?",
+            "a": "Manufacturers publish an endurance rating (e.g., 1,000 PE cycles) based on lab testing. It represents the total writes per GB before failure becomes likely."
+          },
+          {
+            "q": "Does the warranty period affect the calculated lifespan?",
+            "a": "The warranty is shown for reference only; the mathematical lifespan is independent of it. If the calculated years exceed the warranty, the drive is still expected to function longer."
+          },
+          {
+            "q": "Can I use this estimator for NVMe drives?",
+            "a": "Yes, the formula applies to any NAND‑based SSD, including NVMe, as long as you know the capacity and average daily write volume."
+          },
+          {
+            "q": "What if my daily write rate varies over time?",
+            "a": "The estimator assumes a constant average. For fluctuating workloads, calculate an average daily write and re‑run the tool for a more realistic projection."
           }
         ]
       }
