@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 494,
-      "category": "Technology, SaaS & AI",
-      "title": "Monitor Pixel Density Calculator"
-    },
-    {
-      "id": 495,
-      "category": "Technology, SaaS & AI",
-      "title": "Screen Resolution Aspect Ratio Calculator"
-    },
-    {
-      "id": 496,
-      "category": "Technology, SaaS & AI",
-      "title": "Display Refresh Rate Frame Time Calculator"
-    },
-    {
-      "id": 497,
-      "category": "Technology, SaaS & AI",
-      "title": "PC Power Supply Wattage Calculator"
-    },
-    {
-      "id": 498,
-      "category": "Technology, SaaS & AI",
-      "title": "Computer Build Total Power Consumption Calculator"
-    },
-    {
-      "id": 499,
-      "category": "Technology, SaaS & AI",
-      "title": "Laptop Battery Runtime Estimator"
-    },
-    {
-      "id": 500,
-      "category": "Technology, SaaS & AI",
-      "title": "Software Subscription Stack Cost Calculator"
-    },
-    {
-      "id": 501,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Loan Monthly Payment Calculator"
-    },
-    {
       "id": 502,
       "category": "Automotive & Electric Vehicles",
       "title": "Car Affordability Calculator"
@@ -26451,6 +26411,578 @@
           {
             "q": "What if my daily write rate varies over time?",
             "a": "The estimator assumes a constant average. For fluctuating workloads, calculate an average daily write and re‑run the tool for a more realistic projection."
+          }
+        ]
+      }
+    },
+    {
+      "id": 494,
+      "category": "Technology, SaaS & AI",
+      "title": "Monitor Pixel Density Calculator",
+      "slug": "monitor-pixel-density-calculator",
+      "spec": {
+        "seo_title": "2026 Monitor PPI Calculator – Instantly Find Pixel Density",
+        "meta_description": "Quickly compute your monitor's pixel density (PPI) using diagonal size and resolution. Get precise results for better display decisions.",
+        "subtitle": "Accurately determine a monitor's pixels per inch to compare display sharpness across devices.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Diagonal size",
+            "default": "27",
+            "unit": "in"
+          },
+          {
+            "id": "b",
+            "label": "Horizontal resolution",
+            "default": "2560",
+            "unit": "px"
+          },
+          {
+            "id": "c",
+            "label": "Vertical resolution",
+            "default": "1440",
+            "unit": "px"
+          }
+        ],
+        "primary_label": "Pixels per Inch (PPI)",
+        "secondary_label": "Horizontal PPI",
+        "ratio_label": "Vertical PPI",
+        "formula": "PPI = sqrt(b^2 + c^2) / a",
+        "formula_note": "The calculator squares the horizontal and vertical pixel counts, sums them, and takes the square root to get the diagonal pixel count. Dividing that by the screen's diagonal length (in inches) yields the pixel density (PPI). Higher PPI means sharper images and finer text rendering.",
+        "key_factors": [
+          "Screen diagonal size – larger screens spread the same pixels over a bigger area, lowering PPI.",
+          "Resolution – more pixels horizontally and vertically increase the diagonal pixel count.",
+          "Viewing distance – while not in the formula, perceived sharpness depends on how close you sit to the monitor."
+        ],
+        "js_body": "let d = parseFloat(inputs.a.value);\nlet h = parseFloat(inputs.b.value);\nlet v = parseFloat(inputs.c.value);\nif (isNaN(d) || isNaN(h) || isNaN(v) || d === 0) {\n  showError('Enter valid numbers; diagonal must be non‑zero.');\n  return;\n}\nlet ppi = Math.sqrt(h * h + v * v) / d;\nlet hPPI = h / d;\nlet vPPI = v / d;\nlet primaryStr = fmtMoney(ppi) + ' PPI';\nlet secondaryStr = fmtMoney(hPPI) + ' H‑PPI';\nlet ratioStr = fmtMoney(vPPI) + ' V‑PPI';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "27‑inch 2560×1440 monitor",
+            "body": "A 27‑inch display with 2560 × 1440 resolution yields a diagonal pixel count of √(2560²+1440²) ≈ 2,945 px. Dividing by 27 in gives ≈ 109 PPI, with horizontal ≈ 95 H‑PPI and vertical ≈ 53 V‑PPI."
+          },
+          {
+            "heading": "32‑inch 3840×2160 (4K) monitor",
+            "body": "For a 32‑inch 4K screen, √(3840²+2160²) ≈ 4,320 px. The PPI is about 135, noticeably sharper than the 27‑inch QHD example, while H‑PPI ≈ 120 and V‑PPI ≈ 68."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does a larger monitor sometimes have a lower PPI?",
+            "a": "PPI is pixels per inch; if the pixel count stays the same while the diagonal grows, the pixels are spread over a larger area, reducing density."
+          },
+          {
+            "q": "Can I use this calculator for TV screens?",
+            "a": "Yes, the formula works for any rectangular display, but TV viewing distances are usually greater, so perceived sharpness may differ."
+          },
+          {
+            "q": "Does aspect ratio affect PPI?",
+            "a": "Aspect ratio changes the proportion of horizontal to vertical pixels but does not directly alter the overall PPI, which depends on the diagonal pixel count."
+          },
+          {
+            "q": "Is PPI the same as DPI?",
+            "a": "PPI (pixels per inch) measures screen pixel density, while DPI (dots per inch) refers to printer resolution. They are related concepts but not interchangeable."
+          }
+        ]
+      }
+    },
+    {
+      "id": 495,
+      "category": "Technology, SaaS & AI",
+      "title": "Screen Resolution Aspect Ratio Calculator",
+      "slug": "screen-resolution-aspect-ratio-calculator",
+      "spec": {
+        "seo_title": "Instant Screen Aspect Ratio & PPI Calculator – From 1920×1080",
+        "meta_description": "Enter width, height, and diagonal size to instantly get the exact aspect ratio, simplified ratio, and pixel density (PPI) for any screen. Fast, accurate results without ads.",
+        "subtitle": "Easily compute precise aspect ratios and pixel densities for any display using width, height, and diagonal measurements.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Screen Width (px)",
+            "default": "1920",
+            "unit": "px"
+          },
+          {
+            "id": "b",
+            "label": "Screen Height (px)",
+            "default": "1080",
+            "unit": "px"
+          },
+          {
+            "id": "c",
+            "label": "Diagonal Size (in)",
+            "default": "15.6",
+            "unit": "in"
+          }
+        ],
+        "primary_label": "Aspect Ratio (W:H)",
+        "secondary_label": "Pixel Density (PPI)",
+        "ratio_label": "Simplified Ratio",
+        "formula": "aspect = a / b; gcd = GCD(a, b); simplified = (a/gcd) + ':' + (b/gcd); ppi = Math.sqrt(a*a + b*b) / c;",
+        "formula_note": "The calculator divides width by height to get the raw aspect value, then reduces it using the greatest common divisor for a clean W:H format. It also computes pixel density by dividing the diagonal pixel count (via Pythagoras) by the physical diagonal length, yielding PPI.",
+        "key_factors": [
+          "Screen width in pixels directly influences both aspect ratio and pixel density.",
+          "Screen height in pixels works with width to define the visual proportion.",
+          "Physical diagonal size determines how densely pixels are packed (PPI)."
+        ],
+        "js_body": "function calculate(){\n  const w = parseFloat(inputs.a.value);\n  const h = parseFloat(inputs.b.value);\n  const d = parseFloat(inputs.c.value);\n  if(isNaN(w)||isNaN(h)||isNaN(d)||d===0){\n    showError('Please enter valid numeric values and a non‑zero diagonal.');\n    return;\n  }\n  const rawAspect = w / h;\n  const gcd = (function g(x,y){return y===0?x:g(y, x% y);})(w,h);\n  const simplified = (w/gcd) + ':' + (h/gcd);\n  const ppi = Math.sqrt(w*w + h*h) / d;\n  const primaryStr = rawAspect.toFixed(3) + ' (' + simplified + ')';\n  const secondaryStr = ppi.toFixed(2) + ' PPI';\n  const ratioStr = simplified;\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ninputs.a.addEventListener('input', calculate);\ninputs.b.addEventListener('input', calculate);\ninputs.c.addEventListener('input', calculate);\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1: Full HD 1920×1080 on a 15.6‑inch laptop",
+            "body": "With width = 1920 px, height = 1080 px, diagonal = 15.6 in, the raw aspect is 1.777 (≈16:9) and the pixel density calculates to about 141.21 PPI."
+          },
+          {
+            "heading": "Scenario 2: 4K 3840×2160 on a 27‑inch monitor",
+            "body": "Using width = 3840 px, height = 2160 px, diagonal = 27 in, the aspect remains 1.777 (16:9) but the PPI rises to roughly 163.18, showing a sharper display."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the aspect ratio stay the same for different resolutions?",
+            "a": "Aspect ratio is a proportion of width to height, so any resolution that maintains the same width‑to‑height relationship (e.g., 16:9) will have the same ratio regardless of pixel count."
+          },
+          {
+            "q": "Can I use the calculator for non‑rectangular screens?",
+            "a": "The tool assumes rectangular displays; for circular or irregular screens you would need a different method to assess pixel density."
+          },
+          {
+            "q": "How accurate is the PPI calculation?",
+            "a": "PPI is derived from the exact pixel diagonal (via the Pythagorean theorem) divided by the measured screen diagonal, providing a mathematically precise density."
+          },
+          {
+            "q": "What unit should I enter for the diagonal size?",
+            "a": "Enter the diagonal in inches, which is the standard unit for consumer display specifications and ensures correct PPI results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 496,
+      "category": "Technology, SaaS & AI",
+      "title": "Display Refresh Rate Frame Time Calculator",
+      "slug": "display-refresh-rate-frame-time-calculator",
+      "spec": {
+        "seo_title": "Display Refresh Rate Frame Time Calculator: 144Hz vs 240Hz",
+        "meta_description": "Calculate exact frame times for 60Hz to 360Hz displays. Compare latency and smoothness metrics for gaming and pro workflows instantly.",
+        "subtitle": "Determine the precise millisecond duration of each frame to optimize display settings for competitive gaming and professional video editing.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Refresh Rate (Hz)",
+            "default": "144",
+            "unit": "Hz"
+          },
+          {
+            "id": "b",
+            "label": "Target Frame Rate (FPS)",
+            "default": "144",
+            "unit": "FPS"
+          },
+          {
+            "id": "c",
+            "label": "Input Lag (ms)",
+            "default": "5",
+            "unit": "ms"
+          }
+        ],
+        "primary_label": "Frame Time (ms)",
+        "secondary_label": "Total Input Latency (ms)",
+        "ratio_label": "Sync Efficiency (%)",
+        "formula": "FrameTime = 1000 / RefreshRate; TotalLatency = FrameTime + InputLag; SyncEfficiency = (TargetFPS / RefreshRate) * 100",
+        "formula_note": "Frame time is the inverse of the refresh rate, representing the time available to render a single frame. Total latency adds the hardware input lag to the display's frame time to determine the total delay from action to visual feedback. Sync efficiency indicates how well the GPU output matches the display's refresh capability.",
+        "key_factors": [
+          "Display panel technology (OLED vs IPS) affecting pixel response times",
+          "GPU rendering capability relative to the target frame rate",
+          "Adaptive sync technologies (G-Sync/FreeSync) reducing tearing"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value); const b = parseFloat(inputs.b.value); const c = parseFloat(inputs.c.value); if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0) { showError('Please enter valid positive numbers'); return; } const frameTime = 1000 / a; const totalLatency = frameTime + c; const syncEfficiency = (b / a) * 100; const primaryStr = frameTime.toFixed(2) + ' ms'; const secondaryStr = totalLatency.toFixed(2) + ' ms'; const ratioStr = syncEfficiency.toFixed(1) + ' %'; setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "144Hz Competitive Gaming Setup",
+            "body": "At 144Hz, the frame time is 6.94ms. With 5ms input lag, total latency is 11.94ms, offering a responsive experience for fast-paced titles."
+          },
+          {
+            "heading": "240Hz High-End Monitor",
+            "body": "A 240Hz display reduces frame time to 4.17ms. This 40% reduction in frame time compared to 144Hz significantly improves motion clarity and reduces perceived lag."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the ideal frame time for competitive gaming?",
+            "body": "Ideally, frame time should match the refresh rate to ensure smooth motion. For 144Hz, this is approximately 6.94ms per frame."
+          },
+          {
+            "q": "Does higher refresh rate always mean lower latency?",
+            "body": "Yes, higher refresh rates reduce the time between frames, lowering the display's contribution to total input latency."
+          },
+          {
+            "q": "How does input lag affect total latency?",
+            "body": "Input lag is added directly to the frame time. A 5ms input lag on a 60Hz display adds significant delay compared to a 144Hz display."
+          },
+          {
+            "q": "What is sync efficiency in this context?",
+            "body": "Sync efficiency measures how closely the target FPS matches the display's refresh rate. 100% indicates perfect synchronization without tearing or stutter."
+          }
+        ]
+      }
+    },
+    {
+      "id": 497,
+      "category": "Technology, SaaS & AI",
+      "title": "PC Power Supply Wattage Calculator",
+      "slug": "pc-power-supply-wattage-calculator",
+      "spec": {
+        "seo_title": "PC PSU Wattage Calculator – Exact 2026 Recommendation in 3 Sec",
+        "meta_description": "Quickly compute the ideal PC power supply wattage using component power, efficiency rating, and safety margin. Get precise, future‑proof results in seconds.",
+        "subtitle": "Calculate the optimal PSU wattage for any build by accounting for component load, efficiency, and a safety buffer.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Component Power (W)",
+            "default": "500",
+            "unit": "W"
+          },
+          {
+            "id": "b",
+            "label": "Desired Efficiency (%)",
+            "default": "85",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Safety Margin (%)",
+            "default": "20",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Recommended PSU Wattage",
+        "secondary_label": "Power After Efficiency",
+        "ratio_label": "Safety Margin Ratio",
+        "formula": "recommended = (a / (b / 100)) * (1 + c / 100)",
+        "formula_note": "The calculator first divides the total component power by the efficiency (expressed as a decimal) to find the raw power the PSU must deliver. It then inflates that figure by the safety margin percentage to ensure headroom for future upgrades or peak loads.",
+        "key_factors": [
+          "Component TDPs (CPU, GPU, drives, etc.) directly set the base power demand.",
+          "PSU efficiency rating determines how much extra power is drawn from the wall.",
+          "A safety margin protects against aging, overclocking, and unexpected spikes."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || b === 0) {\n    showError('Please enter valid numbers and ensure efficiency is not zero.');\n    return;\n  }\n  const recommended = (a / (b / 100)) * (1 + c / 100);\n  const adjusted = a / (b / 100);\n  const ratio = c / 100;\n  const primaryStr = fmtMoney(recommended) + ' W';\n  const secondaryStr = fmtMoney(adjusted) + ' W';\n  const ratioStr = (ratio * 100).toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Gaming Rig with 650 W Component Load",
+            "body": "A build drawing 650 W total power, using an 85 % efficient PSU and a 20 % safety margin yields a recommended PSU of 907 W. After accounting for efficiency alone, the PSU must supply 765 W, so a 900 W unit is the nearest standard size."
+          },
+          {
+            "heading": "Workstation with 350 W Load and Higher Efficiency",
+            "body": "For a workstation with 350 W load, 92 % efficiency and a 15 % safety margin, the calculator suggests 447 W. The efficiency‑adjusted power is 381 W, meaning a 450 W PSU comfortably covers the need."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why add a safety margin to the PSU calculation?",
+            "a": "A margin accounts for component aging, occasional power spikes, and future upgrades, ensuring stable operation without overloading the PSU."
+          },
+          {
+            "q": "Does a higher efficiency rating reduce the required wattage?",
+            "a": "Yes. Higher efficiency means less power is wasted as heat, so the PSU can deliver the needed load with a lower nominal wattage."
+          },
+          {
+            "q": "Should I round up to the nearest commercial PSU size?",
+            "a": "Always round up to the next standard PSU rating (e.g., 500 W, 650 W, 750 W) to guarantee sufficient headroom."
+          },
+          {
+            "q": "Can this calculator handle multiple GPUs?",
+            "a": "Absolutely—just sum the power draw of all GPUs and other components; the formula treats the total load as a single value."
+          }
+        ]
+      }
+    },
+    {
+      "id": 498,
+      "category": "Technology, SaaS & AI",
+      "title": "Computer Build Total Power Consumption Calculator",
+      "slug": "computer-build-total-power-consumption-calculator",
+      "spec": {
+        "seo_title": "PC Power Consumption Calculator: PSU Wattage & Draw",
+        "meta_description": "Calculate computer build power consumption, GPU transient spike buffers, and recommended PSU wattage with our accurate hardware sizing calculator.",
+        "subtitle": "Calculate real-world component power draw, transient headroom, and minimum PSU capacity for any PC build.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "CPU Peak Power Draw",
+            "default": "125",
+            "unit": "W"
+          },
+          {
+            "id": "b",
+            "label": "GPU Total Board Power (TGP)",
+            "default": "285",
+            "unit": "W"
+          },
+          {
+            "id": "c",
+            "label": "Motherboard, RAM, Drives & Fans",
+            "default": "80",
+            "unit": "W"
+          },
+          {
+            "id": "d",
+            "label": "Transient Spike & Safety Buffer",
+            "default": "25",
+            "unit": "%"
+          },
+          {
+            "id": "e",
+            "label": "PSU Efficiency Rating",
+            "default": "90",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Recommended PSU Capacity",
+        "secondary_label": "Peak Component Load (DC)",
+        "ratio_label": "Peak AC Wall Draw",
+        "formula": "Peak DC Load = CPU + GPU + Peripherals; Recommended PSU = Peak DC Load × (1 + Headroom %); Peak Wall Draw = Peak DC Load / (Efficiency %)",
+        "formula_note": "Total DC load aggregates the continuous peak thermal design power (TDP) and sustained board draw of all internal components. The recommended PSU incorporates a safety margin to absorb microsecond transient power excursions from modern GPUs without triggering over-current protection (OCP). Wall draw measures actual alternating current consumed from the outlet based on the power supply's 80 Plus conversion efficiency.",
+        "key_factors": [
+          "GPU transient load spikes that can momentarily exceed baseline TDP by 150% to 200%",
+          "PSU efficiency curve optimization, which maximizes electrical efficiency between 40% and 60% system load",
+          "Peripheral power variability from liquid cooling pumps, ARGB controllers, and high-RPM case fans"
+        ],
+        "js_body": "var cpu = parseFloat(inputs.a.value); var gpu = parseFloat(inputs.b.value); var base = parseFloat(inputs.c.value); var headroom = parseFloat(inputs.d.value); var eff = parseFloat(inputs.e.value); if (isNaN(cpu) || isNaN(gpu) || isNaN(base) || isNaN(headroom) || isNaN(eff)) { showError('Please enter valid numerical values for all fields.'); return; } if (cpu < 0 || gpu < 0 || base < 0 || headroom < 0) { showError('Wattage and headroom values cannot be negative.'); return; } if (eff <= 0 || eff > 100) { showError('PSU efficiency must be between 1% and 100%.'); return; } var peakDc = cpu + gpu + base; var psuMin = peakDc * (1 + headroom / 100); var wallDraw = peakDc / (eff / 100); var standardPsu = Math.ceil(psuMin / 50) * 50; setOutputs(standardPsu.toLocaleString() + ' W (' + Math.round(psuMin) + ' W minimum)', Math.round(peakDc).toLocaleString() + ' W', Math.round(wallDraw).toLocaleString() + ' W');",
+        "examples": [
+          {
+            "heading": "Mainstream Gaming Build (Ryzen 7600X + RTX 4070)",
+            "body": "A gaming PC with a 105W CPU, 200W GPU, and 75W in supporting components creates a 380W DC peak load. Applying a 25% safety buffer results in a 475W requirement, recommending a 500W standard PSU. At 90% 80 Plus Gold efficiency, peak power pulled from the wall outlet measures 422W."
+          },
+          {
+            "heading": "High-End Enthusiast Rig (i9-14900K + RTX 4090)",
+            "body": "A workstation configured with a 253W CPU, 450W GPU, and 110W base load generates an 813W continuous peak demand. Factoring in a 30% transient margin dictates at least 1,057W of headroom, indicating a 1,100W or 1,200W PSU tier. Operating at 92% Titanium efficiency, maximum AC wall consumption reaches 884W."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How much headroom should I calculate for modern GPUs?",
+            "a": "A buffer of 20% to 30% is standard to safely absorb transient spikes produced by modern high-end graphics architectures. ATX 3.0 power supplies handle these spikes better, but extra capacity ensures system stability under sudden heavy loads."
+          },
+          {
+            "q": "What is the difference between DC load and AC wall draw?",
+            "a": "DC load represents the actual direct current wattage consumed by internal computer components inside the chassis. AC wall draw is the alternating current power drawn from the wall socket, which is higher due to thermal conversion losses inside the PSU."
+          },
+          {
+            "q": "Why is running a power supply at 50% load recommended?",
+            "a": "Switch-mode power supplies achieve their highest electrical efficiency and lowest acoustic fan noise at roughly 50% rated load. Sizing for 50% load under standard gaming also ensures prolonged capacitor lifespan and quiet operation."
+          },
+          {
+            "q": "Does 80 Plus Gold versus Platinum change my required PSU size?",
+            "a": "No, certification ratings measure efficiency rather than output capacity, meaning a 750W Gold and 750W Platinum PSU deliver identical internal DC power. However, higher efficiency reduces heat output and slightly decreases your monthly electricity bill at the wall."
+          }
+        ]
+      }
+    },
+    {
+      "id": 499,
+      "category": "Technology, SaaS & AI",
+      "title": "Laptop Battery Runtime Estimator",
+      "slug": "laptop-battery-runtime-estimator",
+      "spec": {
+        "seo_title": "Estimate Laptop Battery Runtime in 3 Steps – Up to 12 hrs",
+        "meta_description": "Quickly calculate how many hours your laptop will last on a charge using battery capacity, power draw, and efficiency – get precise runtime now!",
+        "subtitle": "Accurately predict your laptop's on‑battery hours by entering capacity, average power draw, and efficiency.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Battery Capacity (mAh)",
+            "default": "5000",
+            "unit": "mAh"
+          },
+          {
+            "id": "b",
+            "label": "Average Power Draw (W)",
+            "default": "7.5",
+            "unit": "W"
+          },
+          {
+            "id": "c",
+            "label": "Battery Efficiency (%)",
+            "default": "90",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Estimated Runtime (hrs)",
+        "secondary_label": "Effective Power Output (W)",
+        "ratio_label": "Capacity‑to‑Power Ratio (mAh/W)",
+        "formula": "runtime = (a * 3.7 * (c/100)) / (b * 1000)",
+        "formula_note": "The formula converts battery capacity (mAh) to watt‑hours using a nominal 3.7 V cell voltage, then applies the efficiency percentage. Dividing by the average power draw (W) yields the usable runtime in hours.",
+        "key_factors": [
+          "Battery capacity – higher mAh means more stored energy.",
+          "Average power draw – intensive tasks increase W consumption.",
+          "Battery efficiency – age and temperature affect usable capacity."
+        ],
+        "js_body": "function calculate(){\n  const cap = parseFloat(inputs.a.value);\n  const draw = parseFloat(inputs.b.value);\n  const eff = parseFloat(inputs.c.value);\n  if(isNaN(cap)||isNaN(draw)||isNaN(eff)||draw===0){\n    showError('Please enter valid numbers and ensure power draw is not zero.');\n    return;\n  }\n  const runtime = (cap * 3.7 * (eff/100)) / (draw * 1000);\n  const effectivePower = draw * (eff/100);\n  const ratio = cap / draw;\n  const primaryStr = runtime.toFixed(2) + ' hrs';\n  const secondaryStr = effectivePower.toFixed(2) + ' W';\n  const ratioStr = ratio.toFixed(2) + ' mAh/W';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Ultrabook",
+            "body": "With a 5000 mAh battery, 7.5 W average draw and 90 % efficiency, the estimator returns 1.55 hrs runtime, 6.75 W effective power, and a capacity‑to‑power ratio of 667 mAh/W."
+          },
+          {
+            "heading": "Scenario 2 – Power‑Hungry Gaming Laptop",
+            "body": "A 8000 mAh pack, 15 W draw and 85 % efficiency yields 1.48 hrs runtime, 12.75 W effective power, and a ratio of 533 mAh/W, showing how higher draw shortens battery life despite larger capacity."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does battery efficiency affect the runtime estimate?",
+            "a": "Efficiency accounts for energy lost to heat and aging; a lower percentage reduces the usable watt‑hours, shortening the calculated runtime."
+          },
+          {
+            "q": "Why is a nominal 3.7 V used in the formula?",
+            "a": "Most lithium‑ion cells have an average voltage around 3.7 V, which converts mAh to watt‑hours for a realistic energy estimate."
+          },
+          {
+            "q": "Can I use this calculator for tablets or phones?",
+            "a": "Yes, replace the inputs with the device's battery specs; the same physics applies across portable electronics."
+          },
+          {
+            "q": "What if my laptop’s power draw varies during use?",
+            "a": "Enter an average draw based on typical usage; for more precise results, calculate separate runtimes for idle and load scenarios."
+          }
+        ]
+      }
+    },
+    {
+      "id": 500,
+      "category": "Technology, SaaS & AI",
+      "title": "Software Subscription Stack Cost Calculator",
+      "slug": "software-subscription-stack-cost-calculator",
+      "spec": {
+        "seo_title": "Calculate SaaS Stack Cost 2026 – Save up to $70K Over 10 Years",
+        "meta_description": "Instantly estimate total SaaS subscription spend, yearly breakdown, and growth rate with our free Software Subscription Stack Cost Calculator.",
+        "subtitle": "Accurately project the total cost of your software stack over any horizon using base spend and growth rate.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Base Subscription Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average Annual Growth Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projection Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Cost Over Horizon",
+        "secondary_label": "Year‑by‑Year Cost Breakdown",
+        "ratio_label": "Average Annual Increase %",
+        "formula": "total = a * ((1 + b/100) ^ c - 1) / (b/100)   (if b > 0, else total = a * c)",
+        "formula_note": "The calculator compounds the base annual subscription (a) by the growth rate (b) for each year up to the horizon (c). When the growth rate is zero, the total is simply a multiplied by the number of years. The result shows both the cumulative spend and the implied average yearly increase.",
+        "key_factors": [
+          "Initial annual subscription amount (base cost).",
+          "Year‑over‑year price escalation percentage.",
+          "Number of years you plan to keep the stack."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(document.getElementById('a').value);\n  const b = parseFloat(document.getElementById('b').value);\n  const c = parseInt(document.getElementById('c').value,10);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c<=0){showError('Please enter valid numbers.');return;}\n  const rate = b/100;\n  let total, avgIncrease;\n  if(rate===0){total = a*c; avgIncrease = 0;}\n  else{total = a * (Math.pow(1+rate,c)-1)/rate; avgIncrease = b;}\n  // Build yearly breakdown\n  let breakdown = '';\n  for(let i=0;i<c;i++){\n    const yearCost = a * Math.pow(1+rate,i);\n    breakdown += `Year ${i+1}: ${fmtMoney(yearCost)}\\n`;\n  }\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = breakdown.trim();\n  const ratioStr = avgIncrease.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n",
+        "examples": [
+          {
+            "heading": "Scenario 1 – $5,000 base, 7.5% growth, 10‑year horizon",
+            "body": "With a $5,000 starting spend and a 7.5% annual increase, the calculator returns a total cost of about $70,600 over 10 years. The yearly breakdown shows costs rising from $5,000 in year 1 to roughly $10,400 in year 10."
+          },
+          {
+            "heading": "Scenario 2 – $8,000 base, 12% growth, 5‑year horizon",
+            "body": "If the base subscription is $8,000 and the stack grows 12% each year, the 5‑year total is approximately $50,800. Costs climb sharply, reaching $12,640 by the fifth year, illustrating the impact of a higher growth rate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What if my SaaS contracts have different renewal cycles?",
+            "a": "Enter the average annualized cost as the base amount; the calculator treats it as a uniform yearly spend."
+          },
+          {
+            "q": "Can I use a negative growth rate for discounts?",
+            "a": "Yes—enter a negative percentage to model price reductions; the formula will correctly decrease the total spend."
+          },
+          {
+            "q": "How does the calculator handle a zero growth rate?",
+            "a": "When the growth rate is 0%, the total is simply the base cost multiplied by the number of years, avoiding division by zero."
+          },
+          {
+            "q": "Is the output tax‑inclusive?",
+            "a": "The calculator assumes the entered base cost already includes any taxes or fees; adjust the base amount accordingly."
+          }
+        ]
+      }
+    },
+    {
+      "id": 501,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Loan Monthly Payment Calculator",
+      "slug": "car-loan-monthly-payment-calculator",
+      "spec": {
+        "seo_title": "Calculate Car Loan Payments – See Monthly Cost in 3 Secs",
+        "meta_description": "Instantly compute your car loan’s monthly payment, total interest, and payoff time. Enter loan amount, rate, and term for a quick, accurate result.",
+        "subtitle": "Enter your loan amount, interest rate, and term to instantly see the monthly payment and total cost.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Loan Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Interest Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Loan Term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Monthly Payment",
+        "secondary_label": "Total Interest Paid",
+        "ratio_label": "Interest-to-Principal Ratio",
+        "formula": "M = P * r * (1 + r)^n / ((1 + r)^n - 1)",
+        "formula_note": "The formula converts the annual percentage rate to a monthly rate (r = APR/12/100) and spreads the principal (P) over n total months (term × 12). It yields the fixed monthly payment (M) that fully amortizes the loan, while total interest equals M·n – P, and the ratio shows interest as a percentage of the original loan.",
+        "key_factors": [
+          "Loan amount (principal) directly scales the payment.",
+          "Higher annual interest rates increase the monthly cost exponentially.",
+          "Longer loan terms lower each payment but raise total interest paid."
+        ],
+        "js_body": "function calculate(){\n  const P = parseFloat(inputs.a.value);\n  const annualRate = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(P)||isNaN(annualRate)||isNaN(years)||P<=0||annualRate<0||years<=0){\n    showError('Please enter valid positive numbers.');\n    return;\n  }\n  const r = annualRate/100/12;\n  const n = years*12;\n  let M;\n  if(r===0){\n    M = P/n;\n  } else {\n    M = P * r * Math.pow(1+r,n) / (Math.pow(1+r,n)-1);\n  }\n  const totalInterest = M*n - P;\n  const ratio = totalInterest / P;\n  const primaryStr = fmtMoney(M) + '/mo';\n  const secondaryStr = fmtMoney(totalInterest);\n  const ratioStr = (ratio*100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: $15,000 loan at 5% for 5 years",
+            "body": "With a $15,000 principal, 5% APR, and a 5‑year term, the calculator shows a monthly payment of $283.07, total interest of $1,984.20, and an interest‑to‑principal ratio of 13.23%."
+          },
+          {
+            "heading": "Scenario 2: $25,000 loan at 8.9% for 7 years",
+            "body": "Increasing the loan to $25,000 and the rate to 8.9% over 7 years raises the monthly payment to $410.12, total interest to $9,447.84, and the ratio to 37.79%, illustrating how higher rates and longer terms amplify cost."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does a zero‑interest loan affect the calculation?",
+            "a": "When the annual rate is 0%, the formula simplifies to principal divided by total months, so you only pay back the borrowed amount without any interest."
+          },
+          {
+            "q": "Can I use this calculator for lease payments?",
+            "a": "Leases have different structures (often residual values and fees); this calculator is designed for traditional amortizing loans, not lease agreements."
+          },
+          {
+            "q": "What if my loan term is expressed in months instead of years?",
+            "a": "Enter the term in years (e.g., 36 months = 3 years). The calculator automatically converts years to months for the computation."
+          },
+          {
+            "q": "Does the calculator consider taxes or insurance?",
+            "a": "No. It only computes the pure loan payment. Add taxes, registration, or insurance separately to estimate your total monthly outflow."
           }
         ]
       }
