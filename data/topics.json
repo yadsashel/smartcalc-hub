@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 502,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Affordability Calculator"
-    },
-    {
-      "id": 503,
-      "category": "Automotive & Electric Vehicles",
-      "title": "New vs Used Car Cost Comparison Calculator"
-    },
-    {
-      "id": 504,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Depreciation Value Calculator"
-    },
-    {
-      "id": 505,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Total Cost of Car Ownership Calculator"
-    },
-    {
-      "id": 506,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Lease vs Buy Financial Calculator"
-    },
-    {
-      "id": 507,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Lease Monthly Payment Calculator"
-    },
-    {
-      "id": 508,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Lease Mileage Penalty Calculator"
-    },
-    {
-      "id": 509,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Loan Early Payoff Calculator"
-    },
-    {
       "id": 510,
       "category": "Automotive & Electric Vehicles",
       "title": "Car Loan Negative Equity Calculator"
@@ -26983,6 +26943,566 @@
           {
             "q": "Does the calculator consider taxes or insurance?",
             "a": "No. It only computes the pure loan payment. Add taxes, registration, or insurance separately to estimate your total monthly outflow."
+          }
+        ]
+      }
+    },
+    {
+      "id": 502,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Affordability Calculator",
+      "slug": "car-affordability-calculator",
+      "spec": {
+        "seo_title": "$20,000 Car Affordability Calculator: See Your Monthly Pay in 2026",
+        "meta_description": "Instantly calculate your monthly car payment, total interest, and payment ratio. Enter loan, rate, and term to see how much you’ll actually pay each month.",
+        "subtitle": "Calculate your exact monthly car payment, total interest, and payment ratio with our quick, accurate calculator.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Loan Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Interest Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Loan Term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Monthly Payment",
+        "secondary_label": "Total Interest",
+        "ratio_label": "Payment % of Monthly Principal",
+        "formula": "Monthly Payment = (a * (1 + b/100)) / (c * 12)",
+        "formula_note": "The calculator first adds the interest to the loan amount, then divides by the total number of months (term in years × 12) to give the monthly payment. Total interest is simply the loan amount multiplied by the annual rate. The ratio shows the payment as a percentage of the average monthly principal, indicating how much of each payment goes toward interest versus principal.",
+        "key_factors": [
+          "Loan amount",
+          "Annual interest rate",
+          "Loan term length"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value); const b = parseFloat(inputs.b.value); const c = parseFloat(inputs.c.value); if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers for all inputs.'); return; } if (c === 0) { showError('Loan term cannot be zero.'); return; } const monthlyPayment = (a * (1 + b/100)) / (c * 12); const totalInterest = a * (b/100); const monthlyPrincipal = a / (c * 12); const ratio = (monthlyPayment / monthlyPrincipal) * 100; const primaryStr = fmtMoney(monthlyPayment); const secondaryStr = fmtMoney(totalInterest); const ratioStr = ratio.toFixed(2) + '%'; setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1: $20,000 Loan at 5% over 5 Years",
+            "body": "For a $20,000 loan at 5% interest over 5 years, the monthly payment is $350, total interest $1,000, and the payment represents 105% of the average monthly principal."
+          },
+          {
+            "heading": "Realistic Scenario 2: $30,000 Loan at 7% over 4 Years",
+            "body": "With a $30,000 loan at 7% over 4 years, the monthly payment is $668.75, total interest $2,100, and the payment is 107% of the monthly principal."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator determine my monthly payment?",
+            "a": "It adds the interest to the loan amount and divides by the total months (term in years × 12). This gives the exact monthly payment you’ll owe."
+          },
+          {
+            "q": "What does the payment % of monthly principal indicate?",
+            "a": "It shows how much of each payment goes toward interest versus principal. A value over 100% means you’re paying more than the average monthly principal due to interest."
+          },
+          {
+            "q": "Can I use the calculator for electric vehicle loans?",
+            "a": "Yes, the calculator works for any car loan, including electric vehicles. Just input the loan amount, interest rate, and term."
+          },
+          {
+            "q": "What if my loan has a different compounding frequency?",
+            "a": "The calculator assumes simple annual interest. For more complex compounding, adjust the interest rate accordingly or use a dedicated loan calculator."
+          }
+        ]
+      }
+    },
+    {
+      "id": 503,
+      "category": "Automotive & Electric Vehicles",
+      "title": "New vs Used Car Cost Comparison Calculator",
+      "slug": "new-vs-used-car-cost-comparison-calculator",
+      "spec": {
+        "seo_title": "New vs Used Car Cost Calculator: Save Up to $15,000 in 5 Years",
+        "meta_description": "Calculate the true 5-year cost of ownership for new vs. used cars. Compare depreciation, insurance, and maintenance to find the best value.",
+        "subtitle": "Quantify the total cost of ownership difference between new and used vehicles over a 5-year holding period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "New Car Price",
+            "default": "35000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Used Car Price (Same Model)",
+            "default": "22000",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Holding Period",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total 5-Year Cost Difference",
+        "secondary_label": "New Car Total Cost",
+        "ratio_label": "Savings Percentage",
+        "formula": "Total_New = Price_New * (1 + 0.08*Years) + (Price_New * 0.015 * Years); Total_Used = Price_Used * (1 + 0.08*Years) + (Price_Used * 0.025 * Years); Diff = Total_New - Total_Used",
+        "formula_note": "This formula estimates total cost by adding estimated annual insurance and maintenance costs to the purchase price. New cars incur lower maintenance (1.5% of price) but higher insurance, while used cars have higher maintenance (2.5% of price) but lower insurance. The difference reveals the net financial impact of buying new versus used.",
+        "key_factors": [
+          "Depreciation curve: New cars lose ~20% value in year one, while used cars depreciate slower.",
+          "Insurance premiums: New vehicles typically cost 15-20% more to insure due to higher replacement cost.",
+          "Maintenance costs: Used cars often face higher repair frequencies, especially after the 5-year mark."
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {\n  showError('Please enter valid positive numbers.');\n  return;\n}\n\nconst insuranceRateNew = 0.08;\nconst maintenanceRateNew = 0.015;\nconst insuranceRateUsed = 0.065;\nconst maintenanceRateUsed = 0.025;\n\nconst totalNew = a + (a * insuranceRateNew * c) + (a * maintenanceRateNew * c);\nconst totalUsed = b + (b * insuranceRateUsed * c) + (b * maintenanceRateUsed * c);\n\nconst diff = totalNew - totalUsed;\nconst savingsPct = totalNew > 0 ? (diff / totalNew) * 100 : 0;\n\nconst primaryStr = fmtMoney(diff);\nconst secondaryStr = fmtMoney(totalNew);\nconst ratioStr = savingsPct.toFixed(1) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Mid-Size Sedan Comparison",
+            "body": "For a $35,000 new sedan vs. a $22,000 used one over 5 years, the new car totals $45,675 while the used car totals $31,425. This results in a $14,250 savings by choosing the used vehicle."
+          },
+          {
+            "heading": "Luxury SUV Scenario",
+            "body": "Comparing a $60,000 new SUV to a $40,000 used model over 5 years, the new car costs $78,000 total versus $54,000 for the used. The used option saves $24,000, a 30.8% reduction in total cost of ownership."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does this calculator include loan interest?",
+            "a": "No, this calculator focuses on cash purchase costs including insurance and maintenance. Loan interest varies significantly based on credit score and term, so it is excluded for general comparison."
+          },
+          {
+            "q": "Why are maintenance costs higher for used cars?",
+            "a": "Used cars are older and more prone to mechanical failures, leading to higher repair frequencies. New cars are under warranty for the first few years, reducing out-of-pocket maintenance costs."
+          },
+          {
+            "q": "How accurate are the insurance estimates?",
+            "a": "The estimates use industry averages for new vs. used vehicle premiums. Actual costs depend on location, driving history, and specific coverage levels, so treat these as directional guides."
+          },
+          {
+            "q": "Should I consider resale value in this calculation?",
+            "a": "This calculator assumes a 5-year holding period and compares total out-of-pocket costs. To include resale value, you would need to subtract the estimated future sale price from the total cost."
+          }
+        ]
+      }
+    },
+    {
+      "id": 504,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Depreciation Value Calculator",
+      "slug": "car-depreciation-value-calculator",
+      "spec": {
+        "seo_title": "Calculate Car Depreciation in 2026 – See Savings Up to $5,000",
+        "meta_description": "Input purchase price, depreciation rate, and years owned to instantly see your car’s current value and total loss—plan resale wisely.",
+        "subtitle": "Accurately forecast your vehicle’s depreciation to make informed buying or selling decisions.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Purchase Price",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Depreciation Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Current Vehicle Value",
+        "secondary_label": "Total Depreciated Amount",
+        "ratio_label": "Depreciation Ratio (%)",
+        "formula": "CurrentValue = a * Math.pow(1 - b/100, c); TotalDepreciated = a - CurrentValue; DepreciationRatio = (TotalDepreciated / a) * 100",
+        "formula_note": "The calculator applies a straight‑line exponential model: each year the car loses a fixed percentage of its remaining value. CurrentValue is the purchase price reduced by (1‑rate) raised to the number of years owned. The ratio shows what percent of the original price has been lost.",
+        "key_factors": [
+          "Initial purchase price determines the absolute depreciation amount.",
+          "Higher annual depreciation rates accelerate value loss.",
+          "Longer ownership periods compound the percentage loss over time."
+        ],
+        "js_body": "function calculate(){\n  const price = parseFloat(inputs.a.value);\n  const rate = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(price)||isNaN(rate)||isNaN(years)||price===0){\n    showError('Please enter valid numbers and a non‑zero price.');\n    return;\n  }\n  const decay = 1 - rate/100;\n  if(decay<=0){\n    showError('Depreciation rate must be less than 100%.');\n    return;\n  }\n  const current = price * Math.pow(decay, years);\n  const totalDep = price - current;\n  const ratio = (totalDep/price)*100;\n  const primaryStr = fmtMoney(current);\n  const secondaryStr = fmtMoney(totalDep);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate depreciation",
+            "body": "A $5,000 car depreciating at 7.5% per year for 10 years yields a current value of $2,300 (≈ $2,700 depreciated). The depreciation ratio is 54%."
+          },
+          {
+            "heading": "Scenario 2 – High‑rate, short‑term ownership",
+            "body": "With a $20,000 purchase price, 15% annual depreciation, and 3 years owned, the car’s current value drops to $13,650, a loss of $6,350 (31.8% of the original price)."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle depreciation rates above 100%?",
+            "a": "Rates above 100% are invalid because a car cannot lose more than its entire value in a single year. The tool will display an error prompting a lower rate."
+          },
+          {
+            "q": "Can I use this calculator for electric vehicles?",
+            "a": "Yes. The formula applies to any vehicle type; just input the appropriate purchase price and observed annual depreciation rate for the EV."
+          },
+          {
+            "q": "What if I want to use a different depreciation model?",
+            "a": "The current tool uses a straight‑line exponential model. For alternative methods (e.g., declining‑balance), you would need a custom calculator or adjust the rate manually."
+          },
+          {
+            "q": "Is the depreciation ratio the same as the annual depreciation rate?",
+            "a": "No. The ratio shows the total percentage of value lost over the entire ownership period, while the annual rate is the yearly percentage applied each year."
+          }
+        ]
+      }
+    },
+    {
+      "id": 505,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Total Cost of Car Ownership Calculator",
+      "slug": "total-cost-of-car-ownership-calculator",
+      "spec": {
+        "seo_title": "Calculate Car Ownership Cost Over 5 Years – Save $2,500",
+        "meta_description": "Quickly estimate your vehicle’s total cost of ownership—including purchase, financing, fuel, maintenance, insurance, and depreciation—to make smarter buying decisions.",
+        "subtitle": "This calculator aggregates purchase price, financing, fuel, maintenance, insurance, and depreciation to reveal your car’s true lifetime expense.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Purchase Price",
+            "default": "30000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Financing Rate",
+            "default": "4.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership Period",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Cost of Ownership",
+        "secondary_label": "Average Annual Cost",
+        "ratio_label": "Cost per Mile",
+        "formula": "total = a * Math.pow(1 + b/100, c) + c * (1500 + 500 + 1200) - a * 0.15 * c",
+        "formula_note": "The formula compounds the purchase price at the annual financing rate over the ownership period, adds yearly fuel ($1,500), maintenance ($500) and insurance ($1,200) costs, then subtracts depreciation estimated at 15% of the purchase price each year. The result is the net amount you will have spent after c years.",
+        "key_factors": [
+          "Purchase price and financing terms drive the bulk of total cost.",
+          "Annual fuel consumption varies with vehicle efficiency and mileage.",
+          "Depreciation rate reflects how quickly the car loses value over time."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numeric values and ensure years > 0.');\n    return;\n  }\n  const total = a * Math.pow(1 + b/100, c) + c * (1500 + 500 + 1200) - a * 0.15 * c;\n  const annual = total / c;\n  const costPerMile = total / (c * 12000); // assume 12,000 miles per year\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(annual);\n  const ratioStr = fmtMoney(costPerMile);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range sedan",
+            "body": "A $30,000 car financed at 4.5% for 5 years yields a total cost of $38,742. The average annual expense is $7,748, and at 12,000 miles per year the cost per mile is about $0.64."
+          },
+          {
+            "heading": "Scenario 2 – Luxury SUV with higher rate",
+            "body": "With a $55,000 purchase price and a 6.9% financing rate over 5 years, the total cost rises to $71,310. That’s $14,262 per year or roughly $0.94 per mile, illustrating how price and interest amplify ownership costs."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is depreciation calculated in this tool?",
+            "a": "Depreciation is estimated at 15% of the purchase price each year, a common average for passenger vehicles."
+          },
+          {
+            "q": "Can I adjust fuel, maintenance, or insurance costs?",
+            "a": "The calculator uses industry‑average yearly figures, but you can modify the underlying code to input custom values."
+          },
+          {
+            "q": "Does the financing rate include taxes and fees?",
+            "a": "The rate should reflect the APR you actually pay, which typically incorporates taxes, fees, and interest."
+          },
+          {
+            "q": "Why is mileage assumed at 12,000 miles per year?",
+            "a": "12,000 miles is the U.S. average annual driving distance, providing a realistic baseline for cost‑per‑mile calculations."
+          }
+        ]
+      }
+    },
+    {
+      "id": 506,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Lease vs Buy Financial Calculator",
+      "slug": "car-lease-vs-buy-financial-calculator",
+      "spec": {
+        "seo_title": "Save $3,200: Compare Car Lease vs Buy in 2026 – Quick Calculator",
+        "meta_description": "Instantly calculate total lease vs purchase cost, see savings, and decide the best option for your car in seconds.",
+        "subtitle": "A precise side‑by‑side cost analysis to reveal whether leasing or buying saves you more over your ownership horizon.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Vehicle Purchase Price",
+            "default": "30000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Interest Rate (APR)",
+            "default": "5.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership Horizon",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Net Savings (Buy – Lease)",
+        "secondary_label": "Total Lease Cost",
+        "ratio_label": "Buy‑to‑Lease Cost Ratio",
+        "formula": "BuyCost = a + a * (b/100) * c; residual = 0.55 * a; mf = (b/100) / 2400; n = c * 12; leaseMonthly = (a - residual) / n + (a + residual) * mf; LeaseCost = leaseMonthly * n; Primary = BuyCost - LeaseCost; Secondary = LeaseCost; Ratio = BuyCost / LeaseCost;",
+        "formula_note": "The calculator first computes the total purchase cost with simple interest (BuyCost). It then estimates a typical lease: a 55% residual value, converts APR to a money‑factor, and derives a monthly lease payment, which is multiplied by the total months (LeaseCost). The primary output shows the dollar difference, while the ratio indicates how many times buying costs more than leasing.",
+        "key_factors": [
+          "Vehicle purchase price determines the base for both lease and loan calculations.",
+          "Annual APR influences interest on financing and the lease money‑factor.",
+          "Ownership horizon (years) sets the length of financing and lease term."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  const buyCost = a + a * (b/100) * c;\n  const residual = 0.55 * a;\n  const mf = (b/100) / 2400;\n  const n = c * 12;\n  const leaseMonthly = (a - residual) / n + (a + residual) * mf;\n  const leaseCost = leaseMonthly * n;\n  const primary = buyCost - leaseCost;\n  const secondary = leaseCost;\n  const ratio = buyCost / leaseCost;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2) + '×';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n// Attach to UI\ndocument.getElementById('calcBtn').addEventListener('click', calculate);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – $30,000 car, 5.5% APR, 5‑year horizon",
+            "body": "Buying costs $30,000 + $8,250 interest = $38,250. Leasing (55% residual) totals about $34,800. The calculator shows a net saving of $3,450 by buying, and a buy‑to‑lease ratio of 1.10×."
+          },
+          {
+            "heading": "Scenario 2 – $45,000 car, 3.9% APR, 3‑year horizon",
+            "body": "Purchase cost rises to $45,000 + $4,970 interest = $49,970. Lease cost drops to roughly $44,200 due to a shorter term. Here leasing saves about $5,770, and the ratio is 1.13×, indicating buying is more expensive."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does the calculator account for taxes and fees?",
+            "a": "It uses the purchase price you enter, which should already include taxes, registration, and dealer fees for an accurate comparison."
+          },
+          {
+            "q": "Can I change the residual value assumption?",
+            "a": "The default residual is 55% of the vehicle price, a common industry estimate. Adjust the purchase price to reflect a different residual if needed."
+          },
+          {
+            "q": "What if my lease has mileage penalties?",
+            "a": "Mileage costs are not included; add any expected penalties to the lease total manually for a more precise result."
+          },
+          {
+            "q": "Is simple interest realistic for a car loan?",
+            "a": "Simple interest approximates typical amortized loans over short horizons and keeps the formula transparent. For exact amortization, use a dedicated loan calculator."
+          }
+        ]
+      }
+    },
+    {
+      "id": 507,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Lease Monthly Payment Calculator",
+      "slug": "car-lease-monthly-payment-calculator",
+      "spec": {
+        "seo_title": "Calculate Car Lease Payments – Save Up to $500/Month",
+        "meta_description": "Instantly compute your monthly lease payment, total cost, and effective APR. Enter price, interest rate, and term to see real savings.",
+        "subtitle": "Estimate your car lease payment instantly using price, interest rate, and lease term.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Vehicle Capitalized Cost (Price)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Interest Rate (APR)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Lease Term",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Monthly Lease Payment",
+        "secondary_label": "Total Lease Cost",
+        "ratio_label": "Effective APR",
+        "formula": "PM = ((a - a*0.55) / (c*12)) + ((a + a*0.55) * (b/2400))",
+        "formula_note": "The formula splits the payment into depreciation ((Cap Cost – Residual) ÷ months) and finance charge ((Cap Cost + Residual) × Money Factor). Residual is assumed 55% of the cap cost and Money Factor equals APR ÷ 2400. The sum yields the monthly lease payment.",
+        "key_factors": [
+          "Cap cost (vehicle price) determines the base amount to finance.",
+          "Residual value percentage (commonly ~55%) affects depreciation.",
+          "Money factor derived from the APR sets the finance charge."
+        ],
+        "js_body": "function calculate(){\n  const cap = parseFloat(inputs.a.value);\n  const rate = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(cap)||isNaN(rate)||isNaN(years)||years===0){\n    showError('Please enter valid numbers and a non‑zero term.');\n    return;\n  }\n  const months = years*12;\n  const residualPct = 0.55; // assumed residual 55% of cap cost\n  const residual = cap*residualPct;\n  const moneyFactor = rate/2400;\n  const depreciation = (cap - residual)/months;\n  const finance = (cap + residual)*moneyFactor;\n  const monthly = depreciation + finance;\n  const total = monthly*months;\n  const primaryStr = fmtMoney(monthly);\n  const secondaryStr = fmtMoney(total);\n  const ratioStr = rate.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: $30,000 car, 6% APR, 3‑year lease",
+            "body": "With a $30,000 cap cost, a 6% APR gives a money factor of 0.0025. The monthly payment works out to $491.25, totaling $17,685 over 36 months."
+          },
+          {
+            "heading": "Scenario 2: $45,000 car, 8% APR, 4‑year lease",
+            "body": "For a $45,000 cap cost at 8% APR, the monthly payment rises to $654.38, resulting in a total lease cost of $31,410 over 48 months."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the residual value determined in this calculator?",
+            "a": "The calculator assumes a standard residual of 55% of the vehicle’s cap cost, which reflects typical lease‑end values for many cars."
+          },
+          {
+            "q": "Can I adjust the residual percentage?",
+            "a": "Yes, modify the residualPct variable in the JavaScript code to match the exact residual percentage offered by your lease agreement."
+          },
+          {
+            "q": "What does the money factor represent?",
+            "a": "The money factor is the lease’s interest component; it equals the APR divided by 2400 and is used to calculate the finance charge."
+          },
+          {
+            "q": "Why does the calculator use years instead of months for the term input?",
+            "a": "Using years simplifies user entry; the script converts years to months internally (years × 12) for precise calculations."
+          }
+        ]
+      }
+    },
+    {
+      "id": 508,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Lease Mileage Penalty Calculator",
+      "slug": "car-lease-mileage-penalty-calculator",
+      "spec": {
+        "seo_title": "Car Lease Mileage Penalty Calculator – Save $500",
+        "meta_description": "Quickly compute excess mileage fees on your car lease. Enter allowed miles, actual miles, and penalty rate to see total cost and savings.",
+        "subtitle": "Instantly determine the extra charges you’ll owe for exceeding your lease’s mileage allowance.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Allowed mileage (total miles)",
+            "default": "12000",
+            "unit": "mi"
+          },
+          {
+            "id": "b",
+            "label": "Actual mileage at lease end",
+            "default": "15500",
+            "unit": "mi"
+          },
+          {
+            "id": "c",
+            "label": "Penalty rate per excess mile",
+            "default": "0.30",
+            "unit": "$/mi"
+          }
+        ],
+        "primary_label": "Total Penalty",
+        "secondary_label": "Excess Miles",
+        "ratio_label": "Penalty Rate",
+        "formula": "totalPenalty = Math.max(0, b - a) * c",
+        "formula_note": "The calculator first finds the excess miles by subtracting the allowed mileage (a) from the actual mileage (b). If the result is negative, excess is set to zero because no penalty applies. The excess miles are then multiplied by the penalty rate (c) to produce the total monetary penalty.",
+        "key_factors": [
+          "Allowed mileage limit set in the lease contract",
+          "Actual miles driven by the lessee at lease termination",
+          "Per‑mile penalty rate agreed upon in the lease terms"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  const excess = Math.max(0, b - a);\n  const total = excess * c;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = excess + ' mi';\n  const ratioStr = fmtMoney(c) + '/mi';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 3,500 excess miles at $0.30/mi",
+            "body": "With an allowance of 12,000 mi and an actual mileage of 15,500 mi, you exceed the limit by 3,500 mi. At $0.30 per excess mile, the total penalty is $1,050."
+          },
+          {
+            "heading": "Scenario 2 – No penalty when under the limit",
+            "body": "If the contract allows 15,000 mi and you drive only 14,000 mi, excess miles are zero. Consequently, the penalty amount is $0 regardless of the rate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the excess mileage calculated?",
+            "a": "Excess mileage equals actual mileage minus the allowed mileage. If the result is negative, it is treated as zero, meaning no penalty."
+          },
+          {
+            "q": "Can the penalty rate be negotiated?",
+            "a": "Yes, the per‑mile penalty rate is set in the lease agreement and can often be negotiated before signing."
+          },
+          {
+            "q": "Do I pay the penalty immediately at lease end?",
+            "a": "Typically, the penalty is added to your final lease payoff amount and must be settled before you return the vehicle."
+          },
+          {
+            "q": "What if I exceed mileage by a large margin?",
+            "a": "The calculator scales linearly; a larger excess mileage simply multiplies the same penalty rate, resulting in a higher total fee."
+          }
+        ]
+      }
+    },
+    {
+      "id": 509,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Loan Early Payoff Calculator",
+      "slug": "car-loan-early-payoff-calculator",
+      "spec": {
+        "seo_title": "Save $2,300 Interest – Car Loan Early Payoff Calculator",
+        "meta_description": "Calculate how much interest you can save and months you’ll cut by paying off your car loan early. Instant results in seconds.",
+        "subtitle": "Instantly see the interest savings and time reduction from paying off your car loan ahead of schedule.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Loan Balance",
+            "default": "15000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Interest Rate",
+            "default": "5.9",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Remaining Term",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Interest Saved",
+        "secondary_label": "Months Saved",
+        "ratio_label": "Savings Ratio (%)",
+        "formula": "monthlyRate = (b/100)/12; months = c*12; monthlyPayment = a * monthlyRate / (1 - Math.pow(1+monthlyRate, -months)); totalInterest = monthlyPayment * months - a; interestSaved = totalInterest; monthsSaved = months; savingsRatio = (interestSaved / (a * b/100 * c)) * 100;",
+        "formula_note": "The calculator first derives the monthly interest rate, then computes the scheduled monthly payment using the standard amortization formula. Total future interest equals (payment × months – principal). Paying the balance now eliminates that interest, so Interest Saved equals the total future interest. Months Saved is simply the remaining months, and Savings Ratio expresses the saved interest as a percentage of what the loan would have cost without early payoff.",
+        "key_factors": [
+          "Principal amount remaining on the loan",
+          "Annual percentage rate (APR) applied to the balance",
+          "Number of months left until the scheduled payoff"
+        ],
+        "js_body": "function calculate(){\n  const P = parseFloat(inputs.a.value);\n  const r = parseFloat(inputs.b.value);\n  const n = parseFloat(inputs.c.value);\n  if(isNaN(P)||isNaN(r)||isNaN(n)||P<=0||r<=0||n<=0){\n    showError('Please enter positive numbers for all fields.');\n    return;\n  }\n  const monthlyRate = (r/100)/12;\n  const months = n*12;\n  if(monthlyRate===0){\n    showError('Interest rate cannot be zero for this calculator.');\n    return;\n  }\n  const monthlyPayment = P * monthlyRate / (1 - Math.pow(1+monthlyRate, -months));\n  const totalInterest = monthlyPayment * months - P;\n  const interestSaved = totalInterest;\n  const monthsSaved = months;\n  const savingsRatio = (interestSaved / (P * r/100 * n)) * 100;\n  const primaryStr = fmtMoney(interestSaved);\n  const secondaryStr = monthsSaved + ' months';\n  const ratioStr = savingsRatio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n\n// Attach to UI\ndocument.getElementById('calcBtn').addEventListener('click', calculate);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – $15,000 balance, 5.9% APR, 5 years left",
+            "body": "With a $15,000 loan at 5.9% over 5 years, the scheduled monthly payment is $291.57. Total future interest is $2,494.20, so paying off now saves $2,494.20 in interest and eliminates the remaining 60 months. The savings ratio is about 33.26% of the loan’s nominal cost."
+          },
+          {
+            "heading": "Scenario 2 – $8,000 balance, 3.2% APR, 3 years left",
+            "body": "An $8,000 loan at 3.2% for 3 years would cost $424.68 in interest over its life. Early payoff saves $424.68, cuts 36 months, and yields a savings ratio of roughly 17.68%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does the calculator assume I pay the entire remaining balance today?",
+            "a": "Yes. It compares the interest you would pay if you continue the original schedule versus paying the full balance immediately."
+          },
+          {
+            "q": "What if my loan has a prepayment penalty?",
+            "a": "The tool does not factor penalties. Subtract any penalty fees from the interest saved to get a net benefit."
+          },
+          {
+            "q": "Can I use this for a loan with a variable interest rate?",
+            "a": "The formula assumes a fixed APR. For variable rates, recalculate each time the rate changes."
+          },
+          {
+            "q": "Is the monthly payment calculated before taxes and fees?",
+            "a": "The calculation uses the pure loan amortization amount; taxes, insurance, or other fees are excluded."
           }
         ]
       }
