@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 518,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Road Trip Fuel Cost Calculator"
-    },
-    {
-      "id": 519,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Gasoline Consumption Calculator"
-    },
-    {
-      "id": 520,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Miles per Gallon to Liters per 100km Converter"
-    },
-    {
-      "id": 521,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Fuel Economy Savings Calculator"
-    },
-    {
-      "id": 522,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Fuel Cost vs Public Transportation Calculator"
-    },
-    {
-      "id": 523,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Commuting Vehicle Cost Calculator"
-    },
-    {
-      "id": 524,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Idling Fuel Waste Calculator"
-    },
-    {
-      "id": 525,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Diesel vs Gasoline Running Cost Calculator"
-    },
-    {
       "id": 526,
       "category": "Automotive & Electric Vehicles",
       "title": "Hybrid vs Gas Car Cost Savings Calculator"
@@ -28023,6 +27983,566 @@
           {
             "q": "Why is knowing cost per mile important?",
             "a": "It allows for accurate budgeting and direct comparison between different vehicles or fuel types. It helps identify the most cost-effective option for your specific driving habits."
+          }
+        ]
+      }
+    },
+    {
+      "id": 518,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Road Trip Fuel Cost Calculator",
+      "slug": "road-trip-fuel-cost-calculator",
+      "spec": {
+        "seo_title": "Calculate Road Trip Fuel Cost in Seconds – Save Up to $200",
+        "meta_description": "Enter your trip miles, vehicle MPG, and fuel price to instantly see total fuel cost, gallons needed, and cost per mile. Plan smarter and cut expenses.",
+        "subtitle": "Instantly estimate how much fuel your road trip will cost, how many gallons you’ll need, and the cost per mile.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Trip Distance (miles)",
+            "default": "500",
+            "unit": "mi"
+          },
+          {
+            "id": "b",
+            "label": "Vehicle Fuel Efficiency (MPG)",
+            "default": "25",
+            "unit": "mpg"
+          },
+          {
+            "id": "c",
+            "label": "Fuel Price per Gallon ($)",
+            "default": "3.50",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Total Fuel Cost",
+        "secondary_label": "Total Gallons Needed",
+        "ratio_label": "Cost per Mile",
+        "formula": "totalCost = (a / b) * c",
+        "formula_note": "The calculator divides the trip distance (a) by the vehicle's MPG (b) to find gallons required, then multiplies by the fuel price per gallon (c) for total cost. It also derives cost per mile by dividing total cost by distance, giving a clear efficiency metric.",
+        "key_factors": [
+          "Trip distance (miles) directly scales fuel consumption",
+          "Vehicle fuel efficiency (MPG) determines gallons per mile",
+          "Current fuel price per gallon impacts overall expense"
+        ],
+        "js_body": "const distance = parseFloat(inputs.a.value);\nconst mpg = parseFloat(inputs.b.value);\nconst price = parseFloat(inputs.c.value);\nif (isNaN(distance) || isNaN(mpg) || isNaN(price) || mpg === 0) {\n  showError('Please enter valid numbers and ensure MPG is not zero.');\n  return;\n}\nconst gallons = distance / mpg;\nconst totalCost = gallons * price;\nconst costPerMile = totalCost / distance;\nconst primaryStr = fmtMoney(totalCost);\nconst secondaryStr = gallons.toFixed(2) + ' gal';\nconst ratioStr = fmtMoney(costPerMile) + '/mi';\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "500‑mile trip with 25 MPG vehicle at $3.50/gal",
+            "body": "A 500‑mile journey in a car that gets 25 MPG and fuel priced at $3.50 per gallon requires 20 gallons, costing $70.00, which equals $0.14 per mile."
+          },
+          {
+            "heading": "800‑mile trip with 30 MPG vehicle at $4.20/gal",
+            "body": "Driving 800 miles in a 30 MPG car when fuel costs $4.20 per gallon uses about 26.67 gallons, costing $112.00, or $0.14 per mile – slightly higher total cost due to longer distance."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I account for varying fuel prices along my route?",
+            "a": "Use the average price of fuel you expect to encounter, or split the trip into segments and calculate each segment separately, then sum the costs."
+          },
+          {
+            "q": "Can this calculator handle electric vehicle energy costs?",
+            "a": "Replace MPG with miles per kWh and price per gallon with electricity cost per kWh to estimate energy expense for EVs."
+          },
+          {
+            "q": "What if my vehicle’s fuel efficiency changes with highway vs. city driving?",
+            "a": "Enter a weighted average MPG based on the proportion of highway and city miles for a more accurate estimate."
+          },
+          {
+            "q": "Is the cost per mile useful for budgeting?",
+            "a": "Yes, cost per mile lets you compare different routes or vehicles and quickly gauge how fuel expenses affect your overall travel budget."
+          }
+        ]
+      }
+    },
+    {
+      "id": 519,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Gasoline Consumption Calculator",
+      "slug": "gasoline-consumption-calculator",
+      "spec": {
+        "seo_title": "Calculate Your 2026 Gasoline Cost – Save up to $200/yr",
+        "meta_description": "Enter your yearly mileage, fuel efficiency and price per litre to instantly see annual gasoline cost, volume used, and cost per kilometre.",
+        "subtitle": "Quickly estimate how much you’ll spend on gasoline each year based on mileage, efficiency and fuel price.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual mileage",
+            "default": "5000",
+            "unit": "km"
+          },
+          {
+            "id": "b",
+            "label": "Fuel efficiency (L/100km)",
+            "default": "7.5",
+            "unit": "L/100km"
+          },
+          {
+            "id": "c",
+            "label": "Fuel price per litre",
+            "default": "10",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Annual Fuel Cost",
+        "secondary_label": "Annual Fuel Volume",
+        "ratio_label": "Cost per km",
+        "formula": "(a * b / 100) * c",
+        "formula_note": "The calculator multiplies annual distance (a) by fuel consumption per 100 km (b), divides by 100 to get total litres used, then multiplies by price per litre (c) for total cost. The secondary output is the raw volume (a*b/100) and the ratio is cost divided by distance, giving cost per kilometre.",
+        "key_factors": [
+          "Driving style (aggressive acceleration raises b)",
+          "Vehicle weight and aerodynamics affect fuel efficiency",
+          "Regional fuel price fluctuations directly change c"
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (b === 0) {\n    showError('Fuel efficiency cannot be zero.');\n    return;\n  }\n  const volume = a * b / 100; // litres per year\n  const cost = volume * c; // dollars per year\n  const costPerKm = a === 0 ? 0 : cost / a;\n  const primaryStr = fmtMoney(cost);\n  const secondaryStr = fmtMoney(volume) + ' L';\n  const ratioStr = fmtMoney(costPerKm) + ' per km';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: 5,000 km/year, 7.5 L/100km, $10/L",
+            "body": "With 5,000 km driven annually and a consumption of 7.5 L/100km, you use 375 L of gasoline. At $10 per litre the yearly cost is $3,750, which equals $0.75 per kilometre."
+          },
+          {
+            "heading": "Scenario 2: 12,000 km/year, 9 L/100km, $12/L",
+            "body": "Driving 12,000 km with a less efficient 9 L/100km consumes 1,080 L. At $12 per litre the cost rises to $12,960, or $1.08 per kilometre, highlighting the impact of higher mileage and price."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing fuel efficiency affect the annual cost?",
+            "a": "Higher fuel consumption (larger b) linearly increases both volume and cost. Improving efficiency reduces the litres used and saves money."
+          },
+          {
+            "q": "Can I use miles instead of kilometres?",
+            "a": "Yes, convert miles to kilometres (1 mile ≈ 1.609 km) before entering the value, or adjust the formula to use miles and mpg accordingly."
+          },
+          {
+            "q": "What if my fuel price varies month‑to‑month?",
+            "a": "Use an average annual price for c, or run the calculator multiple times with different prices to see a cost range."
+          },
+          {
+            "q": "Does the calculator account for electric vehicle charging costs?",
+            "a": "No, this tool is specific to gasoline consumption. For EVs, replace the inputs with kWh/100km and electricity price per kWh."
+          }
+        ]
+      }
+    },
+    {
+      "id": 520,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Miles per Gallon to Liters per 100km Converter",
+      "slug": "miles-per-gallon-to-liters-per-100km-converter",
+      "spec": {
+        "seo_title": "Convert MPG to L/100km – Save Up to 15% Fuel Costs",
+        "meta_description": "Quickly convert miles per gallon to liters per 100km and see fuel cost impact. Accurate, instant results for any vehicle.",
+        "subtitle": "Instantly translate MPG into L/100km, the industry‑standard metric for fuel efficiency.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "MPG (miles per gallon)",
+            "default": "30",
+            "unit": "mpg"
+          },
+          {
+            "id": "b",
+            "label": "Fuel price per gallon (USD)",
+            "default": "3.50",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Distance driven (miles)",
+            "default": "100",
+            "unit": "mi"
+          }
+        ],
+        "primary_label": "Liters per 100km",
+        "secondary_label": "Gallons per 100km",
+        "ratio_label": "Cost per 100km (USD)",
+        "formula": "L_per_100km = 235.215 / MPG",
+        "formula_note": "The conversion uses the constant 235.215, which equals 100 km multiplied by 3.78541 liters per gallon divided by 1.60934 miles per kilometer. Dividing this constant by the MPG value yields the fuel consumption in liters per 100 kilometers, the metric used worldwide for efficiency comparisons.",
+        "key_factors": [
+          "Engine design and compression ratio affect the baseline MPG.",
+          "Driving style (speed, acceleration) changes real‑world fuel consumption.",
+          "Fuel type and temperature can shift the effective conversion rate."
+        ],
+        "js_body": "function calculate() {\n  const mpg = parseFloat(inputs.a.value);\n  const price = parseFloat(inputs.b.value);\n  const distance = parseFloat(inputs.c.value);\n  if (isNaN(mpg) || isNaN(price) || isNaN(distance) || mpg <= 0) {\n    showError('Please enter valid positive numbers for all fields.');\n    return;\n  }\n  const L_per_100km = 235.215 / mpg;\n  const gallons_per_100km = 100 / (mpg * 1.60934);\n  const cost_per_100km = gallons_per_100km * price;\n  const primaryStr = L_per_100km.toFixed(2) + ' L/100km';\n  const secondaryStr = gallons_per_100km.toFixed(3) + ' gal/100km';\n  const ratioStr = fmtMoney(cost_per_100km) + ' per 100km';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 30 MPG, $3.50/gal, 100 mi",
+            "body": "A vehicle getting 30 MPG converts to 7.84 L/100km. Over 100 mi (≈160.9 km) it uses 12.6 L of fuel, costing about $4.41."
+          },
+          {
+            "heading": "Scenario 2 – 45 MPG, $4.00/gal, 200 mi",
+            "body": "At 45 MPG the conversion yields 5.23 L/100km. Driving 200 mi (≈321.9 km) consumes 16.8 L, with a fuel expense of roughly $6.72."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is L/100km preferred over MPG in many countries?",
+            "a": "L/100km directly shows how many liters are needed to travel a fixed distance, making it easier to compare vehicles regardless of fuel price."
+          },
+          {
+            "q": "Can temperature affect the MPG to L/100km conversion?",
+            "a": "Temperature changes fuel density, but the standard conversion constant assumes average conditions; extreme temperatures may cause slight variations."
+          },
+          {
+            "q": "How do I include fuel cost in the conversion?",
+            "a": "Multiply the gallons per 100 km (derived from MPG) by your local fuel price per gallon to get the cost per 100 km."
+          },
+          {
+            "q": "Is the 235.215 constant accurate for all vehicle types?",
+            "a": "The constant is mathematically exact for the unit conversion; however, real‑world fuel consumption can differ due to vehicle-specific factors."
+          }
+        ]
+      }
+    },
+    {
+      "id": 521,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Fuel Economy Savings Calculator",
+      "slug": "fuel-economy-savings-calculator",
+      "spec": {
+        "seo_title": "Save up to $2,250 on Fuel Costs – 5‑Year Savings Calculator",
+        "meta_description": "Calculate how much you’ll save on fuel over years by entering your current annual fuel spend, expected reduction %, and ownership period. Instant results!",
+        "subtitle": "Estimate total and yearly fuel cost savings when switching to a more efficient vehicle or fuel price plan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Annual Fuel Expense",
+            "default": "1500",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Expected Fuel Cost Reduction",
+            "default": "15",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership Period",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Fuel Cost Savings",
+        "secondary_label": "Annual Savings",
+        "ratio_label": "Savings Percentage",
+        "formula": "total = a * (b/100) * c",
+        "formula_note": "The calculator multiplies your current annual fuel spend (a) by the reduction percentage (b) to get yearly savings, then scales that by the number of ownership years (c) for total savings. The result shows both the cumulative amount saved and the annual benefit, expressed as a clear monetary figure.",
+        "key_factors": [
+          "Current annual fuel expenditure determines the baseline cost.",
+          "The percentage reduction reflects improved fuel economy or cheaper fuel.",
+          "Length of ownership scales the annual savings into a total figure."
+        ],
+        "js_body": "function calculate(){\n  const A = parseFloat(inputs.a.value);\n  const B = parseFloat(inputs.b.value);\n  const C = parseFloat(inputs.c.value);\n  if (isNaN(A) || isNaN(B) || isNaN(C) || C === 0) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  const annual = A * (B / 100);\n  const total = annual * C;\n  const ratio = B; // already a percentage\n  setOutputs(fmtMoney(total), fmtMoney(annual), ratio.toFixed(1) + '%');\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate Savings",
+            "body": "With a $1,500 annual fuel bill, a 15% reduction, and a 5‑year ownership, annual savings are $225 and total savings reach $1,125. This represents a 15% cut in fuel costs each year."
+          },
+          {
+            "heading": "Scenario 2 – Aggressive Savings",
+            "body": "If you spend $2,000 per year on fuel, achieve a 20% reduction, and keep the vehicle for 3 years, you save $400 annually and $1,200 in total. The higher reduction yields a 20% yearly saving."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the fuel cost reduction percentage determined?",
+            "a": "It reflects the expected drop in fuel expenses from better mileage, alternative fuel, or lower price per gallon. Estimate it based on manufacturer data or price differentials."
+          },
+          {
+            "q": "Can I use this calculator for electric vehicle charging costs?",
+            "a": "Yes—treat the annual electricity cost for charging as the current expense and input the expected percentage reduction after switching to a more efficient EV model."
+          },
+          {
+            "q": "What if my ownership period is less than a year?",
+            "a": "Enter the period in years as a decimal (e.g., 0.5 for six months). The calculator will proportionally adjust the total savings."
+          },
+          {
+            "q": "Does the calculator account for maintenance or insurance changes?",
+            "a": "No, it focuses solely on fuel cost savings. Add any additional savings manually to the total if relevant."
+          }
+        ]
+      }
+    },
+    {
+      "id": 522,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Fuel Cost vs Public Transportation Calculator",
+      "slug": "fuel-cost-vs-public-transportation-calculator",
+      "spec": {
+        "seo_title": "Save $800/yr: Fuel Cost vs Public Transport Calculator 2026",
+        "meta_description": "Compare your annual fuel expenses to public‑transport costs in seconds and discover potential savings. Enter miles, MPG and transit fee now!",
+        "subtitle": "Calculate yearly fuel spending versus public‑transport fares to see which option saves you more money.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual miles driven",
+            "default": "12000",
+            "unit": "mi"
+          },
+          {
+            "id": "b",
+            "label": "Vehicle fuel efficiency (MPG)",
+            "default": "25",
+            "unit": "mpg"
+          },
+          {
+            "id": "c",
+            "label": "Public transport monthly cost",
+            "default": "80",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Annual Fuel Cost",
+        "secondary_label": "Annual Public Transport Cost",
+        "ratio_label": "Fuel‑to‑Transit Cost Ratio",
+        "formula": "primary = (a / b) * 3.5; secondary = c * 12; ratio = primary / secondary",
+        "formula_note": "The calculator multiplies your total annual miles (a) divided by your vehicle's MPG (b) by an average fuel price of $3.5 to get the yearly fuel expense. It then annualizes your public‑transport fee (c) by multiplying by 12 months, and finally divides fuel cost by transit cost to show the cost ratio.",
+        "key_factors": [
+          "Annual mileage determines how much fuel you consume.",
+          "Vehicle fuel efficiency directly impacts per‑mile fuel cost.",
+          "Public‑transport fare structure (monthly cost) sets the baseline for comparison."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || b === 0) {\n    showError('Please enter valid numbers and non‑zero MPG.');\n    return;\n  }\n  const fuelPrice = 3.5;\n  const primary = (a / b) * fuelPrice;\n  const secondary = c * 12;\n  if (secondary === 0) {\n    showError('Public transport cost cannot be zero.');\n    return;\n  }\n  const ratio = primary / secondary;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: 12,000 miles, 25 MPG, $80 transit fee",
+            "body": "Driving 12,000 mi at 25 MPG costs (12,000/25)*3.5 ≈ $1,680 per year. Public transport at $80/month totals $960 annually. The ratio is 1.75, meaning fuel costs 75 % more than transit."
+          },
+          {
+            "heading": "Scenario 2: 8,000 miles, 35 MPG, $60 transit fee",
+            "body": "With 8,000 mi at 35 MPG the fuel expense is (8,000/35)*3.5 ≈ $800 yearly. Transit at $60/month equals $720 per year. The ratio drops to 1.11, showing fuel is only 11 % higher than public transport."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How accurate is the $3.5 fuel price used in the calculator?",
+            "a": "The $3.5 per gallon figure reflects the 2026 U.S. average and can be adjusted manually if you know your local price."
+          },
+          {
+            "q": "Can I compare electric vehicle charging costs instead of gasoline?",
+            "a": "Replace the fuel price constant with your electricity cost per kWh and adjust the efficiency input to miles per kWh for a comparable calculation."
+          },
+          {
+            "q": "What if my public‑transport pass is billed yearly instead of monthly?",
+            "a": "Enter the equivalent monthly cost (annual cost ÷ 12) in the ‘Public transport monthly cost’ field for an accurate comparison."
+          },
+          {
+            "q": "Does the calculator consider maintenance or insurance costs?",
+            "a": "No, it focuses solely on fuel versus transit fares. Add those expenses separately to get a full ownership cost analysis."
+          }
+        ]
+      }
+    },
+    {
+      "id": 523,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Commuting Vehicle Cost Calculator",
+      "slug": "commuting-vehicle-cost-calculator",
+      "spec": {
+        "seo_title": "2026 Commuting Vehicle Cost Calculator: Save Up To $1,200/Year",
+        "meta_description": "Calculate your true daily commuting cost including fuel, depreciation, and maintenance. Compare gas vs. EV savings instantly with this free 2026 tool.",
+        "subtitle": "Determine the precise annual financial impact of your daily commute by aggregating fuel, depreciation, and maintenance expenses.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Daily Commute Distance (miles)",
+            "default": "20",
+            "unit": "mi"
+          },
+          {
+            "id": "b",
+            "label": "Vehicle Fuel Economy (MPG)",
+            "default": "25",
+            "unit": "mpg"
+          },
+          {
+            "id": "c",
+            "label": "Annual Depreciation Value ($)",
+            "default": "3500",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Annual Commuting Cost",
+        "secondary_label": "Daily Cost Breakdown",
+        "ratio_label": "Cost Per Mile",
+        "formula": "Annual Cost = ((Daily Miles * 250) / MPG * $3.50) + Annual Depreciation; Daily Cost = Annual Cost / 250; Cost Per Mile = Annual Cost / (Daily Miles * 250)",
+        "formula_note": "The formula assumes 250 working days per year and a national average fuel price of $3.50 per gallon. It combines variable fuel costs with fixed depreciation to provide a total cost of ownership metric. This approach isolates the direct financial burden of commuting from other vehicle expenses.",
+        "key_factors": [
+          "Fuel efficiency (MPG) directly inversely correlates with annual fuel expenditure.",
+          "Vehicle depreciation represents the largest non-fuel cost component for most commuters.",
+          "Daily commute distance linearly scales both fuel consumption and wear-and-tear maintenance needs."
+        ],
+        "js_body": "const d = parseFloat(inputs.a.value);\nconst mpg = parseFloat(inputs.b.value);\nconst dep = parseFloat(inputs.c.value);\n\nif (isNaN(d) || isNaN(mpg) || isNaN(dep)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (mpg <= 0) {\n  showError('Fuel economy must be greater than zero.');\n  return;\n}\n\nconst workingDays = 250;\nconst fuelPrice = 3.50;\nconst annualMiles = d * workingDays;\nconst annualFuelCost = (annualMiles / mpg) * fuelPrice;\nconst annualTotalCost = annualFuelCost + dep;\nconst dailyCost = annualTotalCost / workingDays;\nconst costPerMile = annualTotalCost / annualMiles;\n\nconst primaryStr = fmtMoney(annualTotalCost);\nconst secondaryStr = fmtMoney(dailyCost);\nconst ratioStr = fmtMoney(costPerMile);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Gas Sedan Commute",
+            "body": "For a 20-mile daily commute in a 25 MPG vehicle with $3,500 annual depreciation, the total annual cost is $4,900. This breaks down to $19.60 per day, making it a moderate financial burden for urban commuters."
+          },
+          {
+            "heading": "High-Efficiency Hybrid Commute",
+            "body": "Switching to a 50 MPG hybrid with the same 20-mile distance and $3,500 depreciation reduces the annual cost to $4,200. This saves $700 annually compared to the standard sedan, highlighting the impact of fuel efficiency."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does this calculator include insurance costs?",
+            "a": "No, this tool focuses on variable fuel costs and fixed depreciation. Insurance is typically a flat monthly fee that does not scale directly with daily mileage in the same way fuel does."
+          },
+          {
+            "q": "Why is depreciation included in commuting costs?",
+            "a": "Depreciation is the loss of vehicle value over time. Since commuting accelerates wear and tear, allocating a portion of this loss to daily usage provides a more accurate total cost of ownership."
+          },
+          {
+            "q": "How many working days are assumed in the calculation?",
+            "a": "The calculator assumes 250 working days per year. This is a standard industry estimate that accounts for weekends, holidays, and typical vacation time."
+          },
+          {
+            "q": "Can I use this for electric vehicles?",
+            "a": "Yes, but you must convert your EV's range and electricity cost into an equivalent MPG figure. Alternatively, use the fuel cost section to input the equivalent energy cost per mile."
+          }
+        ]
+      }
+    },
+    {
+      "id": 524,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Idling Fuel Waste Calculator",
+      "slug": "car-idling-fuel-waste-calculator",
+      "spec": {
+        "seo_title": "Save $200/yr: Car Idling Fuel Waste Calculator (2026)",
+        "meta_description": "Calculate how much money you waste idling your car each year and discover quick savings. Instant results, simple inputs – click to start now!",
+        "subtitle": "Estimate annual fuel cost lost to engine idling and see how cutting idle time can boost your wallet.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual fuel cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average idling waste % of fuel",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Vehicle age",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Idling Fuel Waste ($)",
+        "secondary_label": "Potential Savings if Idling Cut 50% ($)",
+        "ratio_label": "Idling Waste Share of Total Fuel (%)",
+        "formula": "primary = a * (b / 100); secondary = primary * 0.5; ratio = b;",
+        "formula_note": "The calculator multiplies your total yearly fuel spend (a) by the estimated idle‑fuel percentage (b) to find the wasted dollars. Halving idle time halves that waste, giving the secondary savings figure. The ratio simply echoes the input percentage as a reference point.",
+        "key_factors": [
+          "Average idle time per stop influences the waste percentage.",
+          "Fuel price fluctuations affect the monetary waste.",
+          "Vehicle age can change engine efficiency and idle consumption."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) return showError('Please enter valid numbers for all fields.');\n  if(b===0) return showError('Idle waste percentage cannot be zero.');\n  const primary = a * (b/100);\n  const secondary = primary * 0.5; // 50% reduction scenario\n  const ratio = b;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Typical commuter",
+            "body": "A driver spends $5,000 on fuel yearly, with 7.5% lost to idling. The calculator shows $375 wasted annually and a $187.50 saving if idle time is cut in half."
+          },
+          {
+            "heading": "Scenario 2: High‑idle driver",
+            "body": "With $8,000 annual fuel cost and a 12% idle waste, the tool reports $960 wasted each year. Reducing idle time by 50% could save $480."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the idle waste percentage determined?",
+            "a": "It’s an industry‑average estimate of fuel used while the engine runs but the vehicle isn’t moving. Adjust it based on your own driving habits for more accuracy."
+          },
+          {
+            "q": "Does vehicle age affect the calculation?",
+            "a": "Older engines often idle less efficiently, which can raise the waste percentage. The calculator includes age as context but does not alter the core formula."
+          },
+          {
+            "q": "Can I use this calculator for diesel trucks?",
+            "a": "Yes, replace the annual fuel cost with your diesel spend and adjust the idle waste % to reflect diesel engine behavior."
+          },
+          {
+            "q": "What if my fuel cost is in a different currency?",
+            "a": "Enter the amount in your local currency; the calculator treats the value as numeric and will display results in the same currency symbol you provide."
+          }
+        ]
+      }
+    },
+    {
+      "id": 525,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Diesel vs Gasoline Running Cost Calculator",
+      "slug": "diesel-vs-gasoline-running-cost-calculator",
+      "spec": {
+        "seo_title": "Save $500/yr: Diesel vs Gasoline Cost Calculator 2026",
+        "meta_description": "Quickly compare annual diesel and gasoline expenses. Enter mileage and fuel prices to see cost difference, total spend and ratio – save money today.",
+        "subtitle": "Calculate the yearly cost gap between diesel and gasoline based on mileage and fuel prices.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual mileage (km)",
+            "default": "15000",
+            "unit": "km"
+          },
+          {
+            "id": "b",
+            "label": "Diesel price per liter ($)",
+            "default": "1.20",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Gasoline price per liter ($)",
+            "default": "1.10",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Annual Cost Difference",
+        "secondary_label": "Annual Fuel Cost",
+        "ratio_label": "Diesel‑to‑Gasoline Cost Ratio",
+        "formula": "primary = (a/100)*6*b - (a/100)*8*c; secondaryDiesel = (a/100)*6*b; secondaryGas = (a/100)*8*c; ratio = secondaryDiesel/secondaryGas;",
+        "formula_note": "The calculator assumes average consumptions of 6 L/100 km for diesel and 8 L/100 km for gasoline. It multiplies mileage by these rates and the entered fuel prices to get yearly spend, then subtracts gasoline cost from diesel cost for the difference and divides the two totals for a cost ratio.",
+        "key_factors": [
+          "Current fuel price per litre",
+          "Vehicle-specific fuel efficiency (L/100 km)",
+          "Total distance driven each year"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) return showError('Please enter valid numbers.');\n  const dieselCost = (a/100)*6*b;\n  const gasCost = (a/100)*8*c;\n  if(gasCost===0) return showError('Gasoline cost cannot be zero.');\n  const diff = dieselCost - gasCost;\n  const ratio = dieselCost / gasCost;\n  const primaryStr = fmtMoney(diff);\n  const secondaryStr = `Diesel: ${fmtMoney(dieselCost)} | Gasoline: ${fmtMoney(gasCost)}`;\n  const ratioStr = ratio.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 15,000 km/year, diesel $1.20/L, gasoline $1.10/L",
+            "body": "Diesel costs $1,080 annually while gasoline costs $1,320. The diesel option saves $240 per year, giving a cost ratio of 0.82."
+          },
+          {
+            "heading": "Scenario 2 – 20,000 km/year, diesel $1.30/L, gasoline $1.00/L",
+            "body": "Diesel costs $1,560 and gasoline $1,600 annually. The diesel advantage shrinks to $40 per year, with a ratio of 0.98."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the calculator use fixed consumption rates for diesel and gasoline?",
+            "a": "Standard averages (6 L/100 km diesel, 8 L/100 km gasoline) reflect typical midsize cars and keep the tool simple. Users can adjust the rates manually if they know their own figures."
+          },
+          {
+            "q": "Can I use the calculator for hybrid or electric vehicles?",
+            "a": "The current model only compares liquid fuels. For hybrids or EVs, separate calculators that factor electricity rates and battery efficiency are recommended."
+          },
+          {
+            "q": "How often should I update the fuel prices in the calculator?",
+            "a": "Refresh the inputs whenever local pump prices change—usually weekly or monthly—to keep the cost comparison accurate."
+          },
+          {
+            "q": "Does the calculator consider taxes or discounts on fuel?",
+            "a": "No, it uses the net price you enter. Include any taxes, rebates, or discounts in the price fields for a realistic result."
           }
         ]
       }
