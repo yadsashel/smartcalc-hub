@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 542,
-      "category": "Automotive & Electric Vehicles",
-      "title": "EV Battery State of Charge Calculator"
-    },
-    {
-      "id": 543,
-      "category": "Automotive & Electric Vehicles",
-      "title": "EV Charging Session Energy Calculator"
-    },
-    {
-      "id": 544,
-      "category": "Automotive & Electric Vehicles",
-      "title": "EV Battery Usable Capacity Calculator"
-    },
-    {
-      "id": 545,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Electric Vehicle Trip Energy Consumption Calculator"
-    },
-    {
-      "id": 546,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Regenerative Braking Energy Recovery Estimator"
-    },
-    {
-      "id": 547,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Portable Power Station EV Backup Runtime Calculator"
-    },
-    {
-      "id": 548,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Electric Motorcycle Running Cost Calculator"
-    },
-    {
-      "id": 549,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Electric Scooter Charging Cost Calculator"
-    },
-    {
       "id": 550,
       "category": "Automotive & Electric Vehicles",
       "title": "E-Bike Range and Battery Runtime Calculator"
@@ -29583,6 +29543,566 @@
           {
             "q": "How do I choose the correct wire gauge?",
             "a": "Select a wire gauge rated for at least the calculated amperage plus the 125 % factor, following the NEC Table 310.15(B)(16) for copper conductors."
+          }
+        ]
+      }
+    },
+    {
+      "id": 542,
+      "category": "Automotive & Electric Vehicles",
+      "title": "EV Battery State of Charge Calculator",
+      "slug": "ev-battery-state-of-charge-calculator",
+      "spec": {
+        "seo_title": "Calculate EV Battery SOC in 3 Seconds – See Real‑Time Range",
+        "meta_description": "Instantly compute your electric car's State of Charge and remaining range. Enter capacity, current % and age for accurate results.",
+        "subtitle": "Accurately estimate an EV battery's State of Charge and usable energy based on capacity, current level, and age.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Battery Capacity (Wh)",
+            "default": "50000",
+            "unit": "Wh"
+          },
+          {
+            "id": "b",
+            "label": "Current Charge (%)",
+            "default": "75",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years Since First Use",
+            "default": "3",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "State of Charge (SOC)",
+        "secondary_label": "Remaining Energy (kWh)",
+        "ratio_label": "Estimated Degradation",
+        "formula": "SOC = a * (b/100) * (1 - 0.02 * c)",
+        "formula_note": "The formula multiplies the nominal capacity (a) by the current charge fraction (b/100) and reduces it by a linear degradation of 2% per year (0.02 * c). The result is the usable energy in Wh; dividing by 1000 yields kWh. This gives a quick, physics‑based estimate of real‑world range.",
+        "key_factors": [
+          "Battery capacity determines the maximum energy store.",
+          "Age (years) drives capacity loss through chemical degradation.",
+          "Current charge percentage reflects how much of the remaining capacity is available."
+        ],
+        "js_body": "function calculate() {\n  const cap = parseFloat(inputs.a.value);\n  const perc = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if (isNaN(cap) || isNaN(perc) || isNaN(years)) { showError('All inputs must be numbers.'); return; }\n  if (cap <= 0) { showError('Capacity must be greater than zero.'); return; }\n  const degradation = 0.02 * years;\n  if (degradation >= 1) { showError('Battery likely fully degraded.'); return; }\n  const socWh = cap * (perc / 100) * (1 - degradation);\n  const remainingKWh = socWh / 1000;\n  const degradationPct = (degradation * 100).toFixed(1) + '%';\n  const primaryStr = fmtMoney(socWh) + ' Wh';\n  const secondaryStr = fmtMoney(remainingKWh) + ' kWh';\n  const ratioStr = degradationPct;\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Mid‑Life Sedan",
+            "body": "A 50 kWh battery (50 000 Wh) at 75% charge after 3 years yields SOC = 50 000 × 0.75 × (1‑0.06) = 35 250 Wh (35.3 kWh). Degradation is 6%."
+          },
+          {
+            "heading": "Scenario 2 – Older Compact EV",
+            "body": "A 40 kWh pack at 60% after 7 years gives SOC = 40 000 × 0.60 × (1‑0.14) = 20 640 Wh (20.6 kWh). Degradation rises to 14%, reducing usable range."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does temperature affect the State of Charge calculation?",
+            "a": "Temperature changes battery internal resistance, which can temporarily lower usable capacity. The SOC formula assumes nominal conditions; extreme cold or heat may require adjustments."
+          },
+          {
+            "q": "Why is degradation modeled as a linear 2% per year?",
+            "a": "Most lithium‑ion packs lose roughly 1‑2% capacity annually under normal use. Linear approximation offers a simple yet realistic estimate for most drivers."
+          },
+          {
+            "q": "Can I use this calculator for a battery that has been replaced?",
+            "a": "Yes, reset the \"Years Since First Use\" to the age of the new pack. The formula will then apply the degradation based on the new battery's lifespan."
+          },
+          {
+            "q": "Is the result in kWh or Wh?",
+            "a": "The primary output shows energy in Watt‑hours (Wh); the secondary output converts it to kilowatt‑hours (kWh) for easier range estimation."
+          }
+        ]
+      }
+    },
+    {
+      "id": 543,
+      "category": "Automotive & Electric Vehicles",
+      "title": "EV Charging Session Energy Calculator",
+      "slug": "ev-charging-session-energy-calculator",
+      "spec": {
+        "seo_title": "EV Charging Session Energy Calculator – Compute kWh & Cost Fast",
+        "meta_description": "Enter charger power, session length, and electricity rate to instantly see total kWh delivered, cost, and energy‑per‑dollar. Quick, accurate results.",
+        "subtitle": "Accurately estimate the energy transferred and cost of any EV charging session in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Charging Power (kW)",
+            "default": "7.5",
+            "unit": "kW"
+          },
+          {
+            "id": "b",
+            "label": "Session Duration (hours)",
+            "default": "2",
+            "unit": "h"
+          },
+          {
+            "id": "c",
+            "label": "Electricity Rate ($/kWh)",
+            "default": "0.13",
+            "unit": "$/kWh"
+          }
+        ],
+        "primary_label": "Total Energy Delivered (kWh)",
+        "secondary_label": "Total Cost ($)",
+        "ratio_label": "Energy per Dollar (kWh/$)",
+        "formula": "Energy_kWh = a * b; Cost_$ = Energy_kWh * c; Ratio_kWh_per_$ = Energy_kWh / Cost_$",
+        "formula_note": "The calculator multiplies charger power (kW) by session duration (h) to get energy in kilowatt‑hours. That energy is then multiplied by the electricity rate to produce the monetary cost. Finally, dividing energy by cost yields the efficiency metric kWh per dollar, showing how much energy you get for each dollar spent.",
+        "key_factors": [
+          "Charging power level (kW) directly scales energy transferred.",
+          "Length of the charging session determines total kWh delivered.",
+          "Local electricity price ($/kWh) influences the session cost."
+        ],
+        "js_body": "function calculate(){\n  const p = parseFloat(inputs.a.value);\n  const t = parseFloat(inputs.b.value);\n  const rate = parseFloat(inputs.c.value);\n  if(isNaN(p)||isNaN(t)||isNaN(rate)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(t===0){\n    showError('Session duration cannot be zero.');\n    return;\n  }\n  const energy = p * t; // kWh\n  const cost = energy * rate; // $\n  if(cost===0){\n    showError('Cost calculation resulted in zero, check the electricity rate.');\n    return;\n  }\n  const ratio = energy / cost; // kWh per $\n  const primaryStr = energy.toFixed(2) + ' kWh';\n  const secondaryStr = fmtMoney(cost);\n  const ratioStr = ratio.toFixed(2) + ' kWh/$';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Home charger at 7.5 kW for 2 h, rate $0.13/kWh",
+            "body": "Energy = 7.5 kW × 2 h = 15 kWh. Cost = 15 kWh × $0.13 = $1.95. You receive 7.69 kWh per dollar spent."
+          },
+          {
+            "heading": "Scenario 2: Fast charger at 50 kW for 0.5 h, rate $0.30/kWh",
+            "body": "Energy = 50 kW × 0.5 h = 25 kWh. Cost = 25 kWh × $0.30 = $7.50. The efficiency drops to 3.33 kWh per dollar, showing higher rates reduce value."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does charger power affect the energy calculation?",
+            "a": "Charger power (kW) is multiplied by session time, so higher power linearly increases total kWh delivered."
+          },
+          {
+            "q": "Can I use this calculator for DC fast charging?",
+            "a": "Yes—just enter the DC charger’s rated kW and the actual session duration; the formula remains the same."
+          },
+          {
+            "q": "What if my electricity rate is in cents per kWh?",
+            "a": "Convert cents to dollars (e.g., 13 ¢ = 0.13 $) before entering the rate to keep the cost calculation accurate."
+          },
+          {
+            "q": "Why does the ratio sometimes exceed 10 kWh/$?",
+            "a": "When the electricity rate is very low, each dollar buys more energy, pushing the kWh/$ ratio higher."
+          }
+        ]
+      }
+    },
+    {
+      "id": 544,
+      "category": "Automotive & Electric Vehicles",
+      "title": "EV Battery Usable Capacity Calculator",
+      "slug": "ev-battery-usable-capacity-calculator",
+      "spec": {
+        "seo_title": "Calculate EV Battery Usable Capacity – Save $/kWh in 2026",
+        "meta_description": "Enter your EV’s nominal kWh, annual degradation % and age to instantly see remaining usable capacity and efficiency loss.",
+        "subtitle": "Instantly compute how much of your EV’s original battery pack remains usable after years of wear.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Nominal Battery Capacity",
+            "default": "75",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Annual Degradation Rate",
+            "default": "2.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Battery Age",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Usable Capacity (kWh)",
+        "secondary_label": "Degradation Loss (kWh)",
+        "ratio_label": "Usable % of Nominal",
+        "formula": "usable = a * (1 - (b/100) * c)",
+        "formula_note": "The calculator multiplies the nominal capacity (a) by the remaining health factor, which is one minus the cumulative degradation (annual rate b times years c). The result is the usable kilowatt‑hours left in the pack; a negative result indicates the battery would be fully depleted by the assumed wear.",
+        "key_factors": [
+          "Depth of discharge limits usable energy per charge cycle",
+          "Operating temperature accelerates chemical aging",
+          "Fast‑charging frequency increases degradation rate"
+        ],
+        "js_body": "function calculate(){\n  const A = parseFloat(inputs.a.value);\n  const B = parseFloat(inputs.b.value);\n  const C = parseFloat(inputs.c.value);\n  if (isNaN(A) || isNaN(B) || isNaN(C)) {\n    return showError('Please enter valid numbers for all fields');\n  }\n  if (C < 0) {\n    return showError('Battery age cannot be negative');\n  }\n  const usable = A * (1 - (B / 100) * C);\n  if (usable < 0) {\n    return showError('Degradation exceeds nominal capacity');\n  }\n  const loss = A - usable;\n  const ratio = (usable / A) * 100;\n  const primaryStr = fmtMoney(usable) + ' kWh';\n  const secondaryStr = fmtMoney(loss) + ' kWh';\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 75 kWh pack, 2.5%/yr, 5 years old",
+            "body": "After 5 years the usable capacity is 75 × (1‑0.025 × 5)=62.5 kWh. The pack has lost 12.5 kWh, which is 16.67% of the original capacity."
+          },
+          {
+            "heading": "Scenario 2 – 60 kWh pack, 3%/yr, 8 years old",
+            "body": "Usable capacity drops to 60 × (1‑0.03 × 8)=36 kWh, a loss of 24 kWh or 40% of the nominal rating, showing how higher degradation and age shrink range."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the annual degradation rate determined for my EV?",
+            "a": "Manufacturers publish typical % loss per year (often 1‑3%). Real‑world rates depend on climate, charging habits, and mileage."
+          },
+          {
+            "q": "Does depth of discharge affect the calculation?",
+            "a": "The basic formula assumes a fixed average depth of discharge; deeper cycles accelerate degradation, effectively raising the % rate used."
+          },
+          {
+            "q": "Can I use this calculator for a battery that’s been replaced?",
+            "a": "Yes—enter the new pack’s nominal capacity and reset the age to zero; the same formula applies to any lithium‑ion EV battery."
+          },
+          {
+            "q": "Why does the result sometimes exceed 100%?",
+            "a": "If the entered degradation rate is zero or negative, the formula yields a usable capacity equal to or greater than the nominal value, which indicates no wear or an input error."
+          }
+        ]
+      }
+    },
+    {
+      "id": 545,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Electric Vehicle Trip Energy Consumption Calculator",
+      "slug": "electric-vehicle-trip-energy-consumption-calculator",
+      "spec": {
+        "seo_title": "Calculate EV Trip Energy & Cost in 3 Steps – Save Up to $50",
+        "meta_description": "Instantly estimate your electric car's trip energy use and cost. Enter distance, efficiency and electricity price to see savings now.",
+        "subtitle": "Accurately predict how much electricity and money your EV will consume on any planned journey.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Trip distance",
+            "default": "200",
+            "unit": "km"
+          },
+          {
+            "id": "b",
+            "label": "Vehicle efficiency",
+            "default": "15",
+            "unit": "kWh/100km"
+          },
+          {
+            "id": "c",
+            "label": "Electricity price",
+            "default": "0.13",
+            "unit": "$/kWh"
+          }
+        ],
+        "primary_label": "Total Trip Cost",
+        "secondary_label": "Total Energy Used",
+        "ratio_label": "Cost per km",
+        "formula": "totalCost = (a * b / 100) * c",
+        "formula_note": "The calculator multiplies the trip distance (a) by the vehicle's energy consumption per 100 km (b), divides by 100 to get kWh for the whole trip, and then multiplies by the electricity price (c) to obtain the total cost. The resulting cost divided by distance gives the cost per kilometre, useful for budgeting.",
+        "key_factors": [
+          "Trip distance directly scales total energy demand.",
+          "Vehicle efficiency (kWh/100 km) varies with speed, terrain and driving style.",
+          "Local electricity price determines the monetary cost of the consumed energy."
+        ],
+        "js_body": "function calculate(){\n  const d = parseFloat(inputs.a.value);\n  const e = parseFloat(inputs.b.value);\n  const p = parseFloat(inputs.c.value);\n  if(isNaN(d)||isNaN(e)||isNaN(p)||d<=0||e<=0||p<0){\n    showError('Please enter positive numbers for all fields.');\n    return;\n  }\n  const energy = d * e / 100; // kWh\n  const cost = energy * p; // $\n  if(isNaN(cost) || !isFinite(cost)){\n    showError('Calculation error, check inputs.');\n    return;\n  }\n  const costPerKm = cost / d;\n  const primaryStr = fmtMoney(cost);\n  const secondaryStr = energy.toFixed(2) + ' kWh';\n  const ratioStr = fmtMoney(costPerKm) + '/km';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 250 km commute with 16 kWh/100 km efficiency",
+            "body": "Using a 250 km distance, 16 kWh/100 km efficiency and $0.13/kWh price, the calculator shows 40 kWh consumed, costing $5.20, which equals $0.021/km."
+          },
+          {
+            "heading": "Scenario 2 – Long highway trip with higher efficiency",
+            "body": "For a 600 km trip at 13 kWh/100 km and $0.15/kWh, energy use is 78 kWh, total cost $11.70, or $0.0195 per kilometre, slightly cheaper per km than the shorter trip."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does driving speed affect the vehicle efficiency used in the calculator?",
+            "a": "Higher speeds usually increase aerodynamic drag, raising kWh/100 km. Adjust the efficiency input to reflect your typical speed for a more accurate estimate."
+          },
+          {
+            "q": "Can I use this calculator for trips that include charging stops?",
+            "a": "Yes, treat each leg separately, sum the energy and cost, or input the total distance and an average efficiency that accounts for stop‑and‑go conditions."
+          },
+          {
+            "q": "Does the calculator consider regenerative braking?",
+            "a": "Regenerative braking reduces net energy use, effectively lowering the efficiency figure. Use a lower kWh/100 km value if your EV recovers significant energy."
+          },
+          {
+            "q": "What if my electricity price varies by time of day?",
+            "a": "Enter the average price you expect to pay for the trip. For precise budgeting, calculate separate costs for each price tier and add them together."
+          }
+        ]
+      }
+    },
+    {
+      "id": 546,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Regenerative Braking Energy Recovery Estimator",
+      "slug": "regenerative-braking-energy-recovery-estimator",
+      "spec": {
+        "seo_title": "Save $1,200/yr with Regenerative Braking Calculator",
+        "meta_description": "Estimate yearly energy recovered and cost savings from regenerative braking. Enter vehicle mass, efficiency, and mileage to see real savings.",
+        "subtitle": "Calculate how much kinetic energy your EV recovers each year and the dollar value of that energy.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Vehicle mass (kg)",
+            "default": "1500",
+            "unit": "kg"
+          },
+          {
+            "id": "b",
+            "label": "Regenerative efficiency (%)",
+            "default": "70",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Annual mileage (km)",
+            "default": "15000",
+            "unit": "km"
+          }
+        ],
+        "primary_label": "Annual Energy Recovered (kWh)",
+        "secondary_label": "Annual Cost Savings ($)",
+        "ratio_label": "Recovery Efficiency (%)",
+        "formula": "E_kWh = (0.5 * a * 8.33^2 * (b/100) * c) / 3.6e6",
+        "formula_note": "The formula assumes one full stop per kilometre at an average speed of 30 km/h (8.33 m/s). 0.5·m·v² gives the kinetic energy per stop, multiplied by efficiency and mileage, then divided by 3.6 MJ per kWh to convert joules to kilowatt‑hours.",
+        "key_factors": [
+          "Vehicle mass – heavier cars store more kinetic energy per brake event.",
+          "Regenerative efficiency – higher % means more of that energy is captured.",
+          "Driving pattern – more stops per kilometre increase total recovered energy."
+        ],
+        "js_body": "function calculate() {\n  const m = parseFloat(inputs.a.value);\n  const eff = parseFloat(inputs.b.value);\n  const km = parseFloat(inputs.c.value);\n  if (isNaN(m) || isNaN(eff) || isNaN(km)) { showError('Please enter valid numbers.'); return; }\n  if (eff === 0) { showError('Efficiency cannot be zero.'); return; }\n  const v = 8.33; // avg speed m/s (30 km/h)\n  const joules = 0.5 * m * Math.pow(v, 2) * (eff/100) * km;\n  const kWh = joules / 3.6e6;\n  const costPerkWh = 0.13; // average electricity price $/kWh\n  const savings = kWh * costPerkWh;\n  const primaryStr = kWh.toFixed(2) + ' kWh';\n  const secondaryStr = fmtMoney(savings);\n  const ratioStr = eff.toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Compact EV",
+            "body": "A 1200 kg car with 65 % efficiency traveling 12,000 km/year recovers about 1.03 kWh per km, totaling ~12,360 kWh annually, which equals roughly $1,606 in electricity savings."
+          },
+          {
+            "heading": "Scenario 2 – Heavy SUV",
+            "body": "A 2000 kg SUV at 75 % efficiency covering 20,000 km/year recovers ~1.84 kWh per km, yielding ~36,800 kWh per year and about $4,784 in cost savings."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the average speed of 30 km/h chosen?",
+            "a": "30 km/h reflects typical city driving where most regenerative braking occurs. Adjusting speed changes the kinetic energy proportionally to v²."
+          },
+          {
+            "q": "Can I use a different electricity price?",
+            "a": "Yes, replace the $0.13/kWh constant in the script with your local rate to get accurate cost savings."
+          },
+          {
+            "q": "Does the calculator account for downhill coasting?",
+            "a": "No, it assumes a full stop per kilometre. Downhill coasting reduces braking events, so actual recovery may be lower."
+          },
+          {
+            "q": "Is battery degradation considered?",
+            "a": "Battery wear isn’t included; the model only estimates energy recovered, not long‑term battery health impacts."
+          }
+        ]
+      }
+    },
+    {
+      "id": 547,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Portable Power Station EV Backup Runtime Calculator",
+      "slug": "portable-power-station-ev-backup-runtime-calculator",
+      "spec": {
+        "seo_title": "Calculate EV Backup Runtime – Up to 10 h from a 5 kWh Power Station",
+        "meta_description": "Instantly compute how many hours your portable power station can run an EV charger. Enter capacity, charger power and DoD for precise backup runtime.",
+        "subtitle": "Quickly estimate how long a portable power station will keep an electric vehicle charging during an outage.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Power Station Capacity",
+            "default": "5000",
+            "unit": "Wh"
+          },
+          {
+            "id": "b",
+            "label": "EV Charger Power",
+            "default": "7.5",
+            "unit": "kW"
+          },
+          {
+            "id": "c",
+            "label": "Depth of Discharge (DoD)",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Backup Runtime (hours)",
+        "secondary_label": "Usable Energy (Wh)",
+        "ratio_label": "Runtime per kW (h/kW)",
+        "formula": "(a * (c / 100)) / (b * 1000)",
+        "formula_note": "The calculator first converts the desired depth of discharge into usable energy (Wh) by multiplying the station's total capacity by DoD/100. It then divides that usable energy by the charger’s power in watts (kW × 1000) to obtain runtime in hours. The result shows how long the EV can charge before the station reaches the chosen DoD.",
+        "key_factors": [
+          "Total stored energy of the portable power station (Wh).",
+          "Power draw of the EV charger (kW).",
+          "Chosen depth of discharge, which limits how much of the battery is used."
+        ],
+        "js_body": "function calculate() {\n  const cap = parseFloat(inputs.a.value);\n  const power = parseFloat(inputs.b.value);\n  const dod = parseFloat(inputs.c.value);\n  if (isNaN(cap) || isNaN(power) || isNaN(dod) || power === 0) {\n    showError('Please enter valid numbers and ensure charger power is not zero.');\n    return;\n  }\n  const usableWh = cap * (dod / 100);\n  const runtimeH = usableWh / (power * 1000);\n  const primaryStr = fmtMoney(runtimeH.toFixed(2)) + ' h';\n  const secondaryStr = fmtMoney(usableWh.toFixed(0)) + ' Wh';\n  const ratioStr = fmtMoney((runtimeH / power).toFixed(2)) + ' h/kW';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5 kWh station, 7.5 kW charger, 10% DoD",
+            "body": "With a 5,000 Wh station, using only 10% depth of discharge yields 500 Wh usable energy. Dividing by a 7.5 kW charger (7,500 W) gives a backup runtime of about 0.07 h (≈4 minutes)."
+          },
+          {
+            "heading": "Scenario 2 – 10 kWh station, 3 kW charger, 80% DoD",
+            "body": "A 10,000 Wh station at 80% DoD provides 8,000 Wh. At a 3 kW charger (3,000 W) the runtime extends to 2.67 h, roughly 2 hours 40 minutes, illustrating the impact of higher capacity and lower charger power."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does depth of discharge affect runtime?",
+            "a": "DoD determines the portion of the battery you allow to be used. A lower DoD preserves battery life but reduces usable energy, shortening runtime."
+          },
+          {
+            "q": "Can I use the calculator for AC home chargers?",
+            "a": "Yes, just enter the charger’s power rating in kW. The formula works for any constant‑power load."
+          },
+          {
+            "q": "Why is the charger power converted to watts?",
+            "a": "Because the station capacity is in watt‑hours, both values must share the same unit. Multiplying kW by 1,000 converts it to watts for a correct division."
+          },
+          {
+            "q": "Is the runtime linear with capacity?",
+            "a": "Assuming constant charger power and a fixed DoD, runtime scales directly with capacity. Doubling the station’s Wh roughly doubles the backup hours."
+          }
+        ]
+      }
+    },
+    {
+      "id": 548,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Electric Motorcycle Running Cost Calculator",
+      "slug": "electric-motorcycle-running-cost-calculator",
+      "spec": {
+        "seo_title": "Calculate Electric Motorcycle Cost – Save $500 in 3 Years",
+        "meta_description": "Quickly estimate your electric motorcycle’s total ownership cost over years, including electricity and depreciation, to see real savings.",
+        "subtitle": "Estimate the full cost of owning an electric motorcycle over a chosen period with just three inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Purchase Price",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Electricity Cost (% of price)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Ownership Cost",
+        "secondary_label": "Average Annual Cost",
+        "ratio_label": "Electricity Cost Share",
+        "formula": "totalCost = a + (a * b/100) * c",
+        "formula_note": "The formula adds the upfront purchase price (a) to the cumulative electricity expense, which is a percentage (b) of the purchase price applied each year for the ownership period (c). The result is the total cost over the chosen years, while the average annual cost is totalCost/c and the electricity share is ((a*b/100)*c)/totalCost*100.",
+        "key_factors": [
+          "Purchase price determines the base cost of the motorcycle.",
+          "Electricity cost as a percentage reflects local energy rates and usage.",
+          "Ownership period spreads the recurring costs over time."
+        ],
+        "js_body": "function calculate(){\n  var a = parseFloat(inputs.a.value),\n      b = parseFloat(inputs.b.value),\n      c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure period is not zero.');\n    return;\n  }\n  var electricityTotal = a * b/100 * c;\n  var totalCost = a + electricityTotal;\n  var annualCost = totalCost / c;\n  var electricityShare = (electricityTotal/totalCost)*100;\n  var primaryStr = fmtMoney(totalCost);\n  var secondaryStr = fmtMoney(annualCost);\n  var ratioStr = electricityShare.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range bike, moderate electricity cost",
+            "body": "With a $5,000 purchase price, 7.5% annual electricity cost, and a 10‑year ownership, total cost is $8,750, average annual cost $875, and electricity accounts for 43.75% of total spending."
+          },
+          {
+            "heading": "Scenario 2 – Premium bike, low electricity cost",
+            "body": "A $9,000 bike, 5% electricity cost, over 5 years yields a total of $11,250, average $2,250 per year, and electricity makes up 40% of the overall cost."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator treat electricity cost?",
+            "a": "It assumes electricity expense is a fixed percentage of the purchase price each year, reflecting average energy consumption."
+          },
+          {
+            "q": "Can I adjust for maintenance or insurance?",
+            "a": "Add those costs manually to the purchase price or adjust the electricity percentage to approximate total recurring expenses."
+          },
+          {
+            "q": "Why is the ownership period important?",
+            "a": "A longer period spreads the upfront price over more years, lowering the average annual cost but increasing total electricity expense."
+          },
+          {
+            "q": "Is depreciation included?",
+            "a": "Depreciation is implicitly captured by spreading the purchase price over the ownership period; the calculator does not model resale value."
+          }
+        ]
+      }
+    },
+    {
+      "id": 549,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Electric Scooter Charging Cost Calculator",
+      "slug": "electric-scooter-charging-cost-calculator",
+      "spec": {
+        "seo_title": "Calculate Your Electric Scooter Charging Cost in 2026 – Save Up to $200/yr",
+        "meta_description": "Quickly estimate annual charging expenses for any electric scooter. Enter rate, battery size, and mileage to see savings and payback instantly.",
+        "subtitle": "Accurately compute yearly electricity costs, cost per km, and payback period for your electric scooter.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Electricity Rate ($/kWh)",
+            "default": "0.13",
+            "unit": "$/kWh"
+          },
+          {
+            "id": "b",
+            "label": "Battery Capacity (Wh)",
+            "default": "500",
+            "unit": "Wh"
+          },
+          {
+            "id": "c",
+            "label": "Annual Riding Distance (km)",
+            "default": "3000",
+            "unit": "km"
+          }
+        ],
+        "primary_label": "Annual Charging Cost",
+        "secondary_label": "Cost per km",
+        "ratio_label": "Payback Period (years)",
+        "formula": "primary = (c * 20 / 1000) * a; secondary = primary / c; ratio = 1200 / primary;",
+        "formula_note": "The calculator assumes an average consumption of 20 Wh per km. Annual cost = distance × consumption ÷ 1000 (to convert Wh to kWh) × electricity rate. Cost per km divides that total by distance, and payback period compares a typical scooter price of $1,200 to the yearly charging bill.",
+        "key_factors": [
+          "Local electricity price per kWh",
+          "Average energy consumption of the scooter (≈20 Wh/km)",
+          "Total kilometers ridden each year"
+        ],
+        "js_body": "function calculate(){\n  var rate = parseFloat(inputs.a.value);\n  var capacity = parseFloat(inputs.b.value); // not used directly but kept for future extensions\n  var distance = parseFloat(inputs.c.value);\n  if(isNaN(rate)||isNaN(capacity)||isNaN(distance)||rate<=0||distance<=0){\n    showError('Please enter positive numbers for all fields.');\n    return;\n  }\n  var consumptionPerKm = 20; // Wh/km constant\n  var annualCost = (distance * consumptionPerKm / 1000) * rate;\n  var costPerKm = annualCost / distance;\n  var payback = 1200 / annualCost; // $1,200 average scooter price\n  if(!isFinite(annualCost)||!isFinite(costPerKm)||!isFinite(payback)){\n    showError('Calculation resulted in an invalid number.');\n    return;\n  }\n  var primaryStr = fmtMoney(annualCost) + ' per year';\n  var secondaryStr = fmtMoney(costPerKm) + ' per km';\n  var ratioStr = payback.toFixed(1) + ' years';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n// Attach calculate to input change events elsewhere in the page.",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Urban Rider",
+            "body": "With a $0.13/kWh rate, a 500 Wh battery and 3,000 km ridden annually, the calculator shows an annual charging cost of $78, which is $0.03 per km and a payback period of about 15.4 years."
+          },
+          {
+            "heading": "Scenario 2 – High‑Rate Region",
+            "body": "If the electricity rate rises to $0.30/kWh while distance stays 3,000 km, annual cost jumps to $180, cost per km becomes $0.06, and the payback period drops to 6.7 years."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle different scooter efficiencies?",
+            "a": "It uses a default 20 Wh/km, which matches most 250 W‑motor scooters. Adjust the consumption constant in the code for models that differ."
+          },
+          {
+            "q": "Can I include charging losses in the estimate?",
+            "a": "Yes—multiply the consumption per km by 1.1 (10 % loss) in the formula to account for charger inefficiency."
+          },
+          {
+            "q": "What if my electricity bill is tiered?",
+            "a": "Enter the average blended rate (total cost ÷ total kWh) as the electricity rate; the calculator works with any average value."
+          },
+          {
+            "q": "Is the $1,200 scooter price fixed?",
+            "a": "The $1,200 figure is a typical market average used for payback calculations; replace it in the JS code if your scooter costs more or less."
           }
         ]
       }
