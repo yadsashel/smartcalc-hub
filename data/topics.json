@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 534,
-      "category": "Automotive & Electric Vehicles",
-      "title": "EV Battery Replacement Cost Estimator"
-    },
-    {
-      "id": 535,
-      "category": "Automotive & Electric Vehicles",
-      "title": "EV Charging Efficiency Loss Calculator"
-    },
-    {
-      "id": 536,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Electricity Cost per Kilometer Calculator"
-    },
-    {
-      "id": 537,
-      "category": "Automotive & Electric Vehicles",
-      "title": "EV vs Gasoline Break-Even Mileage Calculator"
-    },
-    {
-      "id": 538,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Electric Vehicle Incentive Savings Calculator"
-    },
-    {
-      "id": 539,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Solar-Powered EV Charging Savings Calculator"
-    },
-    {
-      "id": 540,
-      "category": "Automotive & Electric Vehicles",
-      "title": "EV Charger Installation Cost Estimator"
-    },
-    {
-      "id": 541,
-      "category": "Automotive & Electric Vehicles",
-      "title": "EV Home Charger Circuit Load Calculator"
-    },
-    {
       "id": 542,
       "category": "Automotive & Electric Vehicles",
       "title": "EV Battery State of Charge Calculator"
@@ -29063,6 +29023,566 @@
           {
             "q": "Why does the calculator cap loss at 100 %?",
             "a": "A battery cannot lose more than its full capacity; values beyond 100 % would be physically impossible and are blocked to avoid division‑by‑zero errors."
+          }
+        ]
+      }
+    },
+    {
+      "id": 534,
+      "category": "Automotive & Electric Vehicles",
+      "title": "EV Battery Replacement Cost Estimator",
+      "slug": "ev-battery-replacement-cost-estimator",
+      "spec": {
+        "seo_title": "EV Battery Replacement Cost Calculator – Save $2,000",
+        "meta_description": "Quickly estimate your electric vehicle's battery replacement expense using price, annual degradation, and ownership years. Get clear cost breakdown now!",
+        "subtitle": "Accurately forecast the total cost of replacing your EV battery based on price, degradation rate, and ownership period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Battery Pack Price",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Degradation Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Planned Ownership Duration",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Replacement Cost",
+        "secondary_label": "Annual Depreciation Cost",
+        "ratio_label": "Degradation Cost per Year",
+        "formula": "primary = a * (b/100) * c",
+        "formula_note": "The estimator multiplies the current battery price (a) by the cumulative degradation over the ownership period (b% per year times c years). This yields the total amount you can expect to spend on a replacement. Dividing by c gives the average yearly depreciation, which is useful for budgeting.",
+        "key_factors": [
+          "Battery pack price variations across manufacturers",
+          "Annual capacity loss percentage due to usage and climate",
+          "Length of ownership before a replacement is needed"
+        ],
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numeric values and ensure years > 0.');\n    return;\n  }\n  var primary = a * (b / 100) * c;\n  var secondary = primary / c;\n  var ratio = b + \"% per year\";\n  var primaryStr = fmtMoney(primary);\n  var secondaryStr = fmtMoney(secondary);\n  var ratioStr = ratio;\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑range EV, 5‑year ownership",
+            "body": "With a $5,000 battery, 7.5% annual degradation, and a 5‑year plan, the estimator gives a replacement cost of $1,875, an annual depreciation of $375, and a degradation cost of 7.5% per year."
+          },
+          {
+            "heading": "Scenario 2: Luxury EV, 12‑year ownership",
+            "body": "A $9,000 battery, 6% degradation, and 12 years result in a $6,480 total cost, $540 yearly depreciation, and a 6% per‑year degradation rate, showing higher long‑term expense despite lower annual loss."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the degradation rate determined?",
+            "a": "Manufacturers publish typical capacity loss per year; owners can also track real‑world data via onboard diagnostics."
+          },
+          {
+            "q": "Does this calculator account for warranty coverage?",
+            "a": "No; it provides raw cost estimates. Subtract any warranty reimbursement to get net out‑of‑pocket expense."
+          },
+          {
+            "q": "Can I use this for a used EV battery price?",
+            "a": "Yes, replace the current battery price (a) with the market price of a refurbished pack for a realistic estimate."
+          },
+          {
+            "q": "Why is the ratio expressed as a percentage?",
+            "a": "The ratio reflects the annual degradation percentage, helping users understand how quickly capacity erodes each year."
+          }
+        ]
+      }
+    },
+    {
+      "id": 535,
+      "category": "Automotive & Electric Vehicles",
+      "title": "EV Charging Efficiency Loss Calculator",
+      "slug": "ev-charging-efficiency-loss-calculator",
+      "spec": {
+        "seo_title": "Calculate EV Charging Energy Loss – Save Up to $500/yr",
+        "meta_description": "Instantly compute annual and total energy loss from EV charging inefficiency. Quick, accurate results help you cut costs and boost range.",
+        "subtitle": "Estimate how much usable energy you lose each year due to charging inefficiency.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Battery Capacity (kWh)",
+            "default": "75",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Charging Efficiency",
+            "default": "90",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Use",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Energy Loss (kWh)",
+        "secondary_label": "Cumulative Loss (kWh)",
+        "ratio_label": "Loss Percentage (%)",
+        "formula": "annualLoss = a * (1 - b/100) * 250; cumulativeLoss = annualLoss * c; lossPercent = (1 - b/100) * 100",
+        "formula_note": "The calculator assumes 250 full charge‑discharge cycles per year. Annual loss equals battery capacity multiplied by the inefficiency fraction and cycle count. Cumulative loss scales the annual figure by the number of years, while lossPercent shows the inefficiency as a percentage.",
+        "key_factors": [
+          "Battery capacity determines the absolute amount of energy at stake.",
+          "Charging efficiency reflects converter and thermal losses during each charge.",
+          "Number of cycles per year (fixed at 250) drives total energy throughput."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){\n    showError('Please enter valid numbers and a non‑zero efficiency.');\n    return;\n  }\n  const inefficiency = 1 - b/100;\n  const annualLoss = a * inefficiency * 250; // kWh per year\n  const cumulativeLoss = annualLoss * c; // kWh over years\n  const lossPercent = inefficiency * 100; // %\n  const primaryStr = fmtMoney(annualLoss) + ' kWh/yr';\n  const secondaryStr = fmtMoney(cumulativeLoss) + ' kWh';\n  const ratioStr = lossPercent.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n// attach calculate to input change events as needed",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 75 kWh battery, 90 % efficiency, 5 years",
+            "body": "With a 75 kWh pack and 90 % charging efficiency, the model predicts an annual loss of 1875 kWh (≈$225 at $0.12/kWh) and a cumulative loss of 9375 kWh over 5 years, representing a 10 % inefficiency."
+          },
+          {
+            "heading": "Scenario 2 – 60 kWh battery, 85 % efficiency, 8 years",
+            "body": "A smaller 60 kWh battery at 85 % efficiency loses 2190 kWh each year. Over 8 years the total loss reaches 17 520 kWh, and the loss percentage rises to 15 %."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the calculator use 250 cycles per year?",
+            "a": "250 cycles approximate a typical daily commute plus occasional longer trips, reflecting average EV usage patterns."
+          },
+          {
+            "q": "Can I change the cycle count?",
+            "a": "The current spec fixes cycles at 250 for simplicity, but you can adjust the formula in the JS to match your driving habits."
+          },
+          {
+            "q": "Does the loss include battery degradation?",
+            "a": "No. This tool isolates charging‑efficiency loss only; long‑term degradation should be modeled separately."
+          },
+          {
+            "q": "How accurate is the $ cost estimate?",
+            "a": "Cost is derived from a generic electricity price of $0.12/kWh; replace it with your local rate for precise savings."
+          }
+        ]
+      }
+    },
+    {
+      "id": 536,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Electricity Cost per Kilometer Calculator",
+      "slug": "electricity-cost-per-kilometer-calculator",
+      "spec": {
+        "seo_title": "Electricity Cost per Kilometer Calculator: 2026 EV Savings",
+        "meta_description": "Calculate exact EV electricity cost per km. Compare gas savings, optimize charging rates, and maximize your electric vehicle budget instantly.",
+        "subtitle": "Determine the precise operational cost of your electric vehicle per kilometer to optimize charging strategies and compare fuel efficiency.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Electricity Rate",
+            "default": "0.15",
+            "unit": "$/kWh"
+          },
+          {
+            "id": "b",
+            "label": "Vehicle Efficiency",
+            "default": "18",
+            "unit": "kWh/100km"
+          },
+          {
+            "id": "c",
+            "label": "Distance Traveled",
+            "default": "100",
+            "unit": "km"
+          }
+        ],
+        "primary_label": "Total Electricity Cost",
+        "secondary_label": "Cost per Kilometer",
+        "ratio_label": "Energy Consumption",
+        "formula": "Total Cost = (Distance / 100) * (Efficiency / 100) * Rate; Cost/km = Total Cost / Distance",
+        "formula_note": "The formula calculates total energy consumption by scaling the vehicle's efficiency (kWh per 100km) to the actual distance traveled. This energy amount is then multiplied by the local electricity rate to determine the total monetary cost. Dividing the total cost by the distance yields the precise cost per kilometer.",
+        "key_factors": [
+          "Local utility electricity rates vary significantly by region and time-of-use plans.",
+          "Vehicle aerodynamics and tire pressure directly impact kWh consumption per 100km.",
+          "Charging efficiency losses (typically 10-15%) due to heat and AC/DC conversion."
+        ],
+        "js_body": "const rate = parseFloat(inputs.a.value);\nconst eff = parseFloat(inputs.b.value);\nconst dist = parseFloat(inputs.c.value);\n\nif (isNaN(rate) || isNaN(eff) || isNaN(dist)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (dist <= 0) {\n  showError('Distance must be greater than zero.');\n  return;\n}\n\nconst energyKwh = (dist / 100) * eff;\nconst totalCost = energyKwh * rate;\nconst costPerKm = totalCost / dist;\n\nconst primaryStr = fmtMoney(totalCost);\nconst secondaryStr = fmtMoney(costPerKm);\nconst ratioStr = energyKwh.toFixed(2) + ' kWh';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Commute: 50km at $0.15/kWh",
+            "body": "For a vehicle using 18 kWh/100km, driving 50km consumes 9.0 kWh. At a rate of $0.15/kWh, the total cost is $1.35, resulting in a cost of $0.027 per kilometer."
+          },
+          {
+            "heading": "Long Haul: 500km at $0.25/kWh",
+            "body": "Driving 500km with the same 18 kWh/100km efficiency requires 90.0 kWh. At a higher rate of $0.25/kWh, the total cost rises to $22.50, or $0.045 per kilometer."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does this compare to gasoline costs?",
+            "a": "Electricity costs per kilometer are typically 50-70% lower than gasoline costs for equivalent distances. This calculator helps quantify that savings based on your specific local rates."
+          },
+          {
+            "q": "Should I include charging losses in the efficiency?",
+            "a": "Yes, for accurate budgeting, use the real-world efficiency from your vehicle's dashboard rather than the theoretical battery capacity. This accounts for the 10-15% loss during AC/DC conversion and heat generation."
+          },
+          {
+            "q": "Does the time of day affect the calculation?",
+            "a": "Yes, if your utility provider offers time-of-use rates, the 'Electricity Rate' input should reflect the specific rate for the time you are charging. Off-peak rates can significantly reduce the cost per kilometer."
+          },
+          {
+            "q": "Is this calculator suitable for hybrid vehicles?",
+            "a": "This calculator is designed for pure electric vehicles. For hybrids, you must calculate the electric portion separately and add the fuel cost for the gasoline engine usage."
+          }
+        ]
+      }
+    },
+    {
+      "id": 537,
+      "category": "Automotive & Electric Vehicles",
+      "title": "EV vs Gasoline Break-Even Mileage Calculator",
+      "slug": "ev-vs-gasoline-break-even-mileage-calculator",
+      "spec": {
+        "seo_title": "Save $3000: EV vs Gasoline Break‑Even Mileage Calculator 2026",
+        "meta_description": "Calculate how many miles per year you need to drive for an electric car to offset its higher purchase price versus a gasoline vehicle. Instant results, clear savings.",
+        "subtitle": "Determine the annual mileage at which an EV’s higher upfront cost is recouped through fuel‑cost savings.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "EV price premium over comparable gasoline car",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual fuel‑cost savings percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Break‑Even Annual Miles",
+        "secondary_label": "Projected Savings Over Horizon",
+        "ratio_label": "Payback Period (years)",
+        "formula": "breakEvenAnnualMiles = a / ((b/100) * 0.12 * c)",
+        "formula_note": "The calculator assumes an average gasoline cost of $0.12 per mile (≈ $3.60/gal at 30 mpg). The savings per mile equal the percentage b of that cost. Dividing the EV price premium (a) by the yearly savings (savings per mile × break‑even miles × c) yields the mileage you must drive each year to break even. The payback period uses a standard 12,000 mi/yr driving pattern.",
+        "key_factors": [
+          "EV purchase‑price premium versus a similar gasoline model.",
+          "Percentage reduction in fuel cost achieved by electricity versus gasoline.",
+          "Length of ownership horizon, which spreads the premium over more years."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and a non‑zero horizon.');\n    return;\n  }\n  const fuelCostPerMile = 0.12; // $ per mile for gasoline\n  const savingsPerMile = (b/100) * fuelCostPerMile;\n  if(savingsPerMile===0){\n    showError('Savings per mile cannot be zero.');\n    return;\n  }\n  const breakEvenAnnualMiles = a / (savingsPerMile * c);\n  const totalSavings = (savingsPerMile * breakEvenAnnualMiles * c) - a;\n  const paybackYears = a / (savingsPerMile * 12000);\n  const primaryStr = fmtMoney(breakEvenAnnualMiles) + ' mi/yr';\n  const secondaryStr = fmtMoney(totalSavings) + ' saved';\n  const ratioStr = paybackYears.toFixed(1) + ' yr';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – $5,000 premium, 7.5% savings, 10‑year horizon",
+            "body": "With a $5,000 price gap and a 7.5% fuel‑cost reduction, the calculator shows a break‑even of about 5,560 mi/yr. Over 10 years you’d save roughly $5,000, and the payback period is ~7.5 years."
+          },
+          {
+            "heading": "Scenario 2 – $3,000 premium, 10% savings, 8‑year horizon",
+            "body": "A smaller $3,000 premium and higher 10% savings lower the break‑even to ~3,125 mi/yr. Total projected savings rise to $4,800, and the EV pays back in just 5.0 years."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the gasoline cost per mile estimated?",
+            "a": "We use a baseline of $0.12 per mile, which reflects a $3.60 per gallon price at 30 mpg. Adjust the percentage savings (b) to reflect your local fuel costs."
+          },
+          {
+            "q": "Can I change the assumed 12,000 mi/yr driving average?",
+            "a": "The payback period uses a fixed 12,000 mi/yr for consistency, but you can manually recalculate by replacing that constant in the formula."
+          },
+          {
+            "q": "What if my EV has lower maintenance costs?",
+            "a": "Maintenance savings are not included in this simple model. Adding them would further reduce the break‑even mileage and payback time."
+          },
+          {
+            "q": "Does the calculator account for electricity rate changes?",
+            "a": "The percentage savings (b) should reflect your expected electricity versus gasoline cost ratio. Update it if you anticipate rate changes."
+          }
+        ]
+      }
+    },
+    {
+      "id": 538,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Electric Vehicle Incentive Savings Calculator",
+      "slug": "electric-vehicle-incentive-savings-calculator",
+      "spec": {
+        "seo_title": "EV Incentive Savings Calculator: Maximize 2026 Tax Credits",
+        "meta_description": "Calculate your exact net EV cost after federal tax credits and state rebates. Save up to $15,000 instantly with this 2026-accurate tool.",
+        "subtitle": "Determine your true out-of-pocket cost by aggregating federal, state, and utility incentives against your selected vehicle price.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Vehicle MSRP ($)",
+            "default": "45000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Federal Tax Credit ($)",
+            "default": "7500",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "State/Local Rebate ($)",
+            "default": "2000",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Net Purchase Price",
+        "secondary_label": "Total Incentives",
+        "ratio_label": "Effective Discount Rate",
+        "formula": "Net Price = MSRP - (Federal Credit + State Rebate); Total Incentives = Federal Credit + State Rebate; Discount Rate = (Total Incentives / MSRP) * 100",
+        "formula_note": "The calculator subtracts the sum of all available incentives from the Manufacturer's Suggested Retail Price to find the net cash price. The effective discount rate expresses the total savings as a percentage of the original sticker price, allowing for easy comparison across different vehicle tiers.",
+        "key_factors": [
+          "Federal eligibility criteria such as battery sourcing and income limits",
+          "State-specific rebate caps and residency requirements",
+          "Dealer add-ons that may reduce the base MSRP for credit calculation"
+        ],
+        "js_body": "const msrp = parseFloat(inputs.a.value);\nconst fed = parseFloat(inputs.b.value);\nconst state = parseFloat(inputs.c.value);\n\nif (isNaN(msrp) || isNaN(fed) || isNaN(state)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (msrp <= 0) {\n  showError('Vehicle MSRP must be greater than zero.');\n  return;\n}\n\nconst totalIncentives = fed + state;\nconst netPrice = msrp - totalIncentives;\nconst discountRate = (totalIncentives / msrp) * 100;\n\nconst primaryStr = fmtMoney(netPrice);\nconst secondaryStr = fmtMoney(totalIncentives);\nconst ratioStr = discountRate.toFixed(2) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Mid-Range SUV with Full Federal Credit",
+            "body": "For a vehicle with a $45,000 MSRP, applying the maximum $7,500 federal credit and a $2,000 state rebate results in a net price of $35,500. This represents a total incentive of $9,500, effectively lowering the sticker price by 21.11%."
+          },
+          {
+            "heading": "Premium Sedan with Limited State Aid",
+            "body": "Consider a $60,000 sedan where the buyer qualifies for the $7,500 federal credit but only a $500 local utility rebate. The total incentives amount to $8,000, bringing the net purchase price down to $52,000, a 13.33% discount off the original MSRP."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does the federal tax credit apply to the MSRP or the final sale price?",
+            "a": "The federal tax credit is a fixed dollar amount, not a percentage of the price. It is subtracted directly from the total cost, provided the vehicle meets specific battery and income eligibility requirements."
+          },
+          {
+            "q": "Can I stack state rebates with the federal tax credit?",
+            "a": "Yes, in most jurisdictions, state and local incentives are additive to the federal credit. However, some states have income caps or specific vehicle lists that may limit eligibility for the local portion."
+          },
+          {
+            "q": "How does the effective discount rate help me compare vehicles?",
+            "a": "The discount rate normalizes the savings across different price points. A $7,500 credit on a $30,000 car is a 25% discount, whereas on a $60,000 car, it is only a 12.5% discount, helping you identify the best value."
+          },
+          {
+            "q": "Are dealer add-ons included in the incentive calculation?",
+            "a": "No, the calculator uses the base MSRP and standard incentives. Dealer add-ons are separate costs that are not typically offset by federal or state rebates, so they should be added to the net price separately."
+          }
+        ]
+      }
+    },
+    {
+      "id": 539,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Solar-Powered EV Charging Savings Calculator",
+      "slug": "solar-powered-ev-charging-savings-calculator",
+      "spec": {
+        "seo_title": "Save $2,500/yr with Solar EV Charging – 2026 Calculator",
+        "meta_description": "Find out how much you’ll save each year and over the system’s life by powering your EV with solar. Enter electricity cost, solar offset % and lifespan.",
+        "subtitle": "Estimate annual and lifetime savings when you charge your electric vehicle using a solar‑powered charger.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Annual Electricity Cost for EV ($)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Solar Energy Offset Percentage (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "System Lifespan (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Savings",
+        "secondary_label": "Total Savings Over Lifespan",
+        "ratio_label": "Effective Savings % per Year",
+        "formula": "primary = a * (b/100); secondary = primary * c; ratio = (secondary / (a * c)) * 100",
+        "formula_note": "The calculator multiplies your annual electricity expense (a) by the solar offset fraction (b/100) to get yearly savings. Those savings are then projected over the system lifespan (c) and expressed as a percentage of the original annual cost for easy comparison.",
+        "key_factors": [
+          "Local electricity rates that determine the baseline cost (a).",
+          "The proportion of charging energy supplied by solar panels (b).",
+          "The expected operational lifespan of the solar‑EV charger system (c)."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numeric values for all fields.');\n    return;\n  }\n  const primary = a * (b / 100);\n  const secondary = primary * c;\n  const ratio = (secondary / (a * c)) * 100;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Mid‑Size EV Owner",
+            "body": "With an annual electricity bill of $5,000, a 7.5% solar offset, and a 10‑year system, the calculator shows $375 saved each year and $3,750 total savings, which equals a 7.5% effective yearly savings rate."
+          },
+          {
+            "heading": "Scenario 2 – High‑Cost Urban Driver",
+            "body": "If the annual cost rises to $8,000 while the solar offset stays at 7.5% for the same 10‑year lifespan, annual savings jump to $600 and total savings reach $6,000, still reflecting a 7.5% yearly savings percentage."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the solar offset percentage affect my savings?",
+            "a": "The offset percentage represents the share of charging energy supplied by solar. A higher % directly increases the dollar amount saved each year."
+          },
+          {
+            "q": "Do I need to include the cost of the solar installation?",
+            "a": "This calculator focuses on operational savings only. To evaluate payback, subtract the upfront solar system cost from the total savings."
+          },
+          {
+            "q": "What if my electricity rates change over time?",
+            "a": "The model assumes a constant annual cost. For variable rates, recalculate with the updated annual figure to see the new savings."
+          },
+          {
+            "q": "Is battery degradation considered in the calculation?",
+            "a": "Battery efficiency loss is not modeled here. Adjust the offset percentage manually if you expect noticeable degradation."
+          }
+        ]
+      }
+    },
+    {
+      "id": 540,
+      "category": "Automotive & Electric Vehicles",
+      "title": "EV Charger Installation Cost Estimator",
+      "slug": "ev-charger-installation-cost-estimator",
+      "spec": {
+        "seo_title": "EV Charger Install Cost Calculator – Find Payback in Minutes",
+        "meta_description": "Quickly estimate your EV charger installation cost, annual savings, and payback period. Enter your budget, savings rate, and lifespan for instant results.",
+        "subtitle": "Estimate total installation expense, projected lifetime savings, and payback ratio for any residential EV charger.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base Installation Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Savings Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Charger Lifetime",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Installation Cost",
+        "secondary_label": "Cumulative Lifetime Savings",
+        "ratio_label": "Savings‑to‑Cost Ratio",
+        "formula": "primary = a; secondary = a * (b/100) * c; ratio = secondary / a",
+        "formula_note": "The primary metric simply echoes the user‑provided base cost. The secondary metric multiplies that cost by the annual savings percentage and the expected lifetime to give total savings. The ratio divides total savings by the initial cost, showing how many times the investment is recovered over its life.",
+        "key_factors": [
+          "Base equipment and labor price (a) drives the upfront expense.",
+          "Local electricity rates and driving habits determine the annual savings percentage (b).",
+          "Projected charger lifespan (c) influences cumulative savings and ROI."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (b === 0) {\n    showError('Savings rate cannot be zero.');\n    return;\n  }\n\n  const primary = a;\n  const secondary = a * (b / 100) * c;\n  const ratio = secondary / a; // equals (b/100)*c\n\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2) + '×';\n\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range Home Charger",
+            "body": "With a $5,000 base cost, a 7.5% annual savings rate, and a 10‑year lifespan, the calculator shows $3,750 total savings and a 0.75× savings‑to‑cost ratio, meaning the investment recovers 75% of its cost over ten years."
+          },
+          {
+            "heading": "Scenario 2 – Premium Fast Charger",
+            "body": "If the base cost rises to $8,000 but the savings rate improves to 12% and the charger lasts 12 years, total savings jump to $11,520 and the ratio climbs to 1.44×, indicating the investment pays back and yields profit within its lifetime."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the annual savings rate calculated?",
+            "a": "It reflects the percentage of your current fuel or electricity expense saved each year by using an EV charger at home. Adjust it based on local rates and driving patterns."
+          },
+          {
+            "q": "Can I include government rebates in the calculation?",
+            "a": "Yes—subtract any rebate amount from the base installation cost (input a) before running the estimator to see the net investment."
+          },
+          {
+            "q": "What if my charger lasts longer than the entered lifetime?",
+            "a": "Extend the \"Charger Lifetime\" input (c) to capture additional years; the cumulative savings will increase proportionally."
+          },
+          {
+            "q": "Does the calculator account for maintenance costs?",
+            "a": "Maintenance is not built in; you can manually add an estimated annual maintenance fee to the base cost or adjust the savings rate accordingly."
+          }
+        ]
+      }
+    },
+    {
+      "id": 541,
+      "category": "Automotive & Electric Vehicles",
+      "title": "EV Home Charger Circuit Load Calculator",
+      "slug": "ev-home-charger-circuit-load-calculator",
+      "spec": {
+        "seo_title": "EV Home Charger Load Calculator – Size Circuit in 3 Steps",
+        "meta_description": "Quickly compute the required amperage and breaker size for your EV home charger. Enter power, voltage, and load factor to get safe, code‑compliant results.",
+        "subtitle": "Determine the exact circuit amperage and appropriate breaker rating for any residential EV charger in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Charger Power (kW)",
+            "default": "7.2",
+            "unit": "kW"
+          },
+          {
+            "id": "b",
+            "label": "Circuit Voltage (V)",
+            "default": "240",
+            "unit": "V"
+          },
+          {
+            "id": "c",
+            "label": "Continuous Load Factor (%)",
+            "default": "125",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Required Circuit Amperage (A)",
+        "secondary_label": "Recommended Breaker Size (A)",
+        "ratio_label": "Load Utilization (%)",
+        "formula": "I = (P_kW * 1000) / V * (LF / 100)",
+        "formula_note": "The formula converts charger power from kilowatts to watts, divides by the circuit voltage to get base current, and then applies the continuous load factor (typically 125%). The resulting amperage is the minimum conductor current; the breaker size is the next standard rating equal to or above this value. Load utilization shows how much of the breaker’s capacity is used.",
+        "key_factors": [
+          "Charger power rating (kW) directly drives current demand.",
+          "Supply voltage determines how current is divided; lower voltage means higher amperage.",
+          "Continuous load factor accounts for NEC requirement that continuous loads be sized at 125% of actual draw."
+        ],
+        "js_body": "function calculate() {\n  const P = parseFloat(inputs.a.value);\n  const V = parseFloat(inputs.b.value);\n  const LF = parseFloat(inputs.c.value);\n  if (isNaN(P) || isNaN(V) || isNaN(LF) || V === 0) {\n    showError('Please enter valid numeric values and ensure voltage is not zero.');\n    return;\n  }\n  // Base current in amps\n  const I = (P * 1000) / V * (LF / 100);\n  // Round up to nearest standard breaker size (15, 20, 25, 30, 40, 50, 60, 70, 80, 100)\n  const standardSizes = [15,20,25,30,40,50,60,70,80,100];\n  let breaker = standardSizes.find(size => size >= I) || standardSizes[standardSizes.length-1];\n  const utilization = (I / breaker) * 100;\n  const primaryStr = fmtMoney(I.toFixed(2)) + ' A';\n  const secondaryStr = breaker + ' A';\n  const ratioStr = utilization.toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 7.2 kW charger on 240 V",
+            "body": "A 7.2 kW charger with a 125 % load factor on a 240 V circuit needs 37.5 A (7.2*1000/240*1.25). The next standard breaker is 40 A, yielding a utilization of 93.8 %."
+          },
+          {
+            "heading": "Scenario 2 – 11 kW charger on 208 V",
+            "body": "An 11 kW charger on a 208 V supply (125 % factor) draws 66.3 A. The calculator recommends an 80 A breaker, resulting in a 82.9 % load utilization, which is safer than a 70 A breaker that would be overloaded."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is a 125 % load factor used for EV chargers?",
+            "a": "The NEC classifies continuous loads as those running for three hours or more. EV charging is considered continuous, so circuits must be sized at 125 % of the actual load to prevent overheating."
+          },
+          {
+            "q": "Can I use a 15 A breaker for a Level 1 charger?",
+            "a": "Yes, a Level 1 charger typically draws 12 A at 120 V, which fits within a 15 A breaker after applying the 125 % factor (15 A)."
+          },
+          {
+            "q": "Do I need a dedicated circuit for my home charger?",
+            "a": "A dedicated circuit is recommended to avoid sharing load with other appliances, ensuring the charger receives the full amperage it requires without tripping the breaker."
+          },
+          {
+            "q": "How do I choose the correct wire gauge?",
+            "a": "Select a wire gauge rated for at least the calculated amperage plus the 125 % factor, following the NEC Table 310.15(B)(16) for copper conductors."
           }
         ]
       }
