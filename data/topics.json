@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 526,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Hybrid vs Gas Car Cost Savings Calculator"
-    },
-    {
-      "id": 527,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Electric Vehicle Total Cost of Ownership Calculator"
-    },
-    {
-      "id": 528,
-      "category": "Automotive & Electric Vehicles",
-      "title": "EV Charging Cost Calculator"
-    },
-    {
-      "id": 529,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Home EV Charging Monthly Cost Estimator"
-    },
-    {
-      "id": 530,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Public EV Charging Cost Comparison Calculator"
-    },
-    {
-      "id": 531,
-      "category": "Automotive & Electric Vehicles",
-      "title": "EV Charging Time Calculator"
-    },
-    {
-      "id": 532,
-      "category": "Automotive & Electric Vehicles",
-      "title": "EV Range Estimator by Battery Capacity"
-    },
-    {
-      "id": 533,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Electric Car Battery Degradation Calculator"
-    },
-    {
       "id": 534,
       "category": "Automotive & Electric Vehicles",
       "title": "EV Battery Replacement Cost Estimator"
@@ -28543,6 +28503,566 @@
           {
             "q": "Does the calculator consider taxes or discounts on fuel?",
             "a": "No, it uses the net price you enter. Include any taxes, rebates, or discounts in the price fields for a realistic result."
+          }
+        ]
+      }
+    },
+    {
+      "id": 526,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Hybrid vs Gas Car Cost Savings Calculator",
+      "slug": "hybrid-vs-gas-car-cost-savings-calculator",
+      "spec": {
+        "seo_title": "Save $3,750 in 10 yrs: Hybrid vs Gas Car Savings Calculator",
+        "meta_description": "Calculate how much you’ll save switching to a hybrid over a gas car in years, fuel costs, and payback time—quick, accurate, no‑guesswork.",
+        "subtitle": "Instantly see total and annual fuel savings plus payback ratio when comparing a hybrid to a conventional gasoline vehicle.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average annual fuel cost (gas)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Hybrid fuel‑savings percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Savings Over Period",
+        "secondary_label": "Annual Savings",
+        "ratio_label": "Payback Ratio (years to recoup $2,000 premium)",
+        "formula": "totalSavings = a * (b/100) * c; annualSavings = a * (b/100); paybackRatio = totalSavings / 2000;",
+        "formula_note": "The calculator multiplies the average annual fuel cost (a) by the hybrid's fuel‑savings percentage (b) to find yearly savings, then scales it by the ownership period (c) for total savings. The payback ratio divides total savings by a typical $2,000 hybrid price premium, showing how many years of ownership recover the extra cost.",
+        "key_factors": [
+          "Annual mileage and fuel price drive the base fuel cost (a).",
+          "Hybrid technology efficiency determines the savings percentage (b).",
+          "Longer ownership periods (c) amplify total monetary benefit."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (c === 0) {\n    showError('Ownership period cannot be zero.');\n    return;\n  }\n  const annualSavings = a * (b / 100);\n  const totalSavings = annualSavings * c;\n  const paybackRatio = totalSavings / 2000; // $2,000 assumed hybrid premium\n  const primaryStr = fmtMoney(totalSavings) + ' total saved';\n  const secondaryStr = fmtMoney(annualSavings) + ' saved per year';\n  const ratioStr = paybackRatio.toFixed(2) + ' yr payback';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Higher mileage, 12‑year ownership",
+            "body": "With a $6,000 annual fuel cost, an 8% hybrid savings, and a 12‑year horizon, the calculator shows $5,760 total saved, $480 saved each year, and a payback ratio of 2.88 years to recoup a $2,000 premium."
+          },
+          {
+            "heading": "Scenario 2: Lower mileage, 8‑year ownership",
+            "body": "If the annual fuel cost is $4,000, the hybrid saves 6%, and you own the car for 8 years, total savings are $1,920, annual savings $240, and the premium is recovered in just 0.96 years."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator treat fluctuating gas prices?",
+            "a": "It uses the user‑provided average annual fuel cost, which should already reflect expected gas price changes. Update the input if prices shift."
+          },
+          {
+            "q": "Can I adjust the assumed hybrid premium?",
+            "a": "The current model uses a standard $2,000 premium. To customize, modify the constant in the JavaScript formula."
+          },
+          {
+            "q": "Does the calculator include maintenance cost differences?",
+            "a": "No, it focuses solely on fuel savings. Maintenance variations can be added as separate inputs if needed."
+          },
+          {
+            "q": "Is the savings percentage (b) realistic for all hybrids?",
+            "a": "The percentage varies by model and driving style; typical hybrids save 5‑10% on fuel. Use the figure that matches your vehicle’s EPA rating."
+          }
+        ]
+      }
+    },
+    {
+      "id": 527,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Electric Vehicle Total Cost of Ownership Calculator",
+      "slug": "electric-vehicle-total-cost-of-ownership-calculator",
+      "spec": {
+        "seo_title": "Calculate EV Total Cost of Ownership in 2026 – Save Up to $5,000",
+        "meta_description": "Instantly compute your electric vehicle's total cost of ownership, annual savings and payback period. Quick, accurate results for smarter buying.",
+        "subtitle": "Accurately estimate the lifetime cost, yearly savings and payback time for any electric vehicle.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Annual Electricity Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Maintenance Savings vs ICE (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Cost of Ownership (TCO)",
+        "secondary_label": "Annual Savings",
+        "ratio_label": "Payback Period",
+        "formula": "TCO = a * c * (1 - b/100); AnnualSavings = a * (b/100); PaybackPeriod = TCO / AnnualSavings",
+        "formula_note": "The calculator multiplies the annual electricity cost (a) by the ownership years (c) to get total energy expense, then reduces it by the maintenance‑savings percentage (b). The resulting TCO is the net cost after savings. Dividing TCO by the yearly savings yields the payback period in years, showing how long it takes to recoup the savings.",
+        "key_factors": [
+          "Electricity price per kWh and driving mileage",
+          "Percentage of maintenance cost saved compared to a gasoline car",
+          "Length of ownership horizon (years)"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){showError('Enter valid numbers');return;}\n  const annualSavings = a * (b/100);\n  const totalCost = a * c * (1 - b/100);\n  if(annualSavings===0){showError('Savings cannot be zero');return;}\n  const payback = totalCost/annualSavings;\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(annualSavings);\n  const ratioStr = payback.toFixed(2)+' yrs';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range EV, 5‑year ownership",
+            "body": "With an annual electricity cost of $4,800, a 10% maintenance saving and a 5‑year horizon, annual savings are $480, total cost is $21,600 and the payback period is 45.00 yrs."
+          },
+          {
+            "heading": "Scenario 2 – Premium EV, 8‑year ownership",
+            "body": "If the annual electricity cost rises to $6,000, maintenance savings improve to 12%, and you keep the car for 8 years, annual savings become $720, total cost $42,240 and the payback period shortens to 58.67 yrs."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the maintenance‑savings percentage affect the TCO?",
+            "a": "A higher percentage reduces the net cost because more expenses are avoided compared to a gasoline car. The formula subtracts this saved amount from the total electricity expense."
+          },
+          {
+            "q": "Can I use this calculator for lease terms?",
+            "a": "Yes, set the ownership horizon (c) to the lease length. The result will reflect the cost over that period, though lease fees are not included."
+          },
+          {
+            "q": "Does the calculator consider resale value?",
+            "a": "No, resale value is omitted for simplicity. Adding a resale estimate would lower the TCO further."
+          },
+          {
+            "q": "What if my electricity cost varies year to year?",
+            "a": "Enter an average annual cost (a). For more precise modeling, run the calculator multiple times with different values and average the outcomes."
+          }
+        ]
+      }
+    },
+    {
+      "id": 528,
+      "category": "Automotive & Electric Vehicles",
+      "title": "EV Charging Cost Calculator",
+      "slug": "ev-charging-cost-calculator",
+      "spec": {
+        "seo_title": "Save Up to $1,200/year with EV Charging Cost Calculator",
+        "meta_description": "Calculate your EV charging expenses over years, factor in electricity price inflation, and discover potential savings instantly.",
+        "subtitle": "Estimate total and yearly EV charging costs while accounting for future electricity price rises.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Annual Charging Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Projected Annual Electricity Price Increase",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Charging Cost",
+        "secondary_label": "Average Annual Cost",
+        "ratio_label": "Inflation Multiplier",
+        "formula": "total = (b==0) ? a*c : a * ((1 + b/100)^c - 1) / (b/100); average = total / c; multiplier = total / (a*c)",
+        "formula_note": "The formula compounds the current annual charging cost (a) by the yearly electricity price increase (b) over the ownership period (c). If the inflation rate is zero, the total cost is simply a multiplied by c. The multiplier shows how much higher the total cost is compared to a flat‑rate scenario.",
+        "key_factors": [
+          "Current annual electricity consumption cost",
+          "Year‑over‑year electricity price inflation",
+          "Length of vehicle ownership"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and a non‑zero ownership period.');\n    return;\n  }\n  const r = b/100;\n  let total;\n  if(r===0){\n    total = a * c;\n  }else{\n    total = a * ((Math.pow(1+r,c) - 1) / r);\n  }\n  const average = total / c;\n  const multiplier = total / (a * c);\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(average);\n  const ratioStr = multiplier.toFixed(2) + '×';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario: $5,000 annual cost, 7.5% inflation, 10‑year ownership",
+            "body": "With a 7.5% yearly price rise, total charging cost ≈ $71,200, average ≈ $7,120 per year, and inflation multiplier ≈ 1.42×."
+          },
+          {
+            "heading": "Scenario: $3,000 annual cost, 3% inflation, 8‑year ownership",
+            "body": "Lower inflation yields total ≈ $28,800, average ≈ $3,600 per year, and multiplier ≈ 1.20×."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle zero inflation?",
+            "a": "If the inflation rate is entered as 0, the formula simplifies to total = annual cost × years, avoiding division by zero."
+          },
+          {
+            "q": "Can I use this calculator for home‑charging only?",
+            "a": "Yes, the inputs represent your total annual charging expense, regardless of where you charge."
+          },
+          {
+            "q": "What if my ownership period changes?",
+            "a": "Adjust the 'Ownership Period' input; the calculator instantly recomputes total, average, and multiplier values."
+          },
+          {
+            "q": "Is the inflation multiplier useful for budgeting?",
+            "a": "The multiplier shows how much more you’ll spend compared to a flat‑rate scenario, helping you plan for future electricity price hikes."
+          }
+        ]
+      }
+    },
+    {
+      "id": 529,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Home EV Charging Monthly Cost Estimator",
+      "slug": "home-ev-charging-monthly-cost-estimator",
+      "spec": {
+        "seo_title": "Calculate Your Home EV Charging Cost – Save up to $150/mo",
+        "meta_description": "Quickly estimate monthly home EV charging expenses and compare to gasoline. Enter miles, rate & efficiency for instant savings insight.",
+        "subtitle": "Accurately forecast how much you'll spend each month charging your electric vehicle at home.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average daily miles driven",
+            "default": "35",
+            "unit": "mi"
+          },
+          {
+            "id": "b",
+            "label": "Electricity rate per kWh",
+            "default": "0.13",
+            "unit": "$/kWh"
+          },
+          {
+            "id": "c",
+            "label": "Vehicle efficiency (kWh per mile)",
+            "default": "0.30",
+            "unit": "kWh/mi"
+          }
+        ],
+        "primary_label": "Estimated Monthly Cost",
+        "secondary_label": "Estimated Annual Cost",
+        "ratio_label": "Cost per Mile",
+        "formula": "MonthlyCost = a * 30 * c * b",
+        "formula_note": "The formula multiplies daily miles (a) by 30 days, then by the vehicle's energy use per mile (c) and the local electricity price (b). The result is the projected monthly electricity bill for charging the EV, which can be scaled to annual cost or cost per mile.",
+        "key_factors": [
+          "Daily driving distance determines total energy needed.",
+          "Local electricity price directly impacts charging expense.",
+          "Vehicle efficiency (kWh/mi) varies by model and driving style."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || b === 0) {\n    showError('Please enter valid numeric values');\n    return;\n  }\n  const monthly = a * 30 * c * b;\n  const annual = monthly * 12;\n  const costPerMile = monthly / (a * 30);\n  const primaryStr = fmtMoney(monthly);\n  const secondaryStr = fmtMoney(annual);\n  const ratioStr = fmtMoney(costPerMile) + '/mi';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical commuter",
+            "body": "A driver travels 35 mi/day, electricity costs $0.13/kWh and the car uses 0.30 kWh/mi. Monthly cost = 35 × 30 × 0.30 × 0.13 ≈ $40.95, annual ≈ $491, cost per mile ≈ $0.039."
+          },
+          {
+            "heading": "Scenario 2 – Long‑distance driver",
+            "body": "If daily miles rise to 60 mi, with the same rate and efficiency, monthly cost = 60 × 30 × 0.30 × 0.13 ≈ $70.20, showing how mileage drives expenses."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does charging at home compare to public fast‑charging costs?",
+            "a": "Home charging typically uses residential electricity rates, which are lower than public fast‑charging fees that can exceed $0.30/kWh. The estimator reflects only home rates."
+          },
+          {
+            "q": "What if my electricity bill includes a fixed monthly fee?",
+            "a": "Add the fixed fee to the monthly result for a total cost. The calculator focuses on the variable energy component."
+          },
+          {
+            "q": "Can I use this tool for a plug‑in hybrid vehicle?",
+            "a": "Yes, just input the hybrid’s electric‑only efficiency (kWh/mi) and the miles you drive on electric power."
+          },
+          {
+            "q": "Does the calculator account for battery degradation?",
+            "a": "Battery degradation slightly reduces efficiency over years, but the impact is minor. Adjust the efficiency input if you expect a noticeable change."
+          }
+        ]
+      }
+    },
+    {
+      "id": 530,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Public EV Charging Cost Comparison Calculator",
+      "slug": "public-ev-charging-cost-comparison-calculator",
+      "spec": {
+        "seo_title": "Save $1,200/year: Compare Public EV Charging Costs (2026)",
+        "meta_description": "Calculate how much you’ll spend on public EV charging versus home charging over years. Instantly see savings, payback, and cost ratio.",
+        "subtitle": "A precise tool to compare total public charging expenses against home charging over the vehicle's ownership period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Home Charging Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Public Charger Premium",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Public Charging Cost",
+        "secondary_label": "Total Home Charging Cost",
+        "ratio_label": "Public vs Home Cost Ratio",
+        "formula": "PublicCost = a * (1 + b/100) * c; HomeCost = a * c; CostRatio = PublicCost / HomeCost",
+        "formula_note": "The calculator multiplies the annual home charging expense (a) by the ownership period (c) to get total home cost. It then applies the public charger premium (b) to compute the total public cost, and finally divides public cost by home cost to show the cost ratio.",
+        "key_factors": [
+          "Annual electricity price differences between home and public stations",
+          "Public charger usage fees or markup percentages",
+          "Length of vehicle ownership influencing total expense"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numeric values and a non‑zero ownership period.');\n    return;\n  }\n  const homeCost = a * c;\n  const publicCost = a * (1 + b/100) * c;\n  if(homeCost===0){\n    showError('Home cost cannot be zero for ratio calculation.');\n    return;\n  }\n  const ratio = publicCost / homeCost;\n  const primaryStr = fmtMoney(publicCost) + ' total';\n  const secondaryStr = fmtMoney(homeCost) + ' total';\n  const ratioStr = ratio.toFixed(2) + '×';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Typical commuter",
+            "body": "With an annual home charging cost of $5,000, a 7.5% public premium, and a 10‑year ownership, the public charging total is $53,750 versus $50,000 at home, a 1.08× cost ratio."
+          },
+          {
+            "heading": "Scenario 2: High‑premium public stations",
+            "body": "If the public premium rises to 15% while other inputs stay the same, public cost climbs to $57,500, home remains $50,000, yielding a 1.15× cost ratio, highlighting larger savings by staying home."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the public charger premium calculated?",
+            "a": "The premium is a percentage added to the annual home charging cost to reflect higher rates at public stations. It’s applied uniformly across the ownership period."
+          },
+          {
+            "q": "Can I adjust the ownership period?",
+            "a": "Yes, change the 'Ownership Period' (years) to see how longer or shorter vehicle use impacts total costs and the cost ratio."
+          },
+          {
+            "q": "Does the calculator consider charging speed differences?",
+            "a": "No, it focuses solely on cost per kWh. Speed or time‑of‑use fees would need separate inputs for a more detailed analysis."
+          },
+          {
+            "q": "Is the ratio useful for budgeting?",
+            "a": "Absolutely. A ratio above 1 indicates public charging is more expensive; the higher the number, the greater the potential savings by charging at home."
+          }
+        ]
+      }
+    },
+    {
+      "id": 531,
+      "category": "Automotive & Electric Vehicles",
+      "title": "EV Charging Time Calculator",
+      "slug": "ev-charging-time-calculator",
+      "spec": {
+        "seo_title": "2026 EV Charging Time Calculator – Find Hours & Minutes Fast",
+        "meta_description": "Instantly compute how long your electric car will charge. Enter battery size, charger power and current SOC for accurate hours‑minutes results.",
+        "subtitle": "Accurately estimate the charging duration for any EV based on battery capacity, charger output and current state of charge.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Battery Capacity",
+            "default": "75",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Charger Power",
+            "default": "7.5",
+            "unit": "kW"
+          },
+          {
+            "id": "c",
+            "label": "Current State of Charge",
+            "default": "20",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Charging Time (hours)",
+        "secondary_label": "Energy Needed (kWh)",
+        "ratio_label": "Average Power (kW)",
+        "formula": "(a * (100 - c) / 100) / b",
+        "formula_note": "The calculator multiplies the battery capacity by the missing charge percentage (100‑SOC) to get needed energy, then divides by charger power. The result is the charging time in hours; multiply by 60 for minutes.",
+        "key_factors": [
+          "Higher charger power reduces charging time dramatically.",
+          "Larger battery capacity increases the total energy required.",
+          "Lower initial SOC means more energy must be added, extending time."
+        ],
+        "js_body": "function calculate(){\n  const cap = parseFloat(inputs.a.value);\n  const power = parseFloat(inputs.b.value);\n  const soc = parseFloat(inputs.c.value);\n  if(isNaN(cap)||isNaN(power)||isNaN(soc)||power===0){\n    showError('Please enter valid numbers and ensure charger power is not zero.');\n    return;\n  }\n  const needed = cap * (100 - soc) / 100; // kWh needed\n  const timeHours = needed / power; // hours\n  const timeStr = timeHours.toFixed(2) + ' hrs (' + (timeHours*60).toFixed(0) + ' mins)';\n  const neededStr = needed.toFixed(2) + ' kWh';\n  const powerStr = power.toFixed(2) + ' kW';\n  setOutputs(timeStr, neededStr, powerStr);\n}\n// attach calculate to input change events elsewhere",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 75 kWh battery, 7.5 kW charger, 20% SOC",
+            "body": "The tool shows a needed energy of 60 kWh and a charging time of 8.00 hrs (480 mins). With a 7.5 kW charger you’ll reach 100 % in just over eight hours."
+          },
+          {
+            "heading": "Scenario 2 – 60 kWh battery, 22 kW fast charger, 50% SOC",
+            "body": "Only 30 kWh are required, so the calculator returns 1.36 hrs (82 mins). The higher charger power cuts the charging time to under ninety minutes."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Does the calculator account for charging efficiency loss?",
+            "a": "It assumes 100 % efficiency for simplicity. Real‑world losses (5‑10 %) will slightly increase the time."
+          },
+          {
+            "q": "Can I use the tool for DC fast charging?",
+            "a": "Yes—just enter the DC charger’s kW rating. The formula works for any constant power level."
+          },
+          {
+            "q": "What if my charger power is given in amps?",
+            "a": "Convert amps to kilowatts by multiplying by voltage and dividing by 1,000, then enter that kW value."
+          },
+          {
+            "q": "Why is my calculated time longer than the vehicle’s advertised fast‑charge time?",
+            "a": "Manufacturers quote peak power that drops as the battery fills. The calculator uses a constant power assumption, so results are conservative."
+          }
+        ]
+      }
+    },
+    {
+      "id": 532,
+      "category": "Automotive & Electric Vehicles",
+      "title": "EV Range Estimator by Battery Capacity",
+      "slug": "ev-range-estimator-by-battery-capacity",
+      "spec": {
+        "seo_title": "EV Range Calculator: 300‑mile estimate from battery kWh",
+        "meta_description": "Instantly estimate how many miles your electric car can travel based on battery capacity, efficiency, and driving style. Get accurate results in seconds.",
+        "subtitle": "Estimate your EV’s real‑world driving range by inputting battery size, vehicle efficiency, and typical driving conditions.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Battery Capacity",
+            "default": "75",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Base Efficiency",
+            "default": "4",
+            "unit": "mi/kWh"
+          },
+          {
+            "id": "c",
+            "label": "Battery Age",
+            "default": "2",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Range (mi)",
+        "secondary_label": "Adjusted Efficiency (mi/kWh)",
+        "ratio_label": "Degradation Rate (%)",
+        "formula": "Range = a * b * (1 - 0.02 * c)",
+        "formula_note": "The calculator multiplies battery capacity (kWh) by the vehicle's base efficiency (mi/kWh) to get a raw range. It then reduces that range by 2 % per year of battery age, reflecting typical capacity loss, yielding the final estimated driving range.",
+        "key_factors": [
+          "Battery capacity (kWh) directly scales potential mileage.",
+          "Vehicle efficiency (mi/kWh) varies with drivetrain and aerodynamics.",
+          "Battery age causes capacity degradation, usually ~2 % per year."
+        ],
+        "js_body": "function calculate() {\n  const cap = parseFloat(inputs.a.value);\n  const eff = parseFloat(inputs.b.value);\n  const age = parseFloat(inputs.c.value);\n  if (isNaN(cap) || isNaN(eff) || isNaN(age) || cap <= 0 || eff <= 0) {\n    showError('Please enter positive numbers for all fields.');\n    return;\n  }\n  const degradation = 0.02 * age;\n  if (degradation >= 1) {\n    showError('Battery age results in 100% degradation. Adjust the age.');\n    return;\n  }\n  const adjEff = eff * (1 - degradation);\n  const range = cap * adjEff;\n  const primaryStr = fmtMoney(range) + ' mi';\n  const secondaryStr = fmtMoney(adjEff) + ' mi/kWh';\n  const ratioStr = (degradation * 100).toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical midsize EV",
+            "body": "A 75 kWh battery with a base efficiency of 4 mi/kWh and 2 years of age yields an adjusted efficiency of 3.92 mi/kWh and an estimated range of about 294 mi."
+          },
+          {
+            "heading": "Scenario 2 – Older battery, lower efficiency",
+            "body": "With a 60 kWh pack, 3.5 mi/kWh efficiency, and 5 years of age, degradation is 10 %, adjusted efficiency drops to 3.15 mi/kWh, and the range falls to roughly 189 mi."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does battery age affect the range estimate?",
+            "a": "Each year of use typically reduces usable capacity by about 2 %, which the calculator applies to the base efficiency."
+          },
+          {
+            "q": "Can I use this tool for plug‑in hybrids?",
+            "a": "Yes, but input the electric‑only battery capacity and the efficiency specific to electric mode for a realistic estimate."
+          },
+          {
+            "q": "Why is the degradation factor fixed at 2 %?",
+            "a": "2 % per year is a widely accepted average for modern lithium‑ion packs; users can adjust the age input to reflect higher or lower wear."
+          },
+          {
+            "q": "Does temperature impact the calculation?",
+            "a": "Temperature influences efficiency, but this simple estimator assumes moderate conditions; extreme climates may cause additional range loss."
+          }
+        ]
+      }
+    },
+    {
+      "id": 533,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Electric Car Battery Degradation Calculator",
+      "slug": "electric-car-battery-degradation-calculator",
+      "spec": {
+        "seo_title": "Estimate EV Battery Degradation – Save $5000 in 5 Years",
+        "meta_description": "Compute your EV battery’s capacity loss and forecast replacement costs in seconds. Input mileage, age, and degradation rate to see savings now!",
+        "subtitle": "Accurately predict how much capacity your electric car battery will lose over its lifetime.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Battery Replacement Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Degradation Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Battery Age",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Remaining Capacity %",
+        "secondary_label": "Estimated Capacity Loss (kWh)",
+        "ratio_label": "Projected Replacement Cost ($)",
+        "formula": "Remaining% = 100 - (b * c); Loss_kWh = (b * c / 100) * 75; Cost = (Loss_kWh / 75) * a",
+        "formula_note": "The calculator assumes a typical 75 kWh pack. First it subtracts the cumulative percent loss (annual rate × age) from 100 % to get remaining capacity. Then it converts that percent loss into kilowatt‑hours and finally scales the full‑replacement price (a) by the proportion of capacity lost.",
+        "key_factors": [
+          "Annual degradation rate varies with temperature and charging habits.",
+          "Battery chemistry (e.g., NMC vs. LFP) influences long‑term capacity loss.",
+          "Depth of discharge and fast‑charging frequency accelerate wear."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) return showError('All inputs must be numbers.');\n  const cumulativeLoss = b * c;\n  if(cumulativeLoss>=100) return showError('Battery would be fully depleted at this age/rate.');\n  const remaining = 100 - cumulativeLoss;\n  const lossKWh = (cumulativeLoss/100) * 75; // 75 kWh nominal pack\n  const cost = (lossKWh/75) * a;\n  const primaryStr = fmtMoney(remaining.toFixed(2)) + '%';\n  const secondaryStr = fmtMoney(lossKWh.toFixed(2)) + ' kWh';\n  const ratioStr = fmtMoney(cost.toFixed(2));\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n// Attach calculate to input events elsewhere.",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 8 % annual loss, 7‑year age",
+            "body": "With a $6000 replacement price, an 8 % yearly degradation over 7 years yields 44 % loss. Remaining capacity is 56 %, loss equals 33 kWh, and projected cost is $2,640."
+          },
+          {
+            "heading": "Scenario 2 – 5 % annual loss, 12‑year age",
+            "body": "Using the same $6000 cost, 5 % per year for 12 years gives 60 % loss. Remaining capacity drops to 40 %, loss is 45 kWh, and the estimated replacement cost rises to $3,600."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the 75 kWh pack size chosen?",
+            "a": "75 kWh represents a common mid‑range EV battery (e.g., Tesla Model 3). Adjust the constant in the formula for different pack sizes."
+          },
+          {
+            "q": "Does fast charging affect the degradation rate?",
+            "a": "Yes, frequent high‑power charging can increase the annual degradation rate by 1–2 % compared with standard AC charging."
+          },
+          {
+            "q": "Can I input a custom battery capacity?",
+            "a": "The current spec uses a fixed 75 kWh value, but the calculator can be extended with an extra input for custom capacity."
+          },
+          {
+            "q": "Why does the calculator cap loss at 100 %?",
+            "a": "A battery cannot lose more than its full capacity; values beyond 100 % would be physically impossible and are blocked to avoid division‑by‑zero errors."
           }
         ]
       }
