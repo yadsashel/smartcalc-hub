@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 566,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Alternator Charging Output Calculator"
-    },
-    {
-      "id": 567,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Engine Horsepower and Torque Converter"
-    },
-    {
-      "id": 568,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Engine Displacement Calculator"
-    },
-    {
-      "id": 569,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Power-to-Weight Ratio Calculator for Cars"
-    },
-    {
-      "id": 570,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Vehicle Towing Capacity Payload Calculator"
-    },
-    {
-      "id": 571,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Trailer Tongue Weight Calculator"
-    },
-    {
-      "id": 572,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Trailer Payload and Gross Weight Calculator"
-    },
-    {
-      "id": 573,
-      "category": "Automotive & Electric Vehicles",
-      "title": "RV Fuel Cost and Trip Budget Calculator"
-    },
-    {
       "id": 574,
       "category": "Automotive & Electric Vehicles",
       "title": "RV Solar Panel and Battery Sizing Calculator"
@@ -31139,6 +31099,566 @@
           {
             "q": "Why does the calculator show a utilization ratio?",
             "a": "The ratio expresses how much of the battery’s total amp‑minute capacity is consumed during the estimated runtime, helping you gauge efficiency."
+          }
+        ]
+      }
+    },
+    {
+      "id": 566,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Alternator Charging Output Calculator",
+      "slug": "alternator-charging-output-calculator",
+      "spec": {
+        "seo_title": "Alternator Output Calculator – Power, Current & Efficiency in Seconds",
+        "meta_description": "Instantly compute alternator charging power, current and efficiency using RPM, battery voltage and efficiency inputs. Get accurate results for any vehicle.",
+        "subtitle": "Calculate the alternator’s real‑time charging power, current draw and efficiency from engine speed and battery voltage.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Engine RPM",
+            "default": "3000",
+            "unit": "rpm"
+          },
+          {
+            "id": "b",
+            "label": "Battery Voltage",
+            "default": "13.8",
+            "unit": "V"
+          },
+          {
+            "id": "c",
+            "label": "Charging Efficiency",
+            "default": "85",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Charging Power (W)",
+        "secondary_label": "Charging Current (A)",
+        "ratio_label": "Efficiency (%)",
+        "formula": "Power (W) = Voltage (V) × ((max(0, RPM − 1000) × 0.02) × Efficiency / 100)",
+        "formula_note": "The alternator’s current is approximated as (RPM‑1000)×0.02 A, scaled by the efficiency percentage. Multiplying this current by the battery voltage yields the real‑time charging power. The formula caps current at zero for RPM below 1000, reflecting that the alternator does not generate power at idle.",
+        "key_factors": [
+          "Engine RPM determines the magnetic field strength and thus the generated current.",
+          "Battery voltage sets the electrical potential the alternator must overcome.",
+          "Charging efficiency reflects losses in the regulator, brushes and windings."
+        ],
+        "js_body": "function calculate() {\n  const rpm = parseFloat(inputs.a.value);\n  const voltage = parseFloat(inputs.b.value);\n  const eff = parseFloat(inputs.c.value);\n  if (isNaN(rpm) || isNaN(voltage) || isNaN(eff)) { showError('Please enter valid numbers.'); return; }\n  const currentRaw = Math.max(0, rpm - 1000) * 0.02;\n  const current = currentRaw * (eff / 100);\n  if (voltage === 0) { showError('Voltage cannot be zero.'); return; }\n  const power = voltage * current;\n  const primaryStr = fmtMoney(power) + ' W';\n  const secondaryStr = fmtMoney(current) + ' A';\n  const ratioStr = eff.toFixed(1) + ' %';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Sedan",
+            "body": "With an engine speed of 3000 rpm, battery voltage of 13.8 V and 85 % efficiency, the calculator returns a charging current of 40 A and a power output of about 552 W."
+          },
+          {
+            "heading": "Scenario 2 – High‑Performance Engine",
+            "body": "At 5000 rpm, 14.2 V battery and 90 % efficiency, the current rises to 80 A and the alternator delivers roughly 1,136 W, illustrating how higher RPM dramatically boosts output."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the formula subtract 1000 rpm?",
+            "a": "Below about 1000 rpm the alternator’s field is too weak to generate useful current, so the model caps output at zero for lower speeds."
+          },
+          {
+            "q": "Can I use this calculator for hybrid vehicles?",
+            "a": "Yes, but remember hybrid systems often limit alternator speed; adjust the RPM input to the actual alternator speed, not the engine speed."
+          },
+          {
+            "q": "How does battery voltage affect the result?",
+            "a": "Higher battery voltage increases the power proportionally because power equals voltage times current, while current itself is unchanged by voltage."
+          },
+          {
+            "q": "Is the 0.02 A per rpm factor universal?",
+            "a": "It’s a common approximation for many stock alternators; specific models may differ, so replace it with the manufacturer’s value for precise calculations."
+          }
+        ]
+      }
+    },
+    {
+      "id": 567,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Engine Horsepower and Torque Converter",
+      "slug": "engine-horsepower-and-torque-converter",
+      "spec": {
+        "seo_title": "2026 Engine HP & Torque Converter Calculator – Boost Power 15%",
+        "meta_description": "Instantly compute engine horsepower, torque converter output, and torque‑to‑HP ratio. Enter RPM, torque and efficiency to optimize performance now!",
+        "subtitle": "Accurately determine your engine's horsepower, converter output torque, and their ratio with three simple inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Engine Speed (RPM)",
+            "default": "5000",
+            "unit": "rpm"
+          },
+          {
+            "id": "b",
+            "label": "Engine Torque (lb·ft)",
+            "default": "400",
+            "unit": "lb·ft"
+          },
+          {
+            "id": "c",
+            "label": "Converter Efficiency",
+            "default": "85",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Engine Horsepower (HP)",
+        "secondary_label": "Converter Output Torque (lb·ft)",
+        "ratio_label": "Torque‑to‑HP Ratio",
+        "formula": "HP = (Torque × RPM) / 5252; OutputTorque = Torque × (Efficiency/100); Ratio = OutputTorque / HP",
+        "formula_note": "The horsepower formula converts torque at a given RPM into mechanical power using the constant 5252. Output torque reflects the torque after the converter, scaled by its efficiency, and the ratio shows how much torque is produced per unit of horsepower.",
+        "key_factors": [
+          "Engine RPM directly influences horsepower output.",
+          "Engine torque determines the base mechanical force.",
+          "Torque converter efficiency dictates how much torque is retained after conversion."
+        ],
+        "js_body": "function calculate(){ const rpm = parseFloat(inputs.a.value); const torque = parseFloat(inputs.b.value); const eff = parseFloat(inputs.c.value); if(isNaN(rpm)||isNaN(torque)||isNaN(eff)){ showError('Please enter valid numbers'); return; } if(rpm===0){ showError('RPM cannot be zero'); return; } const hp = (torque * rpm) / 5252; const outTorque = torque * (eff/100); if(hp===0){ showError('Resulting horsepower is zero'); return; } const ratio = outTorque / hp; const primaryStr = fmtMoney(hp) + ' HP'; const secondaryStr = fmtMoney(outTorque) + ' lb·ft'; const ratioStr = fmtMoney(ratio); setOutputs(primaryStr, secondaryStr, ratioStr); }",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5,500 RPM, 420 lb·ft torque, 88% efficiency",
+            "body": "At 5,500 RPM the engine produces 440 HP (420×5500÷5252). The converter delivers 369.6 lb·ft of torque (420×0.88). This yields a torque‑to‑HP ratio of 0.84."
+          },
+          {
+            "heading": "Scenario 2 – 3,800 RPM, 300 lb·ft torque, 92% efficiency",
+            "body": "With lower RPM the horsepower drops to 217 HP (300×3800÷5252). Higher efficiency gives 276 lb·ft output torque (300×0.92), resulting in a ratio of 1.27, indicating more torque per horsepower."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does RPM affect engine horsepower?",
+            "a": "Horsepower rises linearly with RPM for a given torque because HP = (Torque × RPM)/5252. Higher RPM means more power if torque stays constant."
+          },
+          {
+            "q": "Why is converter efficiency important?",
+            "a": "Efficiency shows the percentage of engine torque that reaches the drivetrain. Lower efficiency wastes torque as heat, reducing acceleration."
+          },
+          {
+            "q": "Can I use metric units in this calculator?",
+            "a": "Yes, convert RPM stays the same, torque from Nm to lb·ft (1 Nm≈0.7376 lb·ft), and adjust the constant to 7127 for HP in metric (kW)."
+          },
+          {
+            "q": "What does the torque‑to‑HP ratio tell me?",
+            "a": "It indicates how much torque you get for each horsepower. A higher ratio means strong low‑speed pulling power, while a lower ratio favors high‑speed performance."
+          }
+        ]
+      }
+    },
+    {
+      "id": 568,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Engine Displacement Calculator",
+      "slug": "engine-displacement-calculator",
+      "spec": {
+        "seo_title": "Calculate Engine Displacement in cc – Quick 2026 Tool",
+        "meta_description": "Instantly compute engine displacement (cc) from bore, stroke and cylinder count. Fast, accurate results for car enthusiasts and engineers.",
+        "subtitle": "Accurately determine an engine's total swept volume using bore, stroke, and cylinder count.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Bore (mm)",
+            "default": "86",
+            "unit": "mm"
+          },
+          {
+            "id": "b",
+            "label": "Stroke (mm)",
+            "default": "86",
+            "unit": "mm"
+          },
+          {
+            "id": "c",
+            "label": "Number of Cylinders",
+            "default": "4",
+            "unit": "pcs"
+          }
+        ],
+        "primary_label": "Engine Displacement (cc)",
+        "secondary_label": "Displacement per Cylinder (cc)",
+        "ratio_label": "Bore‑to‑Stroke Ratio",
+        "formula": "Math.PI/4 * Math.pow(a, 2) * b * c",
+        "formula_note": "The displacement equals the cylinder volume (π/4·bore²·stroke) multiplied by the cylinder count. This yields the total swept volume in cubic centimeters. A higher bore or stroke, or more cylinders, linearly increases the engine size.",
+        "key_factors": [
+          "Bore diameter directly enlarges cylinder cross‑section.",
+          "Stroke length extends the piston travel distance.",
+          "Cylinder count multiplies the single‑cylinder volume."
+        ],
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {\n    showError('Please enter positive numbers for all inputs.');\n    return;\n  }\n  // Engine displacement formula\n  var displacement = Math.PI / 4 * Math.pow(a, 2) * b * c; // cc\n  var perCylinder = displacement / c;\n  var boreStrokeRatio = a / b;\n  var primaryStr = fmtMoney(displacement.toFixed(2)) + ' cc';\n  var secondaryStr = fmtMoney(perCylinder.toFixed(2)) + ' cc';\n  var ratioStr = boreStrokeRatio.toFixed(2) + ':1';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical 2.0 L Four‑Cylinder",
+            "body": "With a bore of 86 mm, stroke of 86 mm and 4 cylinders, the calculator returns 2,000 cc total displacement, 500 cc per cylinder, and a bore‑to‑stroke ratio of 1.00:1."
+          },
+          {
+            "heading": "Scenario 2 – Oversquare 3.5 L V6",
+            "body": "Using a bore of 95 mm, stroke of 78 mm and 6 cylinders yields 3,500 cc total, about 583 cc per cylinder, and a bore‑to‑stroke ratio of 1.22:1, showing the effect of a larger bore relative to stroke."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is engine displacement measured in cubic centimeters (cc)?",
+            "a": "CC reflects the total volume swept by all pistons, a standard metric for comparing engine size and power potential."
+          },
+          {
+            "q": "How does a higher bore‑to‑stroke ratio affect engine performance?",
+            "a": "An oversquare engine (higher ratio) typically revs higher and produces more peak power, while an undersquare design favors torque."
+          },
+          {
+            "q": "Can this calculator handle multi‑cylinder layouts like V‑engines?",
+            "a": "Yes, simply input the total cylinder count; the formula treats all cylinders identically regardless of layout."
+          },
+          {
+            "q": "Is the result affected by engine compression ratio?",
+            "a": "No, displacement is purely geometric; compression ratio influences efficiency and power but not the swept volume."
+          }
+        ]
+      }
+    },
+    {
+      "id": 569,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Power-to-Weight Ratio Calculator for Cars",
+      "slug": "power-to-weight-ratio-calculator-for-cars",
+      "spec": {
+        "seo_title": "Calculate Car Power‑to‑Weight Ratio in 3 Sec – See HP per Kg",
+        "meta_description": "Instantly compute your car's power‑to‑weight ratio to gauge performance. Enter power, weight, and drivetrain loss for accurate results.",
+        "subtitle": "Accurately determine how many horsepower each kilogram of your car carries for performance insight.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Engine Power (hp)",
+            "default": "300",
+            "unit": "hp"
+          },
+          {
+            "id": "b",
+            "label": "Vehicle Weight (kg)",
+            "default": "1500",
+            "unit": "kg"
+          },
+          {
+            "id": "c",
+            "label": "Drivetrain Loss (%)",
+            "default": "15",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Power‑to‑Weight Ratio (hp/kg)",
+        "secondary_label": "Effective Power (hp)",
+        "ratio_label": "Performance Index",
+        "formula": "(a * (1 - c/100)) / b",
+        "formula_note": "The calculator first reduces the gross engine power by the drivetrain loss percentage, then divides the net power by the vehicle weight. The resulting hp/kg value indicates how much power is available per kilogram of mass, a key indicator of acceleration potential.",
+        "key_factors": [
+          "Engine output in horsepower",
+          "Curb weight of the vehicle",
+          "Drivetrain efficiency loss"
+        ],
+        "js_body": "function calculate(){\n  const power = parseFloat(inputs.a.value);\n  const weight = parseFloat(inputs.b.value);\n  const loss = parseFloat(inputs.c.value);\n  if (isNaN(power) || isNaN(weight) || isNaN(loss)) { showError('Enter numeric values'); return; }\n  if (weight === 0) { showError('Weight cannot be zero'); return; }\n  const netPower = power * (1 - loss / 100);\n  const ratio = netPower / weight;\n  const primaryStr = ratio.toFixed(3) + ' hp/kg';\n  const secondaryStr = netPower.toFixed(1) + ' hp';\n  const ratioStr = (ratio * 1000).toFixed(1) + ' W/kg';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ninputs.a.addEventListener('input', calculate);\ninputs.b.addEventListener('input', calculate);\ninputs.c.addEventListener('input', calculate);",
+        "examples": [
+          {
+            "heading": "Sport Sedan – 350 hp, 1400 kg, 12% loss",
+            "body": "Net power = 350 × (1‑0.12)=308 hp. Ratio = 308 / 1400≈0.22 hp/kg, indicating brisk acceleration."
+          },
+          {
+            "heading": "Compact Hatchback – 120 hp, 1100 kg, 18% loss",
+            "body": "Net power = 120 × (1‑0.18)=98.4 hp. Ratio = 98.4 / 1100≈0.09 hp/kg, showing modest performance."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why subtract drivetrain loss from engine power?",
+            "a": "Drivetrain components consume power; subtracting the loss yields the power actually reaching the wheels."
+          },
+          {
+            "q": "Is hp/kg the same as kW/ton?",
+            "a": "They are proportional; 1 hp/kg ≈ 1.36 kW/ton, so conversion is straightforward."
+          },
+          {
+            "q": "Can I use pounds and horsepower together?",
+            "a": "Yes, but keep units consistent; use lbs for weight and hp for power, then the ratio is hp/lb."
+          },
+          {
+            "q": "How does a lower ratio affect driving?",
+            "a": "A lower power‑to‑weight ratio means slower acceleration and generally less sporty handling."
+          }
+        ]
+      }
+    },
+    {
+      "id": 570,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Vehicle Towing Capacity Payload Calculator",
+      "slug": "vehicle-towing-capacity-payload-calculator",
+      "spec": {
+        "seo_title": "Calculate Your Vehicle's Towing Capacity & Payload in Seconds – 2026 Guide",
+        "meta_description": "Instantly compute max towing capacity, payload, and tongue‑weight ratio with our Vehicle Towing Capacity Payload Calculator. Get accurate results now!",
+        "subtitle": "Accurately determine how much you can tow and carry based on GVWR, trailer weight, and tongue‑weight percentage.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Gross Vehicle Weight Rating (GVWR)",
+            "default": "6000",
+            "unit": "lb"
+          },
+          {
+            "id": "b",
+            "label": "Tongue‑Weight % of Trailer",
+            "default": "10",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Trailer Weight",
+            "default": "3000",
+            "unit": "lb"
+          }
+        ],
+        "primary_label": "Maximum Payload Available",
+        "secondary_label": "Remaining GVWR After Trailer",
+        "ratio_label": "Tongue‑Weight Ratio to GVWR",
+        "formula": "payload = a - c - (b/100)*c; remaining = a - c; ratio = ((b/100)*c) / a * 100",
+        "formula_note": "The calculator subtracts the trailer weight and its required tongue‑weight (percentage of the trailer) from the vehicle's GVWR to give the maximum payload you can still carry. It also shows how much GVWR remains after the trailer and expresses the tongue‑weight as a percentage of the total GVWR for safety checks.",
+        "key_factors": [
+          "GVWR limits the total weight the vehicle can safely support.",
+          "Trailer weight directly reduces the payload you can carry.",
+          "Tongue‑weight percentage ensures trailer stability and affects usable payload."
+        ],
+        "js_body": "function calculate(){\n  const gvwr = parseFloat(inputs.a.value);\n  const twPct = parseFloat(inputs.b.value);\n  const trailer = parseFloat(inputs.c.value);\n  if(isNaN(gvwr)||isNaN(twPct)||isNaN(trailer)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(gvwr===0){\n    showError('GVWR cannot be zero.');\n    return;\n  }\n  const tongueWeight = (twPct/100) * trailer;\n  const payload = gvwr - trailer - tongueWeight;\n  const remaining = gvwr - trailer;\n  const ratio = (tongueWeight / gvwr) * 100;\n  if(payload < 0){\n    showError('Calculated payload is negative – check your inputs.');\n    return;\n  }\n  const primaryStr = fmtMoney(payload) + ' lb';\n  const secondaryStr = fmtMoney(remaining) + ' lb remaining GVWR';\n  const ratioStr = ratio.toFixed(2) + '% of GVWR';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑size SUV with 6,000 lb GVWR",
+            "body": "With a 6,000 lb GVWR, a 3,000 lb trailer, and a 10 % tongue‑weight, the calculator shows a maximum payload of 2,700 lb, 3,000 lb of GVWR remaining after the trailer, and a tongue‑weight ratio of 5.00 % of GVWR."
+          },
+          {
+            "heading": "Scenario 2 – Light‑duty truck with 5,000 lb GVWR",
+            "body": "If the GVWR drops to 5,000 lb while the trailer stays at 3,000 lb and tongue‑weight rises to 12 %, the payload falls to 1,640 lb, remaining GVWR is 2,000 lb, and the tongue‑weight ratio climbs to 7.20 %."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is GVWR and why does it matter for towing?",
+            "a": "GVWR (Gross Vehicle Weight Rating) is the maximum total weight a vehicle can safely carry, including passengers, cargo, and trailer. Exceeding GVWR can damage the drivetrain and compromise safety."
+          },
+          {
+            "q": "How is tongue‑weight percentage chosen?",
+            "a": "Tongue‑weight is typically 10‑15 % of the trailer’s total weight; manufacturers specify the exact value. Using the correct percentage ensures trailer stability and proper braking."
+          },
+          {
+            "q": "Can I tow a trailer heavier than my GVWR?",
+            "a": "No. The combined weight of the vehicle, trailer, cargo, and tongue‑weight must never exceed the GVWR. Overloading can lead to brake failure and legal penalties."
+          },
+          {
+            "q": "Does payload include passengers and fuel?",
+            "a": "Yes. Payload represents all weight inside the vehicle—people, luggage, fuel, and any additional cargo—after accounting for the trailer and its tongue‑weight."
+          }
+        ]
+      }
+    },
+    {
+      "id": 571,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Trailer Tongue Weight Calculator",
+      "slug": "trailer-tongue-weight-calculator",
+      "spec": {
+        "seo_title": "Calculate Trailer Tongue Weight in Seconds – 2026 Guide (10% Rule)",
+        "meta_description": "Instantly compute the correct tongue weight for your trailer. Enter GVWR, trailer weight and desired % to get safe hitch numbers that boost stability.",
+        "subtitle": "Accurately determine the optimal tongue weight for any trailer using the industry‑standard 10‑15% rule.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Vehicle GVWR (lb)",
+            "default": "5000",
+            "unit": "lb"
+          },
+          {
+            "id": "b",
+            "label": "Trailer weight (lb)",
+            "default": "1500",
+            "unit": "lb"
+          },
+          {
+            "id": "c",
+            "label": "Desired tongue‑weight % of trailer",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Tongue Weight (lb)",
+        "secondary_label": "Recommended Hitch Capacity (lb)",
+        "ratio_label": "Tongue Weight % of GVWR",
+        "formula": "TongueWeight = (b * c) / 100",
+        "formula_note": "The calculator multiplies the trailer's total weight (b) by the user‑selected percentage (c) and divides by 100 to produce the tongue weight. This value is then compared to the vehicle's GVWR (a) to ensure it stays within the safe 10‑15% range.",
+        "key_factors": [
+          "GVWR of the towing vehicle – higher GVWR allows a larger tongue weight.",
+          "Actual loaded trailer weight – heavier trailers need proportionally more tongue weight.",
+          "Chosen tongue‑weight percentage – typically 10‑15% of the trailer weight for stability."
+        ],
+        "js_body": "let gvwr = parseFloat(inputs.a.value);\nlet trailerW = parseFloat(inputs.b.value);\nlet perc = parseFloat(inputs.c.value);\nif (isNaN(gvwr) || isNaN(trailerW) || isNaN(perc)) { showError('Please enter valid numbers'); return; }\nif (gvwr === 0) { showError('GVWR cannot be zero'); return; }\nlet tongueWeight = (trailerW * perc) / 100;\nlet maxRecommended = gvwr * 0.15; // 15% of GVWR is the upper safety limit\nlet recommendedHitch = Math.min(tongueWeight * 2, maxRecommended);\nlet ratio = (tongueWeight / gvwr) * 100;\nsetOutputs(fmtMoney(tongueWeight) + ' lb', fmtMoney(recommendedHitch) + ' lb', ratio.toFixed(1) + '%');",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Light pickup and small trailer",
+            "body": "A 5,000 lb GVWR truck pulling a 1,500 lb trailer at 10% yields a tongue weight of 150 lb. The calculator recommends a hitch capacity of 300 lb, well under the 750 lb (15% of GVWR) safety ceiling."
+          },
+          {
+            "heading": "Scenario 2 – Heavy SUV with larger trailer",
+            "body": "With a 7,500 lb GVWR and a 3,000 lb trailer set to 12%, the tongue weight becomes 360 lb. The suggested hitch capacity rises to 720 lb, still below the 1,125 lb maximum (15% of GVWR)."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the ideal tongue‑weight percentage for most trailers?",
+            "a": "Most manufacturers recommend 10‑15% of the trailer’s total weight. Staying in this range ensures stable handling and reduces sway."
+          },
+          {
+            "q": "Can I exceed the 15% GVWR limit for tongue weight?",
+            "a": "Exceeding 15% of the vehicle’s GVWR can overload the rear axle and impair steering. It’s best to stay within the limit for safety."
+          },
+          {
+            "q": "Does the calculator account for cargo distribution inside the trailer?",
+            "a": "The tool uses total trailer weight only; proper cargo placement is a separate step that can affect actual tongue weight and handling."
+          },
+          {
+            "q": "What if my hitch rating is lower than the recommended capacity?",
+            "a": "Never exceed the hitch’s rated capacity. Choose a stronger hitch or reduce trailer load to keep tongue weight within safe limits."
+          }
+        ]
+      }
+    },
+    {
+      "id": 572,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Trailer Payload and Gross Weight Calculator",
+      "slug": "trailer-payload-and-gross-weight-calculator",
+      "spec": {
+        "seo_title": "Trailer Payload & Gross Weight Calculator – Max Load Fast",
+        "meta_description": "Instantly compute your trailer's gross weight, payload capacity, and utilization percentage. Enter GVWR, curb weight, and cargo load for safe, legal hauling.",
+        "subtitle": "Accurately determine the total weight on your trailer and how much payload you can safely carry.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Maximum GVWR (lb)",
+            "default": "13000",
+            "unit": "lb"
+          },
+          {
+            "id": "b",
+            "label": "Trailer Curb Weight (lb)",
+            "default": "4000",
+            "unit": "lb"
+          },
+          {
+            "id": "c",
+            "label": "Cargo Load Weight (lb)",
+            "default": "2500",
+            "unit": "lb"
+          }
+        ],
+        "primary_label": "Gross Trailer Weight",
+        "secondary_label": "Maximum Payload Capacity",
+        "ratio_label": "Payload Utilization %",
+        "formula": "grossWeight = b + c; payloadCapacity = a - b; payloadUtilization = (c / (a - b)) * 100",
+        "formula_note": "The calculator adds the trailer's curb weight (b) to the cargo load (c) to give the gross weight. It subtracts the curb weight from the GVWR (a) to show the maximum payload you could carry. Finally, it divides the actual cargo load by the available payload and multiplies by 100 to express utilization as a percentage.",
+        "key_factors": [
+          "GVWR limits the absolute weight the trailer can safely support.",
+          "Curb weight reduces the usable payload because it is part of the total load.",
+          "Cargo load must stay below the remaining payload capacity to stay legal."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(a===0){\n    showError('GVWR cannot be zero.');\n    return;\n  }\n  const grossWeight = b + c;\n  const payloadCapacity = a - b;\n  if(payloadCapacity===0){\n    showError('Curb weight equals GVWR, no payload allowed.');\n    return;\n  }\n  const payloadUtilization = (c / payloadCapacity) * 100;\n  const primaryStr = fmtMoney(grossWeight) + ' lb';\n  const secondaryStr = fmtMoney(payloadCapacity) + ' lb';\n  const ratioStr = payloadUtilization.toFixed(1) + ' %';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑size trailer with moderate load",
+            "body": "With a GVWR of 13,000 lb, a curb weight of 4,000 lb, and a cargo load of 2,500 lb, the gross weight is 6,500 lb. The maximum payload is 9,000 lb, so the load uses 27.8 % of the available payload."
+          },
+          {
+            "heading": "Scenario 2: Heavy‑duty trailer nearing its limit",
+            "body": "If the GVWR is 15,000 lb, curb weight 5,500 lb, and cargo load 9,000 lb, the gross weight reaches 14,500 lb. The remaining payload capacity is 9,500 lb, giving a utilization of 94.7 %, indicating the trailer is almost fully loaded."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the difference between GVWR and payload capacity?",
+            "a": "GVWR is the total weight the trailer can safely carry, including its own weight. Payload capacity is the portion of GVWR that remains after subtracting the trailer's curb weight."
+          },
+          {
+            "q": "Can I exceed the payload utilization percentage?",
+            "a": "Exceeding 100 % payload utilization means the cargo load surpasses the allowable payload, which can be unsafe and illegal."
+          },
+          {
+            "q": "Do I need to account for passengers or fuel in the calculation?",
+            "a": "Yes, any additional weight such as passengers, fuel, or accessories should be added to the cargo load to get an accurate gross weight."
+          },
+          {
+            "q": "Why does the calculator use pounds instead of kilograms?",
+            "a": "In the United States, trailer specifications are commonly listed in pounds, making the calculator directly applicable to most domestic users."
+          }
+        ]
+      }
+    },
+    {
+      "id": 573,
+      "category": "Automotive & Electric Vehicles",
+      "title": "RV Fuel Cost and Trip Budget Calculator",
+      "slug": "rv-fuel-cost-and-trip-budget-calculator",
+      "spec": {
+        "seo_title": "RV Trip Fuel Cost Calculator – Estimate Savings in Seconds",
+        "meta_description": "Enter your RV trip distance, fuel efficiency, and gas price to instantly calculate total fuel cost, cost per mile, and gallons needed. Plan your budget now!",
+        "subtitle": "Accurately forecast your RV’s fuel expenses and budget per mile with just three inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Trip Distance",
+            "default": "1500",
+            "unit": "mi"
+          },
+          {
+            "id": "b",
+            "label": "Average Fuel Efficiency",
+            "default": "10",
+            "unit": "mpg"
+          },
+          {
+            "id": "c",
+            "label": "Fuel Price per Gallon",
+            "default": "3.75",
+            "unit": "$/gal"
+          }
+        ],
+        "primary_label": "Total Fuel Cost",
+        "secondary_label": "Fuel Cost per Mile",
+        "ratio_label": "Gallons Needed",
+        "formula": "totalCost = (a / b) * c",
+        "formula_note": "The calculator divides the total trip distance (a) by the RV's average MPG (b) to find gallons required, then multiplies by the current fuel price (c) for total cost. It also derives cost per mile (c/b) and gallons needed (a/b) for deeper budgeting insight.",
+        "key_factors": [
+          "Trip distance directly scales fuel consumption.",
+          "Higher MPG reduces gallons needed and overall cost.",
+          "Local fuel price fluctuations can significantly impact total expense."
+        ],
+        "js_body": "function calculate(){\n  const dist = parseFloat(inputs.a.value);\n  const mpg = parseFloat(inputs.b.value);\n  const price = parseFloat(inputs.c.value);\n  if(isNaN(dist)||isNaN(mpg)||isNaN(price)||mpg===0){\n    showError('Please enter valid numbers and ensure MPG is not zero.');\n    return;\n  }\n  const gallons = dist / mpg;\n  const totalCost = gallons * price;\n  const costPerMile = totalCost / dist;\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(costPerMile) + '/mi';\n  const ratioStr = gallons.toFixed(2) + ' gal';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: 1,500‑mile trip, 10 mpg, $3.75/gal",
+            "body": "With a 1,500‑mile journey at 10 mpg, the RV needs 150 gallons. At $3.75 per gallon, total fuel cost is $562.50, which equals $0.38 per mile."
+          },
+          {
+            "heading": "Scenario 2: 2,200‑mile trip, 8 mpg, $4.20/gal",
+            "body": "For a longer 2,200‑mile trip with lower efficiency (8 mpg), the RV consumes 275 gallons. At $4.20 per gallon, the fuel expense rises to $1,155.00, or $0.53 per mile."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing MPG affect my fuel budget?",
+            "a": "Higher MPG means fewer gallons are needed, lowering total cost and cost per mile. Even a 1‑mpg improvement can save dozens of dollars on long trips."
+          },
+          {
+            "q": "Can I use this calculator for diesel‑powered RVs?",
+            "a": "Yes. Just enter the diesel price per gallon and the RV’s diesel MPG; the math remains the same."
+          },
+          {
+            "q": "What if my trip includes multiple fuel price zones?",
+            "a": "Calculate each segment separately with its specific price, then sum the results for an overall budget."
+          },
+          {
+            "q": "Is the cost per mile useful for comparing different RV models?",
+            "a": "Absolutely. It normalizes fuel expense across distances, letting you compare efficiency independent of trip length."
           }
         ]
       }
