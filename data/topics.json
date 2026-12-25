@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 558,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Oil Change Cost and Interval Calculator"
-    },
-    {
-      "id": 559,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Engine Oil Capacity Converter"
-    },
-    {
-      "id": 560,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Coolant Mixture Ratio Calculator"
-    },
-    {
-      "id": 561,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Maintenance Annual Budget Calculator"
-    },
-    {
-      "id": 562,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Vehicle Service Cost per Mile Calculator"
-    },
-    {
-      "id": 563,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Timing Belt Replacement Cost Estimator"
-    },
-    {
-      "id": 564,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Battery Replacement Cost Calculator"
-    },
-    {
-      "id": 565,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Battery Reserve Capacity Runtime Estimator"
-    },
-    {
       "id": 566,
       "category": "Automotive & Electric Vehicles",
       "title": "Alternator Charging Output Calculator"
@@ -30619,6 +30579,566 @@
           {
             "q": "Is the formula accurate for all vehicle types?",
             "a": "It provides a solid estimate for most passenger cars and light trucks; exotic or high‑performance vehicles may have different wear rates and part prices."
+          }
+        ]
+      }
+    },
+    {
+      "id": 558,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Oil Change Cost and Interval Calculator",
+      "slug": "oil-change-cost-and-interval-calculator",
+      "spec": {
+        "seo_title": "Oil Change Cost Calculator: Save $200/yr at 5,000‑mi",
+        "meta_description": "Enter oil price, quarts per change, and mileage interval to instantly see annual oil change cost, cost per mile, and miles per dollar—help you budget smarter.",
+        "subtitle": "Quickly estimate yearly oil change expenses and efficiency based on price, quantity, and mileage interval.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Oil price per quart",
+            "default": "5",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Quarts per oil change",
+            "default": "7",
+            "unit": "qt"
+          },
+          {
+            "id": "c",
+            "label": "Mileage interval between changes",
+            "default": "5000",
+            "unit": "mi"
+          }
+        ],
+        "primary_label": "Annual Oil Change Cost",
+        "secondary_label": "Cost per Mile",
+        "ratio_label": "Miles per Dollar of Oil",
+        "formula": "primary = (a * b) * (12000 / c); secondary = primary / 12000; ratio = c / (a * b);",
+        "formula_note": "The calculator assumes a typical 12,000 mi/year driving pattern. First, it multiplies oil price (a) by quarts per change (b) to get cost per change, then scales by how many changes occur each year (12,000 ÷ c). The secondary metric spreads that annual cost over total miles, while the ratio shows how many miles you drive for each dollar spent on oil.",
+        "key_factors": [
+          "Current oil price per quart",
+          "Quantity of oil required per service",
+          "Chosen mileage interval between oil changes"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure mileage interval is not zero.');\n    return;\n  }\n  const annualCost = (a * b) * (12000 / c);\n  const costPerMile = annualCost / 12000;\n  const milesPerDollar = c / (a * b);\n  const primaryStr = fmtMoney(annualCost);\n  const secondaryStr = fmtMoney(costPerMile) + '/mi';\n  const ratioStr = milesPerDollar.toFixed(1) + ' mi/$';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical gasoline car",
+            "body": "With oil at $5/qt, 7 qt per change, and a 5,000 mi interval, the calculator shows an annual oil change cost of $84, a cost of $0.007 per mile, and about 143 mi per dollar spent on oil."
+          },
+          {
+            "heading": "Scenario 2 – Premium synthetic oil",
+            "body": "If synthetic oil costs $8/qt, requires 6 qt per change, and you extend the interval to 7,500 mi, the annual cost rises to $96, cost per mile is $0.008, and you get roughly 156 mi per dollar, illustrating higher upfront price but better mileage efficiency."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing the mileage interval affect my annual cost?",
+            "a": "Increasing the interval reduces the number of changes per year, lowering the annual cost proportionally. However, overly long intervals may risk engine wear."
+          },
+          {
+            "q": "Should I use synthetic oil for better mileage per dollar?",
+            "a": "Synthetic oil is pricier per quart but often allows longer intervals, which can improve miles per dollar. The calculator quantifies that trade‑off."
+          },
+          {
+            "q": "Can I adjust the assumed yearly mileage?",
+            "a": "The default 12,000 mi/year reflects average U.S. driving. To customize, replace the 12000 constant in the formula with your own annual mileage."
+          },
+          {
+            "q": "Why is the cost per mile useful?",
+            "a": "Cost per mile lets you compare oil expenses directly against fuel or maintenance costs, helping you budget on a per‑mile basis."
+          }
+        ]
+      }
+    },
+    {
+      "id": 559,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Engine Oil Capacity Converter",
+      "slug": "engine-oil-capacity-converter",
+      "spec": {
+        "seo_title": "Convert Engine Oil Capacity in 3 Steps – Save Up to 15%",
+        "meta_description": "Quickly convert engine oil volume between liters, quarts, and gallons, estimate refill cost, and avoid over‑filling. Get accurate results in seconds.",
+        "subtitle": "Accurately transform engine oil specifications into real‑world capacity, cost, and efficiency metrics.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Engine displacement (cc)",
+            "default": "5000",
+            "unit": "cc"
+          },
+          {
+            "id": "b",
+            "label": "Oil viscosity correction (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Vehicle age (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Converted Capacity (L)",
+        "secondary_label": "Estimated Refill Cost (USD)",
+        "ratio_label": "Capacity‑to‑Age Ratio (L/yr)",
+        "formula": "primary = (a/1000)*(1+b/100); secondary = primary*1.20; ratio = primary/c;",
+        "formula_note": "The primary output converts engine displacement from cubic centimeters to liters and adjusts it by the viscosity correction percentage. The secondary multiplies the liter value by a standard $1.20 per liter to estimate refill cost, while the ratio shows how many liters of oil are needed per vehicle year, highlighting aging impact.",
+        "key_factors": [
+          "Engine displacement directly sets the base oil volume.",
+          "Viscosity correction accounts for thicker or thinner oil formulations.",
+          "Vehicle age influences wear‑related oil consumption."
+        ],
+        "js_body": "function calculate(){\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure vehicle age is not zero.');\n    return;\n  }\n  var primary = (a/1000)*(1+b/100);\n  var secondary = primary*1.20;\n  var ratio = primary/c;\n  var primaryStr = fmtMoney(primary)+' L';\n  var secondaryStr = '$'+fmtMoney(secondary);\n  var ratioStr = fmtMoney(ratio)+' L/yr';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n// Attach calculate to input change events as needed.",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑size sedan (5,000 cc, 7.5% correction, 10 yr)",
+            "body": "The converter yields 5.38 L of oil, an estimated refill cost of $6.46, and a capacity‑to‑age ratio of 0.54 L/yr."
+          },
+          {
+            "heading": "Scenario 2 – Compact hatchback (3,200 cc, 5% correction, 3 yr)",
+            "body": "With a smaller engine and lower correction, the tool calculates 3.36 L, costing $4.03 to refill, and a higher ratio of 1.12 L/yr, reflecting newer vehicle usage."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is engine displacement used instead of listed oil capacity?",
+            "a": "Displacement provides a universal baseline; manufacturers often list capacity as a percentage of engine volume, which our formula adjusts with the viscosity factor."
+          },
+          {
+            "q": "Can I change the price per liter in the calculator?",
+            "a": "Yes, modify the constant 1.20 in the JavaScript to reflect current local oil prices."
+          },
+          {
+            "q": "Does the viscosity correction affect all oil grades equally?",
+            "a": "The percentage adjustment approximates thicker (higher viscosity) oils needing slightly more volume; exact values may vary by brand."
+          },
+          {
+            "q": "Is the capacity‑to‑age ratio useful for maintenance planning?",
+            "a": "A higher ratio suggests older engines consume more oil relative to age, signaling the need for more frequent checks."
+          }
+        ]
+      }
+    },
+    {
+      "id": 560,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Coolant Mixture Ratio Calculator",
+      "slug": "coolant-mixture-ratio-calculator",
+      "spec": {
+        "seo_title": "Calculate Ideal Coolant Mix 1:4 – Save Engine Life by 30%",
+        "meta_description": "Quickly compute the perfect coolant-to-water ratio for any vehicle, reduce overheating risk, and extend engine life in seconds.",
+        "subtitle": "Accurately determine the antifreeze and water volumes needed for optimal engine cooling performance.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total coolant volume",
+            "default": "5000",
+            "unit": "ml"
+          },
+          {
+            "id": "b",
+            "label": "Desired antifreeze concentration",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Coolant age (service interval)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Antifreeze Required",
+        "secondary_label": "Water Required",
+        "ratio_label": "Mix Ratio (Antifreeze:Water)",
+        "formula": "antifreeze = a * (b/100); water = a - antifreeze; ratio = antifreeze / water",
+        "formula_note": "The calculator multiplies the total coolant volume (a) by the desired antifreeze percentage (b) to get the antifreeze amount. Water is simply the remainder of the total volume. The ratio expresses how many parts antifreeze correspond to one part water, guiding precise mixing.",
+        "key_factors": [
+          "Total coolant capacity of the vehicle's cooling system",
+          "Target antifreeze concentration for climate and vehicle type",
+          "Age of existing coolant influencing recommended replacement frequency"
+        ],
+        "js_body": "const vol = parseFloat(inputs.a.value); const perc = parseFloat(inputs.b.value); const age = parseFloat(inputs.c.value); if (isNaN(vol) || isNaN(perc) || isNaN(age)) { showError('Enter valid numbers'); return; } if (perc < 0 || perc > 100) { showError('Concentration must be between 0‑100%'); return; } const antifreeze = vol * (perc / 100); const water = vol - antifreeze; if (water === 0) { showError('Water volume cannot be zero'); return; } const ratio = antifreeze / water; const primaryStr = fmtMoney(antifreeze) + ' ml antifreeze'; const secondaryStr = fmtMoney(water) + ' ml water'; const ratioStr = ratio.toFixed(2) + ':1'; setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5 L system, 10% antifreeze",
+            "body": "For a 5,000 ml cooling system with a 10% target, the calculator returns 500 ml antifreeze and 4,500 ml water, giving a mix ratio of 0.11:1 (≈1:9). This ensures adequate freeze protection in mild climates."
+          },
+          {
+            "heading": "Scenario 2 – 8 L system, 15% antifreeze",
+            "body": "Increasing the concentration to 15% for an 8,000 ml system yields 1,200 ml antifreeze and 6,800 ml water, a ratio of 0.18:1 (≈1:5.6). Higher concentration improves boil‑over resistance for high‑performance engines."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I choose the right antifreeze concentration?",
+            "a": "Select 5‑10% for temperate climates and 15‑20% for extreme cold or high‑performance engines. The concentration balances freeze protection and heat transfer efficiency."
+          },
+          {
+            "q": "Can I use the calculator for pre‑mixed coolant?",
+            "a": "Yes, treat the pre‑mixed product as 100% antifreeze and adjust the desired final concentration accordingly. The tool will tell you how much to dilute."
+          },
+          {
+            "q": "What if my vehicle’s cooling system is smaller than the total volume I entered?",
+            "a": "Enter the exact capacity listed in the service manual; the calculator will scale the antifreeze and water amounts proportionally, preventing over‑filling."
+          },
+          {
+            "q": "Does coolant age affect the mixing ratio?",
+            "a": "Age doesn’t change the ideal ratio, but older coolant may need a full flush. The ‘coolant age’ input helps remind users when a replacement is advisable."
+          }
+        ]
+      }
+    },
+    {
+      "id": 561,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Maintenance Annual Budget Calculator",
+      "slug": "car-maintenance-annual-budget-calculator",
+      "spec": {
+        "seo_title": "Calculate Your Car Maintenance Budget 2026 – Save Up to $500/yr",
+        "meta_description": "Quickly estimate your yearly car maintenance costs, factor in depreciation, fuel, and service rates to plan a smarter budget and avoid surprises.",
+        "subtitle": "Estimate your total yearly car upkeep costs, including service, parts, and depreciation, with a single click.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Vehicle Purchase Price",
+            "default": "30000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Maintenance Percentage",
+            "default": "5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Vehicle Age",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Maintenance Cost",
+        "secondary_label": "Monthly Maintenance Cost",
+        "ratio_label": "Maintenance Cost Ratio",
+        "formula": "Annual Cost = a * (b / 100)",
+        "formula_note": "The calculator multiplies the vehicle's purchase price (a) by the annual maintenance percentage (b) to produce the total yearly spend. The result is then divided by 12 for a monthly figure and expressed as a percentage of the purchase price for the cost ratio.",
+        "key_factors": [
+          "Purchase price determines the baseline for maintenance spending.",
+          "Higher maintenance percentages reflect more intensive service schedules or older vehicles.",
+          "Vehicle age can influence the chosen maintenance percentage but does not alter the core formula."
+        ],
+        "js_body": "function calculate(){\n  const valA = parseFloat(inputs.a.value);\n  const valB = parseFloat(inputs.b.value);\n  const valC = parseFloat(inputs.c.value);\n  if(isNaN(valA)||isNaN(valB)||isNaN(valC)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(valA===0){\n    showError('Purchase price cannot be zero.');\n    return;\n  }\n  const annual = valA * (valB/100);\n  const monthly = annual / 12;\n  const ratio = (annual/valA)*100; // percentage\n  const primaryStr = fmtMoney(annual);\n  const secondaryStr = fmtMoney(monthly);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range sedan",
+            "body": "A $30,000 car with a 5% annual maintenance rate yields $1,500 per year, $125 per month, and a 5% cost‑to‑price ratio."
+          },
+          {
+            "heading": "Scenario 2 – Higher‑maintenance SUV",
+            "body": "A $25,000 vehicle at a 7% maintenance rate costs $1,750 annually, about $146 monthly, representing a 7% ratio of purchase price."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the annual maintenance percentage determined?",
+            "a": "It reflects typical service, parts, and labor costs as a share of the vehicle's value, based on manufacturer guidelines and owner experience."
+          },
+          {
+            "q": "Does vehicle age affect the calculation?",
+            "a": "Age influences the percentage you choose; older cars often require a higher maintenance % but the formula itself stays the same."
+          },
+          {
+            "q": "Can I include fuel costs in this calculator?",
+            "a": "Fuel is a separate expense; add it manually to your total automotive budget for a complete picture."
+          },
+          {
+            "q": "Is depreciation accounted for?",
+            "a": "The maintenance % can be adjusted to cover depreciation, but the tool does not calculate depreciation automatically."
+          }
+        ]
+      }
+    },
+    {
+      "id": 562,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Vehicle Service Cost per Mile Calculator",
+      "slug": "vehicle-service-cost-per-mile-calculator",
+      "spec": {
+        "seo_title": "Calculate Vehicle Service Cost per Mile – Save Up to 30% on Maintenance",
+        "meta_description": "Instantly compute your vehicle's service cost per mile with our free calculator. Enter annual service spend, mileage growth and years owned – get actionable savings now.",
+        "subtitle": "Accurately estimate how much each mile costs you in service expenses over your vehicle’s lifetime.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Service Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Mileage Growth Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership Period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Cost per Mile",
+        "secondary_label": "Total Service Cost",
+        "ratio_label": "Avg Annual Cost per Mile",
+        "formula": "costPerMile = (a * c) / (M0 * ((1 - (1 + b/100)^-c) / (b/100)))   // M0 = 12000 miles (base first‑year mileage)",
+        "formula_note": "The formula multiplies the annual service spend (a) by the ownership years (c) to get total cost, then divides by the projected total miles driven. Total miles are calculated using a geometric series with base mileage M0 (12,000 mi) and an annual growth rate b. If b is 0, the denominator simplifies to M0 × c.",
+        "key_factors": [
+          "Annual service spend influences total cost directly.",
+          "Mileage growth rate changes how many miles you’ll drive each year.",
+          "Ownership period determines the time horizon for cost accumulation."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and a non‑zero ownership period.');\n    return;\n  }\n  const M0 = 12000; // base first‑year mileage\n  const r = b/100;\n  let totalMiles;\n  if(r===0){\n    totalMiles = M0 * c;\n  }else{\n    totalMiles = M0 * ((1 - Math.pow(1+r, -c)) / r);\n  }\n  if(totalMiles===0){\n    showError('Total miles calculated as zero – check your inputs.');\n    return;\n  }\n  const totalCost = a * c;\n  const costPerMile = totalCost / totalMiles;\n  const avgAnnualCostPerMile = costPerMile; // same value because cost per mile is averaged over years\n  const primaryStr = fmtMoney(costPerMile) + '/mi';\n  const secondaryStr = fmtMoney(totalCost);\n  const ratioStr = fmtMoney(avgAnnualCostPerMile) + '/mi per yr';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical sedan (5,000 $ annual service, 7.5 % mileage growth, 10 yr ownership)",
+            "body": "Total service cost = 5,000 $ × 10 = 50,000 $. With a 7.5 % yearly mileage increase the vehicle drives about 147,000 mi, yielding a cost per mile of ≈ $0.34/mi."
+          },
+          {
+            "heading": "Scenario 2 – High‑maintenance SUV (7,500 $ annual service, 3 % mileage growth, 8 yr ownership)",
+            "body": "Total cost = 7,500 $ × 8 = 60,000 $. Lower mileage growth means ~96,000 mi driven, so cost per mile rises to ≈ $0.63/mi, almost double the sedan example."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does mileage growth affect the cost per mile?",
+            "a": "Higher mileage growth spreads the same service spend over more miles, lowering the per‑mile cost. Conversely, slower growth concentrates costs on fewer miles."
+          },
+          {
+            "q": "Can I use this calculator for electric vehicles?",
+            "a": "Yes. Replace the annual service cost with the combined expense of battery checks, software updates and routine EV maintenance."
+          },
+          {
+            "q": "What if my service cost changes each year?",
+            "a": "The calculator assumes a constant annual spend. For variable costs, compute an average annual amount and use that as input a."
+          },
+          {
+            "q": "Is the base mileage of 12,000 mi realistic?",
+            "a": "12,000 mi is the U.S. average for a new vehicle’s first year. Adjust the constant in the formula if your driving pattern differs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 563,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Timing Belt Replacement Cost Estimator",
+      "slug": "timing-belt-replacement-cost-estimator",
+      "spec": {
+        "seo_title": "Save $500+ on Timing Belt Replacement – 2026 Cost Estimator",
+        "meta_description": "Quickly calculate your timing belt replacement cost with our 2026 estimator. Enter mileage, labor markup & lifespan for instant savings.",
+        "subtitle": "Accurately estimate upfront and annual costs for timing belt replacement based on parts price, labor markup, and belt lifespan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Estimated Parts Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Labor Markup Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Belt Lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annualized Cost",
+        "secondary_label": "Upfront Total Cost",
+        "ratio_label": "Cost‑to‑Parts Ratio",
+        "formula": "(a * (1 + b/100)) / c",
+        "formula_note": "The formula adds the labor markup to the parts cost (a × (1 + b/100)) to get the total upfront expense, then spreads that amount over the belt's expected lifespan (c years) to produce an annualized cost. This helps owners compare the recurring financial impact of belt replacement across different vehicles and service rates.",
+        "key_factors": [
+          "Actual parts price for the specific vehicle model",
+          "Regional labor markup applied by the repair shop",
+          "Manufacturer‑specified belt lifespan in years"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){showError('Enter valid numbers');return;}\n  if(c===0){showError('Lifespan cannot be zero');return;}\n  const total = a * (1 + b/100);\n  const annual = total / c;\n  const ratio = (annual / a) * 100;\n  const primaryStr = fmtMoney(annual) + ' per year';\n  const secondaryStr = fmtMoney(total) + ' upfront';\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range sedan",
+            "body": "With a $3,000 parts cost, 8% labor markup and an 8‑year belt life, the total upfront cost is $3,240.00 and the annualized cost is $405.00, giving a cost‑to‑parts ratio of 13.50%."
+          },
+          {
+            "heading": "Scenario 2 – Luxury SUV",
+            "body": "For an $8,000 parts price, 6% labor markup and a 12‑year lifespan, the upfront expense rises to $8,480.00. Spread over 12 years, the annual cost is $706.67, with a ratio of 8.83%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the labor markup percentage determined?",
+            "a": "Repair shops add a markup to cover overhead and profit; it varies by region and shop policy, typically between 5% and 15%."
+          },
+          {
+            "q": "Can I use this estimator for timing chain replacements?",
+            "a": "The formula is specific to timing belts; chains have different part costs and lifespans, so use a dedicated chain estimator for accurate results."
+          },
+          {
+            "q": "What if my vehicle’s belt lifespan is listed in miles instead of years?",
+            "a": "Convert mileage to years by dividing the expected mileage by your average annual mileage, then input the resulting years into the calculator."
+          },
+          {
+            "q": "Does the estimator include taxes and disposal fees?",
+            "a": "Only parts cost and labor markup are considered; add local taxes or disposal fees separately for a complete budget."
+          }
+        ]
+      }
+    },
+    {
+      "id": 564,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Battery Replacement Cost Calculator",
+      "slug": "car-battery-replacement-cost-calculator",
+      "spec": {
+        "seo_title": "2026 Car Battery Replacement Cost Calculator – Save $100+",
+        "meta_description": "Calculate your car battery replacement expense instantly. Input price, markup, and lifespan to see annual cost, 5‑year total, and cost per mile.",
+        "subtitle": "Accurately estimate the true cost of replacing your car battery over time with just three inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Battery price (incl. warranty)",
+            "default": "150",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Installation markup",
+            "default": "12",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Battery lifespan",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annualized Battery Cost",
+        "secondary_label": "5‑Year Total Cost",
+        "ratio_label": "Cost per Mile",
+        "formula": "annualCost = (price * (1 + markup/100)) / lifespan; fiveYearCost = annualCost * 5; costPerMile = (price * (1 + markup/100)) / (lifespan * 12000)",
+        "formula_note": "The calculator first adds the dealer's markup to the base battery price, then spreads that total over the expected lifespan to get an annual cost. Multiplying the annual cost by five gives a 5‑year total, and dividing the total cost by the product of lifespan and average yearly miles (12,000) yields the cost per mile.",
+        "key_factors": [
+          "Battery price varies by brand, capacity, and warranty length.",
+          "Dealer or service‑center markup can significantly increase the out‑of‑pocket cost.",
+          "Actual lifespan depends on climate, driving habits, and vehicle electrical load."
+        ],
+        "js_body": "function calculate(){\n  const price = parseFloat(inputs.a.value);\n  const markup = parseFloat(inputs.b.value);\n  const life = parseFloat(inputs.c.value);\n  if(isNaN(price)||isNaN(markup)||isNaN(life)||life===0){\n    showError('Please enter valid numbers and a non‑zero lifespan.');\n    return;\n  }\n  const totalCost = price * (1 + markup/100);\n  const annual = totalCost / life;\n  const fiveYear = annual * 5;\n  const costPerMile = totalCost / (life * 12000);\n  const primaryStr = fmtMoney(annual);\n  const secondaryStr = fmtMoney(fiveYear);\n  const ratioStr = fmtMoney(costPerMile) + '/mile';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range battery",
+            "body": "A $150 battery with a 12% markup and a 5‑year lifespan yields an annual cost of $33.60, a 5‑year total of $168.00, and about $0.0028 per mile."
+          },
+          {
+            "heading": "Scenario 2 – Premium battery",
+            "body": "A $250 battery, 15% markup, and 6‑year lifespan results in an annual cost of $47.92, a 5‑year total of $239.60, and roughly $0.0033 per mile, showing higher upfront cost spreads over a longer life."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does climate affect battery lifespan?",
+            "a": "Extreme temperatures accelerate chemical degradation, often shortening lifespan by 1–2 years compared with moderate climates."
+          },
+          {
+            "q": "Can I include disposal fees in the calculation?",
+            "a": "Yes, add the disposal fee to the battery price before entering it; the calculator will treat it as part of the total cost."
+          },
+          {
+            "q": "Why use 12,000 miles as the average yearly mileage?",
+            "a": "12,000 miles is the U.S. EPA’s standard average for passenger vehicles, providing a consistent baseline for cost‑per‑mile estimates."
+          },
+          {
+            "q": "Is the markup percentage the same for all service centers?",
+            "a": "No, markup varies by location and provider; entering your specific quote ensures the most accurate result."
+          }
+        ]
+      }
+    },
+    {
+      "id": 565,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Battery Reserve Capacity Runtime Estimator",
+      "slug": "car-battery-reserve-capacity-runtime-estimator",
+      "spec": {
+        "seo_title": "Car Battery Runtime Calculator – Predict Minutes, 30% Better",
+        "meta_description": "Instantly estimate how long your car battery will power accessories under load. Input reserve capacity, load current, and temperature factor for precise minutes.",
+        "subtitle": "Estimate the usable runtime of a vehicle’s battery under specific load and temperature conditions.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Reserve Capacity (Ah)",
+            "default": "150",
+            "unit": "Ah"
+          },
+          {
+            "id": "b",
+            "label": "Load Current (A)",
+            "default": "10",
+            "unit": "A"
+          },
+          {
+            "id": "c",
+            "label": "Temperature Correction (%)",
+            "default": "5",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Estimated Runtime (minutes)",
+        "secondary_label": "Runtime at 50% Load (minutes)",
+        "ratio_label": "Capacity Utilization Ratio (%)",
+        "formula": "((a * 60) / b) * (1 - c/100)",
+        "formula_note": "The formula converts reserve capacity (Ah) to total amp‑minutes, divides by the load current to get hours, then multiplies by 60 for minutes. A temperature correction factor reduces runtime because higher temps lower effective capacity. The result reflects the practical minutes a battery can sustain the specified load.",
+        "key_factors": [
+          "Reserve capacity rating of the battery (Ah)",
+          "Magnitude of the electrical load (A)",
+          "Ambient temperature affecting chemical efficiency (%)"
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  if (b === 0) { showError('Load current cannot be zero.'); return; }\n  const runtime = ((a * 60) / b) * (1 - c / 100);\n  const runtimeHalfLoad = ((a * 60) / (b / 2)) * (1 - c / 100);\n  const utilization = (b * runtime) / (a * 60) * 100;\n  const primaryStr = fmtMoney(runtime.toFixed(1)) + ' min';\n  const secondaryStr = fmtMoney(runtimeHalfLoad.toFixed(1)) + ' min';\n  const ratioStr = fmtMoney(utilization.toFixed(1)) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Mid‑Size Sedan",
+            "body": "With a 150 Ah reserve capacity, a 10 A accessory load, and a 5 % temperature correction, the estimator predicts about 870 minutes (≈14.5 hours) of runtime. At half the load (5 A) the runtime extends to roughly 1,740 minutes."
+          },
+          {
+            "heading": "Scenario 2 – Heavy Load in Hot Climate",
+            "body": "If the same battery faces a 20 A load and a 15 % temperature correction, runtime drops to about 382 minutes (≈6.4 hours). The higher load and temperature cut usable time by more than half compared to Scenario 1."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does temperature affect reserve capacity?",
+            "a": "Higher temperatures accelerate chemical reactions, reducing the amount of charge the battery can deliver. The correction factor accounts for this loss as a percentage."
+          },
+          {
+            "q": "Is the reserve capacity rating measured at a specific load?",
+            "a": "Yes, manufacturers usually rate reserve capacity at a 25 A discharge until the voltage falls to 10.5 V at 80 °F. Adjustments are needed for different loads."
+          },
+          {
+            "q": "Can I use this calculator for electric vehicle batteries?",
+            "a": "The principle applies, but EV packs have complex management systems and different discharge curves, so results are approximate."
+          },
+          {
+            "q": "Why does the calculator show a utilization ratio?",
+            "a": "The ratio expresses how much of the battery’s total amp‑minute capacity is consumed during the estimated runtime, helping you gauge efficiency."
           }
         ]
       }

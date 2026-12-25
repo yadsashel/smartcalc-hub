@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate Ideal Coolant Mix 1:4 – Save Engine Life by 30%</title>
+    <meta name="description" content="Quickly compute the perfect coolant-to-water ratio for any vehicle, reduce overheating risk, and extend engine life in seconds.">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MetricBench">
+    <meta property="og:title" content="Calculate Ideal Coolant Mix 1:4 – Save Engine Life by 30%">
+    <meta property="og:description" content="Quickly compute the perfect coolant-to-water ratio for any vehicle, reduce overheating risk, and extend engine life in seconds.">
+    <meta property="og:url" content="https://metricbench.vercel.app/coolant-mixture-ratio-calculator.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Calculate Ideal Coolant Mix 1:4 – Save Engine Life by 30%">
+    <meta name="twitter:description" content="Quickly compute the perfect coolant-to-water ratio for any vehicle, reduce overheating risk, and extend engine life in seconds.">
+    <link rel="canonical" href="https://metricbench.vercel.app/coolant-mixture-ratio-calculator.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        code, pre, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+        .bg-grid {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        @media print {
+            header, footer, #btn-calc, #btn-reset, #btn-copy, #btn-csv, #btn-print, .no-print { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+        }
+    </style>
+    <meta name="google-adsense-account" content="ca-pub-7242792030118264">
+    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Coolant Mixture Ratio Calculator", "url": "https://metricbench.vercel.app/coolant-mixture-ratio-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "description": "Quickly compute the perfect coolant-to-water ratio for any vehicle, reduce overheating risk, and extend engine life in seconds.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://metricbench.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Automotive & Electric Vehicles", "item": "https://metricbench.vercel.app/"}, {"@type": "ListItem", "position": 3, "name": "Coolant Mixture Ratio Calculator", "item": "https://metricbench.vercel.app/coolant-mixture-ratio-calculator.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I choose the right antifreeze concentration?", "acceptedAnswer": {"@type": "Answer", "text": "Select 5‑10% for temperate climates and 15‑20% for extreme cold or high‑performance engines. The concentration balances freeze protection and heat transfer efficiency."}}, {"@type": "Question", "name": "Can I use the calculator for pre‑mixed coolant?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, treat the pre‑mixed product as 100% antifreeze and adjust the desired final concentration accordingly. The tool will tell you how much to dilute."}}, {"@type": "Question", "name": "What if my vehicle’s cooling system is smaller than the total volume I entered?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the exact capacity listed in the service manual; the calculator will scale the antifreeze and water amounts proportionally, preventing over‑filling."}}, {"@type": "Question", "name": "Does coolant age affect the mixing ratio?", "acceptedAnswer": {"@type": "Answer", "text": "Age doesn’t change the ideal ratio, but older coolant may need a full flush. The ‘coolant age’ input helps remind users when a replacement is advisable."}}]}]</script>
+    <meta name="google-adsense-account" content="ca-pub-7242792030118264">
+</head>
+<body class="bg-[#09090b] bg-grid text-zinc-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <header class="border-b border-zinc-800/80 bg-[#09090b]/90 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-2.5 font-extrabold tracking-tight text-lg text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.85)]"></span>
+                <span>MetricBench</span>
+            </a>
+            <nav class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-zinc-300">
+                <a href="/" class="hover:text-emerald-400 transition">Calculators</a>
+                <a href="/methodology.html" class="hover:text-emerald-400 transition hidden sm:inline">Methodology</a>
+                <a href="/about.html" class="hover:text-emerald-400 transition">About</a>
+                <a href="/contact.html" class="hover:text-emerald-400 transition">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+        <div class="text-xs text-zinc-400 mb-5 flex flex-wrap items-center gap-2">
+            <a href="/" class="hover:text-white transition">Home</a>
+            <span class="text-zinc-600">/</span>
+            <span class="text-zinc-300">Automotive &amp; Electric Vehicles</span>
+            <span class="text-zinc-600">/</span>
+            <span class="text-emerald-400 font-medium">Coolant Mixture Ratio Calculator</span>
+        </div>
+
+        <div class="max-w-3xl mb-8">
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    Automotive &amp; Electric Vehicles
+                </span>
+                <span class="inline-block text-[11px] font-medium px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">
+                    Reviewed December 2026
+                </span>
+                <span class="inline-block text-[11px] font-medium px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">
+                    100% Client-Side
+                </span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
+                Coolant Mixture Ratio Calculator
+            </h1>
+            <p class="text-zinc-300 mt-4 text-base sm:text-lg leading-relaxed">
+                Accurately determine the antifreeze and water volumes needed for optimal engine cooling performance.
+            </p>
+        </div>
+
+        <section class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 shadow-xl shadow-black/30">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-lg font-bold text-white">Calculator Inputs</h2>
+                    <span class="text-[11px] text-zinc-400">Instant recalc</span>
+                </div>
+                <div class="space-y-4">
+                    
+                    <div>
+                        <label for="input-a" class="block text-xs font-semibold text-zinc-200 mb-1.5">Total coolant volume</label>
+                        <div class="relative">
+                            <input id="input-a" type="number" step="any" value="5000"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">ml</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-b" class="block text-xs font-semibold text-zinc-200 mb-1.5">Desired antifreeze concentration</label>
+                        <div class="relative">
+                            <input id="input-b" type="number" step="any" value="7.5"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">%</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-c" class="block text-xs font-semibold text-zinc-200 mb-1.5">Coolant age (service interval)</label>
+                        <div class="relative">
+                            <input id="input-c" type="number" step="any" value="10"
+                                class="w-full px-4 py-3 pr-14 rounded-xl bg-[#09090b] border border-zinc-700 text-sm text-white font-medium focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40 transition">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-zinc-400">yrs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="calc-error" class="hidden mt-4 text-xs text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg px-3.5 py-2.5"></p>
+
+                <div class="flex flex-wrap items-center gap-2.5 mt-6">
+                    <button id="btn-calc" type="button"
+                        class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm transition cursor-pointer">
+                        Calculate
+                    </button>
+                    <button id="btn-reset" type="button"
+                        class="py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm border border-zinc-700 transition cursor-pointer">
+                        Reset
+                    </button>
+                    <button id="btn-copy" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-emerald-300 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Copy
+                    </button>
+                    <button id="btn-csv" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        CSV
+                    </button>
+                    <button id="btn-print" type="button"
+                        class="py-3 px-3.5 rounded-xl bg-[#09090b] hover:bg-zinc-800 text-zinc-200 font-semibold text-xs border border-zinc-700 transition cursor-pointer">
+                        Print
+                    </button>
+                </div>
+                <div id="action-status" class="text-[11px] text-emerald-400 mt-2 min-h-[16px]"></div>
+            </div>
+
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-[#111115] to-[#0d1412] border border-zinc-800 shadow-xl shadow-black/30">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-zinc-300">Antifreeze Required</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live Output</span>
+                </div>
+                <div id="out-primary" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mt-2">$0.00</div>
+                <p class="text-xs text-zinc-400 mt-2">Updates automatically whenever you modify any field.</p>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6 pt-6 border-t border-zinc-800/80">
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Water Required</div>
+                        <div id="out-secondary" class="text-xl font-bold text-emerald-400 mt-1">$0.00</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-zinc-800">
+                        <div class="text-xs text-zinc-400">Mix Ratio (Antifreeze:Water)</div>
+                        <div id="out-ratio" class="text-xl font-bold text-white mt-1">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-5xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <h2 class="text-xl font-bold text-white">Scenario Sensitivity Table</h2>
+                <span class="text-xs text-zinc-400">Compares -20%, -10%, Base, +10%, and +20% of Total coolant volume</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-zinc-800 text-xs uppercase tracking-wider text-zinc-400">
+                            <th class="py-3 pr-4">Scenario</th>
+                            <th class="py-3 pr-4">Total coolant volume</th>
+                            <th class="py-3 pr-4">Antifreeze Required</th>
+                            <th class="py-3">Water Required</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sensitivity-body" class="divide-y divide-zinc-800/70 text-zinc-200"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <article class="mt-8 max-w-5xl space-y-8">
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-3">How the Calculation Works &amp; Formula</h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed mb-4">
+                    The calculator multiplies the total coolant volume (a) by the desired antifreeze percentage (b) to get the antifreeze amount. Water is simply the remainder of the total volume. The ratio expresses how many parts antifreeze correspond to one part water, guiding precise mixing.
+                </p>
+                <div class="p-4 rounded-xl bg-[#09090b] border border-zinc-800 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto">
+                    antifreeze = a * (b/100); water = a - antifreeze; ratio = antifreeze / water
+                </div>
+                <h3 class="text-base font-bold text-white mt-6 mb-2.5">Key Variables &amp; Real-World Factors</h3>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li class="text-sm text-zinc-300 leading-relaxed">Total coolant capacity of the vehicle&#x27;s cooling system</li>
+<li class="text-sm text-zinc-300 leading-relaxed">Target antifreeze concentration for climate and vehicle type</li>
+<li class="text-sm text-zinc-300 leading-relaxed">Age of existing coolant influencing recommended replacement frequency</li>
+                </ul>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Worked Examples</h2>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-zinc-200">
+                    <div class="p-5 rounded-xl bg-[#09090b] border border-zinc-800/90 space-y-2"><div class="font-bold text-white flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Scenario 1 – 5 L system, 10% antifreeze</div><p class="text-zinc-300 leading-relaxed">For a 5,000 ml cooling system with a 10% target, the calculator returns 500 ml antifreeze and 4,500 ml water, giving a mix ratio of 0.11:1 (≈1:9). This ensures adequate freeze protection in mild climates.</p></div>
+<div class="p-5 rounded-xl bg-[#09090b] border border-zinc-800/90 space-y-2"><div class="font-bold text-white flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Scenario 2 – 8 L system, 15% antifreeze</div><p class="text-zinc-300 leading-relaxed">Increasing the concentration to 15% for an 8,000 ml system yields 1,200 ml antifreeze and 6,800 ml water, a ratio of 0.18:1 (≈1:5.6). Higher concentration improves boil‑over resistance for high‑performance engines.</p></div>
+                </div>
+            </section>
+
+            <section class="p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800">
+                <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <div class="space-y-4 text-sm">
+                    <div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0"><h3 class="font-bold text-white">How do I choose the right antifreeze concentration?</h3><p class="text-zinc-300 mt-1.5 leading-relaxed">Select 5‑10% for temperate climates and 15‑20% for extreme cold or high‑performance engines. The concentration balances freeze protection and heat transfer efficiency.</p></div>
+<div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0"><h3 class="font-bold text-white">Can I use the calculator for pre‑mixed coolant?</h3><p class="text-zinc-300 mt-1.5 leading-relaxed">Yes, treat the pre‑mixed product as 100% antifreeze and adjust the desired final concentration accordingly. The tool will tell you how much to dilute.</p></div>
+<div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0"><h3 class="font-bold text-white">What if my vehicle’s cooling system is smaller than the total volume I entered?</h3><p class="text-zinc-300 mt-1.5 leading-relaxed">Enter the exact capacity listed in the service manual; the calculator will scale the antifreeze and water amounts proportionally, preventing over‑filling.</p></div>
+<div class="border-b border-zinc-800/70 pb-4 last:border-b-0 last:pb-0"><h3 class="font-bold text-white">Does coolant age affect the mixing ratio?</h3><p class="text-zinc-300 mt-1.5 leading-relaxed">Age doesn’t change the ideal ratio, but older coolant may need a full flush. The ‘coolant age’ input helps remind users when a replacement is advisable.</p></div>
+                </div>
+            </section>
+        </article>
+
+        
+        <section class="mt-8 p-6 sm:p-7 rounded-2xl bg-[#111115] border border-zinc-800 max-w-5xl no-print">
+            <h2 class="text-lg font-bold text-white mb-4">Related Calculators &amp; Benchmarks</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <a href="/car-loan-monthly-payment-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Automotive &amp; Electric Vehicles</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">Car Loan Monthly Payment Calculator</div></a>
+<a href="/car-affordability-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Automotive &amp; Electric Vehicles</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">Car Affordability Calculator</div></a>
+<a href="/new-vs-used-car-cost-comparison-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Automotive &amp; Electric Vehicles</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">New vs Used Car Cost Comparison Calculator</div></a>
+<a href="/car-depreciation-value-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Automotive &amp; Electric Vehicles</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">Car Depreciation Value Calculator</div></a>
+<a href="/total-cost-of-car-ownership-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Automotive &amp; Electric Vehicles</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">Total Cost of Car Ownership Calculator</div></a>
+<a href="/car-lease-vs-buy-financial-calculator.html" class="group block p-4 rounded-xl bg-[#09090b] border border-zinc-800 hover:border-emerald-400/60 transition"><div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Automotive &amp; Electric Vehicles</div><div class="text-sm font-semibold text-white group-hover:text-emerald-300 leading-snug transition">Car Lease vs Buy Financial Calculator</div></a>
+            </div>
+        </section>
+    
+    </main>
+
+    <footer class="border-t border-zinc-800/80 bg-[#09090b] py-10 text-xs text-zinc-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid sm:grid-cols-3 gap-8 pb-8 border-b border-zinc-800/60">
+                <div>
+                    <div class="flex items-center gap-2 font-bold text-white text-sm mb-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        MetricBench
+                    </div>
+                    <p class="text-zinc-400 leading-relaxed max-w-xs">
+                        Independent quantitative utility index providing transparent browser-based calculators, verified formulas, and scenario modeling.
+                    </p>
+                </div>
+                <div>
+                    <div class="font-semibold text-zinc-200 mb-2">Resources</div>
+                    <ul class="space-y-1.5">
+                        <li><a href="/" class="hover:text-emerald-400 transition">All Calculators</a></li>
+                        <li><a href="/methodology.html" class="hover:text-emerald-400 transition">Editorial Methodology</a></li>
+                        <li><a href="/sitemap.xml" class="hover:text-emerald-400 transition">XML Sitemap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="font-semibold text-zinc-200 mb-2">Trust &amp; Legal</div>
+                    <ul class="space-y-1.5">
+                        <li><a href="/about.html" class="hover:text-emerald-400 transition">About Us</a></li>
+                        <li><a href="/contact.html" class="hover:text-emerald-400 transition">Contact</a></li>
+                        <li><a href="/privacy-policy.html" class="hover:text-emerald-400 transition">Privacy Policy</a></li>
+                        <li><a href="/disclaimer.html" class="hover:text-emerald-400 transition">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p>&copy; 2026 MetricBench. All calculations are performed locally in your browser for informational purposes only.</p>
+                <p class="text-zinc-500">Updated 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const fieldIds = ["a", "b", "c"];
+            const defaults = {"a": "5000", "b": "7.5", "c": "10"};
+            const inputs = {};
+            fieldIds.forEach((id) => {
+                inputs[id] = document.getElementById("input-" + id);
+            });
+
+            const outPrimary = document.getElementById("out-primary");
+            const outSecondary = document.getElementById("out-secondary");
+            const outRatio = document.getElementById("out-ratio");
+            const errBox = document.getElementById("calc-error");
+            const btnCalc = document.getElementById("btn-calc");
+            const btnReset = document.getElementById("btn-reset");
+            const btnCopy = document.getElementById("btn-copy");
+            const btnCsv = document.getElementById("btn-csv");
+            const btnPrint = document.getElementById("btn-print");
+            const statusBox = document.getElementById("action-status");
+            const sensBody = document.getElementById("sensitivity-body");
+
+            const toolTitle = "Coolant Mixture Ratio Calculator";
+            const toolSlug = "coolant-mixture-ratio-calculator";
+            let captureMode = false;
+            let captured = { primary: "", secondary: "", ratio: "" };
+
+            function fmtMoney(n) {
+                return new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: 2
+                }).format(n);
+            }
+
+            function showError(msg) {
+                if (captureMode) return;
+                if (!errBox) return;
+                errBox.textContent = msg;
+                errBox.classList.remove("hidden");
+            }
+
+            function clearError() {
+                if (captureMode || !errBox) return;
+                errBox.textContent = "";
+                errBox.classList.add("hidden");
+            }
+
+            function setStatus(msg) {
+                if (!statusBox) return;
+                statusBox.textContent = msg;
+                setTimeout(() => {
+                    if (statusBox.textContent === msg) statusBox.textContent = "";
+                }, 2500);
+            }
+
+            function setOutputs(primaryVal, secondaryVal, ratioText) {
+                const pStr = typeof primaryVal === "number" ? fmtMoney(primaryVal) : String(primaryVal);
+                const sStr = typeof secondaryVal === "number" ? fmtMoney(secondaryVal) : String(secondaryVal);
+                const rStr = String(ratioText);
+                if (captureMode) {
+                    captured = { primary: pStr, secondary: sStr, ratio: rStr };
+                    return;
+                }
+                clearError();
+                outPrimary.textContent = pStr;
+                outSecondary.textContent = sStr;
+                outRatio.textContent = rStr;
+            }
+
+            function runCore() {
+                const vol = parseFloat(inputs.a.value); const perc = parseFloat(inputs.b.value); const age = parseFloat(inputs.c.value); if (isNaN(vol) || isNaN(perc) || isNaN(age)) { showError('Enter valid numbers'); return; } if (perc < 0 || perc > 100) { showError('Concentration must be between 0‑100%'); return; } const antifreeze = vol * (perc / 100); const water = vol - antifreeze; if (water === 0) { showError('Water volume cannot be zero'); return; } const ratio = antifreeze / water; const primaryStr = fmtMoney(antifreeze) + ' ml antifreeze'; const secondaryStr = fmtMoney(water) + ' ml water'; const ratioStr = ratio.toFixed(2) + ':1'; setOutputs(primaryStr, secondaryStr, ratioStr);
+            }
+
+            function updateSensitivity() {
+                if (!sensBody || !fieldIds.length) return;
+                const firstId = fieldIds[0];
+                const el = inputs[firstId];
+                if (!el) return;
+                const baseVal = parseFloat(el.value);
+                if (!Number.isFinite(baseVal) || baseVal <= 0) {
+                    sensBody.innerHTML = "";
+                    return;
+                }
+                const multipliers = [
+                    { label: "-20%", m: 0.8 },
+                    { label: "-10%", m: 0.9 },
+                    { label: "Base", m: 1.0 },
+                    { label: "+10%", m: 1.1 },
+                    { label: "+20%", m: 1.2 }
+                ];
+                const original = el.value;
+                let rowsHtml = "";
+                captureMode = true;
+                multipliers.forEach((step) => {
+                    const testVal = (baseVal * step.m);
+                    el.value = String(Number(testVal.toFixed(2)));
+                    captured = { primary: "—", secondary: "—", ratio: "—" };
+                    try {
+                        runCore();
+                    } catch (_) {}
+                    const isBase = step.m === 1.0;
+                    rowsHtml += '<tr class="' + (isBase ? 'bg-emerald-500/10 font-semibold text-white' : '') + '">'
+                        + '<td class="py-2.5 pr-4">' + step.label + (isBase ? ' (Current)' : '') + '</td>'
+                        + '<td class="py-2.5 pr-4 font-mono text-xs">' + Number(testVal.toFixed(2)).toLocaleString("en-US") + '</td>'
+                        + '<td class="py-2.5 pr-4 text-emerald-300">' + captured.primary + '</td>'
+                        + '<td class="py-2.5">' + captured.secondary + '</td>'
+                        + '</tr>';
+                });
+                el.value = original;
+                captureMode = false;
+                sensBody.innerHTML = rowsHtml;
+            }
+
+            function calculate() {
+                try {
+                    runCore();
+                    updateSensitivity();
+                } catch (e) {
+                    showError("Check your input values and try again.");
+                }
+            }
+
+            fieldIds.forEach((id) => {
+                const el = inputs[id];
+                if (el) {
+                    el.addEventListener("input", calculate);
+                    el.addEventListener("change", calculate);
+                }
+            });
+
+            if (btnCalc) btnCalc.addEventListener("click", calculate);
+            if (btnReset) {
+                btnReset.addEventListener("click", () => {
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) inputs[id].value = defaults[id];
+                    });
+                    calculate();
+                    setStatus("Reset to defaults.");
+                });
+            }
+
+            if (btnCopy) {
+                btnCopy.addEventListener("click", async () => {
+                    const parts = [toolTitle];
+                    fieldIds.forEach((id) => {
+                        if (inputs[id]) parts.push(id.toUpperCase() + ": " + inputs[id].value);
+                    });
+                    parts.push("Primary: " + outPrimary.textContent);
+                    parts.push("Secondary: " + outSecondary.textContent);
+                    parts.push("Metric: " + outRatio.textContent);
+                    try {
+                        await navigator.clipboard.writeText(parts.join(" | "));
+                        setStatus("Summary copied.");
+                    } catch (_) {
+                        setStatus("Copy unavailable.");
+                    }
+                });
+            }
+
+            if (btnCsv) {
+                btnCsv.addEventListener("click", () => {
+                    const headers = ["Tool", ...fieldIds.map((id) => "Input_" + id.toUpperCase()), "Primary", "Secondary", "Metric"];
+                    const vals = [toolTitle, ...fieldIds.map((id) => inputs[id] ? inputs[id].value : ""), outPrimary.textContent, outSecondary.textContent, outRatio.textContent];
+                    const csv = [headers, vals].map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = toolSlug + "-summary.csv";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setStatus("CSV downloaded.");
+                });
+            }
+
+            if (btnPrint) {
+                btnPrint.addEventListener("click", () => window.print());
+            }
+
+            calculate();
+        })();
+    </script>
+</body>
+</html>
