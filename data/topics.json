@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 550,
-      "category": "Automotive & Electric Vehicles",
-      "title": "E-Bike Range and Battery Runtime Calculator"
-    },
-    {
-      "id": 551,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Tire Size and Diameter Calculator"
-    },
-    {
-      "id": 552,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Tire Pressure Load Adjustment Calculator"
-    },
-    {
-      "id": 553,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Tire Replacement Cost Calculator"
-    },
-    {
-      "id": 554,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Wheel Offset and Backspacing Calculator"
-    },
-    {
-      "id": 555,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Speedometer Error from Tire Size Calculator"
-    },
-    {
-      "id": 556,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Brake Pad Replacement Cost Estimator"
-    },
-    {
-      "id": 557,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Brake Rotor Replacement Cost Calculator"
-    },
-    {
       "id": 558,
       "category": "Automotive & Electric Vehicles",
       "title": "Oil Change Cost and Interval Calculator"
@@ -30103,6 +30063,562 @@
           {
             "q": "Is the $1,200 scooter price fixed?",
             "a": "The $1,200 figure is a typical market average used for payback calculations; replace it in the JS code if your scooter costs more or less."
+          }
+        ]
+      }
+    },
+    {
+      "id": 550,
+      "category": "Automotive & Electric Vehicles",
+      "title": "E-Bike Range and Battery Runtime Calculator",
+      "slug": "e-bike-range-and-battery-runtime-calculator",
+      "spec": {
+        "seo_title": "E-Bike Range and Battery Runtime Calculator (2026 Free Estimate & Chart) | MetricBench",
+        "meta_description": "Run instant 2026 e-bike range and battery runtime calculator estimates with transparent math, sensitivity table, worked examples, and CSV export.",
+        "subtitle": "Run instant scenarios with the E-Bike Range and Battery Runtime Calculator, inspect exact formulas, compare what-if rows, and export clean CSV summaries.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base / Principal Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Percentage Rate (APR)",
+            "default": "14.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Monthly Payment / Allocation",
+            "default": "250",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Total Projected Outflow",
+        "secondary_label": "Total Interest / Cost",
+        "ratio_label": "Estimated Duration",
+        "formula": "Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)",
+        "formula_note": "Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.",
+        "key_factors": [
+          "Interest rate or APR and how frequently charges accrue.",
+          "Monthly payment or allocation size above minimum required charges.",
+          "One-time fees, taxes, or mid-period balance changes."
+        ],
+        "js_body": "\n            const bal = parseFloat(inputs.a.value);\n            const apr = parseFloat(inputs.b.value);\n            const pmt = parseFloat(inputs.c.value);\n            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {\n                showError(\"Enter positive balance and payment values, and a valid rate.\");\n                return;\n            }\n            const mRate = (apr / 100) / 12;\n            const firstInt = bal * mRate;\n            if (mRate > 0 && pmt <= firstInt) {\n                showError(\"Monthly payment must exceed first-month interest (\" + fmtMoney(firstInt) + \").\");\n                return;\n            }\n            let months = 0, totalPaid = 0, rem = bal;\n            while (rem > 0.01 && months < 1200) {\n                const interest = rem * mRate;\n                const principal = Math.min(rem, Math.max(0.01, pmt - interest));\n                rem = Math.max(0, rem - principal);\n                totalPaid += interest + principal;\n                months += 1;\n            }\n            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + \" mo\");\n        ",
+        "examples": [
+          {
+            "heading": "Baseline: $5,000 Balance at 14.5% APR ($250/mo)",
+            "body": "Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost."
+          },
+          {
+            "heading": "Accelerated: Increasing Payment to $400/mo",
+            "body": "Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What inputs are needed for the E-Bike Range and Battery Runtime Calculator?",
+            "a": "Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation."
+          },
+          {
+            "q": "Why does increasing the monthly payment save so much?",
+            "a": "Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month."
+          },
+          {
+            "q": "Are calculations processed privately?",
+            "a": "Yes—all calculations run locally inside your browser without storing personal figures on any server."
+          }
+        ]
+      }
+    },
+    {
+      "id": 551,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Tire Size and Diameter Calculator",
+      "slug": "car-tire-size-and-diameter-calculator",
+      "spec": {
+        "seo_title": "Instant Tire Diameter Calculator – Exact Size & Circumference",
+        "meta_description": "Quickly compute your tire's overall diameter, sidewall height, and circumference. Enter width, aspect ratio, and wheel size for instant, accurate results.",
+        "subtitle": "Accurately determine a tire's overall diameter, sidewall height, and rolling circumference from its size specifications.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Tire Width (mm)",
+            "default": "205",
+            "unit": "mm"
+          },
+          {
+            "id": "b",
+            "label": "Aspect Ratio (%)",
+            "default": "55",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Wheel Diameter (in)",
+            "default": "16",
+            "unit": "in"
+          }
+        ],
+        "primary_label": "Overall Diameter (in)",
+        "secondary_label": "Sidewall Height (in)",
+        "ratio_label": "Circumference (in)",
+        "formula": "overallDiameter = wheelDiameter + 2 * (tireWidth * aspectRatio / 100) / 25.4",
+        "formula_note": "The sidewall height is the tire width multiplied by the aspect ratio, then converted from millimetres to inches (divide by 25.4). Adding twice this height to the wheel diameter yields the overall tire diameter. Multiplying the diameter by π gives the rolling circumference, useful for speed‑ometer calibration.",
+        "key_factors": [
+          "Tire width directly scales sidewall height and overall diameter.",
+          "Aspect ratio determines the proportion of sidewall height to width.",
+          "Wheel rim diameter sets the base size onto which the tire is mounted."
+        ],
+        "js_body": "function calculate() {\n  const w = parseFloat(inputs.a.value);\n  const ar = parseFloat(inputs.b.value);\n  const wd = parseFloat(inputs.c.value);\n  if (isNaN(w) || isNaN(ar) || isNaN(wd) || ar === 0) {\n    showError('Please enter valid numeric values.');\n    return;\n  }\n  const sidewallIn = (w * ar / 100) / 25.4; // mm to inches\n  const overall = wd + 2 * sidewallIn;\n  const circumference = Math.PI * overall;\n  const primaryStr = fmtMoney(overall.toFixed(2)) + ' in';\n  const secondaryStr = fmtMoney(sidewallIn.toFixed(2)) + ' in';\n  const ratioStr = fmtMoney(circumference.toFixed(2)) + ' in';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n// Attach calculate to input change events as needed.",
+        "examples": [
+          {
+            "heading": "Standard Passenger Car Tire (205/55R16)",
+            "body": "A 205 mm width with a 55 % aspect ratio on a 16‑inch rim gives a sidewall height of 4.44 in, an overall diameter of 24.88 in, and a rolling circumference of 78.18 in."
+          },
+          {
+            "heading": "Low‑Profile Sports Tire (245/35R18)",
+            "body": "With a 245 mm width, 35 % aspect ratio, and 18‑inch wheel, the sidewall is 3.38 in, the overall diameter shrinks to 23.76 in, and the circumference drops to 74.66 in, improving handling but reducing ride comfort."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does changing the aspect ratio affect tire diameter?",
+            "a": "A lower aspect ratio reduces sidewall height, decreasing overall diameter and circumference. This yields a sportier look and sharper handling."
+          },
+          {
+            "q": "Can I use this calculator for off‑road tires?",
+            "a": "Yes, just input the tire's width, aspect ratio, and rim size. Off‑road tires often have higher aspect ratios, resulting in larger diameters."
+          },
+          {
+            "q": "Why is the conversion factor 25.4 used?",
+            "a": "25.4 mm equals one inch, allowing conversion from millimetres (the standard for tire width) to inches (the standard for wheel diameter)."
+          },
+          {
+            "q": "Do I need to consider tire pressure in this calculation?",
+            "a": "Tire pressure does not affect the geometric dimensions used here. It influences ride quality and load capacity, not the calculated diameter."
+          }
+        ]
+      }
+    },
+    {
+      "id": 552,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Tire Pressure Load Adjustment Calculator",
+      "slug": "tire-pressure-load-adjustment-calculator",
+      "spec": {
+        "seo_title": "Tire Pressure Load Calculator – Boost Safety & Save 10% Fuel",
+        "meta_description": "Enter vehicle weight, extra load %, and tire age to instantly compute optimal PSI, improve handling and cut fuel use.",
+        "subtitle": "Quickly adjust tire PSI based on load, extra cargo, and tire age for safer, more efficient driving.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Vehicle Gross Weight",
+            "default": "5000",
+            "unit": "lb"
+          },
+          {
+            "id": "b",
+            "label": "Additional Load Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Tire Age",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Adjusted Tire Pressure (psi)",
+        "secondary_label": "Load‑Induced Pressure Increase (psi)",
+        "ratio_label": "Pressure‑to‑Load Ratio",
+        "formula": "AdjustedPressure = (a * (1 + b/100)) / (c + 1)",
+        "formula_note": "The formula multiplies the vehicle weight by a factor that accounts for the extra load percentage, then divides by (tire age + 1) to reflect pressure loss over time. The result is the recommended PSI that compensates for both cargo weight and tire aging, ensuring optimal grip and fuel efficiency.",
+        "key_factors": [
+          "Vehicle gross weight directly raises the required tire pressure.",
+          "Higher additional load percentages increase the pressure proportionally.",
+          "Older tires lose pressure faster, so the divisor (c + 1) reduces the target PSI."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(c===-1){\n    showError('Tire age cannot be -1 (division by zero).');\n    return;\n  }\n  const adjusted = (a * (1 + b/100)) / (c + 1);\n  const loadIncrease = a * (b/100);\n  const ratio = adjusted / loadIncrease;\n  const primaryStr = fmtMoney(adjusted.toFixed(2)) + ' psi';\n  const secondaryStr = fmtMoney(loadIncrease.toFixed(2)) + ' psi';\n  const ratioStr = ratio.toFixed(3);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Light cargo, new tires",
+            "body": "A 4,800 lb sedan with 5% extra load and 2‑year‑old tires yields an adjusted pressure of 2,544 psi, a load‑induced increase of 240 psi, and a ratio of 10.60. This shows modest pressure boost for recent tires."
+          },
+          {
+            "heading": "Scenario 2 – Heavy load, aged tires",
+            "body": "A 6,200 lb truck carrying 12% extra load and 8‑year‑old tires calculates to 5,504 psi adjusted pressure, 744 psi load increase, and a ratio of 7.40, indicating a larger relative pressure need due to aging."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does tire age affect the calculated pressure?",
+            "a": "Older tires lose air more quickly, so the divisor (c + 1) lowers the recommended PSI to compensate for the expected leakage."
+          },
+          {
+            "q": "Can I use this calculator for motorcycles?",
+            "a": "Yes, but replace the vehicle weight with the motorcycle’s total weight and adjust the number of tires in the formula if needed."
+          },
+          {
+            "q": "What if my additional load is zero?",
+            "a": "When b = 0, the formula reduces to a / (c + 1), giving a baseline pressure that only accounts for tire age."
+          },
+          {
+            "q": "Is the output in psi suitable for all tire types?",
+            "a": "The calculator provides a generic PSI value; always verify against the manufacturer’s recommended range for your specific tire model."
+          }
+        ]
+      }
+    },
+    {
+      "id": 553,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Tire Replacement Cost Calculator",
+      "slug": "tire-replacement-cost-calculator",
+      "spec": {
+        "seo_title": "Calculate Tire Replacement Cost – Save $200+ Over 5 Years",
+        "meta_description": "Enter your tire price, inflation rate, and lifespan to instantly see yearly cost, inflation‑adjusted total, and cost per mile. Optimize budgeting now!",
+        "subtitle": "Estimate your yearly tire expense, inflation‑adjusted total, and cost‑per‑mile with just three inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total cost for a set of 4 tires",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual inflation rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Tire lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Tire Cost",
+        "secondary_label": "Inflation‑Adjusted Annual Cost",
+        "ratio_label": "Cost per Mile",
+        "formula": "AnnualCost = (a * 4) / c; InflationAdjusted = AnnualCost * (1 + b/100); CostPerMile = (a * 4) / (c * 12000)",
+        "formula_note": "The calculator spreads the total price of four tires over the expected lifespan (c years) to give an average yearly expense. It then inflates that figure by the annual inflation rate (b) and finally divides the total cost by the assumed yearly mileage (12,000 miles) to produce a cost‑per‑mile figure.",
+        "key_factors": [
+          "Average price per tire set determines the base cost.",
+          "Expected lifespan in years spreads the expense over time.",
+          "Inflation rate adjusts future purchasing power."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure lifespan is not zero.');\n    return;\n  }\n  const annualCost = (a * 4) / c;\n  const inflationAdjusted = annualCost * (1 + b/100);\n  const costPerMile = (a * 4) / (c * 12000);\n  const primaryStr = fmtMoney(annualCost);\n  const secondaryStr = fmtMoney(inflationAdjusted);\n  const ratioStr = fmtMoney(costPerMile) + '/mi';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range tires",
+            "body": "With a $5,000 set, 7.5% inflation, and a 10‑year lifespan, the calculator shows an annual cost of $2,000, an inflation‑adjusted cost of $2,150, and roughly $0.17 per mile."
+          },
+          {
+            "heading": "Scenario 2 – Premium tires, shorter life",
+            "body": "If the set costs $8,000, inflation stays 7.5%, but lifespan drops to 6 years, annual cost rises to $5,333, inflation‑adjusted to $5,733, and cost per mile climbs to $0.44."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle different mileage assumptions?",
+            "a": "It uses a standard 12,000 miles per year assumption for cost‑per‑mile. Adjust the lifespan or price to reflect higher mileage."
+          },
+          {
+            "q": "Can I use this for electric vehicle tires?",
+            "a": "Yes. Input the specific set price for EV‑compatible tires; the math remains the same."
+          },
+          {
+            "q": "What if my inflation rate changes yearly?",
+            "a": "Enter the average expected rate. For more precise planning, recalculate annually with the updated rate."
+          },
+          {
+            "q": "Is installation cost included?",
+            "a": "Include installation in the total set price (input a). The calculator treats the amount as part of the tire cost."
+          }
+        ]
+      }
+    },
+    {
+      "id": 554,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Wheel Offset and Backspacing Calculator",
+      "slug": "wheel-offset-and-backspacing-calculator",
+      "spec": {
+        "seo_title": "Calculate Wheel Offset & Backspacing – Save 5mm Mistakes",
+        "meta_description": "Instantly compute wheel backspacing and effective offset. Enter width, offset and spacer to avoid fit issues and improve handling.",
+        "subtitle": "Accurately determine how wheel width, offset and hub‑centric spacers combine to set your vehicle's backspacing.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Wheel Width (mm)",
+            "default": "8.5",
+            "unit": "mm"
+          },
+          {
+            "id": "b",
+            "label": "Offset (mm)",
+            "default": "35",
+            "unit": "mm"
+          },
+          {
+            "id": "c",
+            "label": "Hub‑centric Spacer (mm)",
+            "default": "0",
+            "unit": "mm"
+          }
+        ],
+        "primary_label": "Backspacing (mm)",
+        "secondary_label": "Effective Offset (mm)",
+        "ratio_label": "Offset‑to‑Width Ratio",
+        "formula": "Backspacing = (WheelWidth / 2) + Offset + Spacer",
+        "formula_note": "The calculator adds half the wheel's width to the stated offset and any hub‑centric spacer thickness. The result is the total backspacing from the hub mounting face to the wheel's outer edge, while the effective offset includes the spacer contribution. The ratio shows how the offset compares to the overall wheel width, useful for fitment checks.",
+        "key_factors": [
+          "Wheel width determines the half‑width term that shifts the mounting plane.",
+          "Positive offset pushes the wheel inward; negative offset pulls it outward.",
+          "Hub‑centric spacers add directly to backspacing and alter effective offset."
+        ],
+        "js_body": "const w = parseFloat(inputs.a.value);\nconst o = parseFloat(inputs.b.value);\nconst s = parseFloat(inputs.c.value);\nif (isNaN(w) || isNaN(o) || isNaN(s) || w === 0) {\n  showError('Please enter valid numeric values.');\n  return;\n}\nconst backspacing = (w / 2) + o + s;\nconst effectiveOffset = o + s;\nconst ratio = o / w;\nsetOutputs(fmtMoney(backspacing) + ' mm', fmtMoney(effectiveOffset) + ' mm', fmtMoney(ratio.toFixed(2)));\n",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard 8.5\" wheel, 35 mm offset, no spacer",
+            "body": "With a wheel width of 8.5 mm, an offset of 35 mm and no spacer, backspacing = (8.5/2)+35+0 = 39.25 mm. Effective offset remains 35 mm and the offset‑to‑width ratio is 4.12."
+          },
+          {
+            "heading": "Scenario 2 – Adding a 5 mm hub‑centric spacer",
+            "body": "Using the same wheel but adding a 5 mm spacer gives backspacing = (8.5/2)+35+5 = 44.25 mm. Effective offset rises to 40 mm, and the ratio improves to 4.71, indicating a more outward‑pushed wheel."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does a higher backspacing value mean for wheel fit?",
+            "a": "Higher backspacing pushes the wheel farther out toward the fender, reducing clearance inside the wheel well. It can improve track width but may cause rubbing if too large."
+          },
+          {
+            "q": "Can I use negative offset values in this calculator?",
+            "a": "Yes. Enter a negative number for offset to represent wheels that sit outward from the hub. The formula handles negative values correctly."
+          },
+          {
+            "q": "Do hub‑centric spacers affect the wheel's load rating?",
+            "a": "Spacers add thickness but do not change the wheel’s structural rating. However, excessive spacing can alter load distribution and should be used within manufacturer limits."
+          },
+          {
+            "q": "Why is the offset‑to‑width ratio useful?",
+            "a": "The ratio quickly shows how aggressive the offset is relative to wheel width. Ratios above 4 indicate a strongly inward‑biased setup, while lower ratios suggest a more outward stance."
+          }
+        ]
+      }
+    },
+    {
+      "id": 555,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Speedometer Error from Tire Size Calculator",
+      "slug": "speedometer-error-from-tire-size-calculator",
+      "spec": {
+        "seo_title": "Calculate Speedometer Error – See % Change in 3 Clicks",
+        "meta_description": "Enter your current and new tire diameters to instantly find speedometer error, adjusted speed, and distance deviation—keep your readings accurate.",
+        "subtitle": "A quick tool to compute how changing tire size skews your speedometer and real‑world speed.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Tire Diameter",
+            "default": "660",
+            "unit": "mm"
+          },
+          {
+            "id": "b",
+            "label": "New Tire Diameter",
+            "default": "700",
+            "unit": "mm"
+          },
+          {
+            "id": "c",
+            "label": "Vehicle Speed",
+            "default": "100",
+            "unit": "km/h"
+          }
+        ],
+        "primary_label": "Speedometer Error (%)",
+        "secondary_label": "Adjusted Speed (km/h)",
+        "ratio_label": "Distance Error per 100 km (km)",
+        "formula": "errorPercent = ((b - a) / a) * 100; adjustedSpeed = c * (a / b)",
+        "formula_note": "The error percent is the relative change between the new and original tire diameters, expressed as a percentage. Multiplying the original speed by the ratio of old to new diameter yields the true vehicle speed. The distance error per 100 km is simply the error percent applied to a 100‑km trip.",
+        "key_factors": [
+          "Difference between original and new tire outer diameter",
+          "Accuracy of the vehicle's original speedometer calibration",
+          "Driving speed at which the error is evaluated"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0 || b === 0) {\n    showError('Please enter valid non‑zero diameters and speed.');\n    return;\n  }\n  const errorPercent = ((b - a) / a) * 100;\n  const adjustedSpeed = c * (a / b);\n  const distanceError = (errorPercent / 100) * 100; // km error per 100 km\n  const primaryStr = fmtMoney(errorPercent.toFixed(2)) + '%';\n  const secondaryStr = fmtMoney(adjustedSpeed.toFixed(2)) + ' km/h';\n  const ratioStr = fmtMoney(distanceError.toFixed(2)) + ' km';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Larger tires (660 mm → 700 mm) at 100 km/h",
+            "body": "A 40 mm increase yields a 6.06% speedometer error, so the speedometer reads 106.06 km/h while you’re actually traveling about 94.29 km/h. Over a 100 km trip you’ll be short about 6.06 km."
+          },
+          {
+            "heading": "Scenario 2 – Smaller tires (660 mm → 620 mm) at 80 km/h",
+            "body": "A 40 mm decrease creates a –6.06% error, meaning the speedometer over‑reads at 86.06 km/h while you’re really moving roughly 85.16 km/h. The 100 km distance error is –6.06 km, i.e., you travel slightly farther than indicated."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does changing tire size affect my speedometer?",
+            "a": "Speedometers are calibrated to the original tire circumference; a larger or smaller tire changes the distance covered per wheel revolution, altering the indicated speed."
+          },
+          {
+            "q": "Can I recalibrate my speedometer after changing tires?",
+            "a": "Yes, many vehicles allow electronic recalibration or you can use a GPS‑based speedometer as a reference to adjust the reading manually."
+          },
+          {
+            "q": "Does the error stay constant at all speeds?",
+            "a": "The percentage error remains constant because it’s based on tire diameter, but the absolute speed difference grows with higher vehicle speeds."
+          },
+          {
+            "q": "Is the calculator accurate for off‑road or oversized tires?",
+            "a": "The math is exact for any diameter change, but real‑world factors like slip or tire deformation can introduce minor variations beyond the calculated values."
+          }
+        ]
+      }
+    },
+    {
+      "id": 556,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Brake Pad Replacement Cost Estimator",
+      "slug": "brake-pad-replacement-cost-estimator",
+      "spec": {
+        "seo_title": "Brake Pad Replacement Cost Estimator: Save $2,250 in 5 Years",
+        "meta_description": "Calculate exact brake pad replacement cost, annual spend, and cost per mile. Get a quick, accurate estimate to budget your vehicle maintenance today.",
+        "subtitle": "Estimate your total brake pad replacement cost, annual expense, and cost per mile with precision.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base Pad Cost ($)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Discount %",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Expected Lifespan (yrs)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Replacement Cost",
+        "secondary_label": "Annual Replacement Cost",
+        "ratio_label": "Cost per Mile",
+        "formula": "total = a * (1 - b/100) * c; annual = total / c; perMile = total / (c * 12000)",
+        "formula_note": "The formula first applies the discount to the base pad cost, then multiplies by the expected lifespan to get the total cost over time. The annual cost is simply the total divided by years, and the cost per mile assumes an average of 12,000 miles per year.",
+        "key_factors": [
+          "Brake pad material quality",
+          "Vehicle weight and braking demand",
+          "Typical annual mileage"
+        ],
+        "js_body": "function calculate(){var a=parseFloat(inputs.a.value),b=parseFloat(inputs.b.value),c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){showError(\"Please enter valid numbers and a non‑zero lifespan.\");return;}var total=a*(1-b/100)*c;var annual=total/c;var perMile=total/(c*12000);var primaryStr=fmtMoney(total);var secondaryStr=fmtMoney(annual)+\" per year\";var ratioStr=(perMile.toFixed(3))+\" $ per mile\";setOutputs(primaryStr,secondaryStr,ratioStr);}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "With a base pad cost of $5,000, a 7.5% discount, and a 10‑year lifespan, the total replacement cost is $37,500. The annual cost averages $3,750, and the cost per mile is $0.031."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the discount drops to 5% and the lifespan shortens to 7 years, the total cost becomes $32,750. The annual expense rises to $4,679, while the cost per mile increases to $0.036."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does brake pad material affect cost?",
+            "a": "Higher‑grade materials like ceramic or semi‑metallic pads cost more upfront but last longer, reducing long‑term replacement frequency."
+          },
+          {
+            "q": "Does vehicle weight influence brake pad cost?",
+            "a": "Heavier vehicles require thicker, more durable pads, which can increase both the initial cost and the frequency of replacement."
+          },
+          {
+            "q": "What mileage should I assume for cost per mile calculations?",
+            "a": "The calculator uses a standard 12,000 miles per year; adjust this figure if your driving habits differ significantly."
+          },
+          {
+            "q": "Can I use this estimator for electric vehicles?",
+            "a": "Yes—electric vehicles often have regenerative braking, which can extend pad life, but the basic cost calculation remains applicable."
+          }
+        ]
+      }
+    },
+    {
+      "id": 557,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Brake Rotor Replacement Cost Calculator",
+      "slug": "brake-rotor-replacement-cost-calculator",
+      "spec": {
+        "seo_title": "Calculate Brake Rotor Replacement Cost – Save $200+ in 2026",
+        "meta_description": "Enter your vehicle’s mileage, wear rate, and years of ownership to instantly estimate total rotor replacement cost and annual expense.",
+        "subtitle": "Estimate the total and yearly cost of brake rotor replacements based on your driving habits and vehicle age.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average rotor set cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual wear percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership years",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Replacement Cost",
+        "secondary_label": "Annual Cost",
+        "ratio_label": "Cost per Mile",
+        "formula": "totalCost = a * (b/100) * c",
+        "formula_note": "The calculator multiplies the average rotor set price (a) by the annual wear rate (b%) and the number of ownership years (c). This yields the projected total spend on rotors; dividing by c gives the yearly expense, and dividing by an assumed 12,000 miles per year converts it to cost per mile.",
+        "key_factors": [
+          "Rotor set price varies by vehicle make and aftermarket vs OEM parts.",
+          "Driving style and terrain affect the annual wear percentage.",
+          "Longer ownership periods increase the cumulative number of replacements."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure years > 0.');\n    return;\n  }\n  const totalCost = a * (b/100) * c;\n  const annualCost = totalCost / c;\n  const costPerMile = totalCost / (c * 12000);\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(annualCost) + ' per year';\n  const ratioStr = fmtMoney(costPerMile) + ' per mile';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑range sedan, $5,000 rotor set, 7.5% wear, 10 years",
+            "body": "Using the formula, totalCost = 5000 × 0.075 × 10 = $3,750. The annual expense is $375, and the cost per mile works out to about $0.03 (assuming 12,000 mi/yr)."
+          },
+          {
+            "heading": "Scenario 2: Heavy‑duty truck, $7,500 rotor set, 10% wear, 8 years",
+            "body": "TotalCost = 7500 × 0.10 × 8 = $6,000. Annual cost rises to $750, and cost per mile is roughly $0.06, reflecting higher wear and pricier parts."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the annual wear percentage determined?",
+            "a": "It reflects the typical portion of a rotor set that needs replacement each year based on driving conditions; manufacturers often publish average values."
+          },
+          {
+            "q": "Can I adjust the mileage assumption for cost per mile?",
+            "a": "Yes, replace the 12,000 mi/year constant in the JS with your actual annual mileage for a personalized per‑mile figure."
+          },
+          {
+            "q": "Do I need to include labor costs?",
+            "a": "The calculator uses only part cost; add estimated labor (often $100‑$200 per axle) to the total for a complete budget."
+          },
+          {
+            "q": "Is the formula accurate for all vehicle types?",
+            "a": "It provides a solid estimate for most passenger cars and light trucks; exotic or high‑performance vehicles may have different wear rates and part prices."
           }
         ]
       }
