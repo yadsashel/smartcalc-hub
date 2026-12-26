@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 590,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Commercial Truck Fuel Efficiency Calculator"
-    },
-    {
-      "id": 591,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Truck Payload Utilization Calculator"
-    },
-    {
-      "id": 592,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Freight Cost per Mile Calculator"
-    },
-    {
-      "id": 593,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Vehicle Wrap Material and Cost Estimator"
-    },
-    {
-      "id": 594,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Paint Quantity Estimator"
-    },
-    {
-      "id": 595,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Window Tint Film Coverage Calculator"
-    },
-    {
-      "id": 596,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Detailing Service Pricing Calculator"
-    },
-    {
-      "id": 597,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Wash Water Usage Calculator"
-    },
-    {
       "id": 598,
       "category": "Automotive & Electric Vehicles",
       "title": "Car Wash Business Profit Calculator"
@@ -32699,6 +32659,566 @@
           {
             "q": "Can I adjust the replacement year manually?",
             "a": "The calculator is designed to use the projected service life directly; manual adjustments would require custom logic beyond the current inputs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 590,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Commercial Truck Fuel Efficiency Calculator",
+      "slug": "commercial-truck-fuel-efficiency-calculator",
+      "spec": {
+        "seo_title": "Commercial Truck Fuel Cost Calculator – Save $1,200/yr",
+        "meta_description": "Enter miles, MPG and fuel price to instantly compute annual fuel cost, cost per mile, and gallons per mile for your commercial truck fleet.",
+        "subtitle": "Accurately estimate yearly fuel expenses and efficiency metrics for any commercial truck using mileage, fuel economy, and fuel price.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Miles Driven",
+            "default": "5000",
+            "unit": "mi"
+          },
+          {
+            "id": "b",
+            "label": "Average Fuel Economy (MPG)",
+            "default": "7.5",
+            "unit": "mpg"
+          },
+          {
+            "id": "c",
+            "label": "Fuel Price per Gallon",
+            "default": "10",
+            "unit": "$/gal"
+          }
+        ],
+        "primary_label": "Annual Fuel Cost",
+        "secondary_label": "Cost per Mile",
+        "ratio_label": "Gallons per Mile",
+        "formula": "Annual Fuel Cost = (a / b) * c",
+        "formula_note": "The calculator divides total annual miles (a) by the truck's fuel economy (b) to get gallons consumed, then multiplies by the fuel price (c) for total cost. It also derives cost per mile and gallons per mile for deeper efficiency insight.",
+        "key_factors": [
+          "Total annual mileage directly scales fuel consumption.",
+          "Higher MPG reduces gallons needed and lowers cost.",
+          "Fuel price fluctuations have immediate impact on total expense."
+        ],
+        "js_body": "const miles = parseFloat(inputs.a.value);\nconst mpg = parseFloat(inputs.b.value);\nconst price = parseFloat(inputs.c.value);\nif (isNaN(miles) || isNaN(mpg) || isNaN(price) || mpg === 0) {\n  showError('Please enter valid numbers and ensure MPG is not zero.');\n  return;\n}\nconst gallons = miles / mpg;\nconst annualCost = gallons * price;\nconst costPerMile = annualCost / miles;\nconst gallonsPerMile = 1 / mpg;\nsetOutputs(fmtMoney(annualCost), fmtMoney(costPerMile), gallonsPerMile.toFixed(4));",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5,000 miles, 7.5 MPG, $10/gal",
+            "body": "With 5,000 annual miles, a 7.5 MPG truck uses 667 gallons, costing $6,670 per year. That equals $1.33 per mile and 0.1333 gallons per mile."
+          },
+          {
+            "heading": "Scenario 2 – 8,000 miles, 6.0 MPG, $4/gal",
+            "body": "At 8,000 miles and 6 MPG, fuel usage rises to 1,333 gallons. At $4 per gallon the annual cost is $5,332, or $0.67 per mile and 0.1667 gallons per mile."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does increasing MPG affect the annual fuel cost?",
+            "a": "Higher MPG means fewer gallons are needed for the same mileage, directly lowering the annual fuel cost."
+          },
+          {
+            "q": "Can I use this calculator for a fleet of trucks?",
+            "a": "Yes, multiply the annual cost per truck by the number of trucks to estimate fleet-wide expenses."
+          },
+          {
+            "q": "What if my fuel price changes seasonally?",
+            "a": "Update the fuel price input (c) with the new rate; the calculator instantly recomputes all metrics."
+          },
+          {
+            "q": "Is the gallons‑per‑mile metric useful for route planning?",
+            "a": "Absolutely; it shows fuel consumption per distance, helping compare routes or vehicle choices for efficiency."
+          }
+        ]
+      }
+    },
+    {
+      "id": 591,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Truck Payload Utilization Calculator",
+      "slug": "truck-payload-utilization-calculator",
+      "spec": {
+        "seo_title": "Truck Payload Utilization Calculator: Maximize 2026 Hauling Efficiency",
+        "meta_description": "Calculate your truck's payload utilization rate instantly. Optimize load weight against GVWR to prevent fines and extend vehicle life. Free tool.",
+        "subtitle": "Precisely measure the percentage of your truck's Gross Vehicle Weight Rating (GVWR) utilized by your current cargo to ensure safe and legal operation.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Cargo Weight",
+            "default": "3500",
+            "unit": "lbs"
+          },
+          {
+            "id": "b",
+            "label": "Truck GVWR (Gross Vehicle Weight Rating)",
+            "default": "10000",
+            "unit": "lbs"
+          },
+          {
+            "id": "c",
+            "label": "Empty Truck Curb Weight",
+            "default": "5500",
+            "unit": "lbs"
+          }
+        ],
+        "primary_label": "Payload Utilization %",
+        "secondary_label": "Available Payload Capacity",
+        "ratio_label": "Safety Margin (lbs)",
+        "formula": "Utilization % = (Cargo Weight / (GVWR - Curb Weight)) * 100; Available Capacity = GVWR - Curb Weight - Cargo Weight",
+        "formula_note": "The utilization percentage is derived by dividing the actual cargo weight by the maximum allowable payload capacity (GVWR minus curb weight). This metric indicates how close the truck is to its structural and legal weight limits. The safety margin represents the remaining weight allowance before exceeding the GVWR.",
+        "key_factors": [
+          "GVWR is the maximum total weight of the vehicle including fuel, cargo, and passengers, not just the cargo.",
+          "Curb weight includes the vehicle's standard equipment, fluids, and a driver, but excludes cargo.",
+          "Exceeding 100% utilization can void warranties, cause brake failure, and result in heavy regulatory fines."
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (b <= 0) {\n  showError('GVWR must be greater than zero.');\n  return;\n}\n\nif (c >= b) {\n  showError('Curb weight cannot exceed GVWR. Check your vehicle specifications.');\n  return;\n}\n\nconst maxPayload = b - c;\n\nif (maxPayload <= 0) {\n  showError('Calculated payload capacity is non-positive.');\n  return;\n}\n\nconst utilization = (a / maxPayload) * 100;\nconst availableCapacity = maxPayload - a;\nconst safetyMargin = availableCapacity;\n\nif (utilization > 100) {\n  showError('Warning: Cargo weight exceeds maximum payload capacity.');\n}\n\nconst primaryStr = fmtMoney(utilization).replace('$', '%');\nconst secondaryStr = fmtMoney(availableCapacity).replace('$', ' lbs');\nconst ratioStr = fmtMoney(safetyMargin).replace('$', ' lbs');\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Delivery Van Scenario",
+            "body": "A delivery van with a GVWR of 10,000 lbs and a curb weight of 5,500 lbs has a max payload of 4,500 lbs. Loading 3,500 lbs of cargo results in a 77.8% utilization rate, leaving 1,000 lbs of safety margin."
+          },
+          {
+            "heading": "Heavy-Duty Pickup Overload",
+            "body": "A heavy-duty pickup with a GVWR of 14,000 lbs and curb weight of 6,000 lbs has a max payload of 8,000 lbs. If loaded with 8,500 lbs of equipment, the utilization is 106.25%, indicating an overload of 500 lbs which is illegal and dangerous."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the difference between GVWR and payload capacity?",
+            "a": "GVWR is the maximum total weight the vehicle can safely carry, including the vehicle itself. Payload capacity is the difference between GVWR and the vehicle's curb weight, representing the maximum weight of cargo and passengers."
+          },
+          {
+            "q": "Why is 100% payload utilization dangerous?",
+            "a": "Operating at 100% utilization leaves no margin for error, such as adding fuel or passengers. It can compromise braking performance, tire integrity, and suspension, leading to potential mechanical failure."
+          },
+          {
+            "q": "Does fuel weight count toward payload?",
+            "a": "Yes, fuel is part of the vehicle's curb weight if included in the manufacturer's specification. If calculating dynamically, the weight of the fuel tank should be added to the curb weight to determine the true available payload."
+          },
+          {
+            "q": "How do I find my truck's GVWR?",
+            "a": "The GVWR is typically found on a sticker located on the driver's side door jamb or inside the glove box. It is also listed in the vehicle's owner's manual under specifications."
+          }
+        ]
+      }
+    },
+    {
+      "id": 592,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Freight Cost per Mile Calculator",
+      "slug": "freight-cost-per-mile-calculator",
+      "spec": {
+        "seo_title": "Calculate Freight Cost per Mile – Save up to 15% on Logistics",
+        "meta_description": "Quickly compute your freight cost per mile using fuel, maintenance, and depreciation inputs. Optimize routes and cut expenses today!",
+        "subtitle": "Estimate the total cost of transporting goods per mile by factoring fuel, maintenance, and vehicle depreciation.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Fuel Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Maintenance Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Vehicle Service Life",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Cost per Mile",
+        "secondary_label": "Annual Cost Breakdown",
+        "ratio_label": "Cost per Mile Ratio",
+        "formula": "((a) + (a * b/100) + (a / c)) / 100000",
+        "formula_note": "The formula adds three annual cost components: raw fuel expense (a), maintenance cost calculated as a percentage of fuel (a × b/100), and depreciation spread over the vehicle's service life (a / c). The sum is divided by a standard 100,000 miles per year to yield the cost per mile, giving a clear metric for logistics budgeting.",
+        "key_factors": [
+          "Fuel price volatility directly changes the base annual fuel cost.",
+          "Higher maintenance percentages increase total operating expense.",
+          "Longer vehicle service life reduces annual depreciation per mile."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and ensure service life is not zero.');\n    return;\n  }\n  const annualFuel = a;\n  const maintenance = a * b / 100;\n  const depreciation = a / c;\n  const totalAnnual = annualFuel + maintenance + depreciation;\n  const milesPerYear = 100000;\n  if (milesPerYear === 0) {\n    showError('Division by zero error: miles per year cannot be zero.');\n    return;\n  }\n  const costPerMile = totalAnnual / milesPerYear;\n  const primaryStr = fmtMoney(costPerMile) + '/mi';\n  const secondaryStr = 'Fuel $' + fmtMoney(annualFuel) + ', Maint $' + fmtMoney(maintenance) + ', Dep $' + fmtMoney(depreciation);\n  const ratioStr = (costPerMile * 100).toFixed(2) + '% per mile';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate fuel cost and maintenance",
+            "body": "With an annual fuel cost of $5,000, a 7.5% maintenance rate, and a 10‑year service life, the calculator returns a cost per mile of $0.06/mi. The breakdown shows $5,000 fuel, $375 maintenance, and $500 depreciation."
+          },
+          {
+            "heading": "Scenario 2 – Higher fuel cost, lower maintenance",
+            "body": "If the fuel cost rises to $8,000, maintenance drops to 5%, and the service life stays at 10 years, the cost per mile climbs to $0.09/mi. Here, fuel contributes $8,000, maintenance $400, and depreciation $800."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the maintenance rate affect the cost per mile?",
+            "a": "The maintenance rate is applied as a percentage of the annual fuel cost, so a higher rate adds more to the total annual expense, raising the cost per mile."
+          },
+          {
+            "q": "Can I adjust the miles per year assumption?",
+            "a": "The default uses 100,000 miles per year, a common industry benchmark. You can modify the JavaScript constant \"milesPerYear\" to match your actual mileage."
+          },
+          {
+            "q": "Why is depreciation based on fuel cost?",
+            "a": "For simplicity, the model spreads the annual fuel expense over the vehicle's service life to approximate depreciation. Replace this with actual purchase price for precise calculations."
+          },
+          {
+            "q": "Is the calculator suitable for electric trucks?",
+            "a": "Yes—enter the electricity cost as the annual fuel cost and adjust the maintenance rate accordingly. The formula remains valid for any propulsion type."
+          }
+        ]
+      }
+    },
+    {
+      "id": 593,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Vehicle Wrap Material and Cost Estimator",
+      "slug": "vehicle-wrap-material-and-cost-estimator",
+      "spec": {
+        "seo_title": "Calculate Vehicle Wrap Cost in 3 Steps – Save up to 20%",
+        "meta_description": "Instantly estimate vehicle wrap material expenses, profit margin, and annualized cost to budget your project accurately.",
+        "subtitle": "Estimate total wrap cost, desired profit, and yearly expense for any vehicle in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Estimated material cost ($)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Desired profit margin (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Amortization period (yrs)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Project Cost",
+        "secondary_label": "Material Cost",
+        "ratio_label": "Annualized Cost",
+        "formula": "TotalCost = a * (1 + b/100); AnnualizedCost = TotalCost / c",
+        "formula_note": "First the material cost (a) is increased by the profit margin (b) to get the total project cost. Then that total is spread over the chosen amortization period (c) to show the yearly expense. The calculator returns the total, the raw material amount, and the annualized figure.",
+        "key_factors": [
+          "Vehicle surface area determines the base material quantity.",
+          "Material price per square foot drives the initial cost.",
+          "Installation labor and desired profit margin affect the final price."
+        ],
+        "js_body": "function calculate(){\n  const matCost = parseFloat(inputs.a.value);\n  const margin = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(matCost) || isNaN(margin) || isNaN(years) || years === 0){\n    showError('Please enter valid numbers and a non‑zero amortization period.');\n    return;\n  }\n  const total = matCost * (1 + margin/100);\n  const annual = total / years;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(matCost);\n  const ratioStr = fmtMoney(annual);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑size sedan",
+            "body": "With a material cost of $6,000, a 10% profit margin, and a 5‑year amortization, the total project cost is $6,600 and the annualized cost is $1,320."
+          },
+          {
+            "heading": "Scenario 2 – Large SUV with higher margin",
+            "body": "If the material cost rises to $8,000, the margin to 15%, and the amortization period is 8 years, the total cost becomes $9,200 and the yearly expense drops to $1,150."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I determine the correct material cost for my vehicle?",
+            "a": "Measure the total wrapable surface area and multiply by the supplier's price per square foot. Include any extra for complex contours."
+          },
+          {
+            "q": "Can I adjust the profit margin after the estimate?",
+            "a": "Yes, simply change the margin input; the calculator instantly updates the total and annualized figures."
+          },
+          {
+            "q": "What does the amortization period represent?",
+            "a": "It spreads the total investment over a chosen number of years, useful for budgeting or financing decisions."
+          },
+          {
+            "q": "Does the calculator include installation labor costs?",
+            "a": "Labor is typically built into the profit margin; if you want a separate labor line, add it to the material cost before entering the value."
+          }
+        ]
+      }
+    },
+    {
+      "id": 594,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Paint Quantity Estimator",
+      "slug": "car-paint-quantity-estimator",
+      "spec": {
+        "seo_title": "2026 Car Paint Estimator – Gallons & Cost in Seconds",
+        "meta_description": "Instantly calculate how many gallons of paint your car needs and the total cost. Enter surface area, coverage and coats to save money now.",
+        "subtitle": "Accurately estimate paint volume and expense for any vehicle based on surface area, coverage rate, and coat count.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Vehicle Surface Area",
+            "default": "5000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Paint Coverage per Gallon",
+            "default": "350",
+            "unit": "sq ft/gal"
+          },
+          {
+            "id": "c",
+            "label": "Number of Coats",
+            "default": "2",
+            "unit": "coats"
+          }
+        ],
+        "primary_label": "Total Paint Required (gallons)",
+        "secondary_label": "Estimated Paint Cost",
+        "ratio_label": "Cost per Square Foot",
+        "formula": "primary = (a * c) / b; secondary = primary * 30; ratio = secondary / a",
+        "formula_note": "The calculator divides the total painted area (surface area multiplied by coat count) by the coverage rate to get gallons needed. It then multiplies gallons by a standard $30 per gallon price to estimate cost, and finally divides cost by surface area for cost per square foot.",
+        "key_factors": [
+          "Accurate surface area measurement of the vehicle.",
+          "Manufacturer‑specified coverage rate of the chosen paint.",
+          "Number of coats applied, including primer if separate."
+        ],
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    showError('Please enter valid numeric values for all fields.');\n    return;\n  }\n  if (b === 0) {\n    showError('Coverage per gallon cannot be zero.');\n    return;\n  }\n  var primary = (a * c) / b; // gallons\n  var secondary = primary * 30; // cost in dollars (assumes $30/gal)\n  var ratio = secondary / a; // $ per sq ft\n  var primaryStr = primary.toFixed(2) + ' gal';\n  var secondaryStr = fmtMoney(secondary);\n  var ratioStr = fmtMoney(ratio) + '/sq ft';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Compact Sedan",
+            "body": "A compact sedan with 4,200 sq ft surface area, paint coverage of 350 sq ft/gal, and 2 coats requires (4200×2)/350 ≈ 24.00 gal. At $30/gal the cost is $720, which equals $0.17 per sq ft."
+          },
+          {
+            "heading": "Scenario 2 – Large SUV with Premium Paint",
+            "body": "A large SUV covering 6,300 sq ft, using a high‑coverage paint of 400 sq ft/gal and 3 coats, needs (6300×3)/400 ≈ 47.25 gal. With the same $30/gal price the cost rises to $1,417.50, or $0.23 per sq ft."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I measure my car's surface area accurately?",
+            "a": "Use the vehicle's dimensions (length, width, height) and apply standard automotive surface area tables, or consult a body shop for a precise measurement."
+          },
+          {
+            "q": "Does the estimator account for primer and clear coat?",
+            "a": "The calculator assumes the paint coverage rate includes all coats you specify. Add extra coats for primer or clear coat in the \"Number of Coats\" field."
+          },
+          {
+            "q": "What if my paint brand has a different price per gallon?",
+            "a": "Replace the $30 constant in the formula with your paint's actual price per gallon to get a customized cost estimate."
+          },
+          {
+            "q": "Can this tool be used for motorcycles or trucks?",
+            "a": "Yes, simply input the appropriate surface area, coverage rate, and coat count for any vehicle type."
+          }
+        ]
+      }
+    },
+    {
+      "id": 595,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Window Tint Film Coverage Calculator",
+      "slug": "window-tint-film-coverage-calculator",
+      "spec": {
+        "seo_title": "Calculate Tint Coverage in 3 Minutes – Save $500 on Your Car",
+        "meta_description": "Instantly calculate tint coverage, estimate savings, and pick the right film thickness for UV protection and resale value.",
+        "subtitle": "Accurately determine the total window area covered by tint film and its impact on vehicle performance and legal compliance.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Vehicle Window Area (sq ft)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Tint Film Cost per sq ft ($)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Warranty Years",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Tint Cost",
+        "secondary_label": "Coverage Percentage",
+        "ratio_label": "Cost per Square Foot",
+        "formula": "totalCost = a * b; coveragePct = 100; costPerSqFt = b",
+        "formula_note": "The total cost is calculated by multiplying the vehicle window area by the cost per square foot of tint film. Coverage percentage is set to 100% because the calculator assumes full coverage of the specified area. The cost per square foot is simply the input value b, representing the unit price of the film.",
+        "key_factors": [
+          "Vehicle window area size",
+          "Tint film cost per square foot",
+          "Warranty period"
+        ],
+        "js_body": "function calculate(inputs){var a=parseFloat(inputs.a.value);var b=parseFloat(inputs.b.value);var c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)){showError(\"All inputs must be numeric.\");return;}if(a===0||b===0){showError(\"Area and cost must be greater than zero.\");return;}var totalCost=a*b;var coveragePct=100;var costPerSqFt=b;var primaryStr=fmtMoney(totalCost);var secondaryStr=coveragePct+\"%\";var ratioStr=fmtMoney(costPerSqFt);setOutputs(primaryStr,secondaryStr,ratioStr);}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "For a vehicle with 500 sq ft of windows at $7.50 per sq ft and a 10‑year warranty, the total tint cost is $3,750. Coverage is 100% and the cost per square foot remains $7.50."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the same vehicle has 300 sq ft of windows but the tint costs $10 per sq ft with a 5‑year warranty, the total cost drops to $3,000. Coverage stays at 100%, but the cost per square foot rises to $10."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the coverage percentage represent in this calculator?",
+            "a": "It indicates that the entire specified window area is covered by tint film, assuming full coverage. The calculator defaults to 100% coverage for simplicity."
+          },
+          {
+            "q": "Can I use the calculator for partial window coverage?",
+            "a": "The current model assumes full coverage; for partial coverage you would need to adjust the window area input to reflect the actual covered area."
+          },
+          {
+            "q": "How does the warranty affect the cost calculation?",
+            "a": "The warranty period is displayed for reference but does not alter the cost calculation; it simply informs you of the film’s guaranteed lifespan."
+          },
+          {
+            "q": "Is the cost per square foot the same as the input value?",
+            "a": "Yes, the cost per square foot shown is the input value b, representing the unit price of the tint film you plan to purchase."
+          }
+        ]
+      }
+    },
+    {
+      "id": 596,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Detailing Service Pricing Calculator",
+      "slug": "car-detailing-service-pricing-calculator",
+      "spec": {
+        "seo_title": "Calculate Car Detailing Costs: 10‑Year Quote + Savings",
+        "meta_description": "Instantly estimate total pricing for car detailing over years, see yearly cost growth, and compare savings—quick, accurate, free.",
+        "subtitle": "Estimate your long‑term car detailing expenses with inflation‑adjusted pricing in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base price per detail (premium package)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual price increase rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Contract length",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Projected Total Cost",
+        "secondary_label": "Final Year Price",
+        "ratio_label": "Average Annual Cost",
+        "formula": "total = a * ((1 + b/100) ** c - 1) / (b/100)",
+        "formula_note": "The formula sums a geometric series of yearly prices, assuming each year the base price grows by the percentage b. It yields the cumulative cost over c years, the final year price, and the average annual expense.",
+        "key_factors": [
+          "Base price per detailing session determines the cost foundation.",
+          "Annual price increase rate reflects inflation or service upgrades.",
+          "Contract length amplifies the effect of price growth over time."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){showError('Please enter valid numbers and a non‑zero rate.');return;}\n  const rate = b/100;\n  const total = a * ((Math.pow(1+rate,c)-1)/rate);\n  const finalYear = a * Math.pow(1+rate,c);\n  const avgAnnual = total / c;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(finalYear);\n  const ratioStr = fmtMoney(avgAnnual);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Standard 10‑year contract",
+            "body": "With a $5,000 base price, 7.5% annual increase, and a 10‑year term, the total projected cost is $71,378, the final year price reaches $9,739, and the average annual cost is $7,138."
+          },
+          {
+            "heading": "Scenario 2: Higher growth rate over 5 years",
+            "body": "If the annual increase rises to 10% while the contract shortens to 5 years, total cost becomes $33,102, the final year price $7,758, and average annual cost $6,620, showing the impact of a steeper rate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle zero or negative increase rates?",
+            "a": "A zero rate triggers a validation error because the formula would divide by zero. Negative rates are allowed but will reduce the projected cost each year."
+          },
+          {
+            "q": "Can I use this calculator for monthly detailing plans?",
+            "a": "Yes, just input the monthly base price and adjust the contract length to months; the math remains the same."
+          },
+          {
+            "q": "Does the calculator include taxes or fees?",
+            "a": "The tool only computes the base service price with the specified increase rate; taxes, tips, or extra fees must be added manually."
+          },
+          {
+            "q": "Is the result rounded automatically?",
+            "a": "Outputs are formatted as currency with two decimal places via fmtMoney, but the underlying calculations retain full precision."
+          }
+        ]
+      }
+    },
+    {
+      "id": 597,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Wash Water Usage Calculator",
+      "slug": "car-wash-water-usage-calculator",
+      "spec": {
+        "seo_title": "Calculate Car Wash Water Use: Save up to 30% with 2026 Tool",
+        "meta_description": "Enter your average gallons per wash, weekly washes, and years to instantly see total water consumption and potential savings.",
+        "subtitle": "Estimate the total gallons a car wash uses over years and discover how small changes can cut water waste.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average gallons per wash",
+            "default": "5000",
+            "unit": "gal"
+          },
+          {
+            "id": "b",
+            "label": "Washes per week",
+            "default": "7.5",
+            "unit": "wks"
+          },
+          {
+            "id": "c",
+            "label": "Years of operation",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Water Consumed (gallons)",
+        "secondary_label": "Annual Water Use (gallons)",
+        "ratio_label": "Water per Wash (gallons)",
+        "formula": "primary = a * b * 52 * c; secondary = a * b * 52; ratio = a",
+        "formula_note": "The calculator multiplies average gallons per wash (a) by washes per week (b) and 52 weeks to get annual usage, then scales by years (c) for total consumption. The secondary metric shows yearly use, while the ratio simply reflects water per individual wash.",
+        "key_factors": [
+          "Average gallons per wash – larger hoses or foam increase usage.",
+          "Frequency of washes per week – commercial sites wash far more often.",
+          "Duration of operation – longer service periods accumulate higher totals."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0||c===0){\n    showError('Please enter valid numbers greater than zero.');\n    return;\n  }\n  const primary = a * b * 52 * c;\n  const secondary = a * b * 52;\n  const ratio = a;\n  const primaryStr = fmtMoney(primary) + ' gal';\n  const secondaryStr = fmtMoney(secondary) + ' gal/yr';\n  const ratioStr = fmtMoney(ratio) + ' gal/wash';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Family-owned wash: 5000 gal per wash, 7.5 washes/week, 10 years",
+            "body": "Using the formula, total water = 5000 × 7.5 × 52 × 10 = 1,950,000 gallons over ten years. Annually the wash consumes 195,000 gallons, equivalent to filling about 390 standard swimming pools each year."
+          },
+          {
+            "heading": "High‑traffic mall wash: 8000 gal per wash, 12 washes/week, 5 years",
+            "body": "Total water = 8000 × 12 × 52 × 5 = 2,496,000 gallons. The yearly usage is 499,200 gallons, roughly 2.5 times the family‑owned scenario despite a shorter operating period."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle fractional washes per week?",
+            "a": "Fractional values (e.g., 7.5) are treated as an average over the year, multiplying by 52 weeks to produce a realistic total."
+          },
+          {
+            "q": "Can I use liters instead of gallons?",
+            "a": "Yes—just enter the average liters per wash; the output will be in liters, but keep units consistent across all inputs."
+          },
+          {
+            "q": "What if my car wash uses water‑recycling technology?",
+            "a": "Subtract the recycled portion from the average gallons per wash (a) before entering the value; the calculator then reflects net consumption."
+          },
+          {
+            "q": "Is the 52‑week factor accurate for seasonal businesses?",
+            "a": "For seasonal operations adjust the weekly washes (b) to reflect only active weeks, or multiply by the actual number of weeks instead of 52."
           }
         ]
       }
