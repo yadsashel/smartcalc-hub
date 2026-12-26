@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 582,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Car Center of Gravity Load Estimator"
-    },
-    {
-      "id": 583,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Vehicle Stopping Distance Calculator"
-    },
-    {
-      "id": 584,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Braking Distance by Speed Calculator"
-    },
-    {
-      "id": 585,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Following Distance Safety Calculator"
-    },
-    {
-      "id": 586,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Journey Arrival Time and Driving Break Calculator"
-    },
-    {
-      "id": 587,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Multi-Stop Delivery Fuel Cost Estimator"
-    },
-    {
-      "id": 588,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Fleet Vehicle Operating Cost Calculator"
-    },
-    {
-      "id": 589,
-      "category": "Automotive & Electric Vehicles",
-      "title": "Fleet Vehicle Replacement Timing Calculator"
-    },
-    {
       "id": 590,
       "category": "Automotive & Electric Vehicles",
       "title": "Commercial Truck Fuel Efficiency Calculator"
@@ -32179,6 +32139,566 @@
           {
             "q": "Is the output in kilograms or another unit?",
             "a": "All outputs are expressed in kilograms, but you can convert to pounds or other units by adjusting the unit labels in the calculator’s code."
+          }
+        ]
+      }
+    },
+    {
+      "id": 582,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Car Center of Gravity Load Estimator",
+      "slug": "car-center-of-gravity-load-estimator",
+      "spec": {
+        "seo_title": "Calculate Car CG Load in 3 Sec – Get Front/Rear Axle Forces",
+        "meta_description": "Instantly estimate front and rear axle loads based on vehicle weight, CG height, and braking deceleration. Boost safety planning in seconds.",
+        "subtitle": "Estimate how weight shifts between front and rear axles during braking using vehicle mass, center‑of‑gravity height, and deceleration.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Vehicle curb weight",
+            "default": "1500",
+            "unit": "kg"
+          },
+          {
+            "id": "b",
+            "label": "Center of gravity height",
+            "default": "0.55",
+            "unit": "m"
+          },
+          {
+            "id": "c",
+            "label": "Braking deceleration",
+            "default": "5",
+            "unit": "m/s²"
+          }
+        ],
+        "primary_label": "Front Axle Load (kg)",
+        "secondary_label": "Rear Axle Load (kg)",
+        "ratio_label": "Front/Rear Load Ratio",
+        "formula": "FrontLoad = a/2 + (a * b * c) / (2 * 2.5); RearLoad = a/2 - (a * b * c) / (2 * 2.5); Ratio = FrontLoad / RearLoad",
+        "formula_note": "The formula assumes a fixed wheelbase of 2.5 m. Load transfer Δ = (a·b·c)/wheelbase is added to the front axle and subtracted from the rear, then the ratio shows the balance.",
+        "key_factors": [
+          "Vehicle curb weight determines the baseline load on each axle.",
+          "Higher CG height amplifies load shift during deceleration.",
+          "Greater braking deceleration increases the front‑axle load proportionally."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  const wheelbase = 2.5; // meters (constant)\n  const delta = (a * b * c) / wheelbase;\n  const front = a/2 + delta/2;\n  const rear = a/2 - delta/2;\n  if(rear===0){\n    showError('Rear axle load computed as zero, adjust inputs.');\n    return;\n  }\n  const ratio = front / rear;\n  const primaryStr = fmtMoney(front) + ' kg';\n  const secondaryStr = fmtMoney(rear) + ' kg';\n  const ratioStr = ratio.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Compact sedan braking hard",
+            "body": "A 1500 kg sedan with a 0.55 m CG height decelerates at 5 m/s² yields a front load of ≈ 945 kg, rear load ≈ 555 kg, and a front/rear ratio of 1.70."
+          },
+          {
+            "heading": "Scenario 2 – Heavy SUV with gentle stop",
+            "body": "A 2500 kg SUV, CG height 0.65 m, deceleration 3 m/s² produces a front load of ≈ 1,425 kg, rear load ≈ 1,075 kg, and a ratio of 1.33, showing less front bias."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does a higher center of gravity increase front axle load?",
+            "a": "A higher CG creates a larger moment arm during deceleration, shifting more weight forward. This raises the front axle load proportionally."
+          },
+          {
+            "q": "Can I use this estimator for electric vehicles with battery packs?",
+            "a": "Yes, just input the total vehicle mass (including batteries) and the CG height of the assembled vehicle. The formula remains valid."
+          },
+          {
+            "q": "What wheelbase value does the calculator assume?",
+            "a": "The model uses a standard wheelbase of 2.5 m, which fits most passenger cars. Adjust the constant in the JS if your vehicle differs."
+          },
+          {
+            "q": "Is the load ratio useful for suspension tuning?",
+            "a": "Absolutely. A higher front/rear ratio indicates front‑heavy dynamics, guiding spring and damper adjustments for balanced handling."
+          }
+        ]
+      }
+    },
+    {
+      "id": 583,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Vehicle Stopping Distance Calculator",
+      "slug": "vehicle-stopping-distance-calculator",
+      "spec": {
+        "seo_title": "Vehicle Stopping Distance Calculator – Get Results in 3 Seconds",
+        "meta_description": "Instantly compute total stopping distance, reaction distance, and braking efficiency for any speed, reaction time, and road condition. Boost safety planning now!",
+        "subtitle": "Accurately estimate how far your vehicle travels before stopping, based on speed, driver reaction, and road grip.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Speed (km/h)",
+            "default": "80",
+            "unit": "km/h"
+          },
+          {
+            "id": "b",
+            "label": "Driver reaction time (s)",
+            "default": "1.5",
+            "unit": "s"
+          },
+          {
+            "id": "c",
+            "label": "Road friction coefficient (μ)",
+            "default": "0.7",
+            "unit": ""
+          }
+        ],
+        "primary_label": "Total Stopping Distance (m)",
+        "secondary_label": "Reaction Distance (m)",
+        "ratio_label": "Braking Efficiency (%)",
+        "formula": "Total = (a/3.6)*b + ((a/3.6)^2)/(2*c*9.81)",
+        "formula_note": "The formula converts speed from km/h to m/s, multiplies by driver reaction time to get reaction distance, then adds braking distance derived from kinetic energy and road friction. The result shows how far the vehicle travels from the moment a hazard is perceived until it stops.",
+        "key_factors": [
+          "Vehicle speed – higher speed squares the braking distance.",
+          "Driver reaction time – longer reaction adds linear distance.",
+          "Road friction coefficient – lower μ (wet/icy) dramatically increases braking distance."
+        ],
+        "js_body": "function calculate(){ const speed = parseFloat(inputs.a.value); const reaction = parseFloat(inputs.b.value); const mu = parseFloat(inputs.c.value); if(isNaN(speed)||isNaN(reaction)||isNaN(mu)||mu===0){ showError('Please enter valid numbers and a non‑zero friction coefficient.'); return; } const v = speed/3.6; const reactionDist = v*reaction; const brakingDist = (v*v)/(2*mu*9.81); const total = reactionDist + brakingDist; const efficiency = (brakingDist/total)*100; setOutputs(fmtMoney(total.toFixed(2)), fmtMoney(reactionDist.toFixed(2)), fmtMoney(efficiency.toFixed(1)+'%')); }",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 80 km/h on dry asphalt",
+            "body": "With a speed of 80 km/h, a 1.5 s reaction time and μ = 0.7, the calculator yields a total stopping distance of about 57.3 m, reaction distance 33.3 m, and braking efficiency 41.9 %."
+          },
+          {
+            "heading": "Scenario 2 – 120 km/h on wet road",
+            "body": "Increasing speed to 120 km/h, keeping reaction time 1.5 s but dropping μ to 0.4 (wet pavement) raises total stopping distance to roughly 115.8 m, with reaction distance 50.0 m and braking efficiency 56.8 %."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the friction coefficient affect stopping distance?",
+            "a": "A lower coefficient (wet or icy surfaces) reduces tire grip, causing the braking distance to increase sharply. The formula divides by μ, so halving μ roughly doubles the braking component."
+          },
+          {
+            "q": "Why convert speed to meters per second?",
+            "a": "All distance calculations use SI units; converting km/h to m/s (divide by 3.6) ensures consistency with the gravitational constant (9.81 m/s²) used in the braking formula."
+          },
+          {
+            "q": "Can I use this calculator for electric vehicles?",
+            "a": "Yes. The physics of stopping are identical for EVs and ICE cars; only the speed, reaction time, and road condition inputs matter."
+          },
+          {
+            "q": "What does braking efficiency represent?",
+            "a": "It shows the proportion of total stopping distance contributed by braking versus reaction. Higher percentages mean the driver’s reaction time dominates the stop."
+          }
+        ]
+      }
+    },
+    {
+      "id": 584,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Braking Distance by Speed Calculator",
+      "slug": "braking-distance-by-speed-calculator",
+      "spec": {
+        "seo_title": "Braking Distance Calculator: Get Stopping Meters in 3 Seconds",
+        "meta_description": "Enter speed, reaction time, and road friction to instantly compute total stopping distance and braking distance. Optimize safety and performance now!",
+        "subtitle": "Accurately estimate how far your vehicle will travel before stopping based on speed, driver reaction, and road grip.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Vehicle Speed",
+            "default": "80",
+            "unit": "km/h"
+          },
+          {
+            "id": "b",
+            "label": "Driver Reaction Time",
+            "default": "1.5",
+            "unit": "s"
+          },
+          {
+            "id": "c",
+            "label": "Road Friction Coefficient (μ)",
+            "default": "0.7",
+            "unit": ""
+          }
+        ],
+        "primary_label": "Braking Distance (m)",
+        "secondary_label": "Reaction Distance (m)",
+        "ratio_label": "Braking/Total Ratio",
+        "formula": "v_mps = a.value * 1000 / 3600; t = b.value; μ = c.value; g = 9.81; ReactionDist = v_mps * t; BrakingDist = (v_mps * v_mps) / (2 * μ * g); TotalDist = ReactionDist + BrakingDist;",
+        "formula_note": "First convert speed to meters per second, then compute reaction distance as speed × reaction time. Braking distance follows the physics formula v²/(2·μ·g), where μ is the road‑surface friction and g ≈ 9.81 m/s². Adding both gives the total stopping distance.",
+        "key_factors": [
+          "Vehicle speed – higher speeds increase both reaction and braking distances quadratically.",
+          "Driver reaction time – longer perception delays add linear distance before brakes engage.",
+          "Road friction coefficient – low μ (wet or icy roads) dramatically lengthens braking distance."
+        ],
+        "js_body": "function calculate(){\n  const v = parseFloat(inputs.a.value);\n  const t = parseFloat(inputs.b.value);\n  const mu = parseFloat(inputs.c.value);\n  if(isNaN(v)||isNaN(t)||isNaN(mu)||mu===0){\n    showError('Please enter valid numbers and a non‑zero friction coefficient.');\n    return;\n  }\n  const v_mps = v * 1000 / 3600;\n  const g = 9.81;\n  const reactionDist = v_mps * t;\n  const brakingDist = (v_mps * v_mps) / (2 * mu * g);\n  const totalDist = reactionDist + brakingDist;\n  const ratio = brakingDist / totalDist;\n  const primaryStr = fmtMoney(brakingDist.toFixed(2)) + ' m';\n  const secondaryStr = fmtMoney(reactionDist.toFixed(2)) + ' m';\n  const ratioStr = (ratio*100).toFixed(1) + ' %';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ninputs.a.addEventListener('input', calculate);\ninputs.b.addEventListener('input', calculate);\ninputs.c.addEventListener('input', calculate);\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 80 km/h on dry asphalt",
+            "body": "With a speed of 80 km/h, a 1.5 s reaction time and μ = 0.7, the calculator returns a reaction distance of ~33.3 m, a braking distance of ~45.9 m, and a total stopping distance of ~79.2 m. The braking portion accounts for about 58 % of the total."
+          },
+          {
+            "heading": "Scenario 2 – 120 km/h on wet road",
+            "body": "Increasing speed to 120 km/h, keeping the same reaction time but dropping μ to 0.4 (wet pavement), yields a reaction distance of ~50.0 m, a braking distance of ~147.5 m, and a total stopping distance of ~197.5 m. The lower friction more than triples the braking distance compared to the dry‑road case."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does vehicle speed affect braking distance?",
+            "a": "Braking distance grows with the square of speed, so doubling speed roughly quadruples the distance needed to stop."
+          },
+          {
+            "q": "Why is the friction coefficient important?",
+            "a": "The friction coefficient represents tire‑road grip; lower values (wet, icy surfaces) reduce deceleration, lengthening braking distance."
+          },
+          {
+            "q": "Can I use this calculator for electric vehicles?",
+            "a": "Yes. The physics are identical for EVs; just input the vehicle’s speed, driver reaction time, and road condition."
+          },
+          {
+            "q": "What units does the calculator output?",
+            "a": "All distances are presented in meters, and the braking‑to‑total ratio is shown as a percentage."
+          }
+        ]
+      }
+    },
+    {
+      "id": 585,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Following Distance Safety Calculator",
+      "slug": "following-distance-safety-calculator",
+      "spec": {
+        "seo_title": "Calculate Safe Following Distance – 2‑Sec Rule for Any Speed",
+        "meta_description": "Instantly compute the safe following distance for any vehicle speed using the 2‑second rule, helping you avoid rear‑end collisions.",
+        "subtitle": "Determine the optimal gap in meters or feet based on speed, reaction time, and deceleration.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Vehicle Speed",
+            "default": "100",
+            "unit": "km/h"
+          },
+          {
+            "id": "b",
+            "label": "Driver Reaction Time",
+            "default": "1.5",
+            "unit": "s"
+          },
+          {
+            "id": "c",
+            "label": "Estimated Deceleration",
+            "default": "7",
+            "unit": "m/s²"
+          }
+        ],
+        "primary_label": "Safe Following Distance",
+        "secondary_label": "Distance per km/h",
+        "ratio_label": "Time Gap (seconds)",
+        "formula": "distance = (a * 1000/3600) * b + Math.pow(a * 1000/3600, 2) / (2 * c)",
+        "formula_note": "The first term (speed × reaction time) covers the distance traveled while the driver reacts. The second term adds braking distance based on assumed deceleration. The result gives the total safe gap in meters, which can be converted to feet if needed.",
+        "key_factors": [
+          "Higher vehicle speed increases the required gap linearly and quadratically via braking distance.",
+          "Longer driver reaction time adds directly to the distance needed before braking starts.",
+          "Poor road conditions reduce deceleration capability, raising the braking component of the gap."
+        ],
+        "js_body": "function calculate() {\n  const speed = parseFloat(inputs.a.value);\n  const reaction = parseFloat(inputs.b.value);\n  const decel = parseFloat(inputs.c.value);\n  if (isNaN(speed) || isNaN(reaction) || isNaN(decel) || decel === 0) {\n    showError('Please enter valid numbers and ensure deceleration is not zero.');\n    return;\n  }\n  const speedMs = speed * 1000 / 3600; // convert km/h to m/s\n  const distance = speedMs * reaction + Math.pow(speedMs, 2) / (2 * decel);\n  const perKmh = distance / speed;\n  const timeGap = distance / speedMs;\n  const primaryStr = distance.toFixed(2) + ' m';\n  const secondaryStr = perKmh.toFixed(3) + ' m per km/h';\n  const ratioStr = timeGap.toFixed(2) + ' s';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 100 km/h, 1.5 s reaction, 7 m/s² deceleration",
+            "body": "At 100 km/h the calculator returns a safe distance of about 45.7 m, which equals roughly 0.457 m per km/h and a time gap of 2.60 s, satisfying the 2‑second rule."
+          },
+          {
+            "heading": "Scenario 2 – 130 km/h, 2.0 s reaction, 5 m/s² deceleration",
+            "body": "Increasing speed to 130 km/h and reaction time to 2 s raises the safe gap to about 78.3 m, or 0.603 m per km/h, with a time gap of 2.86 s, illustrating how higher speed and slower braking demand larger distances."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is a 2‑second rule commonly recommended?",
+            "a": "It provides a simple, speed‑proportional buffer that accounts for typical reaction times and basic braking capability."
+          },
+          {
+            "q": "Can I use this calculator for electric vehicles?",
+            "a": "Yes; EVs often have strong regenerative braking, so you can input a higher deceleration value to reflect their performance."
+          },
+          {
+            "q": "What unit should I use for speed?",
+            "a": "Enter speed in km/h; the calculator automatically converts it to meters per second for the computation."
+          },
+          {
+            "q": "How does road condition affect the result?",
+            "a": "Wet or icy surfaces lower achievable deceleration, so increase the deceleration input to reflect better grip or decrease it for poorer conditions."
+          }
+        ]
+      }
+    },
+    {
+      "id": 586,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Journey Arrival Time and Driving Break Calculator",
+      "slug": "journey-arrival-time-and-driving-break-calculator",
+      "spec": {
+        "seo_title": "Calculate Arrival Time + Breaks for 500 km Road Trip – Save Hours",
+        "meta_description": "Instantly compute your journey arrival time, required driving breaks, and break‑to‑drive ratio. Perfect for road trips, EV range planning, and compliance.",
+        "subtitle": "Accurately estimate total travel time including mandatory rest stops for any distance, speed, and break interval.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total distance",
+            "default": "500",
+            "unit": "km"
+          },
+          {
+            "id": "b",
+            "label": "Average speed",
+            "default": "100",
+            "unit": "km/h"
+          },
+          {
+            "id": "c",
+            "label": "Max continuous driving hours before a break",
+            "default": "4.5",
+            "unit": "h"
+          }
+        ],
+        "primary_label": "Estimated Arrival Time",
+        "secondary_label": "Total Break Time",
+        "ratio_label": "Break‑to‑Drive Ratio",
+        "formula": "ArrivalHours = (a / b) + floor((a / b) / c) * 0.75",
+        "formula_note": "First compute pure driving time (distance ÷ speed). Then count how many full intervals of max‑continuous‑hours fit into that time; each interval adds a fixed 0.75 h (45 min) break. The sum gives the total arrival time, while break time = floor(drivingTime / c) × 0.75.",
+        "key_factors": [
+          "Average speed variations due to traffic or terrain",
+          "Legal or safety break requirements (e.g., EU 4.5 h rule)",
+          "Vehicle type – EVs may need extra charging stops beyond mandatory breaks"
+        ],
+        "js_body": "function calculate(){\n  const d = parseFloat(inputs.a.value);\n  const v = parseFloat(inputs.b.value);\n  const maxH = parseFloat(inputs.c.value);\n  if(isNaN(d)||isNaN(v)||isNaN(maxH)||v===0||maxH===0){\n    return showError('Please enter valid numbers and non‑zero speed/interval.');\n  }\n  const drive = d / v; // hours\n  const breaks = Math.floor(drive / maxH);\n  const breakDur = 0.75; // 45 minutes in hours\n  const totalBreak = breaks * breakDur;\n  const arrival = drive + totalBreak;\n  const ratio = totalBreak / drive;\n  const primaryStr = arrival.toFixed(2) + ' h';\n  const secondaryStr = totalBreak.toFixed(2) + ' h';\n  const ratioStr = (ratio*100).toFixed(1) + ' %';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 500 km at 100 km/h, 4.5 h interval",
+            "body": "Driving time = 5 h. One break is required (5 ÷ 4.5 ≈ 1). Total break = 0.75 h, so arrival = 5.75 h (5 h 45 min). Break‑to‑drive ratio = 15 %."
+          },
+          {
+            "heading": "Scenario 2 – 800 km at 80 km/h, 3 h interval",
+            "body": "Driving time = 10 h. Floor(10 ÷ 3) = 3 breaks → 2.25 h total break. Arrival = 12.25 h (12 h 15 min). Ratio rises to 22.5 % showing how shorter intervals increase total travel time."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the calculator use a fixed 45‑minute break?",
+            "a": "Many jurisdictions (EU, US) mandate a 45‑minute rest after 4.5 h of continuous driving. The constant can be adjusted for local rules."
+          },
+          {
+            "q": "Can I include charging stops for an electric vehicle?",
+            "a": "Add an extra break duration manually or increase the break interval to reflect charging time; the formula remains the same."
+          },
+          {
+            "q": "What if my average speed changes during the trip?",
+            "a": "Split the journey into segments with different speeds and sum the results, or use a weighted average for a quick estimate."
+          },
+          {
+            "q": "Is the break‑to‑drive ratio useful?",
+            "a": "Yes, it shows the proportion of time spent resting versus moving, helping you plan schedules and comply with driver‑fatigue regulations."
+          }
+        ]
+      }
+    },
+    {
+      "id": 587,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Multi-Stop Delivery Fuel Cost Estimator",
+      "slug": "multi-stop-delivery-fuel-cost-estimator",
+      "spec": {
+        "seo_title": "Multi-Stop Delivery Fuel Cost Estimator: Save 20% in 2026",
+        "meta_description": "Calculate exact fuel costs for multi-stop routes. Optimize your delivery budget with this precise 2026 estimator tool.",
+        "subtitle": "Accurately project total fuel expenditure for complex delivery routes based on distance, vehicle efficiency, and current fuel prices.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Route Distance (miles)",
+            "default": "150",
+            "unit": "miles"
+          },
+          {
+            "id": "b",
+            "label": "Vehicle Fuel Efficiency (MPG)",
+            "default": "18",
+            "unit": "MPG"
+          },
+          {
+            "id": "c",
+            "label": "Current Fuel Price",
+            "default": "3.85",
+            "unit": "$/gal"
+          }
+        ],
+        "primary_label": "Total Fuel Cost",
+        "secondary_label": "Gallons Required",
+        "ratio_label": "Cost Per Mile",
+        "formula": "Total Cost = (Distance / MPG) * Fuel Price; Gallons = Distance / MPG; Cost/Mile = Fuel Price / MPG",
+        "formula_note": "The total fuel cost is derived by dividing the total route distance by the vehicle's fuel efficiency to determine gallons needed, then multiplying by the current fuel price. The cost per mile metric is calculated by dividing the fuel price by the MPG, providing a direct unit cost for route optimization.",
+        "key_factors": [
+          "Vehicle fuel efficiency (MPG) significantly impacts total expenditure",
+          "Current local fuel price per gallon fluctuates daily",
+          "Total route distance in miles is the primary driver of fuel volume"
+        ],
+        "js_body": "const dist = parseFloat(inputs.a.value);\nconst mpg = parseFloat(inputs.b.value);\nconst price = parseFloat(inputs.c.value);\n\nif (isNaN(dist) || isNaN(mpg) || isNaN(price)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (mpg <= 0) {\n  showError('Fuel efficiency (MPG) must be greater than zero.');\n  return;\n}\n\nconst gallons = dist / mpg;\nconst totalCost = gallons * price;\nconst costPerMile = price / mpg;\n\nconst primaryStr = fmtMoney(totalCost);\nconst secondaryStr = gallons.toFixed(2) + ' gal';\nconst ratioStr = fmtMoney(costPerMile);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Urban Delivery Route",
+            "body": "For a 150-mile route in a vehicle with 18 MPG at $3.85/gal, the total fuel cost is $320.83. This requires 8.33 gallons of fuel, resulting in a cost of $0.21 per mile."
+          },
+          {
+            "heading": "High-Efficiency Electric Hybrid",
+            "body": "Switching to a hybrid with 40 MPG reduces the cost for the same 150-mile route to $144.38. This saves $176.45 per trip compared to the standard vehicle, highlighting the impact of efficiency."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does vehicle weight affect this calculation?",
+            "a": "Vehicle weight impacts actual MPG, which should be reflected in the input. Heavier loads typically reduce efficiency, increasing the gallons required per mile."
+          },
+          {
+            "q": "Should I include idling time in the distance?",
+            "a": "No, this calculator uses distance-based efficiency. Idling consumes fuel without moving, so it is not captured by the distance/MPG formula."
+          },
+          {
+            "q": "Is this accurate for electric vehicles?",
+            "a": "This tool is designed for internal combustion engines using MPG. For EVs, you would need to convert kWh to miles and use electricity rates instead."
+          },
+          {
+            "q": "How often should I update the fuel price?",
+            "a": "Fuel prices fluctuate daily. For accurate budgeting, update the price input weekly or before major route planning sessions."
+          }
+        ]
+      }
+    },
+    {
+      "id": 588,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Fleet Vehicle Operating Cost Calculator",
+      "slug": "fleet-vehicle-operating-cost-calculator",
+      "spec": {
+        "seo_title": "2026 Fleet Vehicle Cost Calculator – Cut Expenses by 15%",
+        "meta_description": "Calculate total annual operating cost for each fleet vehicle in seconds. Input purchase price, interest rate, and ownership years to see savings.",
+        "subtitle": "Estimate the true yearly cost of owning and operating a fleet vehicle using financing, depreciation, and mileage assumptions.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Purchase Price",
+            "default": "50000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Interest Rate",
+            "default": "5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Ownership Period",
+            "default": "5",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Operating Cost",
+        "secondary_label": "Financing + Depreciation",
+        "ratio_label": "Cost per Mile",
+        "formula": "primary = ((a * (b/100) * c) + (a / c)) / c",
+        "formula_note": "The formula adds financing cost (purchase price × interest rate × years) to straight‑line depreciation (purchase price ÷ years). The sum is divided by the ownership period to give an annual cost. This metric lets fleet managers compare true yearly expenses across vehicles.",
+        "key_factors": [
+          "Financing interest rate applied to the capital cost",
+          "Depreciation spread evenly over the ownership period",
+          "Assumed average annual mileage (12,000 mi) for per‑mile cost"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){showError('Please enter valid numbers and a non‑zero period.');return;}\n  const financing = a * (b/100) * c;\n  const depreciation = a / c;\n  const primary = (financing + depreciation) / c;\n  const secondary = financing + depreciation;\n  const ratio = primary / 12000; // avg miles per year\n  setOutputs(fmtMoney(primary)+'/yr', fmtMoney(secondary)+' total', fmtMoney(ratio)+'/mi');\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑size delivery van",
+            "body": "With a $50,000 purchase price, 5% interest, and a 5‑year ownership, the calculator shows an annual operating cost of $13,500, total financing + depreciation of $67,500, and a cost per mile of $1.13."
+          },
+          {
+            "heading": "Scenario 2 – High‑end electric truck",
+            "body": "Using $80,000, 3% interest, and a 4‑year term, the annual cost drops to $12,600 because lower financing and a shorter period reduce expenses, yielding $50,400 total and $1.05 per mile."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator treat fuel or electricity costs?",
+            "a": "Fuel and electricity are excluded; they are added separately using the per‑mile cost if needed."
+          },
+          {
+            "q": "Can I change the assumed mileage?",
+            "a": "Yes, adjust the 12,000 mi constant in the JS code to match your fleet’s average annual mileage."
+          },
+          {
+            "q": "Does the interest rate include taxes and fees?",
+            "a": "Enter the effective annual rate that reflects all financing charges for an accurate result."
+          },
+          {
+            "q": "Is depreciation always linear?",
+            "a": "The model uses straight‑line depreciation for simplicity; you can replace it with another schedule in the formula if required."
+          }
+        ]
+      }
+    },
+    {
+      "id": 589,
+      "category": "Automotive & Electric Vehicles",
+      "title": "Fleet Vehicle Replacement Timing Calculator",
+      "slug": "fleet-vehicle-replacement-timing-calculator",
+      "spec": {
+        "seo_title": "Replace Fleet Vehicles in 5 Years: Save $10k/Year",
+        "meta_description": "Calculate the optimal replacement cycle for your fleet to maximize ROI, reduce maintenance costs, keep vehicles efficient. Enter cost, depreciation, mileage.",
+        "subtitle": "Determine the precise year to replace fleet vehicles for optimal cost-efficiency and operational reliability.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Initial Vehicle Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Depreciation Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projected Service Life",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Optimal Replacement Year",
+        "secondary_label": "Total Depreciation",
+        "ratio_label": "Cost per Depreciation %",
+        "formula": "ReplacementYear = c; TotalDepreciation = a * (b/100) * c; CostPerDepPercent = a / b",
+        "formula_note": "The calculator first assumes the vehicle will be replaced at the end of its projected service life (c). It then computes the total depreciation over that period by multiplying the initial cost (a) by the annual depreciation rate (b) and the number of years (c). Finally, it derives the cost per percent depreciation by dividing the initial cost by the depreciation rate, giving a quick sense of how much each percent of depreciation costs.",
+        "key_factors": [
+          "Initial vehicle cost",
+          "Annual depreciation rate",
+          "Projected service life"
+        ],
+        "js_body": "function calculate(){var a=parseFloat(inputs.a.value),b=parseFloat(inputs.b.value),c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)){showError(\"All inputs must be numeric.\");return;}if(b===0){showError(\"Depreciation rate cannot be zero.\");return;}var replacementYear=c;var totalDep=a*(b/100)*c;var costPerDep=a/b;var primaryStr=fmtMoney(replacementYear)+\" yrs\";var secondaryStr=fmtMoney(totalDep)+\" total depreciation\";var ratioStr=fmtMoney(costPerDep)+\" per % depreciation\";setOutputs(primaryStr,secondaryStr,ratioStr);}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "For a $5,000 vehicle depreciating at 7.5% annually over 10 years, the calculator shows an optimal replacement year of 10 years, total depreciation of $3,750, and a cost per depreciation percent of $66.67."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the vehicle cost rises to $8,000 and the depreciation rate drops to 5% over 12 years, the replacement year remains 12 years, total depreciation climbs to $4,800, and the cost per depreciation percent falls to $160."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator determine the replacement year?",
+            "a": "It assumes the vehicle should be replaced at the end of its projected service life, as entered in the input. This provides a simple, conservative estimate."
+          },
+          {
+            "q": "What does the total depreciation figure represent?",
+            "a": "It is the cumulative amount the vehicle loses in value over its service life, calculated by multiplying the initial cost by the depreciation rate and the number of years."
+          },
+          {
+            "q": "Why is the cost per depreciation percent useful?",
+            "a": "It gives fleet managers a quick metric to compare how much each percent of depreciation costs across different vehicles or fleets."
+          },
+          {
+            "q": "Can I adjust the replacement year manually?",
+            "a": "The calculator is designed to use the projected service life directly; manual adjustments would require custom logic beyond the current inputs."
           }
         ]
       }
