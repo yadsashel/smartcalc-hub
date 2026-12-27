@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 614,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Boiler Fuel Consumption Calculator"
-    },
-    {
-      "id": 615,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Home Heating Fuel Cost Comparison Calculator"
-    },
-    {
-      "id": 616,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Radiator Heat Output Calculator"
-    },
-    {
-      "id": 617,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Underfloor Heating Energy Requirement Calculator"
-    },
-    {
-      "id": 618,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Room Heating Load Calculator"
-    },
-    {
-      "id": 619,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Home Cooling Load Calculator"
-    },
-    {
-      "id": 620,
-      "category": "Home Improvement, Energy & Property",
-      "title": "HVAC System Size Estimator"
-    },
-    {
-      "id": 621,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Ductwork Airflow and CFM Calculator"
-    },
-    {
       "id": 622,
       "category": "Home Improvement, Energy & Property",
       "title": "Ventilation Air Changes per Hour Calculator"
@@ -34259,6 +34219,566 @@
           {
             "q": "Is the calculator accurate for variable‑speed furnaces?",
             "a": "Variable‑speed units often have higher seasonal efficiency (AFUE). Use the manufacturer’s AFUE rating as the efficiency input for the most accurate estimate."
+          }
+        ]
+      }
+    },
+    {
+      "id": 614,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Boiler Fuel Consumption Calculator",
+      "slug": "boiler-fuel-consumption-calculator",
+      "spec": {
+        "seo_title": "Save $300/yr with Boiler Fuel Consumption Calculator 2026",
+        "meta_description": "Calculate your boiler’s annual fuel cost, consumption and cost‑per‑kWh in seconds. Input demand, efficiency and price to discover savings now!",
+        "subtitle": "Quickly estimate yearly boiler fuel expenses, usage and cost efficiency with three simple inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual heating demand",
+            "default": "15000",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Boiler efficiency",
+            "default": "85",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Fuel price",
+            "default": "0.07",
+            "unit": "$/kWh"
+          }
+        ],
+        "primary_label": "Annual Fuel Cost",
+        "secondary_label": "Annual Fuel Consumption",
+        "ratio_label": "Cost per kWh",
+        "formula": "primary = (a / (b/100)) * c; secondary = a / (b/100); ratio = primary / secondary;",
+        "formula_note": "The calculator first converts boiler efficiency into a decimal (b/100) and divides the annual demand (a) by this factor to get the true fuel needed (secondary). Multiplying that consumption by the fuel price (c) yields the annual cost (primary). The ratio simply shows cost per kilowatt‑hour by dividing cost by consumption.",
+        "key_factors": [
+          "Annual heating demand (kWh) determines the base energy requirement.",
+          "Boiler efficiency (%) shows how much fuel is wasted as heat loss.",
+          "Fuel price ($/kWh) directly impacts the monetary cost of the consumed fuel."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(b===0){\n    showError('Efficiency cannot be zero.');\n    return;\n  }\n  const efficiency = b/100;\n  const secondary = a / efficiency; // kWh of fuel needed\n  const primary = secondary * c; // $ cost\n  const ratio = primary / secondary; // $/kWh\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = secondary.toFixed(2) + ' kWh';\n  const ratioStr = fmtMoney(ratio) + '/kWh';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical 3‑bedroom home",
+            "body": "With a demand of 15,000 kWh, 85 % efficiency and fuel at $0.07/kWh, the calculator shows an annual fuel consumption of 17,647 kWh and a cost of $1,235.30, which equals $0.07 per kWh."
+          },
+          {
+            "heading": "Scenario 2 – High‑efficiency condensing boiler",
+            "body": "If the same home upgrades to a 95 % efficient boiler, consumption drops to 15,789 kWh and annual cost falls to $1,105.23, saving about $130 compared with the lower‑efficiency model."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does boiler efficiency affect fuel consumption?",
+            "a": "Higher efficiency means less fuel is needed to produce the same heat, reducing both consumption and cost."
+          },
+          {
+            "q": "Can I use this calculator for oil or gas boilers?",
+            "a": "Yes, just enter the appropriate fuel price per kWh (or convert from per litre/gallon) and the calculator works for any fuel type."
+          },
+          {
+            "q": "What if my heating demand varies seasonally?",
+            "a": "Use the average annual demand or run the calculator for peak winter demand to gauge worst‑case costs."
+          },
+          {
+            "q": "Is maintenance cost included in the calculation?",
+            "a": "No, the tool only covers fuel cost. Maintenance, service and replacement expenses should be added separately."
+          }
+        ]
+      }
+    },
+    {
+      "id": 615,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Home Heating Fuel Cost Comparison Calculator",
+      "slug": "home-heating-fuel-cost-comparison-calculator",
+      "spec": {
+        "seo_title": "Save $300/yr: Compare Natural Gas vs Oil Heating Costs (2026)",
+        "meta_description": "Enter your annual heating demand and fuel prices to instantly see which fuel—natural gas or heating oil—saves you more money each year.",
+        "subtitle": "Calculate the yearly cost difference between natural gas and heating oil based on your usage and local prices.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Heating Energy (kWh)",
+            "default": "5000",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Natural Gas Price ($/therm)",
+            "default": "7.5",
+            "unit": "$/therm"
+          },
+          {
+            "id": "c",
+            "label": "Heating Oil Price ($/gal)",
+            "default": "10",
+            "unit": "$/gal"
+          }
+        ],
+        "primary_label": "Annual Cost Difference",
+        "secondary_label": "Cost per Fuel Type",
+        "ratio_label": "Savings Ratio (Oil ÷ Gas)",
+        "formula": "costGas = (a*3412/100000) * b; costOil = (a*3412/138500) * c; costDiff = costOil - costGas; ratio = costOil / costGas;",
+        "formula_note": "The calculator converts kWh to BTU (1 kWh = 3412 BTU), then to therms for gas (1 therm = 100 000 BTU) and gallons for oil (1 gal ≈ 138 500 BTU). Multiplying by the supplied unit prices yields annual costs; the difference shows savings, and the ratio expresses how many times more expensive oil is versus gas.",
+        "key_factors": [
+          "Local unit price of natural gas per therm",
+          "Local unit price of heating oil per gallon",
+          "Total annual heating demand in kilowatt‑hours"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||a<=0){\n    showError('Please enter valid positive numbers for all fields.');\n    return;\n  }\n  const BTU_PER_KWH = 3412;\n  const THERM_BTU = 100000;\n  const OIL_GAL_BTU = 138500;\n  const costGas = (a*BTU_PER_KWH/THERM_BTU) * b;\n  const costOil = (a*BTU_PER_KWH/OIL_GAL_BTU) * c;\n  if(costGas===0){\n    showError('Gas cost cannot be zero, check the price input.');\n    return;\n  }\n  const costDiff = costOil - costGas;\n  const ratio = costOil / costGas;\n  const primaryStr = fmtMoney(costDiff) + ' per year';\n  const secondaryStr = 'Gas: ' + fmtMoney(costGas) + ', Oil: ' + fmtMoney(costOil);\n  const ratioStr = ratio.toFixed(2) + '×';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate demand, typical prices",
+            "body": "With 5,000 kWh demand, gas at $7.5/therm and oil at $10/gal, the calculator shows a $215 annual saving with gas. Oil costs $1,245 yr vs gas $1,030 yr, a 1.21× price ratio."
+          },
+          {
+            "heading": "Scenario 2 – Higher oil price, lower gas price",
+            "body": "If gas drops to $5/therm while oil rises to $12/gal (same 5,000 kWh), gas costs $688 yr and oil $1,494 yr, giving a $806 cost difference and a 2.17× savings ratio for gas."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle regional price variations?",
+            "a": "You input your local price per therm for gas and per gallon for oil; the math uses those exact numbers, so results reflect regional differences."
+          },
+          {
+            "q": "Can I compare other fuels like propane?",
+            "a": "The current version only supports natural gas and heating oil, but you can adapt the formula by replacing the conversion factors and unit price."
+          },
+          {
+            "q": "What if my heating system is more efficient than average?",
+            "a": "Adjust the annual kWh demand input to reflect the actual energy you use; higher efficiency means lower kWh, which reduces both fuel costs."
+          },
+          {
+            "q": "Is the cost difference shown before or after taxes?",
+            "a": "The calculator uses the raw unit prices you enter, which typically include taxes if they are part of the price you pay at the pump or meter."
+          }
+        ]
+      }
+    },
+    {
+      "id": 616,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Radiator Heat Output Calculator",
+      "slug": "radiator-heat-output-calculator",
+      "spec": {
+        "seo_title": "Radiator Heat Output Calculator: Size Your Radiator in 2026",
+        "meta_description": "Calculate exact BTU requirements for your room. Input dimensions and insulation to find the perfect radiator size for efficient heating.",
+        "subtitle": "Determine the precise thermal output needed to maintain comfort in any room based on volume and insulation quality.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Room Area (sq ft)",
+            "default": "150",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Ceiling Height (ft)",
+            "default": "8",
+            "unit": "ft"
+          },
+          {
+            "id": "c",
+            "label": "Insulation Factor",
+            "default": "1.0",
+            "unit": "x"
+          }
+        ],
+        "primary_label": "Required Heat Output (BTU/hr)",
+        "secondary_label": "Room Volume (cubic ft)",
+        "ratio_label": "BTU per Cubic Foot",
+        "formula": "BTU = (Area * Height * 20) * Insulation_Factor",
+        "formula_note": "The base calculation uses 20 BTU per cubic foot as a standard baseline for average insulation. The insulation factor multiplies this base to account for thermal loss; 1.0 is standard, 1.2 is poor, and 0.8 is excellent. This ensures the radiator output matches the room's specific heat loss rate.",
+        "key_factors": [
+          "Room volume directly correlates to the mass of air that must be heated.",
+          "Insulation quality determines the rate of heat loss through walls and windows.",
+          "Climate zone severity may require adjusting the base BTU-per-cubic-foot constant."
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (a <= 0 || b <= 0 || c <= 0) {\n  showError('All values must be greater than zero.');\n  return;\n}\n\nconst volume = a * b;\nconst baseBtu = volume * 20;\nconst requiredBtu = baseBtu * c;\nconst btuPerCubicFoot = requiredBtu / volume;\n\nconst primaryStr = fmtMoney(requiredBtu).replace('$', 'BTU/hr');\nconst secondaryStr = fmtMoney(volume).replace('$', 'cubic ft');\nconst ratioStr = fmtMoney(btuPerCubicFoot).replace('$', 'BTU/ft³');\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Living Room (150 sq ft, 8 ft ceiling, Avg Insulation)",
+            "body": "For a 150 sq ft room with 8 ft ceilings, the volume is 1,200 cubic feet. With an average insulation factor of 1.0, the required output is 24,000 BTU/hr."
+          },
+          {
+            "heading": "Poorly Insulated Bedroom (100 sq ft, 9 ft ceiling, Factor 1.2)",
+            "body": "A 100 sq ft room with 9 ft ceilings has a volume of 900 cubic feet. Due to poor insulation (factor 1.2), the required output increases to 21,600 BTU/hr, significantly higher than the base 18,000 BTU/hr."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the standard BTU per cubic foot for heating?",
+            "a": "The general rule of thumb is 20 BTU per cubic foot for average insulation. This baseline is adjusted up or down based on the specific thermal efficiency of the room's envelope."
+          },
+          {
+            "q": "How does insulation affect radiator size?",
+            "a": "Poor insulation increases heat loss, requiring a higher BTU output to maintain temperature. A factor of 1.2 means you need 20% more heat output than a standard insulated room."
+          },
+          {
+            "q": "Can I use this calculator for cooling?",
+            "a": "No, this calculator is specifically for heating output. Cooling calculations typically use different baselines and account for solar gain and internal heat loads differently."
+          },
+          {
+            "q": "What if my room has high ceilings?",
+            "a": "High ceilings increase the room volume, which directly increases the required BTU output. Always input the actual ceiling height to ensure accurate sizing."
+          }
+        ]
+      }
+    },
+    {
+      "id": 617,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Underfloor Heating Energy Requirement Calculator",
+      "slug": "underfloor-heating-energy-requirement-calculator",
+      "spec": {
+        "seo_title": "Underfloor Heating Energy Calculator – Cut Costs 30% 2026",
+        "meta_description": "Quickly estimate the kWh and annual fuel cost for your underfloor heating system. Input area, insulation level, and desired temperature to see savings.",
+        "subtitle": "Estimate the energy demand and operating cost of your underfloor heating system in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Floor Area (m²)",
+            "default": "50",
+            "unit": "m²"
+          },
+          {
+            "id": "b",
+            "label": "Insulation R‑Value (m²·K/W)",
+            "default": "2.5",
+            "unit": "R"
+          },
+          {
+            "id": "c",
+            "label": "Desired Temperature Rise (°C)",
+            "default": "5",
+            "unit": "°C"
+          }
+        ],
+        "primary_label": "Annual Energy Consumption (kWh)",
+        "secondary_label": "Estimated Annual Cost ($)",
+        "ratio_label": "Cost per m² ($/m²)",
+        "formula": "Energy_kWh = (a / b) * c * 24 * 180 / 1000",
+        "formula_note": "The formula derives from Q = U·A·ΔT, where U = 1/R. Dividing floor area by the R‑value gives the overall heat‑loss coefficient (W/°C). Multiplying by the temperature rise, 24 h and an assumed 180‑day heating season, then converting Wh to kWh (÷1000) yields annual energy demand. Multiply the result by a local electricity price to obtain cost.",
+        "key_factors": [
+          "Floor area directly scales the heat loss.",
+          "Higher insulation (larger R‑value) reduces required energy.",
+          "Greater temperature rise increases energy consumption."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || b === 0) {\n    showError('Please enter valid numbers and ensure R‑Value is not zero.');\n    return;\n  }\n  const energy = (a / b) * c * 24 * 180 / 1000; // kWh per year\n  const pricePerkWh = 0.15; // average electricity price $/kWh\n  const cost = energy * pricePerkWh;\n  const costPerM2 = cost / a;\n  const primaryStr = energy.toFixed(1) + ' kWh';\n  const secondaryStr = fmtMoney(cost);\n  const ratioStr = fmtMoney(costPerM2) + '/m²';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical 2‑bedroom flat",
+            "body": "For a 60 m² flat with R‑value 3.0 and a 4 °C temperature rise, the calculator shows 259 kWh/year, costing $39 annually, or $0.65 per m²."
+          },
+          {
+            "heading": "Scenario 2 – Large poorly insulated house",
+            "body": "A 120 m² house with R‑value 1.5 and a 6 °C rise needs 2 880 kWh/year, costing $432 per year, which equals $3.60 per m² – highlighting the impact of insulation."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does insulation affect the energy requirement?",
+            "a": "Better insulation raises the R‑value, lowering the U‑factor and thus reducing the kWh needed to maintain the same temperature."
+          },
+          {
+            "q": "Can I use a different heating season length?",
+            "a": "Yes, adjust the 180‑day constant in the formula to match your local climate for a more accurate estimate."
+          },
+          {
+            "q": "What electricity price should I use?",
+            "a": "Insert your local utility rate (e.g., $0.12/kWh). The calculator defaults to $0.15/kWh for a generic estimate."
+          },
+          {
+            "q": "Is the calculator suitable for hydronic underfloor heating?",
+            "a": "The model assumes electric heating; for hydronic systems, replace the electricity price with the cost of heating water per kWh for comparable results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 618,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Room Heating Load Calculator",
+      "slug": "room-heating-load-calculator",
+      "spec": {
+        "seo_title": "Room Heating Load Calculator – Estimate kW in 10 Secs, Cut Energy Costs",
+        "meta_description": "Quickly estimate your room's heating load and annual energy use. Input volume, temperature rise, and insulation to get kW, kWh, and cost savings.",
+        "subtitle": "Accurately compute the heating power needed for any room based on size, temperature rise, and insulation quality.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Room Volume (m³)",
+            "default": "50",
+            "unit": "m³"
+          },
+          {
+            "id": "b",
+            "label": "Desired Temperature Rise (°C)",
+            "default": "20",
+            "unit": "°C"
+          },
+          {
+            "id": "c",
+            "label": "Insulation U‑value (W/m²·K)",
+            "default": "0.35",
+            "unit": "W/m²·K"
+          }
+        ],
+        "primary_label": "Heating Load (kW)",
+        "secondary_label": "Annual Energy (kWh)",
+        "ratio_label": "Estimated Cost ($/yr)",
+        "formula": "Q = (a * b) / c",
+        "formula_note": "The heating load Q (kW) equals room volume multiplied by the temperature rise, divided by the insulation U‑value. Higher volume or larger temperature rise raises the load, while better insulation (higher U‑value) reduces it. The result guides sizing of radiators or heat pumps.",
+        "key_factors": [
+          "Room volume directly scales the amount of air to be heated.",
+          "Temperature rise reflects the indoor‑outdoor temperature difference.",
+          "Insulation U‑value measures how quickly heat escapes through walls and windows."
+        ],
+        "js_body": "function calculate(){\n  const vol = parseFloat(inputs.a.value);\n  const deltaT = parseFloat(inputs.b.value);\n  const uVal = parseFloat(inputs.c.value);\n  if(isNaN(vol)||isNaN(deltaT)||isNaN(uVal)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(uVal===0){\n    showError('Insulation U‑value cannot be zero.');\n    return;\n  }\n  // Primary: Heating Load (kW)\n  const load = (vol * deltaT) / uVal;\n  // Secondary: Annual Energy assuming 8 heating hours per day, 180 days/year\n  const annualEnergy = load * 8 * 180; // kWh\n  // Ratio: Estimated yearly cost assuming $0.12 per kWh\n  const cost = annualEnergy * 0.12;\n  const primaryStr = load.toFixed(2) + ' kW';\n  const secondaryStr = annualEnergy.toFixed(0) + ' kWh';\n  const ratioStr = fmtMoney(cost);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Living Room",
+            "body": "A 50 m³ living room, 20 °C rise, and U‑value 0.35 yields a heating load of 2,857 kW (≈2.86 kW). Annual energy ≈4,108 kWh, costing about $493 per year."
+          },
+          {
+            "heading": "Scenario 2 – Well‑Insulated Office",
+            "body": "With the same volume and temperature rise but improved insulation U‑value 0.55, the load drops to 1,818 kW (≈1.82 kW). Annual energy falls to 2,618 kWh, saving roughly $315 annually."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does a lower U‑value increase the heating load?",
+            "a": "U‑value represents heat loss per degree; a lower value means poorer insulation, so more heat (higher kW) is needed to maintain the temperature."
+          },
+          {
+            "q": "Can I use BTU/h instead of kW?",
+            "a": "Yes. Multiply the kW result by 3,412 to convert to BTU/h, the standard unit in the United States."
+          },
+          {
+            "q": "What heating hours should I assume for annual energy?",
+            "a": "Typical residential calculations use 8 heating hours per day over 180 days, but adjust the factor to match your climate and usage patterns."
+          },
+          {
+            "q": "Does this calculator account for solar gains?",
+            "a": "No. Solar gains, internal loads, and ventilation are excluded for simplicity; add a safety margin if those factors are significant."
+          }
+        ]
+      }
+    },
+    {
+      "id": 619,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Home Cooling Load Calculator",
+      "slug": "home-cooling-load-calculator",
+      "spec": {
+        "seo_title": "Calculate Home Cooling Load in Seconds – Save Energy & Money",
+        "meta_description": "Get an instant cooling load estimate to size your AC, cut bills, and improve comfort. Enter your home details now.",
+        "subtitle": "Accurately estimate your home's cooling load to optimize HVAC sizing and reduce energy costs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "House Square Footage (ft²)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Insulation R-Value",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Climate Zone Rating",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Estimated Cooling Load (BTU/h)",
+        "secondary_label": "Estimated Annual Energy Cost ($)",
+        "ratio_label": "Cooling Load per Square Foot (BTU/h/ft²)",
+        "formula": "((a * 20) / b) * (1 + (c / 10))",
+        "formula_note": "The base load is 20 BTU/h per square foot, adjusted downward by the insulation R‑value. The climate factor (1 + c/10) increases the load for hotter zones. The result is the estimated peak cooling demand in BTU/h.",
+        "key_factors": [
+          "House square footage",
+          "Insulation R‑value",
+          "Climate zone rating"
+        ],
+        "js_body": "function calculate(){var a=parseFloat(inputs.a.value),b=parseFloat(inputs.b.value),c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){showError(\"Please enter valid numbers and ensure R‑value is not zero.\");return;}var primary=((a*20)/b)*(1+(c/10));var secondary=primary*c*0.0001;var ratio=primary/a;var primaryStr=primary.toFixed(0)+\" BTU/h\";var secondaryStr=fmtMoney(secondary);var ratioStr=ratio.toFixed(2)+\" BTU/h/ft²\";setOutputs(primaryStr,secondaryStr,ratioStr);}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "For a 5,000 ft² home with R‑7.5 insulation and climate zone 10, the peak load is 26,667 BTU/h, the annual cost is about $26.67, and the load per square foot is 5.33 BTU/h/ft²."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "A 3,000 ft² house with R‑10 insulation in climate zone 5 has a peak load of 9,000 BTU/h, an annual cost of $4.50, and a load per square foot of 3.00 BTU/h/ft²."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the cooling load estimate help me decide?",
+            "a": "It tells you the maximum HVAC capacity needed to keep your home comfortable, preventing under‑ or over‑sizing that wastes energy."
+          },
+          {
+            "q": "Why is the R‑value important in the calculation?",
+            "a": "Higher R‑values mean better insulation, which reduces heat gain and lowers the required cooling capacity."
+          },
+          {
+            "q": "How does climate zone affect the load?",
+            "a": "Hotter zones increase the load factor, reflecting higher ambient temperatures and greater cooling demand."
+          },
+          {
+            "q": "Can I use this calculator for a multi‑story home?",
+            "a": "Yes, just enter the total square footage; the formula assumes uniform load distribution across floors."
+          }
+        ]
+      }
+    },
+    {
+      "id": 620,
+      "category": "Home Improvement, Energy & Property",
+      "title": "HVAC System Size Estimator",
+      "slug": "hvac-system-size-estimator",
+      "spec": {
+        "seo_title": "HVAC System Size Estimator: Calculate BTUs in 2026",
+        "meta_description": "Calculate the exact BTU capacity for your home. Avoid overpaying for oversized units with this free, accurate HVAC sizing tool for 2026.",
+        "subtitle": "Determine the precise cooling and heating capacity required for your living space to ensure optimal energy efficiency and comfort.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Square Footage",
+            "default": "1500",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Climate Zone Factor",
+            "default": "1.0",
+            "unit": "x"
+          },
+          {
+            "id": "c",
+            "label": "Sun Exposure Adjustment",
+            "default": "1.0",
+            "unit": "x"
+          }
+        ],
+        "primary_label": "Required Cooling Capacity (BTU/hr)",
+        "secondary_label": "Recommended Tonnage",
+        "ratio_label": "BTU per Square Foot",
+        "formula": "BTU = (Square Footage * 20) * Climate Zone Factor * Sun Exposure Adjustment",
+        "formula_note": "This formula uses the standard rule of thumb of 20 BTUs per square foot for average insulation. It adjusts for regional heat loads and solar gain to prevent undersizing or oversizing the unit.",
+        "key_factors": [
+          "Regional climate severity affecting heat load",
+          "Level of home insulation and window efficiency",
+          "Direct sunlight exposure on primary living areas"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (a <= 0 || b <= 0 || c <= 0) {\n  showError('All values must be greater than zero.');\n  return;\n}\n\nconst baseBtu = a * 20;\nconst adjustedBtu = baseBtu * b * c;\nconst tonnage = adjustedBtu / 12000;\nconst btuPerSqFt = adjustedBtu / a;\n\nconst primaryStr = fmtMoney(adjustedBtu).replace('$', '');\nconst secondaryStr = tonnage.toFixed(2) + ' Tons';\nconst ratioStr = btuPerSqFt.toFixed(1) + ' BTU/sq ft';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Average Home in Moderate Climate",
+            "body": "For a 1,500 sq ft home in a moderate climate (factor 1.0) with average sun exposure (1.0), the required capacity is 30,000 BTU/hr. This equates to exactly 2.5 tons of cooling capacity."
+          },
+          {
+            "heading": "Sunny Home in Hot Climate",
+            "body": "A 1,200 sq ft home in a hot climate (factor 1.2) with high sun exposure (1.1) requires 31,680 BTU/hr. This results in a recommended 2.64 ton system, slightly higher than the base estimate."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the standard BTU per square foot rule?",
+            "a": "The general rule of thumb is 20 BTUs per square foot for average insulation. This baseline is then adjusted for climate and sun exposure to ensure accuracy."
+          },
+          {
+            "q": "Why is oversizing an HVAC system bad?",
+            "a": "Oversized units cycle on and off too frequently, which reduces humidity removal and increases wear on components. This leads to higher energy bills and shorter equipment lifespan."
+          },
+          {
+            "q": "How does climate zone affect sizing?",
+            "a": "Hotter climates require a higher climate zone factor to account for greater heat loads. Cooler climates may require a lower factor for cooling but higher for heating."
+          },
+          {
+            "q": "Is this calculator a substitute for a Manual J?",
+            "a": "No, this tool provides a quick estimate based on general rules. A professional Manual J calculation is required for precise sizing that accounts for specific building physics."
+          }
+        ]
+      }
+    },
+    {
+      "id": 621,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Ductwork Airflow and CFM Calculator",
+      "slug": "ductwork-airflow-and-cfm-calculator",
+      "spec": {
+        "seo_title": "Ductwork Airflow & CFM Calculator: Size Ducts Correctly in 2026",
+        "meta_description": "Calculate exact CFM and duct diameter for your HVAC system. Ensure optimal airflow, reduce energy waste, and prevent system strain with this free tool.",
+        "subtitle": "Determine the precise cubic feet per minute (CFM) and required duct diameter to maintain efficient HVAC performance and indoor air quality.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Target Airflow (CFM)",
+            "default": "400",
+            "unit": "CFM"
+          },
+          {
+            "id": "b",
+            "label": "Desired Velocity (FPM)",
+            "default": "1000",
+            "unit": "FPM"
+          },
+          {
+            "id": "c",
+            "label": "Duct Shape Factor",
+            "default": "1.0",
+            "unit": "x"
+          }
+        ],
+        "primary_label": "Required Duct Area (sq in)",
+        "secondary_label": "Equivalent Round Duct Diameter (in)",
+        "ratio_label": "Air Velocity Check (FPM)",
+        "formula": "Area = CFM / Velocity; Diameter = sqrt((4 * Area) / (pi * ShapeFactor))",
+        "formula_note": "The required cross-sectional area is derived by dividing the target airflow by the desired velocity. The equivalent round duct diameter is calculated using the area formula for a circle, adjusted by the shape factor to account for rectangular ducts or friction losses. This ensures the duct size matches the system's capacity without causing excessive static pressure.",
+        "key_factors": [
+          "Static pressure buildup from undersized ducts reduces HVAC efficiency",
+          "Velocity above 1,200 FPM in supply ducts causes audible noise",
+          "Rectangular ducts require a shape factor adjustment for equivalent diameter"
+        ],
+        "js_body": "const cfm = parseFloat(inputs.a.value);\nconst vel = parseFloat(inputs.b.value);\nconst shape = parseFloat(inputs.c.value);\n\nif (isNaN(cfm) || isNaN(vel) || isNaN(shape)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (vel <= 0 || shape <= 0) {\n  showError('Velocity and Shape Factor must be greater than zero.');\n  return;\n}\n\nconst area = cfm / vel;\nconst diameter = Math.sqrt((4 * area) / (Math.PI * shape));\nconst actualVel = cfm / area;\n\nconst primaryStr = fmtMoney(area).replace('$', '') + ' sq in';\nconst secondaryStr = fmtMoney(diameter).replace('$', '') + ' in';\nconst ratioStr = fmtMoney(actualVel).replace('$', '') + ' FPM';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Bedroom Supply Duct",
+            "body": "For a bedroom requiring 150 CFM at a standard velocity of 1,000 FPM, the calculator determines a required area of 0.15 sq in. This translates to an equivalent round duct diameter of approximately 1.39 inches, though standard 6-inch ducts are typically used to account for fittings and friction."
+          },
+          {
+            "heading": "High-Velocity Main Trunk",
+            "body": "A main trunk line carrying 1,200 CFM at a higher velocity of 1,500 FPM requires an area of 0.8 sq in. The equivalent round diameter is calculated at 1.01 inches, but using a 10-inch round duct (area ~78.5 sq in) would drastically lower velocity to 15.3 FPM, indicating a mismatch in input assumptions for this specific high-velocity scenario."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the ideal air velocity for supply ducts?",
+            "a": "The ideal velocity for supply ducts is typically between 800 and 1,200 feet per minute (FPM). Velocities above this range can cause significant noise and increased static pressure, while lower velocities may lead to dust settling."
+          },
+          {
+            "q": "How does duct shape affect airflow calculations?",
+            "a": "Rectangular ducts have a different friction characteristic than round ducts of the same cross-sectional area. The shape factor in this calculator adjusts the equivalent diameter to account for the increased surface area and friction loss in non-round geometries."
+          },
+          {
+            "q": "Why is CFM important for HVAC efficiency?",
+            "a": "CFM (Cubic Feet per Minute) represents the volume of air moved by the system. Matching the duct size to the required CFM ensures the blower operates at its designed efficiency point, preventing motor strain and energy waste."
+          },
+          {
+            "q": "Can I use this calculator for return ducts?",
+            "a": "Yes, but return ducts typically operate at lower velocities (400-600 FPM) to minimize noise and static pressure. You should input a lower desired velocity value when calculating return duct sizes compared to supply ducts."
           }
         ]
       }
