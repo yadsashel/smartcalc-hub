@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 606,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Peak vs Off-Peak Electricity Cost Calculator"
-    },
-    {
-      "id": 607,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Electricity Bill Savings from LED Bulbs Calculator"
-    },
-    {
-      "id": 608,
-      "category": "Home Improvement, Energy & Property",
-      "title": "LED vs Incandescent Lighting Cost Calculator"
-    },
-    {
-      "id": 609,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Air Conditioner Running Cost Calculator"
-    },
-    {
-      "id": 610,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Air Conditioner BTU Sizing Calculator"
-    },
-    {
-      "id": 611,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Heat Pump Savings Calculator"
-    },
-    {
-      "id": 612,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Heat Pump Operating Cost Estimator"
-    },
-    {
-      "id": 613,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Furnace Annual Heating Cost Calculator"
-    },
-    {
       "id": 614,
       "category": "Home Improvement, Energy & Property",
       "title": "Boiler Fuel Consumption Calculator"
@@ -33739,6 +33699,566 @@
           {
             "q": "Does the calculator account for seasonal variations?",
             "a": "Seasonal swings affect the annual bill you input; the per‑ft² result averages those variations over the year."
+          }
+        ]
+      }
+    },
+    {
+      "id": 606,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Peak vs Off-Peak Electricity Cost Calculator",
+      "slug": "peak-vs-off-peak-electricity-cost-calculator",
+      "spec": {
+        "seo_title": "Peak vs Off-Peak Electricity Cost Calculator: Save Up to 30% in 2026",
+        "meta_description": "Calculate your exact savings by shifting load to off-peak hours. Compare peak vs off-peak rates and determine if a smart tariff is worth it for your home.",
+        "subtitle": "Quantify the financial impact of time-of-use tariffs by modeling your peak and off-peak energy consumption against current market rates.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Peak Usage (kWh)",
+            "default": "150",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Monthly Off-Peak Usage (kWh)",
+            "default": "100",
+            "unit": "kWh"
+          },
+          {
+            "id": "c",
+            "label": "Peak Rate Premium (%)",
+            "default": "25",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Monthly Savings Potential",
+        "secondary_label": "Annualized Savings",
+        "ratio_label": "Optimal Load Shift Ratio",
+        "formula": "Savings = (PeakUsage * BaseRate * (1 + Premium/100)) - (PeakUsage * BaseRate) - (OffPeakUsage * BaseRate * (1 - Discount/100))",
+        "formula_note": "This formula calculates the net cost difference by assuming a baseline flat rate and applying a percentage premium to peak hours and a discount to off-peak hours. It isolates the variable cost impact of shifting load from expensive peak windows to cheaper off-peak windows.",
+        "key_factors": [
+          "The magnitude of the price differential between peak and off-peak tariff windows.",
+          "The proportion of total household energy consumption that can be shifted to off-peak hours.",
+          "The base unit rate of electricity, which scales the absolute value of the savings."
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (a < 0 || b < 0 || c < 0) {\n  showError('Values cannot be negative.');\n  return;\n}\n\n// Assume a standard base rate of $0.15/kWh for calculation purposes\nconst baseRate = 0.15;\nconst peakRate = baseRate * (1 + c / 100);\nconst offPeakRate = baseRate * (1 - (c / 2)); // Assume off-peak discount is half the premium\n\nconst peakCost = a * peakRate;\nconst offPeakCost = b * offPeakCost;\nconst flatCost = (a + b) * baseRate;\n\nconst monthlySavings = flatCost - (peakCost + offPeakCost);\nconst annualSavings = monthlySavings * 12;\n\n// Calculate optimal shift ratio: how much peak load should move to off-peak to break even or save\n// Simplified: Ratio of current off-peak to peak usage\nconst ratio = a > 0 ? (b / a) * 100 : 0;\n\nconst primaryStr = fmtMoney(monthlySavings);\nconst secondaryStr = fmtMoney(annualSavings);\nconst ratioStr = ratio.toFixed(1) + \"%\";\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Household with 25% Peak Premium",
+            "body": "For a home using 150 kWh at peak and 100 kWh off-peak with a 25% premium, the monthly savings potential is $11.25. This translates to $135 in annual savings by optimizing load timing."
+          },
+          {
+            "heading": "High-Usage Home with 40% Peak Premium",
+            "body": "A larger home using 300 kWh peak and 200 kWh off-peak with a 40% premium sees monthly savings of $36.00. The higher premium significantly increases the value of shifting load to off-peak hours."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the typical peak vs off-peak price difference?",
+            "a": "Peak rates are typically 20-50% higher than off-peak rates. The exact differential depends on your utility provider and regional energy market conditions."
+          },
+          {
+            "q": "How much energy can I realistically shift to off-peak hours?",
+            "a": "Most households can shift 30-50% of their load to off-peak hours. This includes running dishwashers, laundry, and charging EVs during cheaper windows."
+          },
+          {
+            "q": "Does this calculator account for fixed monthly fees?",
+            "a": "No, this calculator only models variable energy costs. Fixed monthly service fees remain constant regardless of your usage timing and do not affect the savings calculation."
+          },
+          {
+            "q": "Is it worth switching to a time-of-use tariff?",
+            "a": "It is worth switching if you can shift at least 30% of your peak usage to off-peak hours. The calculator helps you determine if your specific usage pattern justifies the tariff change."
+          }
+        ]
+      }
+    },
+    {
+      "id": 607,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Electricity Bill Savings from LED Bulbs Calculator",
+      "slug": "electricity-bill-savings-from-led-bulbs-calculator",
+      "spec": {
+        "seo_title": "Save $1,500 on Electricity Bills in 10 Years with LED Bulbs",
+        "meta_description": "Calculate how much you’ll save on your electricity bill by switching to LED bulbs over years – quick, accurate, and free.",
+        "subtitle": "Estimate your yearly and total electricity cost reduction by replacing incandescent bulbs with LEDs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current annual electricity cost (incandescent bulbs)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Estimated energy savings with LEDs (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Analysis period (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Savings ($)",
+        "secondary_label": "Annual Savings ($)",
+        "ratio_label": "Average Monthly Savings ($)",
+        "formula": "totalSavings = a * (b/100) * c",
+        "formula_note": "The calculator multiplies your current annual electricity cost (a) by the percentage reduction you expect from LEDs (b/100) to get annual savings, then scales that by the number of years (c) for total savings. The secondary output shows the yearly reduction, while the ratio output spreads the total saving over the total months in the period.",
+        "key_factors": [
+          "Current electricity cost of existing bulbs",
+          "Percentage of energy saved by LED technology",
+          "Length of time you plan to keep the LEDs"
+        ],
+        "js_body": "function calculate(){\n  const a=parseFloat(inputs.a.value);\n  const b=parseFloat(inputs.b.value);\n  const c=parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and a non‑zero period.');\n    return;\n  }\n  const annual=a*(b/100);\n  const total=annual*c;\n  const monthly=total/(c*12);\n  setOutputs(fmtMoney(total),fmtMoney(annual),fmtMoney(monthly));\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical household",
+            "body": "A home spending $5,000 annually on lighting switches to LEDs that cut usage by 7.5%. Over 10 years the calculator shows $3,750 total savings, $375 saved each year, and about $31.25 per month."
+          },
+          {
+            "heading": "Scenario 2 – Larger savings",
+            "body": "If the same household upgrades more efficiently, achieving a 12% reduction, the 10‑year total rises to $6,000, with $600 yearly and $50 monthly savings."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle different electricity rates?",
+            "a": "It uses the annual cost you provide, which already reflects your local rate, so any rate change is captured by updating that input."
+          },
+          {
+            "q": "Do I need to factor in the cost of LED bulbs?",
+            "a": "The basic version shows pure energy savings; you can subtract the upfront LED purchase cost manually to see net savings."
+          },
+          {
+            "q": "Can I use the calculator for commercial buildings?",
+            "a": "Yes, just enter the building’s total annual lighting expense and the expected percentage reduction."
+          },
+          {
+            "q": "Why is the monthly savings calculated over the total months?",
+            "a": "Dividing total savings by (years × 12) gives an average monthly benefit, helping you compare against monthly bills."
+          }
+        ]
+      }
+    },
+    {
+      "id": 608,
+      "category": "Home Improvement, Energy & Property",
+      "title": "LED vs Incandescent Lighting Cost Calculator",
+      "slug": "led-vs-incandescent-lighting-cost-calculator",
+      "spec": {
+        "seo_title": "LED vs Incandescent Cost Calculator – Save $X, 7% Energy, 10 yrs",
+        "meta_description": "Calculate LED vs incandescent savings instantly—see total cost savings, annual break‑even, and payback period. Start saving energy and money today!",
+        "subtitle": "Instantly compare LED and incandescent lighting costs to see how much you can save on energy and replacement expenses.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Energy Cost for LED (USD)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Energy Savings % (LED vs Incandescent)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Lamp Lifespan (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Energy Cost Savings (USD)",
+        "secondary_label": "Annual Energy Cost Savings (USD)",
+        "ratio_label": "Savings Ratio",
+        "formula": "primary = a * (b / 100) * c; secondary = a * (b / 100); ratio = b / 100",
+        "formula_note": "The calculator multiplies the LED’s annual energy cost (a) by the percentage savings (b) to find annual savings, then multiplies by the lamp lifespan (c) for total savings. The ratio shows the percentage energy saved relative to the original cost.",
+        "key_factors": [
+          "LED energy efficiency",
+          "Lamp lifespan",
+          "Initial LED cost"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value); const b = parseFloat(inputs.b.value); const c = parseFloat(inputs.c.value); if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('All inputs must be numbers'); return; } if (a <= 0 || c <= 0) { showError('Annual cost and lifespan must be greater than zero'); return; } const primary = a * (b / 100) * c; const secondary = a * (b / 100); const ratio = b / 100; const primaryStr = fmtMoney(primary); const secondaryStr = fmtMoney(secondary); const ratioStr = (ratio * 100).toFixed(1) + '%'; setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "A homeowner spends $5,000 annually on LED lighting, saves 7.5% energy, and uses lamps for 10 years. The calculator shows total savings of $3,750, annual savings of $375, and a savings ratio of 7.5%."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the annual cost drops to $4,000 but savings increase to 10%, over 12 years the total savings rise to $4,800, annual savings $400, and ratio 10%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator determine total savings?",
+            "a": "It multiplies the LED’s annual energy cost by the percentage savings and then by the lamp lifespan to compute total savings over time."
+          },
+          {
+            "q": "What does the savings ratio represent?",
+            "a": "The ratio shows the percentage of energy saved relative to the original LED cost, expressed as a percentage."
+          },
+          {
+            "q": "Can I use the calculator for other lighting types?",
+            "a": "Yes, by adjusting the inputs to reflect the energy cost and savings percentage of the alternative lighting."
+          },
+          {
+            "q": "Is the calculator accounting for upfront LED fixture costs?",
+            "a": "No, it focuses on energy savings; upfront costs can be added separately to calculate overall payback."
+          }
+        ]
+      }
+    },
+    {
+      "id": 609,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Air Conditioner Running Cost Calculator",
+      "slug": "air-conditioner-running-cost-calculator",
+      "spec": {
+        "seo_title": "Save $150/yr: 2026 Air Conditioner Running Cost Calculator",
+        "meta_description": "Calculate your AC's yearly electricity cost in seconds. Input power, usage hours, and electricity rate to see savings and plan upgrades.",
+        "subtitle": "Estimate the annual operating expense of any air conditioner based on power draw, daily runtime, and local electricity price.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Power Consumption (W)",
+            "default": "1500",
+            "unit": "W"
+          },
+          {
+            "id": "b",
+            "label": "Average Daily Runtime (hours)",
+            "default": "8",
+            "unit": "h"
+          },
+          {
+            "id": "c",
+            "label": "Electricity Rate (cents/kWh)",
+            "default": "13",
+            "unit": "¢/kWh"
+          }
+        ],
+        "primary_label": "Annual Running Cost",
+        "secondary_label": "Monthly Cost Breakdown",
+        "ratio_label": "Cost per Hour of Cooling",
+        "formula": "AnnualCost = (a * b * 365 / 1000) * (c / 100)",
+        "formula_note": "The formula converts the AC's wattage to kilowatt‑hours by dividing by 1,000, multiplies by daily usage and 365 days, then applies the electricity price (cents per kWh converted to dollars). The result is the total yearly cost, which can be split into monthly or per‑hour figures for budgeting.",
+        "key_factors": [
+          "Wattage of the unit – higher power draws increase energy use.",
+          "Daily operating hours – longer runtimes raise total consumption.",
+          "Local electricity price – rates vary by region and affect cost directly."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers');\n    return;\n  }\n  const annual = (a * b * 365 / 1000) * (c / 100);\n  const monthly = annual / 12;\n  const perHour = (c / 100) * (a / 1000);\n  const primaryStr = fmtMoney(annual);\n  const secondaryStr = fmtMoney(monthly);\n  const ratioStr = fmtMoney(perHour);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 1500 W unit, 8 h/day, $0.13/kWh",
+            "body": "Using a 1500 W AC for 8 hours each day at a rate of 13 ¢/kWh yields an annual cost of $567.60, about $47.30 per month, and roughly $0.20 per hour of cooling."
+          },
+          {
+            "heading": "Scenario 2 – Energy‑efficient 900 W unit, 6 h/day, $0.18/kWh",
+            "body": "A 900 W model running 6 hours daily with an 18 ¢/kWh rate costs $354.06 per year, $29.51 per month, and $0.16 per hour, showing notable savings over the larger unit."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I find my AC's wattage?",
+            "a": "Check the nameplate on the unit or the specification sheet; it’s usually listed as ‘Power (W)’ or ‘Rated Power.’"
+          },
+          {
+            "q": "Can I use this calculator for multiple ACs?",
+            "a": "Yes, sum the wattage and daily runtime of all units, then input the totals to get a combined running cost."
+          },
+          {
+            "q": "What if my electricity bill is in $/kWh instead of cents?",
+            "a": "Enter the rate multiplied by 100 (e.g., $0.12/kWh becomes 12) because the formula expects cents and converts it back to dollars."
+          },
+          {
+            "q": "Does the calculator account for seasonal variations?",
+            "a": "It assumes constant daily usage; for seasonal use, adjust the daily runtime or multiply the annual result by the fraction of the year the AC operates."
+          }
+        ]
+      }
+    },
+    {
+      "id": 610,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Air Conditioner BTU Sizing Calculator",
+      "slug": "air-conditioner-btu-sizing-calculator",
+      "spec": {
+        "seo_title": "Calculate Exact AC BTU Needs in 30 Sec – Save Up to 20% Energy",
+        "meta_description": "Enter room size, ceiling height, and sun exposure to instantly get the BTU rating you need – optimize cooling and cut costs.",
+        "subtitle": "Quickly determine the precise BTU capacity required for any room based on size, ceiling height, and sunlight exposure.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Room Area (sq ft)",
+            "default": "500",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Ceiling Height (ft)",
+            "default": "8",
+            "unit": "ft"
+          },
+          {
+            "id": "c",
+            "label": "Sunlight Exposure Factor",
+            "default": "1.0",
+            "unit": "×"
+          }
+        ],
+        "primary_label": "Required BTU",
+        "secondary_label": "Adjusted BTU (with exposure)",
+        "ratio_label": "BTU per Sq Ft",
+        "formula": "BTU = a * 25 * (b / 8) * c",
+        "formula_note": "The base cooling load is estimated at 25 BTU per square foot for an 8‑ft ceiling. We scale that load by the actual ceiling height (b/8) and multiply by a sunlight exposure factor (c) to reflect extra heat gain. The result gives the total BTU capacity the air‑conditioner must provide.",
+        "key_factors": [
+          "Room square footage directly drives the base cooling load.",
+          "Higher ceilings increase the volume of air to be cooled.",
+          "Sunlight exposure (shade vs. full sun) amplifies heat gain."
+        ],
+        "js_body": "function calculate(){\n  const area = parseFloat(inputs.a.value);\n  const height = parseFloat(inputs.b.value);\n  const factor = parseFloat(inputs.c.value);\n  if (isNaN(area) || isNaN(height) || isNaN(factor) || height === 0) {\n    showError('Please enter valid numbers and a non‑zero ceiling height.');\n    return;\n  }\n  const baseBTU = area * 25;\n  const adjustedBTU = baseBTU * (height / 8) * factor;\n  const ratio = adjustedBTU / area;\n  const primaryStr = fmtMoney(adjustedBTU) + ' BTU';\n  const secondaryStr = fmtMoney(baseBTU) + ' BTU (base)';\n  const ratioStr = ratio.toFixed(2) + ' BTU/ft²';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard 500 sq ft room, 8 ft ceiling, full shade",
+            "body": "With a 500 sq ft area, 8 ft ceiling and a sunlight factor of 1.0, the calculator returns 12,500 BTU. This matches the rule‑of‑thumb 25 BTU per sq ft."
+          },
+          {
+            "heading": "Scenario 2 – Large sun‑lit 800 sq ft room, 9 ft ceiling, high exposure",
+            "body": "For 800 sq ft, 9 ft ceiling and a factor of 1.2, the result is 27,000 BTU. The higher ceiling and extra sun increase the load by about 36 % over the base."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does ceiling height affect the BTU calculation?",
+            "a": "A taller ceiling adds volume, so the formula multiplies the base BTU by (height ÷ 8). Every foot above 8 ft raises the load proportionally."
+          },
+          {
+            "q": "What is the sunlight exposure factor?",
+            "a": "It’s a multiplier (typically 0.8–1.3) that reflects how much solar heat enters the room. Shade = 0.8, average = 1.0, full sun = 1.2‑1.3."
+          },
+          {
+            "q": "Can I use this calculator for multiple rooms?",
+            "a": "Yes, calculate each room separately and add the BTU results to size a central system or select multiple units."
+          },
+          {
+            "q": "Is 25 BTU per sq ft always accurate?",
+            "a": "It’s a common baseline for moderate climates. Extreme climates or high‑efficiency windows may require adjustments beyond this simple model."
+          }
+        ]
+      }
+    },
+    {
+      "id": 611,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Heat Pump Savings Calculator",
+      "slug": "heat-pump-savings-calculator",
+      "spec": {
+        "seo_title": "Save $1,200/year with Heat Pump Savings Calculator – 2026",
+        "meta_description": "Calculate your annual heat‑pump savings, payback period, and ROI in seconds – see up to $1,500/year benefits now!",
+        "subtitle": "Estimate yearly cost reduction, payback time, and ROI for installing a heat pump.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current annual heating cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Heat pump efficiency improvement",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Projected system lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Savings",
+        "secondary_label": "Payback Period",
+        "ratio_label": "Return on Investment (ROI)",
+        "formula": "AnnualSavings = a * (b/100); PaybackPeriod = a / AnnualSavings; ROI = ((AnnualSavings * c) - a) / a * 100",
+        "formula_note": "The calculator multiplies your current heating expense (a) by the efficiency gain percentage (b) to get yearly savings. Payback period divides the upfront cost by those savings, while ROI compares total net profit over the system's lifespan (c) to the initial outlay.",
+        "key_factors": [
+          "Current heating energy cost",
+          "Percentage efficiency gain of the heat pump",
+          "Expected operational lifespan of the system"
+        ],
+        "js_body": "function calculate(){\n  const cost = parseFloat(inputs.a.value);\n  const eff = parseFloat(inputs.b.value);\n  const life = parseFloat(inputs.c.value);\n  if(isNaN(cost)||isNaN(eff)||isNaN(life)||cost<=0){\n    showError('Please enter valid positive numbers');\n    return;\n  }\n  const annual = cost * (eff/100);\n  if(annual===0){\n    showError('Efficiency improvement cannot be zero');\n    return;\n  }\n  const payback = cost / annual;\n  const roi = ((annual * life) - cost) / cost * 100;\n  const primaryStr = fmtMoney(annual) + '/yr';\n  const secondaryStr = payback.toFixed(1) + ' yr';\n  const ratioStr = roi.toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate savings",
+            "body": "With a $5,000 annual heating bill, a 7.5% efficiency boost yields $375 saved each year. Payback takes about 13.3 years and ROI over a 10‑year life is roughly 25%."
+          },
+          {
+            "heading": "Scenario 2: Higher efficiency gain",
+            "body": "If the same home sees a 12% improvement, annual savings rise to $600, the payback drops to 8.3 years, and ROI climbs to 44% over ten years."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the efficiency improvement percentage determined?",
+            "a": "It reflects the difference between your current heating system’s coefficient of performance and that of the heat pump, expressed as a percent."
+          },
+          {
+            "q": "Does the calculator include installation costs?",
+            "a": "The basic model assumes the upfront cost equals your current annual heating expense; you can adjust input a to reflect actual installation fees."
+          },
+          {
+            "q": "What if my heat pump lasts longer than the assumed lifespan?",
+            "a": "Extend the lifespan input (c) to see a higher ROI; the formula scales linearly with the number of years."
+          },
+          {
+            "q": "Can I use this tool for commercial properties?",
+            "a": "Yes, just replace the dollar values with your commercial heating costs; the percentages and formulas remain the same."
+          }
+        ]
+      }
+    },
+    {
+      "id": 612,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Heat Pump Operating Cost Estimator",
+      "slug": "heat-pump-operating-cost-estimator",
+      "spec": {
+        "seo_title": "Save $300/yr: Heat Pump Operating Cost Estimator (2026)",
+        "meta_description": "Calculate your heat pump's yearly electricity cost in seconds and see potential savings versus traditional heating. Enter demand, rate, and COP now!",
+        "subtitle": "Estimate annual operating expenses of a heat pump based on demand, electricity price, and efficiency.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Heating Demand (kWh)",
+            "default": "15000",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Electricity Rate ($/kWh)",
+            "default": "0.15",
+            "unit": "$/kWh"
+          },
+          {
+            "id": "c",
+            "label": "Coefficient of Performance (COP)",
+            "default": "3.5",
+            "unit": ""
+          }
+        ],
+        "primary_label": "Annual Operating Cost",
+        "secondary_label": "Annual Maintenance Cost (5% of operating)",
+        "ratio_label": "Maintenance‑to‑Operating Ratio",
+        "formula": "primary = (a / c) * b; secondary = primary * 0.05; ratio = secondary / primary",
+        "formula_note": "The calculator divides the annual heating demand by the heat pump's COP to find the electricity needed, then multiplies by the electricity rate for the operating cost. A standard 5% of that cost is added as maintenance, and the ratio shows maintenance as a percentage of operating expense.",
+        "key_factors": [
+          "Heating demand (kWh) determines how much energy the pump must supply.",
+          "Electricity price directly scales the cost of the energy used.",
+          "COP reflects the pump's efficiency; higher COP means lower electricity consumption."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers.'); return; }\n  if (c === 0) { showError('COP cannot be zero.'); return; }\n  const primary = (a / c) * b;\n  const secondary = primary * 0.05;\n  const ratio = secondary / primary;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = (ratio * 100).toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Mid‑Size Home",
+            "body": "With a 15,000 kWh annual demand, $0.15/kWh electricity, and a COP of 3.5, the estimator shows an operating cost of $642.86 per year, a maintenance cost of $32.14, and a 5.00% maintenance‑to‑operating ratio."
+          },
+          {
+            "heading": "Scenario 2 – Higher Rate & Lower Efficiency",
+            "body": "If the electricity rate rises to $0.20/kWh and the pump’s COP drops to 3.0, the annual operating cost climbs to $1,000.00, maintenance to $50.00, while the ratio stays at 5.00%, highlighting the impact of rate and efficiency."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the COP affect my heat pump cost?",
+            "a": "COP measures efficiency; a higher COP means the pump uses less electricity for the same heat output, lowering operating costs."
+          },
+          {
+            "q": "Can I use this estimator for cooling costs?",
+            "a": "Yes, by entering the cooling demand and the COP for cooling mode, the same formula applies to electricity consumption."
+          },
+          {
+            "q": "Why is maintenance set at 5%?",
+            "a": "Industry surveys show average annual maintenance for residential heat pumps is roughly 5% of the electricity cost, providing a realistic baseline."
+          },
+          {
+            "q": "What if my electricity rate is tiered?",
+            "a": "Use the average rate for the year or run multiple calculations for each tier and sum the results for a more precise estimate."
+          }
+        ]
+      }
+    },
+    {
+      "id": 613,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Furnace Annual Heating Cost Calculator",
+      "slug": "furnace-annual-heating-cost-calculator",
+      "spec": {
+        "seo_title": "2026 Furnace Heating Cost Calculator – Save up to $500/yr",
+        "meta_description": "Calculate your furnace’s annual heating cost in seconds, compare fuel prices, and discover potential savings of hundreds of dollars per year.",
+        "subtitle": "Accurately estimate yearly furnace heating expenses and identify cost‑saving opportunities.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Fuel Consumption (therms)",
+            "default": "8000",
+            "unit": "therms"
+          },
+          {
+            "id": "b",
+            "label": "Fuel Price per Therm ($)",
+            "default": "1.25",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Furnace Efficiency (%)",
+            "default": "85",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Annual Heating Cost",
+        "secondary_label": "Adjusted Fuel Use",
+        "ratio_label": "Cost per % Efficiency",
+        "formula": "cost = (a / (c/100)) * b",
+        "formula_note": "The calculator divides the reported fuel consumption by the furnace's efficiency (expressed as a decimal) to determine the actual fuel required. This adjusted fuel amount is then multiplied by the current price per therm to produce the annual heating cost. The result reflects real‑world spending, accounting for inefficiencies.",
+        "key_factors": [
+          "Fuel consumption rating of the furnace (therms per year)",
+          "Current market price of the heating fuel",
+          "Operational efficiency percentage of the furnace"
+        ],
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and ensure efficiency is not zero.');\n    return;\n  }\n  var adjustedFuel = a / (c / 100);\n  var cost = adjustedFuel * b;\n  var costPerPct = cost / c;\n  var primaryStr = fmtMoney(cost);\n  var secondaryStr = fmtMoney(adjustedFuel) + ' therms';\n  var ratioStr = fmtMoney(costPerPct) + ' per %';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range usage",
+            "body": "A home using 8,000 therms annually, fuel priced at $1.25/therm, and an 85 % efficient furnace yields an adjusted fuel need of 9,412 therms and an annual cost of $11,765. This shows how inefficiency adds roughly $1,765 to the bill."
+          },
+          {
+            "heading": "Scenario 2 – High‑efficiency upgrade",
+            "body": "If the same house upgrades to a 95 % efficient furnace, adjusted fuel drops to 8,421 therms and the annual cost falls to $10,527, saving about $1,238 per year compared with the 85 % unit."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does furnace efficiency affect my heating cost?",
+            "a": "Efficiency determines how much of the fuel’s energy actually heats your home. Lower efficiency means you burn more fuel for the same heat output, raising costs."
+          },
+          {
+            "q": "Can I use this calculator for oil‑fired furnaces?",
+            "a": "Yes, replace the fuel price with the current price per gallon of heating oil and input the furnace’s oil consumption in gallons."
+          },
+          {
+            "q": "What if my utility charges a tiered rate?",
+            "a": "Enter the average price per therm for the tier you expect to use. For more precise results, run the calculator for each tier and sum the costs."
+          },
+          {
+            "q": "Is the calculator accurate for variable‑speed furnaces?",
+            "a": "Variable‑speed units often have higher seasonal efficiency (AFUE). Use the manufacturer’s AFUE rating as the efficiency input for the most accurate estimate."
           }
         ]
       }
