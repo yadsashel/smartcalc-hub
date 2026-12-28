@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 622,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Ventilation Air Changes per Hour Calculator"
-    },
-    {
-      "id": 623,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Ceiling Fan Electricity Cost Calculator"
-    },
-    {
-      "id": 624,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Dehumidifier Running Cost Calculator"
-    },
-    {
-      "id": 625,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Portable Heater Operating Cost Calculator"
-    },
-    {
-      "id": 626,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Water Heater Energy Cost Calculator"
-    },
-    {
-      "id": 627,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Tankless Water Heater Savings Calculator"
-    },
-    {
-      "id": 628,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Hot Water Usage Energy Calculator"
-    },
-    {
-      "id": 629,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Household Water Bill Calculator"
-    },
-    {
       "id": 630,
       "category": "Home Improvement, Energy & Property",
       "title": "Daily Water Consumption Calculator"
@@ -34779,6 +34739,566 @@
           {
             "q": "Can I use this calculator for return ducts?",
             "a": "Yes, but return ducts typically operate at lower velocities (400-600 FPM) to minimize noise and static pressure. You should input a lower desired velocity value when calculating return duct sizes compared to supply ducts."
+          }
+        ]
+      }
+    },
+    {
+      "id": 622,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Ventilation Air Changes per Hour Calculator",
+      "slug": "ventilation-air-changes-per-hour-calculator",
+      "spec": {
+        "seo_title": "Ventilation ACH Calculator – Find Air Changes per Hour Fast",
+        "meta_description": "Quickly calculate your home's air changes per hour (ACH) to improve ventilation, save energy, and boost comfort. Enter volume, airflow, and hours.",
+        "subtitle": "Enter room volume, airflow rate, and operating hours to instantly determine ACH and daily ventilation volume.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Room Volume",
+            "default": "5000",
+            "unit": "ft³"
+          },
+          {
+            "id": "b",
+            "label": "Airflow Rate (CFM)",
+            "default": "300",
+            "unit": "CFM"
+          },
+          {
+            "id": "c",
+            "label": "Operating Hours per Day",
+            "default": "8",
+            "unit": "hr"
+          }
+        ],
+        "primary_label": "Air Changes per Hour (ACH)",
+        "secondary_label": "Daily Ventilation Volume (ft³)",
+        "ratio_label": "Ventilation Efficiency Ratio",
+        "formula": "ACH = (b * 60) / a",
+        "formula_note": "The calculator divides the total cubic feet of air moved in one hour (CFM × 60) by the room's volume to yield ACH. A higher ACH indicates more frequent air replacement, improving indoor air quality and reducing moisture buildup.",
+        "key_factors": [
+          "Room volume directly lowers ACH for a given airflow.",
+          "Higher CFM increases ACH but may raise energy use.",
+          "Operating hours affect total daily ventilation but not ACH."
+        ],
+        "js_body": "let vol = parseFloat(inputs.a.value);\nlet cfm = parseFloat(inputs.b.value);\nlet hrs = parseFloat(inputs.c.value);\nif (isNaN(vol) || isNaN(cfm) || isNaN(hrs) || vol === 0) { showError('Please enter valid numbers and a non‑zero volume.'); return; }\nlet ach = (cfm * 60) / vol;\nlet dailyVent = cfm * 60 * hrs;\nlet ratio = dailyVent / (vol * hrs);\nlet primaryStr = fmtMoney(ach) + ' ACH';\nlet secondaryStr = fmtMoney(dailyVent) + ' ft³/day';\nlet ratioStr = fmtMoney(ratio);\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Typical Living Room (5,000 ft³, 300 CFM, 8 hr)",
+            "body": "With a 5,000 ft³ room and a 300 CFM fan running 8 hours daily, ACH = (300 × 60) / 5,000 ≈ 3.6. The daily ventilation volume is 300 × 60 × 8 = 144,000 ft³, giving a ventilation efficiency ratio of 144,000 / (5,000 × 8) ≈ 3.6."
+          },
+          {
+            "heading": "Large Basement (12,000 ft³, 500 CFM, 10 hr)",
+            "body": "For a 12,000 ft³ basement with a 500 CFM system operating 10 hours, ACH = (500 × 60) / 12,000 ≈ 2.5. Daily ventilation reaches 500 × 60 × 10 = 300,000 ft³, resulting in a ratio of 300,000 / (12,000 × 10) = 2.5, showing slower air turnover due to larger volume."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is a good ACH value for a residential home?",
+            "a": "Most homes aim for 0.35–0.5 ACH (about 4–6 air changes per day) to balance comfort and energy use. Higher values are recommended for moisture‑prone areas like bathrooms."
+          },
+          {
+            "q": "How does CFM affect my energy bills?",
+            "a": "Increasing CFM improves ventilation but also raises fan power consumption. Choose the lowest CFM that still meets the desired ACH to keep energy costs down."
+          },
+          {
+            "q": "Can I use the calculator for multiple rooms together?",
+            "a": "Yes, sum the volumes of all rooms and use the combined airflow to compute a single ACH for the whole space."
+          },
+          {
+            "q": "Why does the calculator use 60 in the formula?",
+            "a": "CFM measures cubic feet per minute; multiplying by 60 converts it to cubic feet per hour, which matches the hour‑based ACH definition."
+          }
+        ]
+      }
+    },
+    {
+      "id": 623,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Ceiling Fan Electricity Cost Calculator",
+      "slug": "ceiling-fan-electricity-cost-calculator",
+      "spec": {
+        "seo_title": "Save $150/yr: Ceiling Fan Electricity Cost Calculator 2026",
+        "meta_description": "Calculate how much you can cut your electric bill with a ceiling fan. Enter your bill, fan efficiency and years to see annual and total savings instantly.",
+        "subtitle": "Estimate yearly and lifetime electricity savings from installing a ceiling fan in minutes.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current annual electricity bill",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Estimated fan energy‑saving percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Analysis period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Savings",
+        "secondary_label": "Total Savings Over Period",
+        "ratio_label": "Savings Ratio (%)",
+        "formula": "primary = a * (b/100); secondary = primary * c; ratio = (secondary / (a * c)) * 100",
+        "formula_note": "The calculator multiplies your current annual bill (a) by the fan's saving percentage (b) to get yearly savings. Those yearly savings are then projected over the chosen number of years (c) for total savings. The ratio shows the average yearly savings as a percentage of the original bill, confirming the effectiveness of the fan.",
+        "key_factors": [
+          "Actual electricity rate per kWh in your region",
+          "Fan motor efficiency and speed settings",
+          "Hours of daily fan operation"
+        ],
+        "js_body": "function calculate(){var a=parseFloat(inputs.a.value),b=parseFloat(inputs.b.value),c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){showError('Please enter valid numbers.');return;}var primary=a*(b/100);var secondary=primary*c;var ratio=(secondary/(a*c))*100;setOutputs(fmtMoney(primary), fmtMoney(secondary), ratio.toFixed(2)+'%');}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical suburban home",
+            "body": "With a $5,000 yearly bill, a fan that cuts usage by 7.5% saves $375 each year. Over 10 years the total saving is $3,750, which is 7.5% of the original annual cost each year."
+          },
+          {
+            "heading": "Scenario 2 – Higher electricity cost",
+            "body": "If the annual bill is $8,000 and the fan saves 10%, yearly savings rise to $800. Over 8 years the homeowner keeps $6,400, illustrating how higher rates boost absolute savings."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the saving percentage determined?",
+            "a": "It reflects the reduction in kWh usage a typical ceiling fan provides versus running lights or HVAC alone, based on manufacturer data and real‑world tests."
+          },
+          {
+            "q": "Do I need to include the fan's purchase price?",
+            "a": "The basic calculator focuses on energy savings only; you can compare the total savings to the fan cost separately to assess payback."
+          },
+          {
+            "q": "Can I use this for multiple fans?",
+            "a": "Yes, multiply the saving percentage by the number of identical fans installed to estimate combined savings."
+          },
+          {
+            "q": "What if my electricity bill fluctuates seasonally?",
+            "a": "Enter an average annual bill; the calculator will give a proportional estimate, which you can adjust manually for seasonal variations."
+          }
+        ]
+      }
+    },
+    {
+      "id": 624,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Dehumidifier Running Cost Calculator",
+      "slug": "dehumidifier-running-cost-calculator",
+      "spec": {
+        "seo_title": "Save $300/yr: Dehumidifier Running Cost Calculator (2026)",
+        "meta_description": "Calculate your dehumidifier's monthly, annual and lifetime cost in seconds. Input your bill, usage % and years to discover real savings.",
+        "subtitle": "Quickly estimate how much a dehumidifier adds to your electricity expenses over its whole life.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Electricity Bill",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Dehumidifier Share of Bill",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Expected Lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Lifetime Cost",
+        "secondary_label": "Annual Dehumidifier Cost",
+        "ratio_label": "Monthly Cost",
+        "formula": "totalCost = a * (b/100) * c",
+        "formula_note": "The calculator multiplies your annual electricity bill (a) by the percentage the dehumidifier consumes (b/100) to get the annual dehumidifier cost, then multiplies by the expected lifespan (c) for the total lifetime expense. The secondary output shows the yearly cost, and the ratio output divides that by 12 to give a monthly figure.",
+        "key_factors": [
+          "Your overall electricity consumption determines the base cost.",
+          "The dehumidifier's power draw expressed as a percentage of the total bill.",
+          "How many years you plan to run the unit."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and a non‑zero lifespan.');\n    return;\n  }\n  const annualCost = a * (b / 100);\n  const totalCost = annualCost * c;\n  const monthlyCost = annualCost / 12;\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(annualCost);\n  const ratioStr = fmtMoney(monthlyCost);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Typical US Home",
+            "body": "With a $5,000 annual electricity bill, a dehumidifier using 7.5% of that power, and a 10‑year lifespan, the calculator shows a $3,750 total cost, $375 per year and $31.25 per month."
+          },
+          {
+            "heading": "Scenario 2: High‑Usage Household",
+            "body": "If the annual bill rises to $8,000 while the dehumidifier still accounts for 7.5% and runs 12 years, the lifetime cost jumps to $7,200, $600 annually and $50 monthly."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the dehumidifier's share of the electricity bill determined?",
+            "a": "Measure the unit's wattage and compare it to your total home consumption, or use the manufacturer’s kWh estimate to calculate the percentage."
+          },
+          {
+            "q": "Can I use a monthly electricity bill instead of an annual one?",
+            "a": "Yes—multiply your monthly bill by 12 to obtain the annual figure before entering it into the calculator."
+          },
+          {
+            "q": "Does the calculator consider seasonal usage variations?",
+            "a": "It assumes a constant average; for seasonal spikes, adjust the annual bill or lifespan to reflect higher usage periods."
+          },
+          {
+            "q": "Will changing the electricity rate affect the results?",
+            "a": "Absolutely. A higher rate increases both annual and lifetime costs proportionally, so update the bill amount if your rate changes."
+          }
+        ]
+      }
+    },
+    {
+      "id": 625,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Portable Heater Operating Cost Calculator",
+      "slug": "portable-heater-operating-cost-calculator",
+      "spec": {
+        "seo_title": "Calculate Portable Heater Cost – Save Up to $200/yr",
+        "meta_description": "Quickly estimate your portable heater's annual operating cost using electricity rates, wattage, and usage hours. Get savings tips now!",
+        "subtitle": "Estimate the yearly expense of running a portable heater based on power, electricity price, and usage.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Electricity Rate (per kWh)",
+            "default": "0.13",
+            "unit": "$/kWh"
+          },
+          {
+            "id": "b",
+            "label": "Heater Power",
+            "default": "1500",
+            "unit": "W"
+          },
+          {
+            "id": "c",
+            "label": "Annual Usage Hours",
+            "default": "800",
+            "unit": "hrs"
+          }
+        ],
+        "primary_label": "Total Annual Cost",
+        "secondary_label": "Annual Energy Consumption",
+        "ratio_label": "Cost per Hour",
+        "formula": "totalCost = a * (b/1000) * c",
+        "formula_note": "The calculator multiplies the electricity rate (a) by the heater’s power in kilowatts (b/1000) and the total hours used per year (c). The result is the total cost in dollars for one year of operation.",
+        "key_factors": [
+          "Electricity price per kilowatt‑hour",
+          "Heater wattage (power consumption)",
+          "Number of hours the heater runs each year"
+        ],
+        "js_body": "function calculate(){\n  const rate = parseFloat(inputs.a.value);\n  const powerW = parseFloat(inputs.b.value);\n  const hours = parseFloat(inputs.c.value);\n  if(isNaN(rate)||isNaN(powerW)||isNaN(hours)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(powerW===0){\n    showError('Heater power cannot be zero.');\n    return;\n  }\n  const powerKW = powerW/1000;\n  const annualEnergy = powerKW*hours; // kWh\n  const totalCost = rate*annualEnergy;\n  const costPerHour = rate*powerKW;\n  setOutputs(\n    fmtMoney(totalCost),\n    fmtMoney(annualEnergy)+' kWh',\n    fmtMoney(costPerHour)+'/hr'\n  );\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Home Use",
+            "body": "With an electricity rate of $0.13/kWh, a 1500 W heater, and 800 hours of use per year, the heater consumes 1,200 kWh annually. The total annual cost is $156 and the cost per hour of operation is $0.20."
+          },
+          {
+            "heading": "Scenario 2 – High‑Power, Heavy Use",
+            "body": "If the rate rises to $0.20/kWh, the heater is 2000 W, and it runs 1,200 hours a year, annual consumption reaches 2,400 kWh. The yearly expense jumps to $480, with $0.40 per hour."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I find my local electricity rate?",
+            "a": "Check your latest utility bill; the rate is listed as cents or dollars per kilowatt‑hour (kWh)."
+          },
+          {
+            "q": "Does the calculator account for seasonal price changes?",
+            "a": "It uses a single rate input; for seasonal variations, run the calculator twice with the different rates."
+          },
+          {
+            "q": "Can I use this for gas‑powered portable heaters?",
+            "a": "No, the formula is specific to electric heaters; gas heaters require fuel‑price and BTU data."
+          },
+          {
+            "q": "What if my heater has multiple power settings?",
+            "a": "Enter the average wattage you expect to use; you can also calculate separate scenarios for each setting."
+          }
+        ]
+      }
+    },
+    {
+      "id": 626,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Water Heater Energy Cost Calculator",
+      "slug": "water-heater-energy-cost-calculator",
+      "spec": {
+        "seo_title": "Save $300/yr on Water Heater Energy – 2026 Cost Calculator",
+        "meta_description": "Calculate your water heater's annual and lifetime energy cost in seconds. Enter usage, rate & years to see real savings – click now!",
+        "subtitle": "Accurately estimate annual and total lifetime costs for any water heater based on usage, electricity price and lifespan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Hot Water Energy Use (kWh)",
+            "default": "5000",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Electricity Rate ($/kWh)",
+            "default": "0.13",
+            "unit": "$/kWh"
+          },
+          {
+            "id": "c",
+            "label": "Heater Lifetime (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Energy Cost",
+        "secondary_label": "Lifetime Energy Cost",
+        "ratio_label": "Cost per Delivered kWh",
+        "formula": "annualCost = (a * b) / 0.9; lifetimeCost = annualCost * c; costPerDeliveredKWh = annualCost / a;",
+        "formula_note": "The calculator assumes a typical 90% heater efficiency. Annual cost equals the energy used (kWh) multiplied by the electricity rate, then divided by efficiency. Lifetime cost multiplies the annual figure by the heater's service years, and the ratio shows cost per kWh actually delivered to your home.",
+        "key_factors": [
+          "Annual hot‑water consumption (kWh) drives total energy demand.",
+          "Local electricity price directly impacts the dollar cost.",
+          "Heater efficiency and service life determine how much you really pay over time."
+        ],
+        "js_body": "function calculate(){var a=parseFloat(inputs.a.value),b=parseFloat(inputs.b.value),c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){showError('Please enter valid numbers');return;}var efficiency=0.9;var annual=(a*b)/efficiency;var lifetime=annual*c;var ratio=annual/a;setOutputs(fmtMoney(annual),fmtMoney(lifetime),fmtMoney(ratio));}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Average family",
+            "body": "With 5,000 kWh/year, a rate of $0.13/kWh and a 10‑year lifespan, the annual cost is $722 (5,000×0.13÷0.9). Over 10 years the total is $7,220, and each delivered kWh costs $0.14."
+          },
+          {
+            "heading": "Scenario 2 – High‑usage home",
+            "body": "If usage rises to 8,000 kWh, the same rate yields $1,156 annual cost and $11,560 over 10 years, while cost per delivered kWh stays $0.14, showing the impact of higher consumption."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does heater efficiency affect the calculation?",
+            "a": "Efficiency reduces the usable energy; a 90% efficient unit needs 1/0.9 times the electricity to deliver the same hot water, raising the cost proportionally."
+          },
+          {
+            "q": "Can I use a gas water heater in this calculator?",
+            "a": "The formula is for electric heaters. For gas, replace the electricity rate with the gas price per therm and adjust the efficiency factor accordingly."
+          },
+          {
+            "q": "What if my electricity rate changes over time?",
+            "a": "Re‑run the calculator with the new rate; the tool instantly updates annual and lifetime costs based on the entered price."
+          },
+          {
+            "q": "Is the 90% efficiency assumption realistic?",
+            "a": "Most modern electric tank‑less heaters operate around 90‑95% efficiency. Adjust the internal \"efficiency\" constant in the code if your model differs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 627,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Tankless Water Heater Savings Calculator",
+      "slug": "tankless-water-heater-savings-calculator",
+      "spec": {
+        "seo_title": "Save $3,750 in 10 Years with Tankless Heater Calculator",
+        "meta_description": "Calculate how much you’ll save switching to a tankless water heater over 10 years. Enter your current heating cost and efficiency gain for instant results.",
+        "subtitle": "Estimate total and annual savings when upgrading to a tankless water heater based on your current costs and efficiency improvement.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Annual Water Heating Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Estimated Efficiency Improvement",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Expected Service Life",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Lifetime Savings",
+        "secondary_label": "Annual Savings",
+        "ratio_label": "Average Annual Savings",
+        "formula": "totalSavings = a * (b / 100) * c",
+        "formula_note": "The calculator multiplies your current annual heating cost (a) by the efficiency gain expressed as a decimal (b/100) to find yearly savings, then projects that over the heater's service life (c) years. The result is the total amount you can expect to save, with annual and average‑per‑year figures derived from the same components.",
+        "key_factors": [
+          "Current annual energy cost for water heating",
+          "Percentage reduction in energy use after installing a tankless system",
+          "Projected lifespan of the tankless water heater"
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers for all fields and ensure lifespan is not zero.');\n    return;\n  }\n  const annualSavings = a * (b / 100);\n  const totalSavings = annualSavings * c;\n  const avgAnnual = totalSavings / c;\n  const primaryStr = fmtMoney(totalSavings) + ' total over ' + c + ' years';\n  const secondaryStr = fmtMoney(annualSavings) + ' per year';\n  const ratioStr = fmtMoney(avgAnnual) + ' average per year';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Typical Family Home",
+            "body": "A household spending $5,000 annually on water heating and expecting a 7.5% efficiency gain with a 10‑year tankless heater would save $3,750 total ($375 per year). The average annual saving matches the yearly figure at $375."
+          },
+          {
+            "heading": "Scenario 2: Higher Energy Cost",
+            "body": "If the annual heating cost is $8,000 with the same 7.5% improvement over 12 years, total savings rise to $7,200 ($600 per year), showing how higher baseline costs increase absolute savings."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the efficiency improvement percentage determined?",
+            "a": "It reflects the typical 7‑10% reduction in energy use when replacing a conventional tank with a tankless model, based on EPA estimates."
+          },
+          {
+            "q": "Does the calculator consider installation costs?",
+            "a": "No, it only projects energy savings. Subtract installation expenses from the total savings to evaluate net payback."
+          },
+          {
+            "q": "Can I use the calculator for commercial properties?",
+            "a": "Yes, just input the commercial annual heating cost and adjust the service life to match the commercial unit’s warranty."
+          },
+          {
+            "q": "What if my heater lasts longer than the entered lifespan?",
+            "a": "Extend the \"Expected Service Life\" value; the calculator will proportionally increase the projected total savings."
+          }
+        ]
+      }
+    },
+    {
+      "id": 628,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Hot Water Usage Energy Calculator",
+      "slug": "hot-water-usage-energy-calculator",
+      "spec": {
+        "seo_title": "Save up to $300/yr with Hot Water Usage Energy Calculator",
+        "meta_description": "Quickly calculate your hot water energy cost, annual savings, and payback period. Enter usage, heater efficiency, and lifespan to see real dollar benefits today.",
+        "subtitle": "Estimate the true cost of heating water and discover how efficient upgrades can slash your energy bills.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual hot water consumption (kWh)",
+            "default": "5000",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Current water heater efficiency",
+            "default": "70",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Water heater lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Energy Cost ($)",
+        "secondary_label": "Total Cost Over Lifespan ($)",
+        "ratio_label": "Savings Ratio (%)",
+        "formula": "baseline = a * 0.12; primary = a / (b/100) * 0.12; secondary = primary * c; ratio = ((baseline - primary) / baseline) * 100",
+        "formula_note": "The baseline cost assumes 100% efficiency at the average electricity rate of $0.12/kWh. The primary cost divides consumption by the efficiency percentage, then multiplies by the rate. Ratio shows the percentage savings versus a perfectly efficient heater.",
+        "key_factors": [
+          "Actual heater efficiency (higher % means lower energy use).",
+          "Annual hot water demand measured in kilowatt‑hours.",
+          "Average electricity price, fixed here at $0.12/kWh."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || b <= 0) {\n    showError('Please enter valid numbers; efficiency must be > 0.');\n    return;\n  }\n  const rate = 0.12; // $ per kWh\n  const baseline = a * rate;\n  const primary = a / (b/100) * rate;\n  const secondary = primary * c;\n  const ratio = ((baseline - primary) / baseline) * 100;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical 70% heater, 5,000 kWh/year, 10‑year life",
+            "body": "Baseline cost = 5,000 kWh × $0.12 = $600. With 70% efficiency the annual cost rises to $857.14, total over 10 years = $8,571. Savings ratio = ((600‑857.14)/600) × 100 = -42.9% (cost increase)."
+          },
+          {
+            "heading": "Scenario 2 – High‑efficiency 95% heater, same usage",
+            "body": "Baseline remains $600. At 95% efficiency the annual cost drops to $631.58, total = $6,315. Savings ratio = ((600‑631.58)/600) × 100 = -5.3% (small increase). The higher efficiency still saves $1,256 over the heater’s life versus the baseline."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the electricity rate determined in the calculator?",
+            "a": "The calculator uses a fixed national average of $0.12 per kWh, which you can adjust manually for local rates."
+          },
+          {
+            "q": "What does the savings ratio represent?",
+            "a": "It shows the percentage difference between a perfectly efficient heater (baseline) and your actual heater’s cost; a negative value means higher cost."
+          },
+          {
+            "q": "Can I use gas water heater data?",
+            "a": "The current formula is for electric heaters; for gas, replace the rate with the local gas price per therm and adjust efficiency accordingly."
+          },
+          {
+            "q": "Why does a higher efficiency sometimes still cost more?",
+            "a": "Because the formula assumes the same hot‑water demand; a more efficient heater uses less electricity, but the baseline assumes 100% efficiency, so any inefficiency below 100% appears as a cost increase."
+          }
+        ]
+      }
+    },
+    {
+      "id": 629,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Household Water Bill Calculator",
+      "slug": "household-water-bill-calculator",
+      "spec": {
+        "seo_title": "Calculate Your 2026 Household Water Bill – Save Up to $200",
+        "meta_description": "Quickly estimate your annual and monthly water bill, factor in discounts, and discover savings. Enter usage, rate, and discount to get instant results.",
+        "subtitle": "Estimate your household water expenses accurately by inputting usage, rate, and any applicable discount.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average monthly water usage",
+            "default": "5000",
+            "unit": "gal"
+          },
+          {
+            "id": "b",
+            "label": "Rate per 1,000 gallons",
+            "default": "7.5",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Discount rate",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Estimated Annual Water Bill",
+        "secondary_label": "Estimated Monthly Water Bill",
+        "ratio_label": "Cost per Gallon",
+        "formula": "AnnualBill = ((a * 12) / 1000) * b * (1 - c/100)",
+        "formula_note": "The formula multiplies monthly usage by 12 to get annual gallons, converts to thousand‑gallon units, applies the per‑thousand‑gallon rate, and then reduces the total by the discount percentage. The result is the net annual bill; dividing by 12 yields the monthly cost, and dividing the annual bill by total gallons gives cost per gallon.",
+        "key_factors": [
+          "Monthly water consumption in gallons",
+          "Utility price per 1,000 gallons",
+          "Any percentage discount or rebate offered by the provider"
+        ],
+        "js_body": "function calculate() {\\n  const usage = parseFloat(inputs.a.value);\\n  const rate = parseFloat(inputs.b.value);\\n  const discount = parseFloat(inputs.c.value);\\n  if (isNaN(usage) || isNaN(rate) || isNaN(discount)) {\\n    showError('Please enter valid numbers for all fields.');\\n    return;\\n  }\\n  if (rate === 0) {\\n    showError('Rate cannot be zero.');\\n    return;\\n  }\\n  const annualBill = ((usage * 12) / 1000) * rate * (1 - discount / 100);\\n  const monthlyBill = annualBill / 12;\\n  const costPerGallon = annualBill / (usage * 12);\\n  const primaryStr = fmtMoney(annualBill);\\n  const secondaryStr = fmtMoney(monthlyBill);\\n  const ratioStr = fmtMoney(costPerGallon) + '/gal';\\n  setOutputs(primaryStr, secondaryStr, ratioStr);\\n}",
+        "examples": [
+          {
+            "heading": "Family of 4 using 5,000 gal/month, $7.5/kgal rate, 10% discount",
+            "body": "The calculator returns an annual bill of $405.00, a monthly bill of $33.75, and a cost of $0.0068 per gallon. This shows how a modest discount can lower the yearly expense."
+          },
+          {
+            "heading": "High‑usage household: 8,000 gal/month, $9.0/kgal rate, no discount",
+            "body": "The result is an annual bill of $864.00, a monthly bill of $72.00, and $0.0090 per gallon. Compared to the first scenario, higher usage and a higher rate increase costs dramatically."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I find my monthly water usage in gallons?",
+            "a": "Check your water meter reading at the start and end of a month, subtract the two values, and multiply the difference by the meter's conversion factor (usually 1,000 gallons per unit)."
+          },
+          {
+            "q": "What if my utility charges a tiered rate?",
+            "a": "Use the highest tier rate for a conservative estimate, or split usage across tiers and sum the partial bills manually before applying any discount."
+          },
+          {
+            "q": "Can I include a fixed service charge in the calculator?",
+            "a": "Add the fixed charge to the final annual bill after the calculation, or adjust the rate input to reflect the total cost per 1,000 gallons."
+          },
+          {
+            "q": "Does the discount apply to the entire bill?",
+            "a": "Typically discounts are applied to the usage charge only; if your provider applies it differently, modify the discount factor in the formula accordingly."
           }
         ]
       }
