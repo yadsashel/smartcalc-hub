@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 630,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Daily Water Consumption Calculator"
-    },
-    {
-      "id": 631,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Shower Water and Energy Cost Calculator"
-    },
-    {
-      "id": 632,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Toilet Water Usage Savings Calculator"
-    },
-    {
-      "id": 633,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Rainwater Harvesting Tank Size Calculator"
-    },
-    {
-      "id": 634,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Rainwater Collection Yield Estimator"
-    },
-    {
-      "id": 635,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Water Pump Electricity Consumption Calculator"
-    },
-    {
-      "id": 636,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Water Tank Capacity Calculator"
-    },
-    {
-      "id": 637,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Water Softener Salt Usage Calculator"
-    },
-    {
       "id": 638,
       "category": "Home Improvement, Energy & Property",
       "title": "Whole-House Water Filter Replacement Cost Calculator"
@@ -35299,6 +35259,566 @@
           {
             "q": "Does the discount apply to the entire bill?",
             "a": "Typically discounts are applied to the usage charge only; if your provider applies it differently, modify the discount factor in the formula accordingly."
+          }
+        ]
+      }
+    },
+    {
+      "id": 630,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Daily Water Consumption Calculator",
+      "slug": "daily-water-consumption-calculator",
+      "spec": {
+        "seo_title": "Calculate Daily Water Use – Save up to 30% (Liters/Day)",
+        "meta_description": "Instantly compute your household's daily water consumption, compare it to the 150 L benchmark, and discover savings up to 30%.",
+        "subtitle": "A precise tool that translates occupants, fixtures, and usage habits into daily liters of water used.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average per‑fixture flow (L per use)",
+            "default": "12",
+            "unit": "L"
+          },
+          {
+            "id": "b",
+            "label": "Number of daily uses per fixture",
+            "default": "8",
+            "unit": "times"
+          },
+          {
+            "id": "c",
+            "label": "Number of occupants",
+            "default": "4",
+            "unit": "people"
+          }
+        ],
+        "primary_label": "Daily Water Use (L)",
+        "secondary_label": "Monthly Water Use (L)",
+        "ratio_label": "Usage vs. Recommended (%)",
+        "formula": "Primary = a * b * c; Secondary = Primary * 30; Ratio = (Primary / 150) * 100",
+        "formula_note": "The calculator multiplies average flow per use (a) by daily uses per fixture (b) and occupants (c) to get total daily liters. Multiplying by 30 approximates a monthly total, while dividing by the health guideline of 150 L per person yields a percentage of recommended use.",
+        "key_factors": [
+          "Fixture flow rate (L per use) directly scales consumption.",
+          "Frequency of use per day reflects lifestyle habits.",
+          "Number of occupants determines total household demand."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) {\n    return showError('Please enter valid numbers');\n  }\n  const primary = a * b * c;\n  if (primary === 0) {\n    return showError('Daily water use cannot be zero');\n  }\n  const secondary = primary * 30;\n  const ratio = (primary / 150) * 100;\n  const primaryStr = fmtMoney(primary) + ' L';\n  const secondaryStr = fmtMoney(secondary) + ' L';\n  const ratioStr = fmtMoney(ratio) + ' %';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical 4‑person family",
+            "body": "With a 12 L flow per use, 8 uses daily, and 4 occupants, daily use = 12 × 8 × 4 = 384 L. Monthly use ≈ 11,520 L and the usage is (384/150) × 100 ≈ 256 % of the recommended per‑person baseline."
+          },
+          {
+            "heading": "Scenario 2 – Low‑flow fixtures for a couple",
+            "body": "If flow drops to 8 L, uses stay at 6 per day, and there are 2 occupants, daily use = 8 × 6 × 2 = 96 L. Monthly use ≈ 2,880 L, representing only (96/150) × 100 ≈ 64 % of the guideline, showing a 36 % saving."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the recommended 150 L figure determined?",
+            "a": "Health agencies cite 150 L per person per day as a baseline for adequate hydration and basic household needs."
+          },
+          {
+            "q": "Can I adjust the calculator for seasonal usage spikes?",
+            "a": "Yes—simply increase the daily uses (b) or flow rate (a) to reflect higher demand, then recalculate."
+          },
+          {
+            "q": "Does the tool account for outdoor water use?",
+            "a": "No, it focuses on indoor fixtures; add a separate input for garden irrigation if needed."
+          },
+          {
+            "q": "Why does the ratio sometimes exceed 100%?",
+            "a": "Values above 100% indicate consumption higher than the 150 L per‑person recommendation, signaling potential savings opportunities."
+          }
+        ]
+      }
+    },
+    {
+      "id": 631,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Shower Water and Energy Cost Calculator",
+      "slug": "shower-water-and-energy-cost-calculator",
+      "spec": {
+        "seo_title": "Save $200/yr: Shower Water & Energy Cost Calculator 2026",
+        "meta_description": "Instantly calculate your shower’s water and electricity use, annual cost, and payback after upgrades. Cut bills by up to 30% with precise results.",
+        "subtitle": "Estimate yearly water and electricity expenses for showers and discover savings from low‑flow fixtures.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average annual shower water usage",
+            "default": "5000",
+            "unit": "gal/yr"
+          },
+          {
+            "id": "b",
+            "label": "Electricity rate",
+            "default": "7.5",
+            "unit": "$/kWh"
+          },
+          {
+            "id": "c",
+            "label": "Evaluation period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Cost",
+        "secondary_label": "Water vs Electricity Breakdown",
+        "ratio_label": "Payback Years",
+        "formula": "annualCost = a * (0.002 + 0.05 * b); totalCost = annualCost * c",
+        "formula_note": "The formula assumes a water price of $0.002 per gallon and that each gallon of hot water consumes 0.05 kWh of electricity. Multiply the annual gallons (a) by the combined per‑gallon cost, then project the total over the chosen period (c) to see long‑term expense.",
+        "key_factors": [
+          "Shower duration and flow rate determine total gallons (a).",
+          "Local electricity price (b) directly affects heating cost.",
+          "Length of analysis (c) shows cumulative savings or expense."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure years is not zero.');\n    return;\n  }\n  const annualCost = a * (0.002 + 0.05 * b);\n  const totalCost = annualCost * c;\n  const primaryStr = fmtMoney(annualCost) + '/yr';\n  const secondaryStr = 'Water $' + fmtMoney(a*0.002) + ' + Elec $' + fmtMoney(a*0.05*b);\n  const ratioStr = c + ' yrs → $' + fmtMoney(totalCost);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical family home",
+            "body": "With 5,000 gal/yr (a), electricity at $0.075/kWh (b), and a 10‑year horizon (c), the calculator shows an annual cost of $475 and a 10‑year total of $4,750."
+          },
+          {
+            "heading": "Scenario 2 – High‑efficiency upgrade",
+            "body": "If a low‑flow shower reduces usage to 3,500 gal/yr while electricity stays $0.075/kWh, annual cost drops to $332, saving $143 per year compared with the typical case."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator treat water temperature?",
+            "a": "It assumes a standard 40 °F temperature rise, which translates to 0.05 kWh of electricity per gallon of hot water."
+          },
+          {
+            "q": "Can I use a different water price?",
+            "a": "Yes—adjust the $0.002 per gallon constant in the formula to match your local water rate for more accurate results."
+          },
+          {
+            "q": "What if my electricity rate is in cents per kWh?",
+            "a": "Convert cents to dollars (e.g., 7.5 cents = $0.075) before entering the value in the calculator."
+          },
+          {
+            "q": "Does the tool account for gas‑heated water?",
+            "a": "No, the current model only covers electric water heating. For gas, replace the electricity term with the appropriate fuel cost per kWh equivalent."
+          }
+        ]
+      }
+    },
+    {
+      "id": 632,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Toilet Water Usage Savings Calculator",
+      "slug": "toilet-water-usage-savings-calculator",
+      "spec": {
+        "seo_title": "Save up to 30% on Toilet Water – Quick 2026 Savings Calculator",
+        "meta_description": "Calculate how much water and money you’ll save by installing low‑flow toilets. Enter your flushes, reduction % and years to see instant results.",
+        "subtitle": "Estimate annual water and cost savings from switching to low‑flow toilets with just three inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual toilet flushes",
+            "default": "5000",
+            "unit": "flsh"
+          },
+          {
+            "id": "b",
+            "label": "Reduction percentage per flush",
+            "default": "30",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Analysis period",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Water Saved (gallons)",
+        "secondary_label": "Cost Saved (USD)",
+        "ratio_label": "Reduction %",
+        "formula": "primary = a * 1.6 * (b/100) * c; secondary = primary * 0.004; ratio = b + '%'",
+        "formula_note": "The calculator multiplies annual flushes (a) by the average 1.6 gal per flush and the chosen reduction percentage (b) to find gallons saved each year, then scales by the analysis period (c). The water savings are converted to dollars using a national average cost of $0.004 per gallon.",
+        "key_factors": [
+          "Number of flushes per year determines baseline water use.",
+          "Percentage reduction reflects the efficiency of low‑flow fixtures.",
+          "Length of analysis period compounds annual savings over time."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){showError('Please enter valid numbers.');return;}\n  const WATER_PER_FLUSH = 1.6; // gallons per flush\n  const COST_PER_GALLON = 0.004; // USD per gallon\n  const primary = a * WATER_PER_FLUSH * (b/100) * c;\n  const secondary = primary * COST_PER_GALLON;\n  const ratio = b + '%';\n  const primaryStr = primary.toFixed(0) + ' gal';\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio;\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Family of 4 – 5,000 flushes/year, 30% reduction, 10‑year horizon",
+            "body": "With 5,000 annual flushes and a 30% cut, the calculator shows a saving of 24,000 gal of water, equating to roughly $96 over ten years."
+          },
+          {
+            "heading": "Large household – 8,000 flushes/year, 45% reduction, 15‑year horizon",
+            "body": "Increasing the reduction to 45% for 8,000 flushes per year yields about 86,400 gal saved, translating to $346 in water‑bill savings after 15 years."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the average 1.6 gal per flush determined?",
+            "a": "The EPA estimates a standard toilet uses about 1.6 gallons per flush. Low‑flow models use less, which the reduction % captures."
+          },
+          {
+            "q": "Can I use a different water cost per gallon?",
+            "a": "Yes, replace the $0.004 constant in the script with your local water price to get more accurate cost savings."
+          },
+          {
+            "q": "Does the calculator account for leak‑related water loss?",
+            "a": "No, it only measures savings from reduced flush volume. Separate leak‑fix calculators handle that."
+          },
+          {
+            "q": "Is the reduction % the same as the EPA WaterSense label?",
+            "a": "A WaterSense label guarantees at least a 20% reduction. You can input any higher percentage to reflect more efficient fixtures."
+          }
+        ]
+      }
+    },
+    {
+      "id": 633,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Rainwater Harvesting Tank Size Calculator",
+      "slug": "rainwater-harvesting-tank-size-calculator",
+      "spec": {
+        "seo_title": "Rainwater Tank Size Calculator: 2026 Sizing Guide",
+        "meta_description": "Calculate the exact rainwater harvesting tank size for your roof and climate. Ensure optimal water storage with our free, accurate 2026 tool.",
+        "subtitle": "Determine the precise volume required to maximize rainwater capture efficiency based on your roof area and local precipitation data.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Roof Catchment Area (sq ft)",
+            "default": "1500",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Annual Rainfall (inches)",
+            "default": "30",
+            "unit": "in"
+          },
+          {
+            "id": "c",
+            "label": "Desired Storage Days",
+            "default": "30",
+            "unit": "days"
+          }
+        ],
+        "primary_label": "Recommended Tank Volume (gallons)",
+        "secondary_label": "Daily Average Yield (gallons)",
+        "ratio_label": "Storage Coverage Ratio (%)",
+        "formula": "Volume = (Area * Rainfall * 0.623 * 0.85) / 365 * Days",
+        "formula_note": "The formula converts square feet and inches of rain into gallons using the standard conversion factor of 0.623. A 15% efficiency factor (0.85) is applied to account for roof runoff losses and debris. The result is scaled by the desired number of storage days relative to the annual average daily yield.",
+        "key_factors": [
+          "Roof pitch and material affect the actual runoff coefficient",
+          "Local climate variability impacts the reliability of annual averages",
+          "Water quality filtration requirements may reduce usable volume"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numbers for all fields.');\n  return;\n}\n\nif (a <= 0 || b < 0 || c <= 0) {\n  showError('Roof area and storage days must be positive. Rainfall cannot be negative.');\n  return;\n}\n\nconst conversionFactor = 0.623;\nconst efficiency = 0.85;\nconst daysInYear = 365;\n\nconst annualYield = a * b * conversionFactor * efficiency;\nconst dailyYield = annualYield / daysInYear;\nconst requiredVolume = dailyYield * c;\nconst coverageRatio = (requiredVolume / annualYield) * 100;\n\nconst primaryStr = fmtMoney(requiredVolume);\nconst secondaryStr = fmtMoney(dailyYield);\nconst ratioStr = coverageRatio.toFixed(1) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Suburban Home with Moderate Rainfall",
+            "body": "For a 1,500 sq ft roof in a region with 30 inches of annual rain, the calculator suggests a 6,541-gallon tank for 30 days of storage. This ensures a consistent supply during dry spells without excessive initial investment."
+          },
+          {
+            "heading": "Large Commercial Roof in High-Rainfall Zone",
+            "body": "A 5,000 sq ft roof in an area with 60 inches of rain requires a 26,164-gallon tank for the same 30-day coverage. The higher rainfall significantly increases the daily yield, allowing for larger storage capacity relative to the roof size."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is a 15% efficiency factor used in the calculation?",
+            "a": "The 15% loss accounts for water that does not reach the tank due to roof pitch, debris, and evaporation. This ensures the calculated tank size reflects actual usable water rather than theoretical maximums."
+          },
+          {
+            "q": "Can I use this calculator for non-residential buildings?",
+            "a": "Yes, the formula applies to any flat or pitched roof surface. However, commercial roofs may have different runoff coefficients due to materials like TPO or metal, which may require manual adjustment."
+          },
+          {
+            "q": "How does roof area affect the required tank size?",
+            "a": "Larger roof areas capture more water, increasing the daily yield. This allows for a larger tank to be filled in the same number of days, or a smaller tank to meet the same storage duration."
+          },
+          {
+            "q": "What if my local rainfall data is inconsistent?",
+            "a": "Use the 10-year average rainfall data for your specific zip code. If your area has extreme variability, consider sizing the tank for the 25th percentile rainfall year to ensure reliability during droughts."
+          }
+        ]
+      }
+    },
+    {
+      "id": 634,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Rainwater Collection Yield Estimator",
+      "slug": "rainwater-collection-yield-estimator",
+      "spec": {
+        "seo_title": "Save up to 12,000 gal/year with Rainwater Yield Calculator",
+        "meta_description": "Calculate your yearly rainwater harvest, estimate cost savings, and size the perfect tank in seconds. Start conserving water and lowering bills today!",
+        "subtitle": "Accurately predict annual rainwater harvest based on roof area, rainfall depth, and collection efficiency.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Roof Catchment Area",
+            "default": "2000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Average Annual Rainfall",
+            "default": "30",
+            "unit": "in"
+          },
+          {
+            "id": "c",
+            "label": "System Efficiency",
+            "default": "75",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Annual Harvest Volume",
+        "secondary_label": "Potential Savings",
+        "ratio_label": "Yield per Sq Ft",
+        "formula": "primary = a * b * 0.623 * (c/100)",
+        "formula_note": "The formula multiplies roof area (sq ft) by rainfall depth (in) and the conversion factor 0.623 to get gallons, then applies the system efficiency as a decimal. The result is the total gallons you can collect each year, which can be turned into monetary savings based on local water rates.",
+        "key_factors": [
+          "Roof surface material and slope affect runoff capture.",
+          "Local climate determines average annual rainfall.",
+          "Gutter and filter condition influence system efficiency."
+        ],
+        "js_body": "const area = parseFloat(inputs.a.value);\nconst rain = parseFloat(inputs.b.value);\nconst eff = parseFloat(inputs.c.value);\nif (isNaN(area) || isNaN(rain) || isNaN(eff) || eff === 0) { showError('Enter valid numbers'); return; }\nconst primary = area * rain * 0.623 * (eff / 100);\nconst secondary = primary * 0.0015; // approximate $ saved per gallon\nconst ratio = primary / area;\nsetOutputs(primary.toFixed(0) + ' gal', '$' + secondary.toFixed(2), ratio.toFixed(2) + ' gal/ft²');",
+        "examples": [
+          {
+            "heading": "Family Home – 2,000 sq ft roof, 30 in rain, 75% efficiency",
+            "body": "The estimator returns 27,900 gal per year, which equals about $42 in water‑bill savings and a harvest efficiency of 13.95 gal per square foot."
+          },
+          {
+            "heading": "Large Farmhouse – 5,000 sq ft roof, 40 in rain, 85% efficiency",
+            "body": "It predicts 106,500 gal annually, roughly $160 saved, and a yield of 21.30 gal per square foot, illustrating the boost from larger area and higher rainfall."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the 0.623 conversion factor derived?",
+            "a": "0.623 converts inches of rain over one square foot into gallons (1 in × 1 sq ft = 0.623 gal). It’s a standard hydrology constant."
+          },
+          {
+            "q": "Can I use metric units with this calculator?",
+            "a": "Yes, convert square meters to square feet (1 m² ≈ 10.764 ft²) and millimeters to inches (1 mm ≈ 0.0394 in) before entering values."
+          },
+          {
+            "q": "What does system efficiency include?",
+            "a": "Efficiency accounts for losses in gutters, filters, and storage, typically ranging from 60% to 90% depending on maintenance."
+          },
+          {
+            "q": "How do I estimate monetary savings?",
+            "a": "Multiply the annual gallons by your local water cost per gallon (often expressed as $ per 1,000 gal) to get an approximate dollar saving."
+          }
+        ]
+      }
+    },
+    {
+      "id": 635,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Water Pump Electricity Consumption Calculator",
+      "slug": "water-pump-electricity-consumption-calculator",
+      "spec": {
+        "seo_title": "Calculate Water Pump Electricity Cost – Save Up to $200/yr",
+        "meta_description": "Enter pump wattage, daily run time, and electricity rate to instantly see annual kWh use and cost—help you choose efficient pumps and cut bills.",
+        "subtitle": "Quickly estimate the yearly electricity expense of any water pump based on power, usage hours, and rate.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Pump Power (Watts)",
+            "default": "5000",
+            "unit": "W"
+          },
+          {
+            "id": "b",
+            "label": "Daily Operating Hours",
+            "default": "7.5",
+            "unit": "h"
+          },
+          {
+            "id": "c",
+            "label": "Electricity Rate",
+            "default": "0.12",
+            "unit": "$/kWh"
+          }
+        ],
+        "primary_label": "Annual Electricity Cost",
+        "secondary_label": "Monthly Energy Consumption",
+        "ratio_label": "Cost per Operating Hour",
+        "formula": "AnnualCost = (a/1000) * b * 365 * c",
+        "formula_note": "The formula converts pump power from watts to kilowatts, multiplies by daily run‑time and 365 days to get total kWh per year, then applies the electricity rate. The result is the total dollars spent each year operating the pump.",
+        "key_factors": [
+          "Pump efficiency – higher efficiency reduces kW draw for the same flow.",
+          "Daily run time – more hours directly increase energy use.",
+          "Local electricity price – rates vary by region and time‑of‑use plans."
+        ],
+        "js_body": "function calculate(){\n  const power = parseFloat(inputs.a.value);\n  const hours = parseFloat(inputs.b.value);\n  const rate = parseFloat(inputs.c.value);\n  if (isNaN(power) || isNaN(hours) || isNaN(rate) || hours === 0) {\n    showError('Please enter valid numbers and ensure hours are non‑zero.');\n    return;\n  }\n  const annualCost = (power / 1000) * hours * 365 * rate;\n  const monthlyEnergy = (power / 1000) * hours * 30;\n  const costPerHour = annualCost / (hours * 365);\n  const primaryStr = fmtMoney(annualCost);\n  const secondaryStr = fmtMoney(monthlyEnergy) + ' kWh';\n  const ratioStr = fmtMoney(costPerHour) + '/hr';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5 kW pump running 8 h/day at $0.15/kWh",
+            "body": "Annual electricity use = (5 kW × 8 h × 365) = 14,600 kWh. At $0.15/kWh the yearly cost is $2,190. Monthly energy consumption is about 1,217 kWh, and the cost per operating hour is $0.75."
+          },
+          {
+            "heading": "Scenario 2 – 3 kW pump running 5 h/day at $0.10/kWh",
+            "body": "Annual electricity use = (3 kW × 5 h × 365) = 5,475 kWh. At $0.10/kWh the yearly cost drops to $547.50. Monthly consumption is roughly 456 kWh and the cost per hour falls to $0.20."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I find my pump's wattage?",
+            "a": "Check the nameplate on the pump motor; it lists the rated power in watts or kilowatts. If only horsepower is given, multiply by 746 to convert to watts."
+          },
+          {
+            "q": "Can I use this calculator for intermittent pumps?",
+            "a": "Yes—enter the average daily run time, even if the pump cycles on and off. The calculator assumes a steady average hour count."
+          },
+          {
+            "q": "Does the calculator account for pump efficiency losses?",
+            "a": "The basic version uses the motor's rated power; for more precise results, adjust the input power to reflect actual kW draw measured with a power meter."
+          },
+          {
+            "q": "What if my electricity bill uses tiered rates?",
+            "a": "Enter the average rate you pay per kWh. For tiered pricing, calculate a weighted average based on your typical consumption and use that value."
+          }
+        ]
+      }
+    },
+    {
+      "id": 636,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Water Tank Capacity Calculator",
+      "slug": "water-tank-capacity-calculator",
+      "spec": {
+        "seo_title": "Calculate Your Water Tank Capacity – Save Up to 30% Space",
+        "meta_description": "Instantly compute tank volume, surface area, and optimal dimensions. Boost storage efficiency with our free Water Tank Capacity Calculator.",
+        "subtitle": "Accurately determine the usable volume and surface area of any rectangular water tank in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Tank Length",
+            "default": "2000",
+            "unit": "cm"
+          },
+          {
+            "id": "b",
+            "label": "Tank Width",
+            "default": "1500",
+            "unit": "cm"
+          },
+          {
+            "id": "c",
+            "label": "Tank Height",
+            "default": "2000",
+            "unit": "cm"
+          }
+        ],
+        "primary_label": "Total Volume (Liters)",
+        "secondary_label": "Surface Area (m²)",
+        "ratio_label": "Height‑to‑Width Ratio",
+        "formula": "volume = (a * b * c) / 1000; surface = 2 * (a*b + a*c + b*c) / 10000; ratio = c / b",
+        "formula_note": "The volume formula converts cubic centimeters to liters by dividing by 1,000. Surface area is expressed in square meters, so the cm² result is divided by 10,000. The ratio shows how tall the tank is relative to its width, guiding stability decisions.",
+        "key_factors": [
+          "Length, width, and height directly scale the tank's capacity.",
+          "Material thickness reduces effective internal volume.",
+          "Installation space constraints affect feasible dimensions."
+        ],
+        "js_body": "var L = parseFloat(inputs.a.value);\nvar W = parseFloat(inputs.b.value);\nvar H = parseFloat(inputs.c.value);\nif (isNaN(L) || isNaN(W) || isNaN(H) || L<=0 || W<=0 || H<=0) { showError('Please enter positive numbers for all dimensions.'); return; }\nif (W === 0) { showError('Width cannot be zero.'); return; }\nvar volume = (L * W * H) / 1000; // liters\nvar surface = (2 * (L * W + L * H + W * H)) / 10000; // m²\nvar ratio = H / W;\nsetOutputs(fmtMoney(volume) + ' L', fmtMoney(surface) + ' m²', fmtMoney(ratio));",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard 2 m × 1.5 m × 2 m Tank",
+            "body": "With L=2000 cm, W=1500 cm, H=2000 cm the calculator returns a volume of 6,000 L, a surface area of 14 m², and a height‑to‑width ratio of 1.33, ideal for residential rain‑water harvesting."
+          },
+          {
+            "heading": "Scenario 2 – Taller 2 m × 1 m × 3 m Tank",
+            "body": "Increasing height to 3000 cm (L=2000 cm, W=1000 cm) yields 6,000 L volume, 13 m² surface area, and a ratio of 3.0, showing that taller tanks use space efficiently but require stronger supports."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I convert the calculated liters to gallons?",
+            "a": "Divide the liter value by 3.785. For example, 6,000 L ÷ 3.785 ≈ 1,585 gal."
+          },
+          {
+            "q": "Does the calculator account for wall thickness?",
+            "a": "No, it assumes internal dimensions. Subtract twice the material thickness from each side for a more precise volume."
+          },
+          {
+            "q": "Can I use the calculator for cylindrical tanks?",
+            "a": "This version is for rectangular tanks only. Use the cylinder formula (πr²h) for round tanks."
+          },
+          {
+            "q": "What safety factor should I consider for the height‑to‑width ratio?",
+            "a": "A ratio below 2 is generally safe for standard materials; higher ratios may need reinforced framing."
+          }
+        ]
+      }
+    },
+    {
+      "id": 637,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Water Softener Salt Usage Calculator",
+      "slug": "water-softener-salt-usage-calculator",
+      "spec": {
+        "seo_title": "Water Softener Salt Usage Calculator: Estimate 2026 Costs",
+        "meta_description": "Calculate your exact water softener salt consumption and annual cost. Input hardness, capacity, and price to optimize your budget today.",
+        "subtitle": "Accurately estimate your water softener's salt consumption and associated costs based on water hardness and system capacity.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Water Hardness (grains/gallon)",
+            "default": "10",
+            "unit": "gpg"
+          },
+          {
+            "id": "b",
+            "label": "Softener Capacity (grains)",
+            "default": "30000",
+            "unit": "grains"
+          },
+          {
+            "id": "c",
+            "label": "Salt Price per 40lb Bag",
+            "default": "12.50",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Estimated Annual Salt Cost",
+        "secondary_label": "Estimated Annual Salt Usage (lbs)",
+        "ratio_label": "Salt Efficiency (grains/lb)",
+        "formula": "Annual_Gallons = 315 * 1000; Total_Grains = Annual_Gallons * Hardness; Regenerations = Total_Grains / Capacity; Salt_Lbs = Regenerations * 40; Annual_Cost = Regenerations * Price; Efficiency = Capacity / 40",
+        "formula_note": "This calculation assumes an average household usage of 315 gallons per day. It determines the number of regeneration cycles required annually by dividing total hardness load by the softener's capacity. Each cycle consumes approximately 40 lbs of salt, which is then multiplied by the unit price to derive the total annual cost.",
+        "key_factors": [
+          "Water hardness level (gpg) directly increases the frequency of regeneration cycles.",
+          "Softener capacity (grains) determines how much hardness can be removed before a reset is needed.",
+          "Salt price per bag varies by region and brand, impacting the final annual expenditure."
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (b <= 0) {\n  showError('Softener capacity must be greater than zero.');\n  return;\n}\n\nconst annualGallons = 315 * 1000;\nconst totalGrains = annualGallons * a;\nconst regenerations = totalGrains / b;\nconst saltLbs = regenerations * 40;\nconst annualCost = regenerations * c;\nconst efficiency = b / 40;\n\nconst primaryStr = fmtMoney(annualCost);\nconst secondaryStr = saltLbs.toFixed(0) + ' lbs';\nconst ratioStr = efficiency.toFixed(1) + ' grains/lb';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Moderate Hardness (10 gpg) with 30,000 Grain System",
+            "body": "For a household with 10 gpg hardness and a 30,000-grain softener, the system regenerates approximately 10.5 times per year. This results in an annual salt usage of 420 lbs and a total cost of $525.00 at $12.50 per bag."
+          },
+          {
+            "heading": "High Hardness (15 gpg) with 30,000 Grain System",
+            "body": "Increasing the hardness to 15 gpg raises the regeneration frequency to 15.75 times per year. Consequently, the annual salt usage jumps to 630 lbs, increasing the yearly cost to $787.50, a 50% increase over the moderate scenario."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How much salt does a standard water softener use per regeneration?",
+            "a": "Most residential water softeners use between 30 and 50 pounds of salt per regeneration cycle. The 40-pound figure used in this calculator is a standard industry average for accurate estimation."
+          },
+          {
+            "q": "Does water hardness affect the cost of salt usage?",
+            "a": "Yes, higher water hardness requires more frequent regeneration cycles to remove minerals. This directly increases the total amount of salt consumed and the annual cost for the household."
+          },
+          {
+            "q": "What is the average daily water usage for a household?",
+            "a": "The EPA estimates the average household uses about 300 to 350 gallons of water per day. This calculator uses 315 gallons as a conservative baseline for annual projections."
+          },
+          {
+            "q": "Can I reduce my water softener salt costs?",
+            "a": "You can reduce costs by choosing a softener with a higher grain capacity or by purchasing salt in bulk. Additionally, adjusting the regeneration setting to 'demand' mode can prevent unnecessary cycles."
           }
         ]
       }
