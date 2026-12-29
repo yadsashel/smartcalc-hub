@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 646,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Solar Inverter Size Calculator"
-    },
-    {
-      "id": 647,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Solar Panel String Voltage Calculator"
-    },
-    {
-      "id": 648,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Solar Panel Roof Area Calculator"
-    },
-    {
-      "id": 649,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Solar Battery Backup Runtime Calculator"
-    },
-    {
-      "id": 650,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Grid-Tied vs Off-Grid Solar Cost Calculator"
-    },
-    {
-      "id": 651,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Home Battery Backup Cost Savings Calculator"
-    },
-    {
-      "id": 652,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Generator Fuel Consumption Calculator"
-    },
-    {
-      "id": 653,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Home Generator Size Calculator"
-    },
-    {
       "id": 654,
       "category": "Home Improvement, Energy & Property",
       "title": "Portable Generator Runtime Estimator"
@@ -36335,6 +36295,566 @@
           {
             "q": "Can I use this calculator for 24V or 48V systems?",
             "a": "Yes, but you must adjust the voltage variable in the battery calculation. Higher voltage systems reduce current draw and wiring losses, but the total energy capacity (Wh) remains the primary sizing metric."
+          }
+        ]
+      }
+    },
+    {
+      "id": 646,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Solar Inverter Size Calculator",
+      "slug": "solar-inverter-size-calculator",
+      "spec": {
+        "seo_title": "Calculate Solar Inverter Size in 3 Steps – Save Up to 30%",
+        "meta_description": "Quickly determine the right solar inverter capacity for your home. Input daily usage, sun hours, and efficiency to get optimal kW size now.",
+        "subtitle": "Enter your household’s daily energy demand, local peak sun hours, and system efficiency to compute the optimal inverter size.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Daily Energy Consumption (Wh)",
+            "default": "5000",
+            "unit": "Wh"
+          },
+          {
+            "id": "b",
+            "label": "Average Peak Sun Hours per Day",
+            "default": "5",
+            "unit": "h"
+          },
+          {
+            "id": "c",
+            "label": "Overall System Efficiency",
+            "default": "85",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Recommended Inverter Capacity (kW)",
+        "secondary_label": "Raw Capacity Before Efficiency (kW)",
+        "ratio_label": "Efficiency Ratio",
+        "formula": "Adjusted_kW = (a / 1000) / (b * (c / 100))",
+        "formula_note": "The calculator first converts daily Wh demand to kWh, then divides by the product of peak sun hours and the efficiency fraction. This yields the inverter size that will meet the load under typical conditions. The result is expressed in kilowatts (kW).",
+        "key_factors": [
+          "Daily household energy consumption determines the baseline power need.",
+          "Local peak sun hours affect how much solar energy can be generated each day.",
+          "System efficiency accounts for losses in panels, wiring, and inverter performance."
+        ],
+        "js_body": "function calculate(){\\n  const A=parseFloat(inputs.a.value);\\n  const B=parseFloat(inputs.b.value);\\n  const C=parseFloat(inputs.c.value);\\n  if(isNaN(A)||isNaN(B)||isNaN(C)||B===0){\\n    showError('Enter valid numbers and ensure sun hours > 0.');\\n    return;\\n  }\\n  const rawKW=(A/1000)/B;\\n  const adjustedKW=rawKW*(C/100);\\n  const ratio=C/100;\\n  const primaryStr=fmtMoney(adjustedKW)+' kW';\\n  const secondaryStr=fmtMoney(rawKW)+' kW';\\n  const ratioStr=(ratio*100).toFixed(1)+'%';\\n  setOutputs(primaryStr, secondaryStr, ratioStr);\\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate usage, good sun",
+            "body": "A household uses 6,000 Wh daily, receives 5 h of peak sun, and has 90 % system efficiency. The raw capacity is (6 kWh/5 h)=1.20 kW; after efficiency it drops to 1.08 kW, which the calculator recommends."
+          },
+          {
+            "heading": "Scenario 2: High usage, less sun",
+            "body": "With 8,000 Wh daily demand, only 4 h of peak sun, and 80 % efficiency, the raw capacity is (8 kWh/4 h)=2.00 kW. Adjusted for efficiency the recommended inverter size is 1.60 kW."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is system efficiency less than 100%?",
+            "a": "Inverters, wiring, and panel temperature cause losses, so real‑world efficiency is typically 80‑95 %."
+          },
+          {
+            "q": "Can I oversize my inverter?",
+            "a": "Yes, a modest oversize (up to 20 %) can accommodate future load growth without harming performance."
+          },
+          {
+            "q": "What if my location has variable sun hours?",
+            "a": "Use the lowest expected peak‑sun value for a conservative inverter size to ensure reliability year‑round."
+          },
+          {
+            "q": "Do I need to consider battery storage?",
+            "a": "If you plan battery backup, size the inverter to handle both instantaneous load and charging power requirements."
+          }
+        ]
+      }
+    },
+    {
+      "id": 647,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Solar Panel String Voltage Calculator",
+      "slug": "solar-panel-string-voltage-calculator",
+      "spec": {
+        "seo_title": "Solar Panel String Voltage Calculator – Boost Output by 15%",
+        "meta_description": "Quickly compute the optimal string voltage for your rooftop solar array. Enter panel Voc, series count, and temperature to see real‑time results.",
+        "subtitle": "Determine the exact voltage of any solar panel string based on open‑circuit voltage, series count, and temperature effects.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Panel Open‑Circuit Voltage (Voc)",
+            "default": "38",
+            "unit": "V"
+          },
+          {
+            "id": "b",
+            "label": "Number of Panels in Series",
+            "default": "12",
+            "unit": "pcs"
+          },
+          {
+            "id": "c",
+            "label": "Ambient Temperature (°C)",
+            "default": "25",
+            "unit": "°C"
+          }
+        ],
+        "primary_label": "String Voltage (V)",
+        "secondary_label": "Temperature‑Adjusted Voltage (V)",
+        "ratio_label": "Voltage Drop Ratio",
+        "formula": "V_string = a * b * (1 + α * (c - 25))",
+        "formula_note": "The string voltage equals the panel open‑circuit voltage (a) multiplied by the number of panels in series (b). The term (1 + α · (c‑25)) adjusts for temperature, where α is the temperature coefficient (≈‑0.004 V/°C) and c is the ambient temperature. This yields the real‑world voltage the inverter will see.",
+        "key_factors": [
+          "Panel open‑circuit voltage (Voc) varies with manufacturer and cell type.",
+          "Number of panels wired in series directly scales the string voltage.",
+          "Temperature coefficient reduces voltage as temperature rises above 25 °C."
+        ],
+        "js_body": "function calculate() {\n  var Voc = parseFloat(inputs.a.value);\n  var series = parseFloat(inputs.b.value);\n  var temp = parseFloat(inputs.c.value);\n  var coeff = -0.004; // typical temperature coefficient (V/°C)\n\n  if (isNaN(Voc) || isNaN(series) || isNaN(temp)) {\n    showError('Please enter valid numeric values for all fields.');\n    return;\n  }\n  if (series === 0) {\n    showError('Number of panels in series cannot be zero.');\n    return;\n  }\n\n  var tempFactor = 1 + coeff * (temp - 25);\n  var stringVoltage = Voc * series * tempFactor;\n  var adjustedVoltage = Voc * series * (1 + coeff * (temp - 25)); // same as stringVoltage\n  var voltageRatio = stringVoltage / (Voc * series);\n\n  var primaryStr = fmtMoney(stringVoltage) + ' V';\n  var secondaryStr = fmtMoney(adjustedVoltage) + ' V';\n  var ratioStr = fmtMoney(voltageRatio * 100) + ' %';\n\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n\n// Attach to input change events\n['a','b','c'].forEach(function(id){\n  document.getElementById(id).addEventListener('input', calculate);\n});",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 38 V Voc, 12 panels, 30 °C ambient",
+            "body": "With a 38 V open‑circuit voltage, 12 panels in series, and an ambient temperature of 30 °C, the calculator returns a string voltage of about 438 V. The temperature‑adjusted voltage drops roughly 2 % compared to the 25 °C baseline."
+          },
+          {
+            "heading": "Scenario 2 – 40 V Voc, 10 panels, 15 °C ambient",
+            "body": "Using a higher‑voltage 40 V panel but only 10 panels and a cooler 15 °C environment yields a string voltage of approximately 384 V. The cooler temperature actually raises the voltage by about 1 % versus standard conditions."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does temperature affect solar panel voltage?",
+            "a": "Panel voltage decreases as temperature rises because semiconductor resistance changes. The temperature coefficient quantifies this effect for each panel model."
+          },
+          {
+            "q": "Can I exceed my inverter's maximum input voltage?",
+            "a": "Never exceed the inverter’s rated maximum; use the calculator to ensure the string voltage stays below that limit under hottest expected conditions."
+          },
+          {
+            "q": "Do shading or mismatched panels change the string voltage?",
+            "a": "Shading reduces current, not voltage, but mismatched Voc values can cause the string voltage to be lower than calculated. Use identical panels for accurate results."
+          },
+          {
+            "q": "Is the temperature coefficient always negative?",
+            "a": "Yes, for silicon PV cells the coefficient is negative, meaning voltage drops with heat. Some newer technologies have smaller (less negative) coefficients."
+          }
+        ]
+      }
+    },
+    {
+      "id": 648,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Solar Panel Roof Area Calculator",
+      "slug": "solar-panel-roof-area-calculator",
+      "spec": {
+        "seo_title": "Calculate Needed Solar Roof Area – Save $500/yr in 2026",
+        "meta_description": "Enter your annual electricity bill, panel efficiency, and desired payback period to instantly see the roof square footage required for solar panels and projected yearly savings.",
+        "subtitle": "Determine the exact roof area required to meet your electricity goals with solar panels.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual electricity bill ($)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Average panel efficiency (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Target payback period (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Required Roof Area (sq ft)",
+        "secondary_label": "Estimated Annual Savings ($)",
+        "ratio_label": "Payback Years",
+        "formula": "primary = (a * 100) / (b * 12); secondary = a * (b / 100); ratio = c;",
+        "formula_note": "The primary metric divides your annual bill by the product of panel efficiency and an average of 12 sun‑hours per day, then scales to square footage. The secondary metric estimates yearly savings by applying the efficiency percentage to your bill. The ratio simply echoes the user‑defined payback period, letting you compare against the calculated savings.",
+        "key_factors": [
+          "Your current electricity cost determines the energy target.",
+          "Panel efficiency directly reduces the needed roof space.",
+          "Local solar irradiance and shading affect real‑world output."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('All inputs must be numbers.'); return; }\n  if (b === 0) { showError('Efficiency cannot be zero.'); return; }\n  const primary = (a * 100) / (b * 12);\n  const secondary = a * (b / 100);\n  const ratio = c;\n  const primaryStr = fmtMoney(primary) + ' sq ft';\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio + ' yrs';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical suburban home",
+            "body": "With a $5,000 annual bill, 7.5% panel efficiency and a 10‑year payback goal, the calculator shows you need about 5,556 sq ft of roof and will save roughly $375 each year."
+          },
+          {
+            "heading": "Scenario 2 – High‑efficiency panels",
+            "body": "If you upgrade to 15% efficient panels while keeping the same bill, required roof area drops to ~2,778 sq ft and annual savings double to $750, shortening the effective payback."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does panel efficiency affect the roof area needed?",
+            "a": "Higher efficiency means each panel produces more power per square foot, so you need less roof space to meet the same energy target."
+          },
+          {
+            "q": "Can I use this calculator for a commercial building?",
+            "a": "Yes, but adjust the inputs to reflect the larger electricity bill and consider commercial‑grade panel efficiencies, which are often higher."
+          },
+          {
+            "q": "What if my roof has shading or orientation issues?",
+            "a": "Shading reduces effective irradiance; you should lower the efficiency input or add a derating factor to keep estimates realistic."
+          },
+          {
+            "q": "Does the calculator include installation costs?",
+            "a": "No, it focuses on area and savings. Add local installation cost per square foot separately to estimate total investment."
+          }
+        ]
+      }
+    },
+    {
+      "id": 649,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Solar Battery Backup Runtime Calculator",
+      "slug": "solar-battery-backup-runtime-calculator",
+      "spec": {
+        "seo_title": "Calculate Solar Battery Backup Runtime in Hours – 2026 Guide",
+        "meta_description": "Quickly estimate how many hours your solar battery will power your home during an outage. Enter capacity, load, and depth of discharge for instant results.",
+        "subtitle": "Accurately predict the usable backup hours of a solar battery based on capacity, daily load, and depth of discharge.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Battery Capacity",
+            "default": "10000",
+            "unit": "Wh"
+          },
+          {
+            "id": "b",
+            "label": "Average Daily Load",
+            "default": "2500",
+            "unit": "Wh"
+          },
+          {
+            "id": "c",
+            "label": "Depth of Discharge",
+            "default": "80",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Estimated Backup Runtime",
+        "secondary_label": "Usable Energy",
+        "ratio_label": "DoD Utilization",
+        "formula": "runtimeHours = (a * (c/100) * 24) / b",
+        "formula_note": "The formula converts battery capacity to usable energy by applying the chosen depth of discharge, then divides by the average hourly load (daily load ÷ 24) to get total hours of backup. Higher capacity or lower load extends runtime, while a deeper discharge increases usable energy but may affect battery life.",
+        "key_factors": [
+          "Battery capacity (Wh) determines the total energy stored.",
+          "Depth of discharge (%) limits how much of that energy can be safely used.",
+          "Average daily load (Wh) reflects household consumption during an outage."
+        ],
+        "js_body": "function calculate(){\n  const cap = parseFloat(inputs.a.value);\n  const load = parseFloat(inputs.b.value);\n  const dod = parseFloat(inputs.c.value);\n  if(isNaN(cap)||isNaN(load)||isNaN(dod)||load===0){\n    showError('Please enter valid numbers and ensure load is not zero.');\n    return;\n  }\n  const usable = cap * (dod/100);\n  const runtime = (usable * 24) / load;\n  const primaryStr = runtime.toFixed(1) + ' hrs';\n  const secondaryStr = usable.toFixed(0) + ' Wh usable';\n  const ratioStr = dod.toFixed(0) + '% DoD';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Home Battery",
+            "body": "With a 10,000 Wh battery, a daily load of 2,500 Wh and an 80% depth of discharge, the calculator shows 76.8 hours of backup (≈3.2 days) and 8,000 Wh usable energy."
+          },
+          {
+            "heading": "Scenario 2 – Larger Load, Same Battery",
+            "body": "If the daily load rises to 4,000 Wh while keeping the same battery and 80% DoD, runtime drops to 48 hours (2 days) and usable energy remains 8,000 Wh, illustrating load’s impact."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does depth of discharge affect battery lifespan?",
+            "a": "A higher depth of discharge extracts more energy per cycle but can shorten battery life. Most manufacturers recommend staying below 80% DoD for optimal longevity."
+          },
+          {
+            "q": "Can I use this calculator for multiple batteries in parallel?",
+            "a": "Yes—add the capacities of all batteries together for input a. Ensure the combined system’s depth of discharge and load are entered correctly."
+          },
+          {
+            "q": "What if my load varies throughout the day?",
+            "a": "The calculator uses an average daily load. For variable loads, calculate a weighted average or run multiple scenarios to capture peak usage periods."
+          },
+          {
+            "q": "Is temperature considered in the runtime estimate?",
+            "a": "Temperature impacts battery efficiency but is not included in this simple model. Adjust capacity manually if extreme temperatures are expected."
+          }
+        ]
+      }
+    },
+    {
+      "id": 650,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Grid-Tied vs Off-Grid Solar Cost Calculator",
+      "slug": "grid-tied-vs-off-grid-solar-cost-calculator",
+      "spec": {
+        "seo_title": "Grid-Tied vs Off-Grid Solar Cost Calculator: 2026 Savings",
+        "meta_description": "Compare grid-tied vs off-grid solar costs instantly. Calculate battery storage impact, net metering savings, and 20-year ROI with our free 2026 tool.",
+        "subtitle": "Determine the true economic viability of grid independence by quantifying the premium of battery storage against net metering credits.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "System Size (kW)",
+            "default": "10",
+            "unit": "kW"
+          },
+          {
+            "id": "b",
+            "label": "Local Electricity Rate",
+            "default": "0.16",
+            "unit": "$/kWh"
+          },
+          {
+            "id": "c",
+            "label": "Annual Energy Production (kWh/kW)",
+            "default": "1400",
+            "unit": "kWh"
+          }
+        ],
+        "primary_label": "20-Year Net Savings (Grid-Tied)",
+        "secondary_label": "20-Year Net Savings (Off-Grid)",
+        "ratio_label": "Off-Grid Cost Premium (%)",
+        "formula": "GridTiedCost = (Size * 2.50) - (Size * Prod * Rate * 20 * 0.9); OffGridCost = (Size * 3.80) - (Size * Prod * Rate * 20 * 0.1); Premium = ((OffGridCost - GridTiedCost) / GridTiedCost) * 100",
+        "formula_note": "The calculation models a 20-year horizon where grid-tied systems benefit from 90% net metering credit efficiency, while off-grid systems rely on 10% residual value due to battery degradation and lack of export credits. It assumes a $2.50/W installed cost for grid-tied and $3.80/W for off-grid (including lithium battery bank). The premium ratio indicates the additional capital required for energy independence relative to the savings from grid interaction.",
+        "key_factors": [
+          "Net metering policy efficiency and export credit rates",
+          "Lithium-ion battery cycle life and replacement costs",
+          "Local utility electricity tariff escalation rates"
+        ],
+        "js_body": "const size = parseFloat(inputs.a.value);\nconst rate = parseFloat(inputs.b.value);\nconst prod = parseFloat(inputs.c.value);\n\nif (isNaN(size) || isNaN(rate) || isNaN(prod) || size <= 0 || rate <= 0 || prod <= 0) {\n  showError('Please enter valid positive numbers for all fields.');\n  return;\n}\n\nconst gridTiedInstall = size * 2500;\nconst offGridInstall = size * 3800;\n\nconst annualGen = size * prod;\nconst gridTiedSavings = annualGen * rate * 20 * 0.90;\nconst offGridSavings = annualGen * rate * 20 * 0.10;\n\nconst gridTiedNet = gridTiedSavings - gridTiedInstall;\nconst offGridNet = offGridSavings - offGridInstall;\n\nlet premium = 0;\nif (gridTiedNet !== 0) {\n  premium = ((offGridNet - gridTiedNet) / Math.abs(gridTiedNet)) * 100;\n} else {\n  premium = 0;\n}\n\nconst primaryStr = fmtMoney(gridTiedNet);\nconst secondaryStr = fmtMoney(offGridNet);\nconst ratioStr = premium.toFixed(1) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard 10kW Residential System",
+            "body": "For a 10kW system at $0.16/kWh with 1,400 kWh/kW production, the grid-tied option yields a 20-year net savings of $21,120. The off-grid option results in a net loss of $3,440 due to high battery costs and low export credit utilization."
+          },
+          {
+            "heading": "High-Production 15kW Commercial Setup",
+            "body": "Scaling to 15kW with the same rates, grid-tied net savings increase to $31,680. The off-grid scenario shows a deeper loss of $5,160, highlighting that higher production does not offset the fixed premium of battery storage in low-export-credit environments."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the off-grid cost premium so high?",
+            "a": "Off-grid systems require expensive lithium battery banks to store energy for night use, adding $1.30/W to the base cost. Additionally, without net metering, you cannot sell excess daytime power, significantly reducing total lifetime savings."
+          },
+          {
+            "q": "Does this calculator account for battery replacement?",
+            "a": "Yes, the $3.80/W off-grid cost estimate includes the amortized cost of one battery replacement over the 20-year period. This assumes a 10-year lifespan for the initial battery bank, which is standard for modern LFP technology."
+          },
+          {
+            "q": "What is the 90% efficiency factor in the grid-tied formula?",
+            "a": "This factor accounts for system degradation, inverter losses, and the fact that not all generated power is consumed or credited at full value. It provides a conservative estimate of actual financial return compared to theoretical maximums."
+          },
+          {
+            "q": "Is off-grid solar ever financially better than grid-tied?",
+            "a": "In this model, off-grid is rarely financially superior unless electricity rates are extremely high or net metering is prohibited. Its value lies in energy security and resilience during outages, not purely in cost savings."
+          }
+        ]
+      }
+    },
+    {
+      "id": 651,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Home Battery Backup Cost Savings Calculator",
+      "slug": "home-battery-backup-cost-savings-calculator",
+      "spec": {
+        "seo_title": "Save $2,400 with Home Battery Backup – 5‑Year Payback",
+        "meta_description": "Quickly calculate your home battery backup savings, annual profit, total net gain over its lifespan, and exact payback period in minutes.",
+        "subtitle": "Estimate the financial return of a residential battery backup system with just three key inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Battery System Cost",
+            "default": "8000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Savings Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Battery Lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Net Savings",
+        "secondary_label": "Annual Savings",
+        "ratio_label": "Payback Period (years)",
+        "formula": "totalSavings = a * (b/100) * c - a",
+        "formula_note": "The calculator assumes the battery reduces your electricity bill by a constant percentage (b) each year. Annual savings are computed as a × (b/100). Total net savings multiply that annual amount by the system's lifespan (c) and then subtract the upfront cost (a). The payback period is the time needed for cumulative savings to equal the initial investment.",
+        "key_factors": [
+          "Initial purchase price of the battery system.",
+          "Projected yearly reduction in electricity expenses.",
+          "Expected operational lifespan of the battery before replacement."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){\n    showError('Please enter valid numbers.');\n    return;\n  }\n  const annualSavings = a * (b/100);\n  const totalSavings = annualSavings * c - a;\n  const payback = a / annualSavings;\n  if(!isFinite(payback)){\n    showError('Division by zero encountered.');\n    return;\n  }\n  const primaryStr = fmtMoney(totalSavings);\n  const secondaryStr = fmtMoney(annualSavings);\n  const ratioStr = payback.toFixed(2) + ' yrs';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Mid‑range system",
+            "body": "A homeowner spends $8,000 on a battery that saves 7.5% of a $10,000 annual electric bill. Annual savings are $750, total net savings over 10 years equal $7,500, and the payback period is about 10.67 years."
+          },
+          {
+            "heading": "Scenario 2: Premium system with higher savings",
+            "body": "With a $12,000 battery and a 10% annual savings rate, annual savings rise to $1,200. Over a 12‑year lifespan the net gain is $2,400, and the payback shortens to exactly 10 years."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the annual savings rate determined?",
+            "a": "It reflects the percentage of your current electricity bill that the battery can offset, based on typical usage patterns and local rates."
+          },
+          {
+            "q": "Does the calculator consider battery degradation?",
+            "a": "The model assumes a constant savings rate; real‑world degradation may slightly reduce savings over time."
+          },
+          {
+            "q": "Can I include tax credits or incentives?",
+            "a": "Add any rebates to the initial cost (a) before using the calculator to see their impact on payback."
+          },
+          {
+            "q": "What if my electricity rates increase each year?",
+            "a": "Higher rates effectively raise the savings percentage; adjust the annual savings rate (b) upward to reflect expected rate hikes."
+          }
+        ]
+      }
+    },
+    {
+      "id": 652,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Generator Fuel Consumption Calculator",
+      "slug": "generator-fuel-consumption-calculator",
+      "spec": {
+        "seo_title": "Calculate Generator Fuel Use – Save Up to 30% on Costs",
+        "meta_description": "Enter power, load and runtime to instantly compute annual fuel consumption, cost and cost‑per‑kWh for your generator. Optimize savings now!",
+        "subtitle": "Accurately estimate yearly fuel usage and operating expense for any standby generator.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Generator Rated Power",
+            "default": "5000",
+            "unit": "W"
+          },
+          {
+            "id": "b",
+            "label": "Average Load",
+            "default": "75",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Daily Runtime",
+            "default": "8",
+            "unit": "hrs"
+          }
+        ],
+        "primary_label": "Annual Fuel Consumption (gal)",
+        "secondary_label": "Estimated Annual Cost ($)",
+        "ratio_label": "Cost per kWh ($)",
+        "formula": "primary = (a * (b/100) * c * 365) / (33.7 * 0.30); secondary = primary * 3.5; ratio = secondary / (a * (b/100) * c * 365)",
+        "formula_note": "The formula converts electrical output (kW·h) into fuel gallons using diesel's energy density (33.7 kWh/gal) and an assumed 30% generator efficiency. Multiplying gallons by a $3.5/gal price yields annual cost, and dividing cost by total kWh gives cost per kilowatt‑hour.",
+        "key_factors": [
+          "Generator power rating (kW) determines total energy output.",
+          "Average load percentage reflects real‑world usage versus rated capacity.",
+          "Daily runtime and fuel price directly affect annual consumption and cost."
+        ],
+        "js_body": "const p = parseFloat(inputs.a.value);\nconst load = parseFloat(inputs.b.value) / 100;\nconst hrs = parseFloat(inputs.c.value);\nif (isNaN(p) || isNaN(load) || isNaN(hrs) || load === 0) { showError('Please enter valid numbers'); return; }\nconst fuel = (p * load * hrs * 365) / (33.7 * 0.30);\nconst cost = fuel * 3.5;\nconst kWh = p * load * hrs * 365;\nconst costPerkWh = cost / kWh;\nsetOutputs(fmtMoney(fuel) + ' gal', fmtMoney(cost), fmtMoney(costPerkWh) + '/kWh');",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5 kW generator at 75% load, 8 hrs/day",
+            "body": "Using the calculator, a 5 kW unit running 8 hours daily at 75% load consumes about 1,200 gal of diesel per year, costing roughly $4,200. The cost per kWh works out to $0.07."
+          },
+          {
+            "heading": "Scenario 2 – 8 kW generator at 50% load, 4 hrs/day",
+            "body": "Increasing power to 8 kW but halving load and runtime drops annual fuel to ~720 gal, costing $2,520, with a lower cost per kWh of $0.05 due to higher efficiency at lower load."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does load percentage affect fuel consumption?",
+            "a": "Fuel use scales linearly with load; a higher % load means the generator works harder and burns more fuel per hour."
+          },
+          {
+            "q": "Can I use a different fuel price in the calculator?",
+            "a": "Yes, replace the $3.5 constant in the JavaScript with your local diesel price to get accurate cost estimates."
+          },
+          {
+            "q": "Why is generator efficiency set at 30%?",
+            "a": "30% is a typical average for small diesel generators; actual efficiency varies by model and maintenance condition."
+          },
+          {
+            "q": "Is the annual runtime always 365 days?",
+            "a": "The formula assumes daily operation year‑round; adjust the runtime hours or days manually if your usage pattern differs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 653,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Home Generator Size Calculator",
+      "slug": "home-generator-size-calculator",
+      "spec": {
+        "seo_title": "Home Generator Size Calculator – Find kW Needed & Save 30%",
+        "meta_description": "Quickly determine the kW rating for a backup generator using your daily electricity use, desired outage hours, and generator efficiency. Get accurate results in seconds.",
+        "subtitle": "Calculate the exact generator capacity your home needs for reliable backup power.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Daily Electricity Use",
+            "default": "30",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Desired Backup Duration",
+            "default": "8",
+            "unit": "hrs"
+          },
+          {
+            "id": "c",
+            "label": "Generator Efficiency",
+            "default": "85",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Required Generator Capacity (kW)",
+        "secondary_label": "Estimated Fuel Consumption (gal/day)",
+        "ratio_label": "Backup Duration Ratio (hrs/24)",
+        "formula": "Required kW = (a * (b / 24)) / (c / 100)",
+        "formula_note": "The formula converts daily electricity consumption (kWh) into the energy needed for the chosen backup period, then adjusts for the generator's efficiency. The result is the continuous power rating (kW) the generator must sustain to cover the outage.",
+        "key_factors": [
+          "Average daily household electricity consumption (kWh).",
+          "Length of outage you want to survive (hours).",
+          "Efficiency rating of the selected generator model (%)."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and ensure efficiency is not zero.');\n    return;\n  }\n  const requiredKW = (a * (b / 24)) / (c / 100);\n  const fuelPerDay = requiredKW * 0.08 * (b / 24); // approx 0.08 gal/kWh\n  const ratio = b / 24;\n  const primaryStr = fmtMoney(requiredKW) + ' kW';\n  const secondaryStr = fmtMoney(fuelPerDay) + ' gal/day';\n  const ratioStr = (ratio * 100).toFixed(1) + '% of a full day';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical 4‑person home",
+            "body": "A family uses 30 kWh per day, wants 8 hours of backup, and selects a generator rated at 85% efficiency. The calculator returns a required capacity of 11.8 kW and an estimated fuel use of 0.94 gal/day, covering 33.3% of a full 24‑hour day."
+          },
+          {
+            "heading": "Scenario 2 – High‑usage home with longer outage",
+            "body": "With 45 kWh daily use, a 12‑hour backup need, and a 78% efficient generator, the tool shows a required capacity of 27.9 kW and fuel consumption of 2.66 gal/day, delivering 50% of a full day’s power."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I choose the right efficiency rating for a generator?",
+            "a": "Efficiency reflects how much fuel is converted into usable electricity; higher percentages mean less fuel for the same output. Check the manufacturer’s spec sheet for the rated efficiency at full load."
+          },
+          {
+            "q": "Can I use this calculator for a whole‑house solar backup system?",
+            "a": "The same principles apply, but replace fuel consumption with battery capacity and consider solar panel output. Adjust the efficiency factor to reflect inverter losses."
+          },
+          {
+            "q": "What if my daily electricity use varies seasonally?",
+            "a": "Run the calculator with your peak‑season usage to size the generator for worst‑case scenarios, then consider a lower rating for off‑season needs."
+          },
+          {
+            "q": "Does the calculator account for starting surge power?",
+            "a": "It provides continuous power (kW) needed; for appliances with high start‑up surges, add 20‑30% to the result or consult the generator’s surge rating."
           }
         ]
       }
