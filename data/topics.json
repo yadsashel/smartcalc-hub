@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 638,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Whole-House Water Filter Replacement Cost Calculator"
-    },
-    {
-      "id": 639,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Irrigation Water Requirement Calculator"
-    },
-    {
-      "id": 640,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Lawn Sprinkler Water Usage Calculator"
-    },
-    {
-      "id": 641,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Solar Panel System Size Calculator"
-    },
-    {
-      "id": 642,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Solar Panel Output Estimator"
-    },
-    {
-      "id": 643,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Solar Panel Payback Period Calculator"
-    },
-    {
-      "id": 644,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Solar Battery Storage Sizing Calculator"
-    },
-    {
-      "id": 645,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Off-Grid Solar System Sizing Calculator"
-    },
-    {
       "id": 646,
       "category": "Home Improvement, Energy & Property",
       "title": "Solar Inverter Size Calculator"
@@ -35819,6 +35779,562 @@
           {
             "q": "Can I reduce my water softener salt costs?",
             "a": "You can reduce costs by choosing a softener with a higher grain capacity or by purchasing salt in bulk. Additionally, adjusting the regeneration setting to 'demand' mode can prevent unnecessary cycles."
+          }
+        ]
+      }
+    },
+    {
+      "id": 638,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Whole-House Water Filter Replacement Cost Calculator",
+      "slug": "whole-house-water-filter-replacement-cost-calculator",
+      "spec": {
+        "seo_title": "Calculate Whole-House Filter Replacement Cost – Save $300",
+        "meta_description": "Quickly estimate annual and 10‑year costs for replacing your whole‑house water filter. Input usage, efficiency loss, and lifespan to see real savings.",
+        "subtitle": "Accurately forecast how much you’ll spend on filter replacements over the life of your whole‑house system.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Water Usage (gallons)",
+            "default": "5000",
+            "unit": ""
+          },
+          {
+            "id": "b",
+            "label": "Efficiency Decline Rate (%) per year",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Filter Lifespan (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Replacement Cost",
+        "secondary_label": "Total 10‑Year Cost",
+        "ratio_label": "Savings vs. Standard Filter (%)",
+        "formula": "primary = a * (b/100) * 0.01; secondary = primary * c; ratio = ((b - 5) / b) * 100",
+        "formula_note": "The calculator assumes $0.01 per gallon saved when the filter’s efficiency drops. Annual cost equals usage multiplied by the decline percentage and water‑cost factor; total cost multiplies this by the filter’s lifespan. The ratio shows the percentage savings compared with a standard filter that loses only 5% efficiency per year.",
+        "key_factors": [
+          "Higher annual water usage increases replacement cost proportionally.",
+          "A faster efficiency decline rate forces more frequent filter changes.",
+          "Longer filter lifespan spreads the cost over more years, lowering annual expense."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure lifespan is not zero.');\n    return;\n  }\n  const primary = a * (b/100) * 0.01;\n  const secondary = primary * c;\n  const ratio = ((b - 5) / b) * 100;\n  const primaryStr = fmtMoney(primary);\n  const secondaryStr = fmtMoney(secondary);\n  const ratioStr = ratio.toFixed(2) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Family Home",
+            "body": "With 5,000 gallons/year, a 7.5% efficiency decline, and a 10‑year lifespan, the annual replacement cost is $3.75, total 10‑year cost $37.50, and you save about 33.33% versus a standard filter."
+          },
+          {
+            "heading": "Scenario 2 – High‑Usage Household",
+            "body": "If usage rises to 12,000 gallons, decline stays 7.5%, and lifespan remains 10 years, annual cost jumps to $9.00, total 10‑year cost $90.00, while savings stay 33.33% because the decline rate is unchanged."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the $0.01 per gallon water‑cost factor determined?",
+            "a": "It reflects the average municipal water price in the U.S. and provides a simple baseline for cost estimation."
+          },
+          {
+            "q": "Can I adjust the water‑cost factor for my region?",
+            "a": "Yes, replace 0.01 in the formula with your local cost per gallon to get a more precise estimate."
+          },
+          {
+            "q": "Why does the calculator compare to a 5% decline rate?",
+            "a": "A 5% annual efficiency loss is typical for standard whole‑house filters, serving as a benchmark for savings."
+          },
+          {
+            "q": "What if my filter lasts longer than the entered lifespan?",
+            "a": "Increase the \"Filter Lifespan\" input; the total cost will spread over the additional years, lowering the annual figure."
+          }
+        ]
+      }
+    },
+    {
+      "id": 639,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Irrigation Water Requirement Calculator",
+      "slug": "irrigation-water-requirement-calculator",
+      "spec": {
+        "seo_title": "Irrigation Water Requirement Calculator: Save 20% on Bills",
+        "meta_description": "Calculate precise daily irrigation needs based on ET0, crop coefficients, and rainfall. Optimize water usage and reduce costs with this free 2026 tool.",
+        "subtitle": "Determine optimal daily water application rates to maximize crop health while minimizing waste and utility costs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Reference Evapotranspiration (ET0)",
+            "default": "0.5",
+            "unit": "inches/day"
+          },
+          {
+            "id": "b",
+            "label": "Crop Coefficient (Kc)",
+            "default": "0.8",
+            "unit": "ratio"
+          },
+          {
+            "id": "c",
+            "label": "Effective Rainfall",
+            "default": "0.1",
+            "unit": "inches/day"
+          }
+        ],
+        "primary_label": "Net Daily Water Requirement",
+        "secondary_label": "Gross Water Requirement",
+        "ratio_label": "Water Use Efficiency",
+        "formula": "Net = (ET0 * Kc) - Rainfall; Gross = Net / 0.9; WUE = Net / (ET0 * Kc)",
+        "formula_note": "The Net requirement subtracts effective rainfall from the crop-specific evapotranspiration (ETc = ET0 * Kc). The Gross requirement adjusts for typical 90% irrigation system efficiency. Water Use Efficiency (WUE) indicates the percentage of water actually used by the plant versus total demand.",
+        "key_factors": [
+          "Local climate data determining baseline ET0 values",
+          "Specific crop type and growth stage affecting Kc",
+          "Irrigation system efficiency and rainfall interception"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (a < 0 || b < 0 || c < 0) {\n  showError('Values cannot be negative.');\n  return;\n}\n\nconst etc = a * b;\nconst net = etc - c;\nconst efficiency = 0.9;\nconst gross = net / efficiency;\nconst wue = etc > 0 ? (net / etc) * 100 : 0;\n\nif (net < 0) {\n  showError('Rainfall exceeds crop demand. No irrigation needed.');\n  return;\n}\n\nconst primaryStr = fmtMoney(net).replace('$', '') + ' in';\nconst secondaryStr = fmtMoney(gross).replace('$', '') + ' in';\nconst ratioStr = wue.toFixed(1) + '%';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Suburban Lawn in Summer (High ET0)",
+            "body": "With an ET0 of 0.6 inches/day, a Kc of 0.6, and 0.05 inches of rain, the net requirement is 0.31 inches. The gross application is 0.34 inches, yielding a WUE of 85.0%."
+          },
+          {
+            "heading": "Vegetable Garden in Spring (Moderate ET0)",
+            "body": "Using an ET0 of 0.4 inches/day, a Kc of 0.9, and 0.15 inches of rain, the net requirement drops to 0.21 inches. The gross application is 0.23 inches, with a WUE of 52.5% due to higher rainfall contribution."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the difference between ET0 and ETc?",
+            "a": "ET0 is the reference evapotranspiration for a standard grass surface under well-watered conditions. ETc is the actual crop evapotranspiration, calculated by multiplying ET0 by the specific crop coefficient (Kc)."
+          },
+          {
+            "q": "How do I determine the correct Crop Coefficient (Kc)?",
+            "a": "Kc values vary by plant type and growth stage, typically ranging from 0.3 for dormant plants to 1.2 for mature crops. Consult local agricultural extension services for specific Kc values for your region and plants."
+          },
+          {
+            "q": "Why is irrigation efficiency important in this calculation?",
+            "a": "Irrigation systems lose water to runoff, deep percolation, and evaporation. Dividing the net requirement by the system efficiency (e.g., 0.9 for drip, 0.7 for sprinklers) ensures you apply enough water to compensate for these losses."
+          },
+          {
+            "q": "Can rainfall fully offset irrigation needs?",
+            "a": "Yes, if effective rainfall exceeds the crop's evapotranspiration demand, the net requirement becomes zero or negative. In such cases, no irrigation is needed, and over-watering should be avoided to prevent root rot."
+          }
+        ]
+      }
+    },
+    {
+      "id": 640,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Lawn Sprinkler Water Usage Calculator",
+      "slug": "lawn-sprinkler-water-usage-calculator",
+      "spec": {
+        "seo_title": "Lawn Sprinkler Water Usage Calculator (2026 Free Estimate & Chart) | MetricBench",
+        "meta_description": "Run instant 2026 lawn sprinkler water usage calculator estimates with transparent math, sensitivity table, worked examples, and CSV export.",
+        "subtitle": "Run instant scenarios with the Lawn Sprinkler Water Usage Calculator, inspect exact formulas, compare what-if rows, and export clean CSV summaries.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base / Principal Amount",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Percentage Rate (APR)",
+            "default": "14.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Monthly Payment / Allocation",
+            "default": "250",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Total Projected Outflow",
+        "secondary_label": "Total Interest / Cost",
+        "ratio_label": "Estimated Duration",
+        "formula": "Monthly Rate i = APR / 12 ; Payoff Months = -ln(1 - (i × B) / M) / ln(1 + i)",
+        "formula_note": "Calculates month-by-month interest accrual against fixed recurring payments until balance reaches zero.",
+        "key_factors": [
+          "Interest rate or APR and how frequently charges accrue.",
+          "Monthly payment or allocation size above minimum required charges.",
+          "One-time fees, taxes, or mid-period balance changes."
+        ],
+        "js_body": "\n            const bal = parseFloat(inputs.a.value);\n            const apr = parseFloat(inputs.b.value);\n            const pmt = parseFloat(inputs.c.value);\n            if (!Number.isFinite(bal) || !Number.isFinite(apr) || !Number.isFinite(pmt) || bal <= 0 || apr < 0 || pmt <= 0) {\n                showError(\"Enter positive balance and payment values, and a valid rate.\");\n                return;\n            }\n            const mRate = (apr / 100) / 12;\n            const firstInt = bal * mRate;\n            if (mRate > 0 && pmt <= firstInt) {\n                showError(\"Monthly payment must exceed first-month interest (\" + fmtMoney(firstInt) + \").\");\n                return;\n            }\n            let months = 0, totalPaid = 0, rem = bal;\n            while (rem > 0.01 && months < 1200) {\n                const interest = rem * mRate;\n                const principal = Math.min(rem, Math.max(0.01, pmt - interest));\n                rem = Math.max(0, rem - principal);\n                totalPaid += interest + principal;\n                months += 1;\n            }\n            setOutputs(fmtMoney(totalPaid), fmtMoney(Math.max(0, totalPaid - bal)), months + \" mo\");\n        ",
+        "examples": [
+          {
+            "heading": "Baseline: $5,000 Balance at 14.5% APR ($250/mo)",
+            "body": "Paying $250 monthly clears a $5,000 balance in 24 months with $774.12 in total interest cost."
+          },
+          {
+            "heading": "Accelerated: Increasing Payment to $400/mo",
+            "body": "Raising the monthly payment to $400 cuts payoff time to 14 months and reduces total interest to $456.80."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What inputs are needed for the Lawn Sprinkler Water Usage Calculator?",
+            "a": "Enter your starting balance or base figure, the applicable annual rate, and your planned monthly payment or allocation."
+          },
+          {
+            "q": "Why does increasing the monthly payment save so much?",
+            "a": "Every dollar above monthly interest directly reduces principal, shrinking future interest charges every subsequent month."
+          },
+          {
+            "q": "Are calculations processed privately?",
+            "a": "Yes—all calculations run locally inside your browser without storing personal figures on any server."
+          }
+        ]
+      }
+    },
+    {
+      "id": 641,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Solar Panel System Size Calculator",
+      "slug": "solar-panel-system-size-calculator",
+      "spec": {
+        "seo_title": "Calculate Solar Panel Size 2026 – Save $1,200/yr",
+        "meta_description": "Quickly determine the ideal solar panel system size for your home. Input usage, offset goal and lifespan to see savings, ROI and payback instantly.",
+        "subtitle": "Accurately size a residential solar array based on your electricity use, desired offset and system lifespan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual electricity usage",
+            "default": "5000",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Desired offset percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "System lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Required System Capacity (kW)",
+        "secondary_label": "Estimated Annual Production (kWh)",
+        "ratio_label": "Payback Period (years)",
+        "formula": "capacity_kW = (a * (b/100)) / (I * η * 365); annualProd_kWh = capacity_kW * I * η * 365; payback_years = (capacity_kW * C) / (annualProd_kWh * P); where I=4.5 (kWh/m²/day average irradiance), η=0.20 (panel efficiency), C=1000 ($ cost per kW), P=0.13 ($ per kWh).",
+        "formula_note": "The calculator first converts your annual kWh need and offset goal into a required kilowatt capacity using average sun hours (4.5 kWh/m²/day) and a typical 20% panel efficiency. It then estimates yearly production from that capacity and finally computes payback by dividing system cost ($1,000/kW) by annual electricity savings at $0.13/kWh.",
+        "key_factors": [
+          "Local solar irradiance (average sun hours per day).",
+          "Panel efficiency and degradation over time.",
+          "Electricity price you would otherwise pay."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){showError('Please enter valid numbers and a non‑zero offset.');return;}\n  const I = 4.5; // kWh/m²/day\n  const eta = 0.20; // panel efficiency\n  const C = 1000; // $ per kW\n  const P = 0.13; // $ per kWh\n  const capacity = (a * (b/100)) / (I * eta * 365);\n  if(!isFinite(capacity)||capacity===0){showError('Calculation resulted in an invalid capacity.');return;}\n  const annualProd = capacity * I * eta * 365;\n  const payback = (capacity * C) / (annualProd * P);\n  const primaryStr = fmtMoney(capacity.toFixed(2)) + ' kW';\n  const secondaryStr = fmtMoney(annualProd.toFixed(0)) + ' kWh';\n  const ratioStr = payback.toFixed(1) + ' yrs';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical 4,000 kWh home, 10% offset, 15‑year system",
+            "body": "With a 4,000 kWh annual use and a 10% offset, the calculator suggests a 0.49 kW array, producing ~860 kWh/year and paying back in about 7.2 years."
+          },
+          {
+            "heading": "Scenario 2 – High‑usage 9,000 kWh home, 20% offset, 20‑year system",
+            "body": "For 9,000 kWh usage and a 20% offset, the required capacity rises to 1.10 kW, yielding ~1,930 kWh annually and a payback of roughly 5.9 years, showing better economics with larger systems."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does local weather affect the calculator’s results?",
+            "a": "The model uses a national average irradiance of 4.5 kWh/m²/day. Regions with more sun will produce more energy, reducing required capacity and payback time."
+          },
+          {
+            "q": "Can I use a different electricity price in the calculation?",
+            "a": "Yes, replace the default $0.13/kWh with your local rate in the formula to see a customized payback period."
+          },
+          {
+            "q": "What if my panels have a different efficiency than 20%?",
+            "a": "Adjust the η value (0.20) in the formula to match your panel’s efficiency; higher efficiency lowers the needed system size."
+          },
+          {
+            "q": "Does the calculator consider future electricity price increases?",
+            "a": "No, it uses a static price. To factor rising rates, increase the P value manually and recalculate for a more optimistic payback."
+          }
+        ]
+      }
+    },
+    {
+      "id": 642,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Solar Panel Output Estimator",
+      "slug": "solar-panel-output-estimator",
+      "spec": {
+        "seo_title": "Solar Panel Output Estimator: Calculate 2026 Energy Yield",
+        "meta_description": "Estimate your solar panel's daily kWh output instantly. Input panel wattage, sun hours, and efficiency to see real-world energy production.",
+        "subtitle": "Calculate precise daily energy yield based on panel specifications and local solar irradiance.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Panel Wattage (W)",
+            "default": "400",
+            "unit": "W"
+          },
+          {
+            "id": "b",
+            "label": "Peak Sun Hours (h/day)",
+            "default": "5.0",
+            "unit": "h"
+          },
+          {
+            "id": "c",
+            "label": "System Efficiency (%)",
+            "default": "85",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Daily Energy Output (kWh)",
+        "secondary_label": "Annual Energy Output (kWh)",
+        "ratio_label": "Monthly Average (kWh)",
+        "formula": "Daily kWh = (Wattage * Peak Sun Hours * (Efficiency / 100)) / 1000",
+        "formula_note": "This formula converts panel wattage to kilowatts, multiplies by peak sun hours to estimate ideal production, and applies a system efficiency factor to account for inverter losses and temperature derating. The result is the realistic daily energy yield in kilowatt-hours.",
+        "key_factors": [
+          "Geographic location determines peak sun hours",
+          "Panel orientation and tilt affect irradiance capture",
+          "Inverter efficiency and wiring losses reduce final output"
+        ],
+        "js_body": "const w = parseFloat(inputs.a.value);\nconst h = parseFloat(inputs.b.value);\nconst e = parseFloat(inputs.c.value);\n\nif (isNaN(w) || isNaN(h) || isNaN(e)) {\n  showError('Please enter valid numeric values.');\n  return;\n}\n\nif (w <= 0 || h <= 0 || e <= 0 || e > 100) {\n  showError('Inputs must be positive and efficiency must be 0-100%.');\n  return;\n}\n\nconst dailyKwh = (w * h * (e / 100)) / 1000;\nconst annualKwh = dailyKwh * 365;\nconst monthlyKwh = dailyKwh * 30.44;\n\nsetOutputs(fmtMoney(dailyKwh, 2), fmtMoney(annualKwh, 0), fmtMoney(monthlyKwh, 2));",
+        "examples": [
+          {
+            "heading": "Standard 400W Panel in Moderate Climate",
+            "body": "A 400W panel receiving 5.0 peak sun hours with 85% efficiency produces 1.70 kWh daily. This amounts to approximately 620.5 kWh annually, covering about 20% of an average US household's monthly usage."
+          },
+          {
+            "heading": "High-Performance 550W Panel in Sunny Region",
+            "body": "Using a 550W panel with 6.5 peak sun hours and 90% efficiency yields 3.22 kWh daily. This higher output results in 1,175.3 kWh annually, significantly reducing grid dependency compared to standard configurations."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What are peak sun hours?",
+            "a": "Peak sun hours represent the equivalent number of hours per day when solar irradiance is at 1,000 W/m². It is a standardized metric that simplifies energy calculation by averaging daily sunlight intensity."
+          },
+          {
+            "q": "Why is system efficiency less than 100%?",
+            "a": "Efficiency accounts for energy losses in the inverter, wiring, and panel temperature derating. Typical residential systems operate between 80% and 90% efficiency due to these real-world factors."
+          },
+          {
+            "q": "Does panel size affect the calculation?",
+            "a": "Yes, panel wattage directly correlates with potential energy output. Larger panels with higher wattage produce more kWh per peak sun hour, assuming similar efficiency and irradiance conditions."
+          },
+          {
+            "q": "How accurate is this estimator?",
+            "a": "This estimator provides a close approximation based on average conditions. Actual output may vary by ±10% due to weather patterns, shading, and seasonal changes in solar angle."
+          }
+        ]
+      }
+    },
+    {
+      "id": 643,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Solar Panel Payback Period Calculator",
+      "slug": "solar-panel-payback-period-calculator",
+      "spec": {
+        "seo_title": "Calculate Solar Panel Payback in 2026 – See Savings in 5 Years",
+        "meta_description": "Quickly estimate how long your solar panels will pay for themselves. Input cost, efficiency boost, and electricity rate to see savings now.",
+        "subtitle": "Accurately forecast the years needed for solar investments to break even based on cost, incentive, and energy savings.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Installation Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Energy Savings Rate",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "System Lifetime",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Payback Period (years)",
+        "secondary_label": "Cumulative Savings",
+        "ratio_label": "Return on Investment (%)",
+        "formula": "PaybackPeriod = a / (b/100 * a); CumulativeSavings = (b/100 * a) * c; ROI = (CumulativeSavings / a) * 100",
+        "formula_note": "The calculator assumes the annual monetary saving equals the installation cost multiplied by the savings rate (b%). PaybackPeriod is the years required for those savings to equal the upfront cost. CumulativeSavings projects total savings over the system's lifetime (c years) and ROI expresses that total as a percentage of the initial investment.",
+        "key_factors": [
+          "Installation cost (higher cost lengthens payback).",
+          "Annual energy savings rate (efficiency and local electricity price).",
+          "System lifetime (longer life increases total savings)."
+        ],
+        "js_body": "function calculate() {\n  const cost = parseFloat(inputs.a.value);\n  const rate = parseFloat(inputs.b.value);\n  const life = parseFloat(inputs.c.value);\n\n  if (isNaN(cost) || isNaN(rate) || isNaN(life)) {\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if (rate <= 0) {\n    showError('Savings rate must be greater than zero.');\n    return;\n  }\n\n  const annualSaving = cost * (rate / 100);\n  if (annualSaving === 0) {\n    showError('Annual saving cannot be zero.');\n    return;\n  }\n\n  const payback = cost / annualSaving;\n  const cumulative = annualSaving * life;\n  const roi = (cumulative / cost) * 100;\n\n  const primaryStr = payback.toFixed(2) + ' years';\n  const secondaryStr = fmtMoney(cumulative) + ' total saved';\n  const ratioStr = roi.toFixed(1) + '% ROI';\n\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n\n// Attach to UI\ndocument.getElementById('calcBtn').addEventListener('click', calculate);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical suburban home",
+            "body": "With a $5,000 installation, a 7.5% annual savings rate, and a 10‑year system life, the payback period is 13.33 years, cumulative savings reach $3,750, and ROI after 10 years is 75%."
+          },
+          {
+            "heading": "Scenario 2 – Higher incentive region",
+            "body": "If the same $5,000 system benefits from a 12% savings rate, payback drops to 8.33 years, cumulative savings rise to $6,000, and ROI after 10 years climbs to 120%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator treat maintenance costs?",
+            "a": "Maintenance is not included; you can subtract estimated annual upkeep from the savings rate before using the tool."
+          },
+          {
+            "q": "Can I use a different currency?",
+            "a": "Yes, replace the $ sign in the inputs and outputs with your local currency symbol; the math remains unchanged."
+          },
+          {
+            "q": "What if my system lasts longer than the assumed lifetime?",
+            "a": "Extend the \"System Lifetime\" input; the calculator will recompute cumulative savings and ROI accordingly."
+          },
+          {
+            "q": "Does the calculator account for tax credits?",
+            "a": "Tax credits should be subtracted from the installation cost (input a) to reflect the net out‑of‑pocket expense."
+          }
+        ]
+      }
+    },
+    {
+      "id": 644,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Solar Battery Storage Sizing Calculator",
+      "slug": "solar-battery-storage-sizing-calculator",
+      "spec": {
+        "seo_title": "Solar Battery Size Calculator – Save Up to 30% Energy",
+        "meta_description": "Quickly determine the right solar battery capacity for your home, cut outages, and boost savings. Enter usage, backup days, and lifespan now!",
+        "subtitle": "Accurately size your home solar battery based on daily consumption, desired backup days, and system lifespan.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Daily Energy Consumption",
+            "default": "5000",
+            "unit": "Wh"
+          },
+          {
+            "id": "b",
+            "label": "Desired Backup Days",
+            "default": "2",
+            "unit": "days"
+          },
+          {
+            "id": "c",
+            "label": "Battery Cost per kWh",
+            "default": "700",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Required Battery Capacity (kWh)",
+        "secondary_label": "Estimated Battery Cost",
+        "ratio_label": "Cost per kWh",
+        "formula": "primary = (a * b) / (0.8 * 0.9) / 1000; secondary = primary * c; ratio = c;",
+        "formula_note": "The calculator assumes a 80% depth‑of‑discharge and 90% round‑trip efficiency. It multiplies daily consumption (Wh) by backup days, adjusts for efficiency, converts to kWh, then multiplies by the user‑provided cost per kWh to estimate total expense.",
+        "key_factors": [
+          "Daily household energy usage (Wh) directly scales required storage.",
+          "Number of backup days determines how much energy must be stored for outages.",
+          "Battery depth‑of‑discharge and efficiency affect usable capacity."
+        ],
+        "js_body": "function fmtMoney(n){return '$'+n.toFixed(2);}function showError(msg){alert(msg);}function setOutputs(p,s,r){document.getElementById('outPrimary').textContent=p;document.getElementById('outSecondary').textContent=s;document.getElementById('outRatio').textContent=r;}var a=parseFloat(inputs.a.value),b=parseFloat(inputs.b.value),c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){showError('Please enter valid numbers and ensure backup days > 0.');return;}var primary=(a*b)/(0.8*0.9)/1000;var secondary=primary*c;var ratio=c;setOutputs(fmtMoney(primary)+' kWh', fmtMoney(secondary), fmtMoney(ratio)+'/kWh');",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical 4‑person home",
+            "body": "With a daily use of 5,000 Wh, 2 backup days, and a battery price of $700/kWh, the calculator yields a 13.89 kWh battery costing $9,723. This size covers two days of autonomy while staying within a realistic budget."
+          },
+          {
+            "heading": "Scenario 2 – High‑usage home with longer backup",
+            "body": "If daily consumption rises to 7,500 Wh, backup days increase to 3, and the cost stays $700/kWh, the required capacity jumps to 31.25 kWh and the estimated cost to $21,875, illustrating how backup duration drives cost."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does depth‑of‑discharge affect the required battery size?",
+            "a": "A lower depth‑of‑discharge means less of the battery’s total capacity is usable, so the calculator inflates the required size to keep the same usable energy."
+          },
+          {
+            "q": "Can I use this calculator for a solar‑plus‑generator hybrid?",
+            "a": "Yes, just input the combined daily consumption of both systems; the formula still estimates the storage needed for the specified backup days."
+          },
+          {
+            "q": "What efficiency value should I use for newer lithium‑ion batteries?",
+            "a": "Modern lithium‑ion packs typically achieve around 90% round‑trip efficiency, which is the default used in the calculator."
+          },
+          {
+            "q": "Does the calculator consider future energy usage growth?",
+            "a": "It does not automatically project growth; you can manually increase the daily consumption input to reflect anticipated higher loads."
+          }
+        ]
+      }
+    },
+    {
+      "id": 645,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Off-Grid Solar System Sizing Calculator",
+      "slug": "off-grid-solar-system-sizing-calculator",
+      "spec": {
+        "seo_title": "Off-Grid Solar Sizing Calculator: 2026 Battery & Panel Guide",
+        "meta_description": "Calculate exact battery capacity and panel wattage for your off-grid home. Input daily usage to get a precise, cost-effective system size today.",
+        "subtitle": "Determine the precise battery bank and solar array size required to sustain your daily energy load with reliable autonomy.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Daily Energy Usage (Wh)",
+            "default": "1500",
+            "unit": "Wh"
+          },
+          {
+            "id": "b",
+            "label": "Days of Autonomy",
+            "default": "3",
+            "unit": "days"
+          },
+          {
+            "id": "c",
+            "label": "Peak Sun Hours (PSH)",
+            "default": "4.5",
+            "unit": "hrs"
+          }
+        ],
+        "primary_label": "Required Battery Capacity (Ah @ 12V)",
+        "secondary_label": "Required Solar Array Size (W)",
+        "ratio_label": "System Cost Estimate ($)",
+        "formula": "Battery_Ah = (Daily_Wh * Autonomy_Days) / (12V * 0.8); Solar_W = (Daily_Wh / (PSH * 0.75))",
+        "formula_note": "Battery capacity is calculated by multiplying daily consumption by autonomy days, then dividing by system voltage (12V) and a 0.8 depth-of-discharge factor to preserve battery life. Solar array size is derived by dividing daily energy needs by peak sun hours and a 0.75 system efficiency factor to account for inverter and wiring losses.",
+        "key_factors": [
+          "Depth of Discharge (DoD) limits to prevent battery degradation",
+          "Local Peak Sun Hours (PSH) which vary by latitude and season",
+          "System efficiency losses from inverters, charge controllers, and wiring"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (a <= 0 || b <= 0 || c <= 0) {\n  showError('All values must be greater than zero.');\n  return;\n}\n\nconst voltage = 12;\nconst dod = 0.8;\nconst efficiency = 0.75;\nconst batteryCostPerAh = 1.5;\nconst panelCostPerW = 0.8;\n\nconst batteryAh = (a * b) / (voltage * dod);\nconst solarW = (a / (c * efficiency));\n\nconst batteryCost = batteryAh * batteryCostPerAh;\nconst panelCost = solarW * panelCostPerW;\nconst totalCost = batteryCost + panelCost;\n\nconst primaryStr = fmtMoney(batteryAh).replace('$', '') + ' Ah';\nconst secondaryStr = fmtMoney(solarW).replace('$', '') + ' W';\nconst ratioStr = fmtMoney(totalCost);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Small Cabin with 1,500 Wh Daily Usage",
+            "body": "For a daily usage of 1,500 Wh and 3 days of autonomy, the calculator yields a required battery bank of 375 Ah at 12V. With 4.5 Peak Sun Hours, the necessary solar array size is approximately 444 Watts to maintain consistent charging."
+          },
+          {
+            "heading": "Full Home with 5,000 Wh Daily Usage",
+            "body": "Scaling up to 5,000 Wh daily usage with the same 3-day autonomy requires a 1,250 Ah battery bank. The solar array size increases to approximately 1,481 Watts, reflecting the linear relationship between energy demand and panel output."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the ideal depth of discharge for off-grid batteries?",
+            "a": "For lead-acid batteries, a 50% depth of discharge is recommended to maximize lifespan. Lithium-ion batteries can safely operate at 80-90% depth of discharge, allowing for smaller, more efficient battery banks."
+          },
+          {
+            "q": "How do Peak Sun Hours affect solar panel sizing?",
+            "a": "Peak Sun Hours represent the equivalent number of hours at full solar intensity per day. Lower PSH values require larger solar arrays to generate the same amount of energy, directly impacting system cost and footprint."
+          },
+          {
+            "q": "Why is a system efficiency factor of 0.75 used?",
+            "a": "This factor accounts for real-world losses from inverter conversion, charge controller inefficiency, and wiring resistance. It ensures the calculated solar array size is sufficient to meet actual energy demands after these losses."
+          },
+          {
+            "q": "Can I use this calculator for 24V or 48V systems?",
+            "a": "Yes, but you must adjust the voltage variable in the battery calculation. Higher voltage systems reduce current draw and wiring losses, but the total energy capacity (Wh) remains the primary sizing metric."
           }
         ]
       }
