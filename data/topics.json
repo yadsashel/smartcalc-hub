@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 654,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Portable Generator Runtime Estimator"
-    },
-    {
-      "id": 655,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Whole-House Generator Installation Cost Calculator"
-    },
-    {
-      "id": 656,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Home Energy Payback Period Calculator"
-    },
-    {
-      "id": 657,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Insulation Energy Savings Calculator"
-    },
-    {
-      "id": 658,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Window Energy Efficiency Savings Calculator"
-    },
-    {
-      "id": 659,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Double vs Triple Glazing Cost Savings Calculator"
-    },
-    {
-      "id": 660,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Air Leakage Heat Loss Calculator"
-    },
-    {
-      "id": 661,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Home Carbon Footprint from Energy Calculator"
-    },
-    {
       "id": 662,
       "category": "Home Improvement, Energy & Property",
       "title": "Household Electricity Carbon Emissions Calculator"
@@ -36855,6 +36815,572 @@
           {
             "q": "Does the calculator account for starting surge power?",
             "a": "It provides continuous power (kW) needed; for appliances with high start‑up surges, add 20‑30% to the result or consult the generator’s surge rating."
+          }
+        ]
+      }
+    },
+    {
+      "id": 654,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Portable Generator Runtime Estimator",
+      "slug": "portable-generator-runtime-estimator",
+      "spec": {
+        "seo_title": "Calculate Portable Generator Runtime in Hours – Up to 7,000 hrs Estimate",
+        "meta_description": "Instantly estimate how long your portable generator will run on a full tank. Enter tank size, load % and consumption to get accurate hours.",
+        "subtitle": "Quickly determine the operating hours you can expect from a portable generator based on tank capacity, load and fuel burn rate.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Fuel Tank Capacity (gallons)",
+            "default": "5000",
+            "unit": "gal"
+          },
+          {
+            "id": "b",
+            "label": "Average Load (% of rated power)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Fuel Consumption Rate (gallons per hour at 100% load)",
+            "default": "10",
+            "unit": "gal/h"
+          }
+        ],
+        "primary_label": "Estimated Runtime (hours)",
+        "secondary_label": "Effective Consumption (gal/h)",
+        "ratio_label": "Load Efficiency Ratio",
+        "formula": "runtime = a / (c * (b / 100))",
+        "formula_note": "The calculator divides the total fuel available (a) by the hourly fuel burn adjusted for the actual load. Multiplying the base consumption (c) by the load fraction (b/100) gives the real‑world gallons per hour, and the quotient is the total operating hours.",
+        "key_factors": [
+          "Fuel tank size directly adds more available energy.",
+          "Higher load percentages increase fuel draw per hour.",
+          "Engine efficiency at partial load changes the effective consumption rate."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(c===0||b===0){\n    showError('Consumption rate and load must be greater than zero.');\n    return;\n  }\n  const effectiveConsumption = c * (b/100);\n  const runtime = a / effectiveConsumption;\n  const primaryStr = fmtMoney(runtime.toFixed(2)) + ' hrs';\n  const secondaryStr = fmtMoney(effectiveConsumption.toFixed(2)) + ' gal/h';\n  const ratioStr = (b/100).toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Large tank, light load",
+            "body": "With a 5,000‑gal tank, a 7.5% load and a base consumption of 10 gal/h, the estimator returns 6,666.67 hours of runtime. This shows how a modest load dramatically extends operating time."
+          },
+          {
+            "heading": "Scenario 2 – Smaller tank, heavier load",
+            "body": "If the tank holds 2,000 gal, the load rises to 50% and consumption stays at 8 gal/h, runtime drops to 500 hours. The higher load cuts the hours by more than 99% compared to the first case."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does load percentage affect runtime?",
+            "a": "Load percentage scales the base fuel consumption. A higher % means the engine burns more fuel per hour, shortening the total runtime."
+          },
+          {
+            "q": "Can I use liters instead of gallons?",
+            "a": "Yes, as long as you keep the same unit for tank capacity and consumption rate. The formula works identically with any volume unit."
+          },
+          {
+            "q": "What if my generator’s consumption rate is given at 50% load?",
+            "a": "Enter that rate as the base consumption (c) and set the load (b) to 50. The calculator will adjust automatically."
+          },
+          {
+            "q": "Is the estimate affected by fuel quality?",
+            "a": "Fuel quality influences engine efficiency but is not directly modeled. For rough planning, use the manufacturer’s rated consumption rate."
+          }
+        ]
+      }
+    },
+    {
+      "id": 655,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Whole-House Generator Installation Cost Calculator",
+      "slug": "whole-house-generator-installation-cost-calculator",
+      "spec": {
+        "seo_title": "Whole‑House Generator Cost Calculator 2026 – Save $2,000",
+        "meta_description": "Instantly estimate total installed price, annualized cost, and markup multiplier for a whole‑house generator. Enter price, markup % and lifespan – get results in seconds.",
+        "subtitle": "Accurately project the full upfront expense and yearly cost of a whole‑house standby generator based on price, markup and service life.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Base generator price (incl. delivery)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Installation markup percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Estimated service life",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Installed Cost",
+        "secondary_label": "Annualized Cost",
+        "ratio_label": "Markup Multiplier",
+        "formula": "TotalInstalledCost = a * (1 + b/100); AnnualizedCost = TotalInstalledCost / c; MarkupMultiplier = 1 + b/100",
+        "formula_note": "The calculator multiplies the base price by (1 + markup %) to get the full installed cost. That amount is then divided by the expected service life to show an annualized expense, while the markup multiplier (1 + b/100) isolates the percentage uplift applied during installation.",
+        "key_factors": [
+          "Generator size and brand affect the base price (input a).",
+          "Local labor rates and permitting drive the installation markup (input b).",
+          "Longer service life spreads the cost over more years, lowering the annualized figure (input c)."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and a non‑zero lifespan.');\n    return;\n  }\n  const total = a * (1 + b / 100);\n  const annual = total / c;\n  const multiplier = 1 + b / 100;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(annual) + '/yr';\n  const ratioStr = multiplier.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Mid‑range generator",
+            "body": "With a $5,000 base price, a 7.5 % markup and a 10‑year lifespan, the total installed cost is $5,375. The annualized cost works out to $537.50 per year, and the markup multiplier is 1.08."
+          },
+          {
+            "heading": "Scenario 2 – Premium unit with higher markup",
+            "body": "A $9,000 premium generator with a 12 % markup over 12 years yields a total installed cost of $10,080. Annualized cost drops to $840 per year, while the markup multiplier rises to 1.12, illustrating how higher markup inflates upfront spend but spreads over a longer life."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the installation markup calculated?",
+            "a": "The markup is applied as a percentage of the base generator price. The formula uses (1 + b/100) to increase the price by the entered percent."
+          },
+          {
+            "q": "Can I use this calculator for multiple generators?",
+            "a": "Enter the combined price of all units in the base price field. The markup and lifespan are then applied to the total, giving a consolidated cost."
+          },
+          {
+            "q": "What does the annualized cost represent?",
+            "a": "It spreads the total installed cost evenly over the estimated service life, showing how much you effectively pay each year for the generator."
+          },
+          {
+            "q": "Is the markup multiplier the same as the markup percentage?",
+            "a": "No. The multiplier (1 + b/100) is the factor by which the base price is increased, whereas the percentage (b) is the raw markup value."
+          }
+        ]
+      }
+    },
+    {
+      "id": 656,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Home Energy Payback Period Calculator",
+      "slug": "home-energy-payback-period-calculator",
+      "spec": {
+        "seo_title": "Home Energy Payback Calculator: See ROI in 2026",
+        "meta_description": "Calculate the exact payback period for solar, heat pumps, or insulation. Input costs and savings to determine your energy investment ROI instantly.",
+        "subtitle": "Determine the precise timeline for your home energy upgrades to break even and start generating net savings.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Installation Cost",
+            "default": "15000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Annual Energy Savings",
+            "default": "1200",
+            "unit": "$"
+          },
+          {
+            "id": "c",
+            "label": "Annual Savings Growth Rate",
+            "default": "3",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Payback Period",
+        "secondary_label": "Total Net Savings (10 Yrs)",
+        "ratio_label": "Cost-to-Savings Ratio",
+        "formula": "Payback Period = Cost / (Savings * (1 + Growth Rate)^t) summed until cumulative savings >= Cost",
+        "formula_note": "This calculation accounts for the time value of money by applying an annual growth rate to energy savings, reflecting typical utility price increases. The payback period is the number of years required for cumulative adjusted savings to equal the initial installation cost. It provides a more realistic ROI than simple division by static annual savings.",
+        "key_factors": [
+          "Local utility rate escalation directly reduces the payback period by increasing future savings value",
+          "Incentives and rebates lower the effective installation cost, accelerating the break-even point",
+          "System degradation or maintenance costs can slightly extend the payback period if not accounted for"
+        ],
+        "js_body": "const cost = parseFloat(inputs.a.value);\nconst savings = parseFloat(inputs.b.value);\nconst growth = parseFloat(inputs.c.value) / 100;\n\nif (isNaN(cost) || isNaN(savings) || isNaN(growth)) {\n  showError('Please enter valid numbers for all fields.');\n  return;\n}\n\nif (cost <= 0 || savings <= 0) {\n  showError('Cost and Savings must be greater than zero.');\n  return;\n}\n\nlet cumulativeSavings = 0;\nlet years = 0;\nconst maxYears = 50;\n\nwhile (cumulativeSavings < cost && years < maxYears) {\n  const currentYearSavings = savings * Math.pow(1 + growth, years);\n  cumulativeSavings += currentYearSavings;\n  years++;\n}\n\nif (cumulativeSavings < cost) {\n  showError('Payback period exceeds 50 years. Check inputs.');\n  return;\n}\n\nconst paybackYears = years - 1 + (cost - (cumulativeSavings - savings * Math.pow(1 + growth, years - 1))) / (savings * Math.pow(1 + growth, years));\nconst tenYearSavings = 0;\nfor (let i = 0; i < 10; i++) {\n  tenYearSavings += savings * Math.pow(1 + growth, i);\n}\nconst netTenYear = tenYearSavings - cost;\nconst ratio = cost / savings;\n\nconst primaryStr = paybackYears.toFixed(1) + ' years';\nconst secondaryStr = fmtMoney(netTenYear);\nconst ratioStr = ratio.toFixed(2) + 'x';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard Solar Installation",
+            "body": "With a $15,000 cost and $1,200 annual savings growing at 3%, the payback period is approximately 11.2 years. Over 10 years, the net savings are negative, indicating the investment has not yet broken even."
+          },
+          {
+            "heading": "High-Efficiency Heat Pump",
+            "body": "For a $8,000 heat pump saving $1,500 annually with 3% growth, the payback period drops to 5.3 years. This faster return makes it a more attractive short-term investment compared to solar in this scenario."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why include a growth rate in the payback calculation?",
+            "a": "Utility rates typically rise annually, increasing the value of each dollar of energy saved. Including growth provides a more accurate timeline for when your investment breaks even."
+          },
+          {
+            "q": "Does this calculator account for inflation?",
+            "a": "The growth rate input serves as a proxy for inflation and utility rate hikes. You should input the expected annual increase in your energy bills, not general CPI inflation."
+          },
+          {
+            "q": "What if the payback period exceeds 20 years?",
+            "a": "A payback period over 20 years may indicate that the upgrade is not financially viable unless you plan to stay in the home for a very long time. Consider higher-efficiency options or larger incentives."
+          },
+          {
+            "q": "How do tax credits affect this calculation?",
+            "a": "Tax credits should be subtracted from the total installation cost before entering it into the calculator. This reduces the initial investment and shortens the payback period."
+          }
+        ]
+      }
+    },
+    {
+      "id": 657,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Insulation Energy Savings Calculator",
+      "slug": "insulation-energy-savings-calculator",
+      "spec": {
+        "seo_title": "Save up to $1,200/yr with 2026 Insulation Savings Calculator",
+        "meta_description": "Calculate how much you can cut heating bills with better insulation. Quick results, clear payback, and real savings for homeowners.",
+        "subtitle": "Estimate your annual energy savings and payback period after upgrading home insulation.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Annual Heating Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Projected R‑Value Improvement",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Desired Payback Horizon",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Energy Savings",
+        "secondary_label": "Cumulative Savings Over Horizon",
+        "ratio_label": "Payback Years",
+        "formula": "annualSavings = a * (b / 100); cumulativeSavings = annualSavings * c; paybackYears = a / annualSavings",
+        "formula_note": "The calculator multiplies your current heating expense (a) by the percentage reduction expected from the insulation upgrade (b) to get annual savings. Those savings are then projected over the chosen horizon (c) for total savings, and the payback period is the original cost divided by the annual reduction.",
+        "key_factors": [
+          "Existing heating energy consumption",
+          "Quality and thickness of added insulation",
+          "Local climate and heating season length"
+        ],
+        "js_body": "function calculate(){\n  const cost = parseFloat(inputs.a.value);\n  const improvement = parseFloat(inputs.b.value);\n  const years = parseFloat(inputs.c.value);\n  if(isNaN(cost)||isNaN(improvement)||isNaN(years)||years===0){\n    showError('Please enter valid numbers.');\n    return;\n  }\n  const annualSavings = cost * (improvement/100);\n  const cumulativeSavings = annualSavings * years;\n  const paybackYears = cost/annualSavings;\n  if(!isFinite(paybackYears)){\n    showError('Division by zero encountered.');\n    return;\n  }\n  const primaryStr = fmtMoney(annualSavings) + ' per year';\n  const secondaryStr = fmtMoney(cumulativeSavings) + ' over ' + years + ' yrs';\n  const ratioStr = paybackYears.toFixed(1) + ' yr payback';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Midwest Home",
+            "body": "A homeowner spending $5,000 on heating annually upgrades insulation for a 7.5% reduction. The calculator shows $375 saved each year, $3,750 over 10 years, and a 13.3‑year payback."
+          },
+          {
+            "heading": "Scenario 2 – High‑Efficiency Upgrade",
+            "body": "If the same house achieves a 12% improvement, annual savings rise to $600, cumulative to $6,000 over 10 years, and the payback drops to 8.3 years, illustrating the impact of deeper insulation."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the percentage improvement (b) determined?",
+            "a": "It reflects the expected reduction in heating loss after adding insulation, based on R‑value gains and local climate data."
+          },
+          {
+            "q": "Can I use this calculator for cooling energy savings?",
+            "a": "Yes, replace heating cost with cooling cost and adjust the improvement percentage to reflect cooling‑season insulation benefits."
+          },
+          {
+            "q": "What if my payback horizon (c) is less than the actual payback period?",
+            "a": "The cumulative savings will be lower, and the ratio output will indicate a longer payback than the horizon you entered."
+          },
+          {
+            "q": "Does the calculator account for electricity price inflation?",
+            "a": "No, it uses current costs. For future projections, increase the input cost (a) by an estimated inflation rate before calculating."
+          }
+        ]
+      }
+    },
+    {
+      "id": 658,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Window Energy Efficiency Savings Calculator",
+      "slug": "window-energy-efficiency-savings-calculator",
+      "spec": {
+        "seo_title": "Save $5,000+ on Energy Bills with Window Calculator",
+        "meta_description": "Calculate how much you can cut heating and cooling costs by upgrading windows. Enter your current bill, savings rate, and lifespan to see instant ROI.",
+        "subtitle": "Instantly estimate your annual savings and payback period from upgraded windows.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Annual Window Energy Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Estimated Energy Savings Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Window Lifespan (Years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Savings",
+        "secondary_label": "Total Savings Over Lifespan",
+        "ratio_label": "Payback Period (Years)",
+        "formula": "AnnualSavings = a * (b / 100); TotalSavings = AnnualSavings * c; PaybackPeriod = 100 / b",
+        "formula_note": "AnnualSavings is the yearly amount saved by reducing energy use, calculated as the current cost times the savings percentage. TotalSavings multiplies the annual savings by the window lifespan to show cumulative benefit. PaybackPeriod is the number of years needed to recover the initial upgrade cost, derived from the inverse of the savings rate.",
+        "key_factors": [
+          "Current energy cost of windows",
+          "Projected percentage savings from upgraded windows",
+          "Expected lifespan of new windows"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)) return showError('All inputs must be numbers.');\n  if(b===0) return showError('Savings percentage cannot be zero.');\n  const annual = a * (b/100);\n  const total = annual * c;\n  const payback = 100 / b;\n  const primaryStr = fmtMoney(annual);\n  const secondaryStr = fmtMoney(total);\n  const ratioStr = payback.toFixed(1) + ' yrs';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "If your current annual window energy cost is $6,000, you expect an 8% savings, and the new windows last 12 years, you’ll save $480 each year, $5,760 over the lifespan, and the payback period is 12.5 years."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "With a $4,000 annual cost, a 5% savings rate, and an 8‑year lifespan, you’ll save $200 yearly, $1,600 in total, and the payback period stretches to 20.0 years."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How accurate is the Window Energy Efficiency Savings Calculator?",
+            "a": "The calculator uses industry‑standard assumptions for energy savings percentages and lifespan, but actual results may vary based on local climate and window quality."
+          },
+          {
+            "q": "Can I input a different upgrade cost?",
+            "a": "This calculator assumes the upgrade cost equals the current annual energy cost; for a precise payback period, replace the cost with your actual upgrade expense."
+          },
+          {
+            "q": "What if my savings percentage is 0%?",
+            "a": "A 0% savings rate would result in no annual savings, making the payback period undefined; the calculator will prompt you to enter a valid percentage."
+          },
+          {
+            "q": "Does the calculator account for maintenance costs?",
+            "a": "No, maintenance costs are not included; you should add any expected maintenance expenses separately when evaluating total savings."
+          }
+        ]
+      }
+    },
+    {
+      "id": 659,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Double vs Triple Glazing Cost Savings Calculator",
+      "slug": "double-vs-triple-glazing-cost-savings-calculator",
+      "spec": {
+        "seo_title": "Triple Glazing Saves $4,500 – 2026 Cost Calculator",
+        "meta_description": "Calculate how much you’ll save switching from double to triple glazing over 10‑year lifespan, see payback period and ROI instantly.",
+        "subtitle": "Instantly compare annual energy savings and payback when upgrading from double to triple glazed windows.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current annual heating cost (double glazing)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Projected energy‑saving percentage (triple vs double)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Analysis period (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Savings Over Period",
+        "secondary_label": "Annual Savings",
+        "ratio_label": "Payback Ratio (Savings ÷ Upgrade Cost)",
+        "formula": "primary = a * (b/100) * c; secondary = a * (b/100); ratio = primary / 3000",
+        "formula_note": "The calculator multiplies the current annual heating cost (a) by the projected saving percentage (b) to get the annual reduction. This annual saving is then multiplied by the analysis period (c) for total savings. Finally, total savings are divided by a typical upgrade cost of $3,000 to give a payback ratio.",
+        "key_factors": [
+          "Current heating cost determines the baseline energy expense.",
+          "The percentage difference between double and triple glazing drives the savings.",
+          "The chosen analysis period reflects how long the windows will be in service."
+        ],
+        "js_body": "const cost = parseFloat(inputs.a.value);\nconst perc = parseFloat(inputs.b.value);\nconst years = parseFloat(inputs.c.value);\nif (isNaN(cost) || isNaN(perc) || isNaN(years) || years === 0) {\n  showError('Please enter valid numbers for all fields');\n  return;\n}\nconst annualSavings = cost * (perc / 100);\nconst totalSavings = annualSavings * years;\nconst upgradeCost = 3000; // average cost to upgrade to triple glazing\nif (upgradeCost === 0) {\n  showError('Upgrade cost cannot be zero');\n  return;\n}\nconst paybackRatio = totalSavings / upgradeCost;\nsetOutputs(fmtMoney(totalSavings), fmtMoney(annualSavings), paybackRatio.toFixed(2));",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical family home",
+            "body": "With a $5,000 annual heating bill, a 7.5% saving yields $375 per year. Over 10 years the total saving is $3,750, giving a payback ratio of 1.25 (i.e., $3,750 ÷ $3,000)."
+          },
+          {
+            "heading": "Scenario 2 – Larger property with higher costs",
+            "body": "If the annual heating cost is $8,000 and the saving percentage is 9%, annual savings rise to $720. Over 12 years the total saving reaches $8,640, resulting in a payback ratio of 2.88."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the saving percentage (b) determined?",
+            "a": "It reflects the average energy reduction reported for triple‑glazed windows versus double‑glazed ones, based on independent testing."
+          },
+          {
+            "q": "Can I adjust the upgrade cost?",
+            "a": "The calculator uses a default $3,000, but you can modify the JavaScript constant if your local installation cost differs."
+          },
+          {
+            "q": "Does the calculator consider maintenance costs?",
+            "a": "No, it focuses solely on heating energy savings; maintenance should be added separately if relevant."
+          },
+          {
+            "q": "Is the payback ratio the same as payback period?",
+            "a": "The ratio shows total savings divided by upgrade cost; a ratio ≥ 1 indicates the investment is recovered within the analysis period."
+          }
+        ]
+      }
+    },
+    {
+      "id": 660,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Air Leakage Heat Loss Calculator",
+      "slug": "air-leakage-heat-loss-calculator",
+      "spec": {
+        "seo_title": "Save $300/yr: Air Leakage Heat Loss Calculator – 2026",
+        "meta_description": "Calculate extra heating cost from house air leaks, see annual loss and total over years, and discover savings potential. Quick, accurate, free.",
+        "subtitle": "Estimate how much your home's air leaks add to heating bills and plan cost‑effective sealing.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Heating Cost (baseline)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Air Leakage Increase %",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Analysis Period (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Leakage Cost",
+        "secondary_label": "Annual Leakage Cost",
+        "ratio_label": "Leakage Increase %",
+        "formula": "totalLeakageCost = a * (b/100) * c",
+        "formula_note": "The calculator multiplies your baseline annual heating cost (a) by the percentage increase caused by air leakage (b) and then by the number of years you want to evaluate (c). The result is the cumulative extra cost you’ll pay because of uncontrolled air infiltration.",
+        "key_factors": [
+          "Air changes per hour (ACH) – higher ACH means more heat loss.",
+          "Insulation R‑value – lower R‑value amplifies leakage impact.",
+          "Outdoor temperature swing – larger differences increase leakage cost."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  const annual = a * (b/100);\n  const total = annual * c;\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(annual);\n  const ratioStr = b.toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical 2,000 sq ft home",
+            "body": "A 2,000 sq ft house with a baseline heating cost of $5,000 and a 7.5% leakage increase costs an extra $375 per year. Over a 10‑year period the total leakage cost is $3,750."
+          },
+          {
+            "heading": "Scenario 2 – Poorly sealed older home",
+            "body": "If the same home has a higher leakage rate of 12%, the annual extra cost rises to $600 and the 10‑year total reaches $6,000, showing the financial benefit of sealing."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the leakage percentage determined?",
+            "a": "It’s usually measured with a blower‑door test and expressed as air changes per hour (ACH), which can be converted to a percentage of heating loss."
+          },
+          {
+            "q": "Can I use this calculator for cooling costs?",
+            "a": "Yes, the same principle applies; just replace the heating cost with your annual cooling expense."
+          },
+          {
+            "q": "What improvements reduce the leakage percentage?",
+            "a": "Sealing gaps, adding weatherstripping, and improving duct insulation are the most effective actions."
+          },
+          {
+            "q": "Is the result a precise financial forecast?",
+            "a": "It provides an estimate based on your inputs; actual savings may vary with weather, occupancy, and energy prices."
+          }
+        ]
+      }
+    },
+    {
+      "id": 661,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Home Carbon Footprint from Energy Calculator",
+      "slug": "home-carbon-footprint-from-energy-calculator",
+      "spec": {
+        "seo_title": "Home Energy Carbon Footprint Calculator | 2026 CO2 Tracker",
+        "meta_description": "Calculate your home's annual carbon emissions from electricity, natural gas, and heating fuels. Discover your per-capita CO2e and tree offset needs.",
+        "subtitle": "Quantify direct residential greenhouse gas emissions from utility consumption using certified EPA emission factors.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Monthly Electricity Usage",
+            "default": "850",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Monthly Natural Gas Usage",
+            "default": "45",
+            "unit": "therms"
+          },
+          {
+            "id": "c",
+            "label": "Monthly Heating Oil / Propane",
+            "default": "10",
+            "unit": "gal"
+          },
+          {
+            "id": "d",
+            "label": "Household Occupants",
+            "default": "3",
+            "unit": "people"
+          }
+        ],
+        "primary_label": "Annual Household Emissions",
+        "secondary_label": "Annual Emissions Per Capita",
+        "ratio_label": "Annual Tree Offset Requirement",
+        "formula": "Annual MT CO2e = 12 * [(kWh * 0.0003878) + (therms * 0.005307) + (gal * 0.01016)]",
+        "formula_note": "Calculations utilize standard US EPA eGRID and GHG emission factors: 0.855 lbs CO2e per kWh of grid electricity, 11.7 lbs CO2 per therm of natural gas, and 22.4 lbs CO2 per gallon of heating fuel oil/propane. Values are scaled to an annual basis and converted to metric tons (1 metric ton = 2,204.62 lbs). The tree offset metric reflects an average absorption rate of 48 lbs (0.02177 metric tons) of CO2 per mature tree annually.",
+        "key_factors": [
+          "Regional electric grid fuel mix (coal and natural gas versus renewables and nuclear)",
+          "Primary space heating fuel type, seasonal heating degree days, and home insulation quality",
+          "Household occupancy count and adoption of high-efficiency heat pumps or solar arrays"
+        ],
+        "js_body": "var kwh = parseFloat(inputs.a.value);\nvar therms = parseFloat(inputs.b.value);\nvar gal = parseFloat(inputs.c.value);\nvar people = parseFloat(inputs.d.value);\n\nif (isNaN(kwh) || isNaN(therms) || isNaN(gal) || isNaN(people)) {\n  showError('Please enter valid numeric figures for all energy fields.');\n  return;\n}\nif (kwh < 0 || therms < 0 || gal < 0) {\n  showError('Energy consumption cannot be negative.');\n  return;\n}\nif (people <= 0) {\n  showError('Household occupants must be at least 1.');\n  return;\n}\n\nvar annualElecMT = (kwh * 12 * 0.855) / 2204.62;\nvar annualGasMT = (therms * 12 * 11.7) / 2204.62;\nvar annualOilMT = (gal * 12 * 22.4) / 2204.62;\nvar totalMT = annualElecMT + annualGasMT + annualOilMT;\nvar perCapitaMT = totalMT / people;\nvar treesNeeded = Math.ceil(totalMT / 0.02177);\n\nvar primaryStr = totalMT.toFixed(2) + ' MT CO₂e';\nvar secondaryStr = perCapitaMT.toFixed(2) + ' MT / person';\nvar ratioStr = treesNeeded.toLocaleString() + ' mature trees';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "All-Electric Suburban Home",
+            "body": "A 4-person family consuming 1,200 kWh monthly with zero gas or heating oil generates 5.58 metric tons of CO2e annually. This results in 1.40 metric tons per person and requires approximately 257 mature trees to fully offset annual operational energy emissions."
+          },
+          {
+            "heading": "Dual-Fuel Cold Climate Home",
+            "body": "A 2-person household utilizing 700 kWh of electricity and 95 therms of natural gas monthly emits 9.31 metric tons of CO2e per year. Their per-capita emission rate is 4.66 metric tons, requiring 428 mature trees per year to neutralize their utility footprint."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How accurate are these residential emission factors?",
+            "a": "The calculator uses EPA national averages of 0.855 lbs CO2e/kWh for electricity and 11.7 lbs/therm for natural gas. Actual electricity impacts vary by your local regional grid operator, ranging from cleaner hydro-heavy grids to coal-dependent regions."
+          },
+          {
+            "q": "What is the average home carbon footprint from energy?",
+            "a": "The average US household generates approximately 7.5 to 8.5 metric tons of CO2e annually strictly from residential electricity and natural gas consumption. This excludes indirect consumption such as personal transportation, aviation, and food waste."
+          },
+          {
+            "q": "How does switching to a heat pump affect my footprint?",
+            "a": "Converting from natural gas or fuel oil to an efficient air-source heat pump typically slashes residential heating emissions by 40% to 70%. The reduction expands further as regional electricity grids integrate more clean renewable sources."
+          },
+          {
+            "q": "Why is the tree offset metric expressed in mature trees?",
+            "a": "A typical mature tree sequesters roughly 48 pounds (0.0218 metric tons) of carbon dioxide each year under optimal growth conditions. Newly planted saplings absorb far less carbon during their early growth phases."
           }
         ]
       }
