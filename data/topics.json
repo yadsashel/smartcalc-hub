@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 662,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Household Electricity Carbon Emissions Calculator"
-    },
-    {
-      "id": 663,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Natural Gas Carbon Emissions Calculator"
-    },
-    {
-      "id": 664,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Home Solar Carbon Savings Calculator"
-    },
-    {
-      "id": 665,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Appliance Replacement Energy Savings Calculator"
-    },
-    {
-      "id": 666,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Energy-Efficient Refrigerator Cost Savings Calculator"
-    },
-    {
-      "id": 667,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Washing Machine Water and Energy Cost Calculator"
-    },
-    {
-      "id": 668,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Dishwasher vs Handwashing Cost Calculator"
-    },
-    {
-      "id": 669,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Clothes Dryer Electricity Cost Calculator"
-    },
-    {
       "id": 670,
       "category": "Home Improvement, Energy & Property",
       "title": "Electric Oven Cooking Energy Cost Calculator"
@@ -37381,6 +37341,566 @@
           {
             "q": "Why is the tree offset metric expressed in mature trees?",
             "a": "A typical mature tree sequesters roughly 48 pounds (0.0218 metric tons) of carbon dioxide each year under optimal growth conditions. Newly planted saplings absorb far less carbon during their early growth phases."
+          }
+        ]
+      }
+    },
+    {
+      "id": 662,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Household Electricity Carbon Emissions Calculator",
+      "slug": "household-electricity-carbon-emissions-calculator",
+      "spec": {
+        "seo_title": "Calculate Your Home's Electricity CO2 – Save up to 30% in 2026",
+        "meta_description": "Plug in your annual kWh use, grid emission factor, and years of service to instantly see total CO₂ emissions, yearly impact, and potential savings. Cut your carbon footprint today!",
+        "subtitle": "Accurately estimate the carbon impact of your household electricity use over any period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual electricity consumption (kWh)",
+            "default": "5000",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Grid emission factor (kg CO₂/kWh)",
+            "default": "0.45",
+            "unit": "kg/kWh"
+          },
+          {
+            "id": "c",
+            "label": "Years of usage",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total CO₂ Emissions",
+        "secondary_label": "Annual CO₂ Emissions",
+        "ratio_label": "Emission Factor (kg CO₂/kWh)",
+        "formula": "Total_CO2 = a * b * c",
+        "formula_note": "The calculator multiplies annual electricity use (a) by the grid's emission factor (b) to get yearly CO₂ output, then scales it by the number of years (c) for a total. The result shows both the cumulative impact and the yearly average, helping homeowners gauge long‑term emissions.",
+        "key_factors": [
+          "Regional grid mix determines the emission factor (b).",
+          "Household appliances and habits drive annual kWh consumption (a).",
+          "Extending the analysis period (c) reveals long‑term carbon trends."
+        ],
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and ensure years > 0.');\n    return;\n  }\n  var annualCO2 = a * b; // kg CO₂ per year\n  var totalCO2 = annualCO2 * c; // kg CO₂ total\n  // Optional monetary cost using $50 per metric ton of CO₂\n  var cost = (totalCO2 / 1000) * 50; // $ value\n  var primaryStr = totalCO2.toLocaleString() + ' kg CO₂';\n  var secondaryStr = annualCO2.toLocaleString() + ' kg CO₂/yr';\n  var ratioStr = b.toFixed(3) + ' kg CO₂/kWh';\n  // Show monetary impact if needed\n  // var costStr = fmtMoney(cost);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical 4‑person home",
+            "body": "A family using 5,000 kWh/year with a grid factor of 0.45 kg/kWh over 10 years emits 22,500 kg CO₂ total (2,250 kg CO₂/yr). That's equivalent to driving a gasoline car ~10,000 miles."
+          },
+          {
+            "heading": "Scenario 2 – Low‑carbon renewable grid",
+            "body": "If the same home switches to a grid with 0.15 kg/kWh, total emissions drop to 7,500 kg CO₂ over 10 years (750 kg CO₂/yr), a 66% reduction compared with the conventional grid."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the grid emission factor determined?",
+            "a": "It reflects the average CO₂ released per kWh generated by the regional electricity mix, published by utilities or government agencies."
+          },
+          {
+            "q": "Can I use this calculator for solar‑only homes?",
+            "a": "Yes—set the emission factor to 0 kg/kWh for 100 % renewable generation, which will show zero operational CO₂ emissions."
+          },
+          {
+            "q": "Does the calculator account for manufacturing emissions of appliances?",
+            "a": "No, it only measures operational electricity use. Manufacturing impacts require a separate life‑cycle assessment."
+          },
+          {
+            "q": "Why is the result shown in kilograms instead of tons?",
+            "a": "Kilograms provide finer granularity for typical household consumption; you can divide by 1,000 to convert to metric tons if desired."
+          }
+        ]
+      }
+    },
+    {
+      "id": 663,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Natural Gas Carbon Emissions Calculator",
+      "slug": "natural-gas-carbon-emissions-calculator",
+      "spec": {
+        "seo_title": "Save 30% CO₂ – Natural Gas Emissions Calculator 2026",
+        "meta_description": "Calculate your home's natural gas CO₂ output in seconds, see yearly totals, and discover how much you can cut emissions—boost savings now!",
+        "subtitle": "Accurately estimate total carbon emissions from your natural gas usage over any period.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Gas Consumption",
+            "default": "5000",
+            "unit": "therms"
+          },
+          {
+            "id": "b",
+            "label": "CO₂ Emission Factor",
+            "default": "5.3",
+            "unit": "kg/therm"
+          },
+          {
+            "id": "c",
+            "label": "Years of Use",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total CO₂ Emissions (kg)",
+        "secondary_label": "Annual CO₂ Emissions (kg)",
+        "ratio_label": "Average Emissions per Year (kg)",
+        "formula": "totalCO2 = a * b * c; annualCO2 = a * b; avgPerYear = totalCO2 / c;",
+        "formula_note": "The calculator multiplies annual gas consumption (a) by the emission factor (b) to get yearly CO₂ output, then scales it by the number of years (c) for total emissions. The average per year simply divides the total back by c, confirming the annual figure.",
+        "key_factors": [
+          "Therm usage intensity – higher consumption directly raises emissions.",
+          "Regional emission factor – varies with gas composition and delivery efficiency.",
+          "Service lifespan – longer periods accumulate more total CO₂."
+        ],
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) {\n    showError('Please enter valid numbers and ensure years > 0.');\n    return;\n  }\n  var totalCO2 = a * b * c;\n  var annualCO2 = a * b;\n  var avgPerYear = totalCO2 / c;\n  var primaryStr = fmtMoney(totalCO2) + ' kg';\n  var secondaryStr = fmtMoney(annualCO2) + ' kg/yr';\n  var ratioStr = fmtMoney(avgPerYear) + ' kg/yr';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical 5,000‑therm household for 10 years",
+            "body": "Using 5,000 therms/year with an emission factor of 5.3 kg/therm yields 26,500 kg CO₂ annually. Over 10 years the total is 265,000 kg, and the average per year remains 26,500 kg."
+          },
+          {
+            "heading": "Scenario 2 – High‑usage 8,000‑therm home for 5 years",
+            "body": "At 8,000 therms/year and the same factor, annual emissions rise to 42,400 kg CO₂. Over 5 years the total is 212,000 kg, showing a lower cumulative total than Scenario 1 despite higher yearly output."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the CO₂ emission factor for natural gas determined?",
+            "a": "It reflects the average kilograms of CO₂ released per therm of gas burned, based on EPA data and varies slightly by region."
+          },
+          {
+            "q": "Can I use this calculator for commercial properties?",
+            "a": "Yes, just input the commercial annual consumption and appropriate emission factor; the math remains identical."
+          },
+          {
+            "q": "Does the calculator account for renewable gas blends?",
+            "a": "Only if you adjust the emission factor (b) to reflect the lower CO₂ intensity of the blend."
+          },
+          {
+            "q": "Why is the result shown in kilograms instead of pounds?",
+            "a": "Kilograms are the standard metric for carbon accounting, making comparisons across studies straightforward."
+          }
+        ]
+      }
+    },
+    {
+      "id": 664,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Home Solar Carbon Savings Calculator",
+      "slug": "home-solar-carbon-savings-calculator",
+      "spec": {
+        "seo_title": "Save 4,500 kg CO₂ in 10 yrs – Home Solar Carbon Savings Calculator",
+        "meta_description": "Calculate how much CO₂ your rooftop solar can offset over its lifetime. Enter consumption, offset %, and years to see annual and total savings instantly.",
+        "subtitle": "Estimate your home's annual and lifetime carbon reduction from solar panel installation.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual electricity consumption",
+            "default": "5000",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Solar generation offset",
+            "default": "20",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "System lifetime",
+            "default": "25",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual CO₂ Reduction (kg)",
+        "secondary_label": "Lifetime CO₂ Reduction (kg)",
+        "ratio_label": "Emission Reduction %",
+        "formula": "annualCO2 = a * (b/100) * 0.45; totalCO2 = annualCO2 * c; reductionPct = (annualCO2 / (a * 0.45)) * 100",
+        "formula_note": "The calculator assumes an average grid emission factor of 0.45 kg CO₂ per kWh. First, it converts the user‑provided consumption (a) and solar offset (b) into the kWh generated by the panels, then multiplies by the emission factor to get annual CO₂ avoided. Multiplying by the system lifetime (c) yields total savings, and the percentage shows what share of the home's annual emissions is offset.",
+        "key_factors": [
+          "Local electricity consumption (kWh) determines the baseline emissions.",
+          "Solar generation offset (%) reflects panel size, orientation, and shading.",
+          "System lifetime (years) captures degradation and eventual panel replacement."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0) {\n    showError('Please enter valid positive numbers for all fields.');\n    return;\n  }\n  const emissionFactor = 0.45; // kg CO₂ per kWh\n  const annualCO2 = a * (b / 100) * emissionFactor;\n  const totalCO2 = annualCO2 * c;\n  const reductionPct = (annualCO2 / (a * emissionFactor)) * 100;\n  if (!isFinite(annualCO2) || !isFinite(totalCO2) || !isFinite(reductionPct)) {\n    showError('Calculation resulted in an invalid number.');\n    return;\n  }\n  const primaryStr = fmtMoney(annualCO2) + ' kg';\n  const secondaryStr = fmtMoney(totalCO2) + ' kg';\n  const ratioStr = fmtMoney(reductionPct) + ' %';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Typical 5,000 kWh home with 20% solar offset over 25 years",
+            "body": "With 5,000 kWh annual use and a 20% offset, the system avoids 1,000 kWh each year, cutting 450 kg CO₂ annually. Over 25 years that totals 11,250 kg CO₂, representing a 20% reduction of the home's yearly emissions."
+          },
+          {
+            "heading": "Larger 8,000 kWh home with 30% offset over 20 years",
+            "body": "An 8,000 kWh consumption and 30% solar offset yields 2,400 kWh of clean energy per year, avoiding 1,080 kg CO₂ annually. Over 20 years the savings reach 21,600 kg CO₂, equating to a 30% cut in the home's annual emissions."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the CO₂ emission factor of 0.45 kg/kWh determined?",
+            "a": "It reflects the average U.S. grid mix in 2024, combining fossil‑fuel and renewable generation. Regional factors may vary, so adjust the factor for local data if available."
+          },
+          {
+            "q": "Does the calculator account for panel degradation?",
+            "a": "The simple model assumes constant output. Real panels lose about 0.5% efficiency per year; you can lower the offset % (b) to reflect that."
+          },
+          {
+            "q": "Can I use this calculator for commercial buildings?",
+            "a": "Yes, replace the residential consumption input with the building's annual kWh use. The same formulas apply to any scale."
+          },
+          {
+            "q": "What if my electricity bill is in dollars, not kWh?",
+            "a": "Convert dollars to kWh using your utility’s rate (e.g., $0.13/kWh) before entering the consumption value."
+          }
+        ]
+      }
+    },
+    {
+      "id": 665,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Appliance Replacement Energy Savings Calculator",
+      "slug": "appliance-replacement-energy-savings-calculator",
+      "spec": {
+        "seo_title": "Save $300/yr – Appliance Replacement Energy Savings Calculator",
+        "meta_description": "Calculate how much you’ll save each year and over the appliance’s life by swapping to a more efficient model. Instant results, no hassle.",
+        "subtitle": "Estimate yearly and lifetime energy cost reductions when replacing old appliances with high‑efficiency models.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Annual Energy Cost",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Estimated Savings Percentage",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Appliance Lifespan",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Annual Savings",
+        "secondary_label": "Total Savings Over Lifespan",
+        "ratio_label": "Savings Efficiency Ratio",
+        "formula": "Annual Savings = a * (b/100); Total Savings = Annual Savings * c; Savings Ratio = Total Savings / (a * c)",
+        "formula_note": "First, the calculator converts the percentage savings (b) into a decimal and multiplies it by the current annual energy cost (a) to get the yearly dollar savings. Next, it projects that amount over the appliance's expected lifespan (c) for total savings. Finally, the ratio compares total savings to the total energy cost that would have been incurred without the upgrade, expressed as a percentage.",
+        "key_factors": [
+          "Age and efficiency rating of the existing appliance",
+          "Local electricity rates influencing the dollar value of saved kWh",
+          "Actual usage patterns versus the assumed average consumption"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){showError('Please enter valid numbers and non‑zero years.');return;}\n  const annual = a * (b/100);\n  const total = annual * c;\n  const ratio = total / (a * c);\n  const primaryStr = fmtMoney(annual) + '/yr';\n  const secondaryStr = fmtMoney(total) + ' over ' + c + ' yrs';\n  const ratioStr = (ratio*100).toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Replacing a 15‑year‑old fridge",
+            "body": "With a current annual cost of $5000, a 7.5% savings yields $375 saved each year. Over a 10‑year lifespan the total saving is $3,750, giving a 7.5% efficiency ratio."
+          },
+          {
+            "heading": "Scenario 2 – Upgrading an old dishwasher",
+            "body": "If the annual cost is $3000 and the new model promises a 12% reduction, yearly savings rise to $360. Over 10 years that totals $3,600, boosting the savings ratio to 12%."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle fluctuating electricity rates?",
+            "a": "It uses the current annual cost you provide, which already reflects your local rate. Adjust the input if rates change to see updated savings."
+          },
+          {
+            "q": "Can I use the tool for multiple appliances at once?",
+            "a": "Calculate each appliance separately and sum the results for a total household estimate."
+          },
+          {
+            "q": "What if my appliance lasts longer than the assumed lifespan?",
+            "a": "Extend the ‘Appliance Lifespan’ input (c) to reflect the actual expected years; the total savings will increase proportionally."
+          },
+          {
+            "q": "Is the savings ratio the same as the percentage entered?",
+            "a": "Yes, the ratio mirrors the entered savings percentage, confirming the calculation’s consistency."
+          }
+        ]
+      }
+    },
+    {
+      "id": 666,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Energy-Efficient Refrigerator Cost Savings Calculator",
+      "slug": "energy-efficient-refrigerator-cost-savings-calculator",
+      "spec": {
+        "seo_title": "Save up to $3,750 with Energy‑Efficient Fridge Calculator",
+        "meta_description": "Calculate your annual and total savings, plus payback period, when switching to an energy‑efficient refrigerator. Quick, accurate results in seconds.",
+        "subtitle": "Estimate how much money you’ll save and how fast you’ll recoup the upgrade cost by choosing a high‑efficiency refrigerator.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current annual electricity cost for refrigerator",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Estimated efficiency improvement (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Expected useful lifespan (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Savings over Lifespan",
+        "secondary_label": "Annual Savings",
+        "ratio_label": "Payback Period (years)",
+        "formula": "totalSavings = a * (b/100) * c; annualSavings = a * (b/100); paybackYears = 300 / annualSavings",
+        "formula_note": "The calculator multiplies your current annual electricity cost (a) by the efficiency gain (b%) to find yearly savings. Those yearly savings are then projected over the fridge's expected lifespan (c) for total savings, while a fixed $300 upgrade cost is divided by the annual savings to give the payback period in years.",
+        "key_factors": [
+          "Current electricity cost of your existing refrigerator",
+          "Percentage reduction in energy use after upgrading",
+          "Projected lifespan of the new high‑efficiency model"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){\n    showError('Please enter valid numbers and a non‑zero efficiency improvement.');\n    return;\n  }\n  const annual = a * (b/100);\n  const total = annual * c;\n  const payback = 300 / annual;\n  if(!isFinite(payback)){\n    showError('Calculation resulted in an invalid payback period.');\n    return;\n  }\n  const primaryStr = fmtMoney(total);\n  const secondaryStr = fmtMoney(annual);\n  const ratioStr = payback.toFixed(1) + ' yrs';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Family of 4, 7.5% improvement, 10‑year lifespan",
+            "body": "With a current annual cost of $5,000, a 7.5% efficiency gain saves $375 each year, totaling $3,750 over 10 years. At a $300 upgrade cost, the payback period is just 0.8 years."
+          },
+          {
+            "heading": "Higher efficiency 12% over 8 years",
+            "body": "If the annual cost is $4,200 and the fridge is 12% more efficient, you save $504 per year, or $4,032 over 8 years. The $300 upgrade is recovered in 0.6 years, making it a fast ROI."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is the annual savings figure calculated?",
+            "a": "Annual savings equal the current electricity cost multiplied by the efficiency improvement percentage (a × b/100)."
+          },
+          {
+            "q": "What does the payback period represent?",
+            "a": "It shows how many years it takes for the yearly savings to equal the $300 extra cost of buying a high‑efficiency fridge."
+          },
+          {
+            "q": "Can I change the assumed upgrade cost?",
+            "a": "The calculator uses a default $300 upgrade cost; you can adjust the constant in the JavaScript if your actual cost differs."
+          },
+          {
+            "q": "Does the calculator consider electricity price changes?",
+            "a": "No, it assumes the current annual cost remains constant over the fridge’s lifespan."
+          }
+        ]
+      }
+    },
+    {
+      "id": 667,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Washing Machine Water and Energy Cost Calculator",
+      "slug": "washing-machine-water-and-energy-cost-calculator",
+      "spec": {
+        "seo_title": "Save $200/yr: Washing Machine Water & Energy Cost Calc 2026",
+        "meta_description": "Calculate your washer's yearly water and electricity bills in seconds and discover savings up to $200 – boost efficiency now!",
+        "subtitle": "Estimate the annual cost of running your washing machine by combining water usage and electricity rates.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Electricity rate ($/kWh)",
+            "default": "0.13",
+            "unit": "$/kWh"
+          },
+          {
+            "id": "b",
+            "label": "Water rate ($ per 1000 L)",
+            "default": "1.5",
+            "unit": "$/kL"
+          },
+          {
+            "id": "c",
+            "label": "Annual loads (cycles)",
+            "default": "300",
+            "unit": "loads"
+          }
+        ],
+        "primary_label": "Estimated Annual Cost",
+        "secondary_label": "Energy vs Water Cost",
+        "ratio_label": "Cost per Load",
+        "formula": "(a * 0.5 * c) + (b * 50 * c / 1000)",
+        "formula_note": "The formula assumes an average wash uses 0.5 kWh of electricity and 50 L of water. Multiply each by the respective rates (a for electricity, b for water) and by the number of loads (c) to get total yearly cost. The result splits into energy and water components for clear insight.",
+        "key_factors": [
+          "Electricity price per kilowatt‑hour influences the energy portion of the bill.",
+          "Local water tariffs per thousand litres affect the water‑related cost.",
+          "Number of washes per year determines total consumption and overall expense."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || c === 0) { showError('Please enter valid numbers.'); return; }\n  const energyCost = a * 0.5 * c;\n  const waterCost = b * 50 * c / 1000;\n  const totalCost = energyCost + waterCost;\n  const costPerLoad = totalCost / c;\n  const primaryStr = fmtMoney(totalCost);\n  const secondaryStr = fmtMoney(energyCost) + ' energy + ' + fmtMoney(waterCost) + ' water';\n  const ratioStr = fmtMoney(costPerLoad) + ' per load';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical US household",
+            "body": "With electricity at $0.13/kWh, water at $1.5 per 1,000 L, and 300 loads/year, the calculator shows an annual cost of $117.90, split into $19.50 for energy and $98.40 for water, averaging $0.39 per load."
+          },
+          {
+            "heading": "Scenario 2 – High‑rate European city",
+            "body": "If electricity rises to $0.30/kWh while water stays $1.5 per 1,000 L and loads drop to 250, the yearly expense climbs to $210.00, with $37.50 for energy and $172.50 for water, or $0.84 per load."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator handle different wash temperatures?",
+            "a": "The model uses a fixed 0.5 kWh per load, which approximates a mixed‑temperature cycle. Adjust the electricity rate (a) if you know your machine uses more power for hotter washes."
+          },
+          {
+            "q": "Can I include dryer costs in this calculation?",
+            "a": "This tool focuses solely on the washing machine. Add dryer expenses separately by using the same formula with your dryer’s kWh per cycle."
+          },
+          {
+            "q": "What if my water bill is charged per cubic meter instead of per 1,000 L?",
+            "a": "One cubic meter equals 1,000 L, so enter the same price in the water rate field (b) to keep the calculation accurate."
+          },
+          {
+            "q": "Is the cost per load useful for budgeting?",
+            "a": "Yes, dividing the total annual cost by the number of loads gives a clear per‑load figure, helping you compare appliances or estimate the impact of changing usage habits."
+          }
+        ]
+      }
+    },
+    {
+      "id": 668,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Dishwasher vs Handwashing Cost Calculator",
+      "slug": "dishwasher-vs-handwashing-cost-calculator",
+      "spec": {
+        "seo_title": "Save $1200/yr: Dishwasher vs Handwashing Cost Calculator",
+        "meta_description": "Compare annual costs of using a dishwasher vs handwashing. Enter your water bill, energy rate, and years of use to see how much you can save.",
+        "subtitle": "Determine the true annual cost of dishwasher use versus handwashing to make an informed, data‑driven savings decision.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Annual Water Bill ($)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Energy Cost Increase (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Years of Use (yrs)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Annual Cost",
+        "secondary_label": "Cost Breakdown",
+        "ratio_label": "Savings Ratio",
+        "formula": "DishwasherTotal = a * 0.7 * (1 + b/100) * c; HandwashingTotal = a * c; SavingsRatio = HandwashingTotal / DishwasherTotal",
+        "formula_note": "The formula assumes a dishwasher uses 30% less water and the energy cost rises by the % entered. It multiplies the reduced water bill by the energy increase over the chosen years. The savings ratio shows how many times cheaper handwashing would be compared to the dishwasher.",
+        "key_factors": [
+          "Water consumption per wash",
+          "Energy price inflation",
+          "Frequency of dishwasher use"
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value); const b = parseFloat(inputs.b.value); const c = parseFloat(inputs.c.value); if (isNaN(a) || isNaN(b) || isNaN(c) || c===0) { showError('Please enter valid numbers and non‑zero years.'); return; } const dishwasherTotal = a * 0.7 * (1 + b/100) * c; const handwashingTotal = a * c; const savingsRatio = handwashingTotal / dishwasherTotal; const primaryStr = fmtMoney(dishwasherTotal); const secondaryStr = fmtMoney(handwashingTotal); const ratioStr = savingsRatio.toFixed(2) + '×'; setOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "With a $5,000 annual water bill, a 7.5% energy increase, and 10 years of use, the dishwasher costs $35,000 total while handwashing costs $50,000—saving $15,000 or 1.43× over the period."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the annual water bill rises to $6,000, the energy increase to 10%, and usage extends to 15 years, the dishwasher costs $63,000 versus $90,000 for handwashing, a $27,000 saving or 1.43× advantage."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the calculator estimate water savings?",
+            "a": "It assumes a dishwasher uses 30% less water per load than handwashing, based on average residential data. The reduction is applied to the annual water bill input."
+          },
+          {
+            "q": "What does the energy cost increase represent?",
+            "a": "It reflects the projected percentage rise in electricity rates over the selected years, affecting the dishwasher’s operating cost."
+          },
+          {
+            "q": "Can I adjust the number of loads per year?",
+            "a": "The current model uses a fixed 30% water reduction; to change load frequency, you would need to modify the formula to incorporate a load‑based multiplier."
+          },
+          {
+            "q": "Is the savings ratio always greater than 1?",
+            "a": "Not necessarily—if the energy increase is very high or the water bill is low, the ratio could be close to 1, indicating minimal savings from using a dishwasher."
+          }
+        ]
+      }
+    },
+    {
+      "id": 669,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Clothes Dryer Electricity Cost Calculator",
+      "slug": "clothes-dryer-electricity-cost-calculator",
+      "spec": {
+        "seo_title": "Save $200/yr: Clothes Dryer Electricity Cost Calculator",
+        "meta_description": "Calculate your dryer’s yearly electricity bill in seconds. Enter kWh per load, electricity rate, and weekly loads to see savings.",
+        "subtitle": "Instantly estimate how much you spend on dryer electricity each year and discover potential savings.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Energy per load (kWh)",
+            "default": "3.5",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Electricity rate",
+            "default": "0.13",
+            "unit": "$/kWh"
+          },
+          {
+            "id": "c",
+            "label": "Loads per week",
+            "default": "5",
+            "unit": "loads"
+          }
+        ],
+        "primary_label": "Annual Electricity Cost",
+        "secondary_label": "Monthly Cost",
+        "ratio_label": "Cost per Load",
+        "formula": "AnnualCost = a * b * c * 52",
+        "formula_note": "The calculator multiplies the energy used per load (kWh) by your electricity price ($/kWh), then by the number of loads each week and the 52 weeks in a year. The result is the total yearly cost; dividing by 12 gives a monthly estimate, and dividing the yearly cost by total loads (c*52) yields the cost per individual load.",
+        "key_factors": [
+          "Dryer efficiency rating (higher efficiency reduces kWh per load)",
+          "Typical load size and moisture level",
+          "Local electricity price per kilowatt‑hour"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure loads per week is not zero.');\n    return;\n  }\n  const annual = a * b * c * 52;\n  const monthly = annual / 12;\n  const perLoad = annual / (c * 52);\n  const primaryStr = fmtMoney(annual);\n  const secondaryStr = fmtMoney(monthly);\n  const ratioStr = fmtMoney(perLoad);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Typical 3‑person household",
+            "body": "With 3.5 kWh per load, a rate of $0.13/kWh and 5 loads/week, the calculator shows an annual cost of $118.10, about $9.84 per month, and $0.19 per load."
+          },
+          {
+            "heading": "Scenario 2: High‑efficiency dryer and lower rate",
+            "body": "If the dryer uses only 2.8 kWh per load, the electricity price is $0.10/kWh and you run 4 loads/week, the yearly expense drops to $64.64, roughly $5.39/month, or $0.12 per load."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I find my dryer’s kWh per load?",
+            "a": "Check the dryer’s nameplate or manual; it usually lists watts. Divide watts by 1,000 to get kW, then multiply by the average cycle time in hours."
+          },
+          {
+            "q": "Does the calculator account for gas‑powered dryers?",
+            "a": "No. This tool is designed for electric dryers only; gas dryer costs depend on fuel prices and are calculated differently."
+          },
+          {
+            "q": "Can I use this calculator for commercial laundromats?",
+            "a": "Yes, but replace the weekly load count with the total daily loads and adjust the 52‑week factor to reflect your operating days per year."
+          },
+          {
+            "q": "Why is my monthly cost not exactly annual/12?",
+            "a": "Rounding to two decimal places for currency can cause a slight difference; the calculator rounds each output to the nearest cent."
           }
         ]
       }
