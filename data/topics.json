@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 678,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Home UPS Runtime Calculator"
-    },
-    {
-      "id": 679,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Inverter Battery Capacity Calculator"
-    },
-    {
-      "id": 680,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Battery Charging Electricity Cost Calculator"
-    },
-    {
-      "id": 681,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Concrete Volume and Bag Count Calculator"
-    },
-    {
-      "id": 682,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Cement Sand Aggregate Mix Calculator"
-    },
-    {
-      "id": 683,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Concrete Slab Material Cost Calculator"
-    },
-    {
-      "id": 684,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Gravel Driveway Material Calculator"
-    },
-    {
-      "id": 685,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Mulch Coverage and Volume Calculator"
-    },
-    {
       "id": 686,
       "category": "Home Improvement, Energy & Property",
       "title": "Topsoil and Garden Soil Quantity Calculator"
@@ -38421,6 +38381,567 @@
           {
             "q": "Is the backup time always equal to the runtime I input?",
             "a": "If the battery capacity is sized exactly using the formula, the theoretical backup time matches the input runtime. Real‑world factors like temperature and aging can shorten actual runtime."
+          }
+        ]
+      }
+    },
+    {
+      "id": 678,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Home UPS Runtime Calculator",
+      "slug": "home-ups-runtime-calculator",
+      "spec": {
+        "seo_title": "Home UPS Runtime Calculator – See How Long Power Lasts (2026)",
+        "meta_description": "Instantly compute how many hours your home UPS will run during an outage. Enter battery size, load and efficiency for a precise estimate.",
+        "subtitle": "Estimate the backup duration of your home UPS based on battery capacity, load demand, and system efficiency.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Battery Capacity (Wh)",
+            "default": "1500",
+            "unit": "Wh"
+          },
+          {
+            "id": "b",
+            "label": "Connected Load (W)",
+            "default": "300",
+            "unit": "W"
+          },
+          {
+            "id": "c",
+            "label": "UPS Efficiency (%)",
+            "default": "90",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Estimated Runtime (hours)",
+        "secondary_label": "Usable Energy (Wh)",
+        "ratio_label": "Efficiency Utilization (%)",
+        "formula": "runtime = (a * c/100) / b",
+        "formula_note": "The calculator multiplies the battery's stored energy (a) by the UPS efficiency (c ÷ 100) to get usable energy, then divides that by the connected load (b). The result is the backup time in hours, reflecting real‑world performance under the given conditions.",
+        "key_factors": [
+          "Battery capacity determines the total energy available.",
+          "Connected load dictates how quickly energy is consumed.",
+          "UPS efficiency accounts for conversion losses during discharge."
+        ],
+        "js_body": "function calculate(){\n  const cap = parseFloat(inputs.a.value);\n  const load = parseFloat(inputs.b.value);\n  const eff = parseFloat(inputs.c.value);\n  if(isNaN(cap)||isNaN(load)||isNaN(eff)||load===0){\n    showError('Please enter valid numbers and a non‑zero load.');\n    return;\n  }\n  const usable = cap * (eff/100);\n  const runtime = usable / load;\n  const primaryStr = runtime.toFixed(2) + ' hrs';\n  const secondaryStr = usable.toFixed(0) + ' Wh';\n  const ratioStr = eff.toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Larger battery, modest load",
+            "body": "With a 2000 Wh battery, 250 W load and 92 % efficiency, the UPS provides about 7.36 hours of backup (≈1840 Wh usable)."
+          },
+          {
+            "heading": "Scenario 2 – Smaller battery, higher load",
+            "body": "A 1200 Wh battery powering a 400 W load at 85 % efficiency yields roughly 2.55 hours of runtime (≈1020 Wh usable), noticeably shorter than the first scenario."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does UPS efficiency affect runtime?",
+            "a": "Efficiency represents conversion losses; a higher percentage means more of the battery’s stored energy reaches the load, extending runtime."
+          },
+          {
+            "q": "Can I use the calculator for multiple devices?",
+            "a": "Yes, sum the power draw of all devices to use as the connected load (b) for an accurate total runtime."
+          },
+          {
+            "q": "What if my load varies during an outage?",
+            "a": "The result is an average estimate; for fluctuating loads, recalculate with the expected average power consumption."
+          },
+          {
+            "q": "Is battery age considered?",
+            "a": "Older batteries hold less capacity; adjust the battery capacity input (a) to reflect the actual usable Wh for more precise results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 679,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Inverter Battery Capacity Calculator",
+      "slug": "inverter-battery-capacity-calculator",
+      "spec": {
+        "seo_title": "Inverter Battery Size in 3 Minutes – 100% Accurate",
+        "meta_description": "Instantly determine the optimal battery capacity for your inverter system. Enter load, efficiency, and lifespan to get precise sizing and cost savings.",
+        "subtitle": "Accurately size your inverter battery to match load, efficiency, and lifespan, ensuring reliable power and cost savings.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Daily Energy Consumption (Wh)",
+            "default": "5000",
+            "unit": "$"
+          },
+          {
+            "id": "b",
+            "label": "Inverter Efficiency (%)",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Battery Lifespan (Years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Required Battery Capacity (Wh)",
+        "secondary_label": "Battery Cost (USD)",
+        "ratio_label": "Capacity to Load Ratio",
+        "formula": "Required Capacity (Wh) = (a / (b/100)) / 0.8; Battery Cost (USD) = Required Capacity (Wh) × 0.5 × c; Capacity to Load Ratio = Required Capacity (Wh) / a;",
+        "formula_note": "The primary metric divides the daily load by the inverter efficiency (expressed as a decimal) and then by the depth‑of‑discharge factor (0.8) to give the Wh needed. The secondary metric multiplies that capacity by a cost per Wh ($0.50) and the battery lifespan to estimate total cost. The ratio shows how many times larger the battery is than the daily load, indicating reserve capacity.",
+        "key_factors": [
+          "Daily load variability",
+          "Inverter efficiency losses",
+          "Depth of discharge and lifespan"
+        ],
+        "js_body": "function calculate(){\n  const a=parseFloat(inputs.a.value);\n  const b=parseFloat(inputs.b.value);\n  const c=parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){\n    showError('Please enter valid numbers and non‑zero efficiency.');\n    return;\n  }\n  const primary=(a/(b/100))/0.8;\n  const secondary=primary*0.5*c;\n  const ratio=primary/a;\n  const primaryStr=fmtMoney(primary)+' Wh';\n  const secondaryStr=fmtMoney(secondary)+' $';\n  const ratioStr=ratio.toFixed(2)+'×';\n  setOutputs(primaryStr,secondaryStr,ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "For a 5,000 Wh daily load, 7.5 % inverter efficiency, and a 10‑year battery, the calculator returns a required capacity of 83,333 Wh, a cost estimate of $41,667, and a capacity‑to‑load ratio of 16.67×."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "Using a 3,000 Wh load, 10 % efficiency, and a 5‑year lifespan yields a 37,500 Wh capacity, $18,750 cost, and a 12.5× ratio—showing how higher efficiency and shorter life reduce size and cost."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does the depth‑of‑discharge factor represent?",
+            "a": "It reflects the portion of battery capacity that can be safely used without damaging the battery; 0.8 means 80% usable capacity."
+          },
+          {
+            "q": "Can I use a different cost per Wh?",
+            "a": "Yes, adjust the 0.5 multiplier in the formula to match your local battery pricing."
+          },
+          {
+            "q": "How does battery lifespan affect the cost?",
+            "a": "The lifespan multiplier scales the cost linearly; a longer lifespan spreads the same capacity cost over more years, raising the total."
+          },
+          {
+            "q": "Is the calculator accurate for all inverter types?",
+            "a": "It provides a solid estimate for most grid‑parity inverters; for specialized or high‑efficiency units, adjust the efficiency input accordingly."
+          }
+        ]
+      }
+    },
+    {
+      "id": 680,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Battery Charging Electricity Cost Calculator",
+      "slug": "battery-charging-electricity-cost-calculator",
+      "spec": {
+        "seo_title": "Calculate Battery Charging Cost – Save $120/yr (2026)",
+        "meta_description": "Enter your battery size, electricity rate, and daily charging cycles to instantly see annual and monthly electricity costs, helping you cut energy bills.",
+        "subtitle": "Quickly estimate how much you’ll spend on electricity to charge your home battery each year.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Battery capacity (kWh)",
+            "default": "5",
+            "unit": "kWh"
+          },
+          {
+            "id": "b",
+            "label": "Electricity rate ($/kWh)",
+            "default": "0.13",
+            "unit": "$/kWh"
+          },
+          {
+            "id": "c",
+            "label": "Average daily charging cycles",
+            "default": "1",
+            "unit": "cycles"
+          }
+        ],
+        "primary_label": "Annual Electricity Cost",
+        "secondary_label": "Monthly Electricity Cost",
+        "ratio_label": "Cost per Cycle",
+        "formula": "annualCost = a * b * c * 365",
+        "formula_note": "The formula multiplies battery capacity (kWh) by the electricity price per kWh, then by the number of charging cycles per day and 365 days. The result is the total electricity expense for a year; dividing by 12 gives the monthly cost, and capacity × rate gives the cost of a single full charge.",
+        "key_factors": [
+          "Battery capacity determines how much energy is stored per charge.",
+          "Local electricity rate directly impacts the cost per kWh.",
+          "Number of daily charging cycles reflects usage intensity."
+        ],
+        "js_body": "function calculate(){\n  const cap = parseFloat(inputs.a.value);\n  const rate = parseFloat(inputs.b.value);\n  const cycles = parseFloat(inputs.c.value);\n  if (isNaN(cap) || isNaN(rate) || isNaN(cycles) || rate === 0) {\n    showError('Please enter valid numbers and a non‑zero electricity rate.');\n    return;\n  }\n  const annual = cap * rate * cycles * 365;\n  const monthly = annual / 12;\n  const perCycle = cap * rate;\n  const primaryStr = fmtMoney(annual);\n  const secondaryStr = fmtMoney(monthly);\n  const ratioStr = fmtMoney(perCycle);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5 kWh battery, $0.13/kWh, 1 charge/day",
+            "body": "With a 5 kWh battery, a rate of $0.13/kWh and one daily charge, the annual electricity cost is $236.45, which breaks down to $19.70 per month and $0.65 per full charge."
+          },
+          {
+            "heading": "Scenario 2 – 10 kWh battery, $0.20/kWh, 2 charges/day",
+            "body": "Doubling capacity and charging twice daily at a higher rate raises the annual cost to $1,460.00, or $121.67 monthly, while each full charge now costs $2.00."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does battery efficiency affect the calculated cost?",
+            "a": "The calculator assumes 100 % round‑trip efficiency; real‑world losses (5‑15 %) will increase the actual cost proportionally."
+          },
+          {
+            "q": "Can I use this calculator for solar‑charged batteries?",
+            "a": "Yes, just input your effective electricity rate (often $0) to see the net cost after accounting for solar generation."
+          },
+          {
+            "q": "What if my electricity rate varies throughout the day?",
+            "a": "Use an average rate or run multiple calculations with peak and off‑peak rates to estimate a range of costs."
+          },
+          {
+            "q": "Does the calculator consider battery degradation over years?",
+            "a": "No, it provides a snapshot cost based on current capacity; degradation would reduce usable kWh and lower future costs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 681,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Concrete Volume and Bag Count Calculator",
+      "slug": "concrete-volume-and-bag-count-calculator",
+      "spec": {
+        "seo_title": "Concrete Volume & Bag Calculator – Estimate 3 m³ in 30 sec",
+        "meta_description": "Quickly compute concrete volume and the exact number of 25 kg bags needed, plus cost estimate. Enter dimensions and get results instantly.",
+        "subtitle": "Accurately determine concrete volume, required bags, and cost with three simple inputs.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Length of area",
+            "default": "5",
+            "unit": "m"
+          },
+          {
+            "id": "b",
+            "label": "Width of area",
+            "default": "3",
+            "unit": "m"
+          },
+          {
+            "id": "c",
+            "label": "Depth of concrete",
+            "default": "10",
+            "unit": "cm"
+          }
+        ],
+        "primary_label": "Concrete Volume (m³)",
+        "secondary_label": "Number of 25 kg Bags",
+        "ratio_label": "Estimated Cost (USD)",
+        "formula": "V = a × b × (c ÷ 100); N = ⌈V ÷ 0.015⌉; C = N × 5",
+        "formula_note": "The volume V (in cubic metres) is length × width × depth, converting depth from centimetres to metres. Each 25 kg bag yields roughly 0.015 m³, so the bag count N is the ceiling of V divided by 0.015. Assuming $5 per bag, the total cost C equals N × 5.",
+        "key_factors": [
+          "Accurate depth conversion from centimetres to metres",
+          "Standard bag yield of 0.015 m³ for 25 kg concrete bags",
+          "Current bag price per unit"
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {\n    showError('All dimensions must be positive numbers.');\n    return;\n  }\n  // Convert depth to metres\n  const depthM = c / 100;\n  const volume = a * b * depthM; // m³\n  const bagYield = 0.015; // m³ per 25 kg bag\n  const bags = Math.ceil(volume / bagYield);\n  const costPerBag = 5; // USD\n  const cost = bags * costPerBag;\n  const primaryStr = volume.toFixed(3) + ' m³';\n  const secondaryStr = bags + ' bags';\n  const ratioStr = fmtMoney(cost);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Small patio (5 m × 3 m × 10 cm)",
+            "body": "A 5 m by 3 m area with 10 cm depth yields 1.500 m³ of concrete. You’ll need 100 bags (0.015 m³ each) and the cost estimate is $500."
+          },
+          {
+            "heading": "Scenario 2 – Larger slab (8 m × 4 m × 15 cm)",
+            "body": "An 8 m by 4 m slab at 15 cm depth produces 4.800 m³. This requires 320 bags, bringing the estimated cost to $1,600."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I choose the correct bag size for my project?",
+            "a": "Standard 25 kg bags are common and each covers about 0.015 m³. Larger 40 kg bags cover roughly 0.024 m³, reducing the total bag count."
+          },
+          {
+            "q": "Why does the calculator round up the bag count?",
+            "a": "You can’t purchase a fraction of a bag, so the calculator uses the ceiling function to ensure enough material for the full volume."
+          },
+          {
+            "q": "Can I adjust the price per bag?",
+            "a": "Yes, modify the costPerBag variable in the script to reflect current market rates for a more accurate estimate."
+          },
+          {
+            "q": "Does the calculator account for waste or spillage?",
+            "a": "The basic version does not; add a 5‑10 % contingency to the volume before calculating bags for real‑world projects."
+          }
+        ]
+      }
+    },
+    {
+      "id": 682,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Cement Sand Aggregate Mix Calculator",
+      "slug": "cement-sand-aggregate-mix-calculator",
+      "spec": {
+        "seo_title": "2026 Cement Mix Calculator – Compute 1m³ Materials in Seconds",
+        "meta_description": "Instantly calculate cement, sand, and aggregate quantities for any concrete mix. Enter volume, ratio, and waste factor to get precise material amounts.",
+        "subtitle": "Accurately determine the cement, sand, and aggregate volumes needed for any concrete mix design.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Target concrete volume",
+            "default": "1",
+            "unit": "m³"
+          },
+          {
+            "id": "b",
+            "label": "Cement mass per m³ (kg)",
+            "default": "300",
+            "unit": "kg"
+          },
+          {
+            "id": "c",
+            "label": "Waste factor",
+            "default": "5",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Cement (kg)",
+        "secondary_label": "Sand (kg)",
+        "ratio_label": "Aggregate (kg)",
+        "formula": "Cement = a * b * (1 + c/100); Sand = a * b * 2 * (1 + c/100); Aggregate = a * b * 4 * (1 + c/100)",
+        "formula_note": "The calculator assumes a 1:2:4 volume ratio for cement:sand:aggregate. First the base cement mass (b kg per m³) is multiplied by the target volume (a) and increased by the waste factor (c%). Sand and aggregate are derived by scaling the cement mass by 2 and 4 respectively, then applying the same waste factor.",
+        "key_factors": [
+          "Target concrete volume directly scales all material quantities.",
+          "Cement mass per cubic meter reflects the strength and mix design.",
+          "Waste factor accounts for spillage, over‑mixing, and on‑site losses."
+        ],
+        "js_body": "function calculate(){\n  const v = parseFloat(inputs.a.value);\n  const cementPerM3 = parseFloat(inputs.b.value);\n  const waste = parseFloat(inputs.c.value);\n  if(isNaN(v)||isNaN(cementPerM3)||isNaN(waste)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(v<=0){\n    showError('Volume must be greater than zero.');\n    return;\n  }\n  const factor = 1 + waste/100;\n  const cement = v * cementPerM3 * factor;\n  const sand = v * cementPerM3 * 2 * factor;\n  const aggregate = v * cementPerM3 * 4 * factor;\n  const primaryStr = fmtMoney(cement) + ' kg';\n  const secondaryStr = fmtMoney(sand) + ' kg';\n  const ratioStr = fmtMoney(aggregate) + ' kg';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Small patio (1 m³)",
+            "body": "For 1 m³ of concrete with 300 kg/m³ cement and a 5 % waste factor, the calculator returns 315 kg cement, 630 kg sand, and 1 260 kg aggregate."
+          },
+          {
+            "heading": "Scenario 2 – Larger slab (3 m³) with higher cement content",
+            "body": "Increasing the volume to 3 m³ and cement to 350 kg/m³ (still 5 % waste) yields 1 102.5 kg cement, 2 205 kg sand, and 4 410 kg aggregate, showing the linear scaling."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Can I change the cement:sand:aggregate ratio?",
+            "a": "The default 1:2:4 ratio is common for general‑purpose concrete. Adjust the cement mass per m³ (input b) to reflect a different mix."
+          },
+          {
+            "q": "Why is a waste factor needed?",
+            "a": "On‑site handling, spillage, and over‑mixing cause material loss. Adding a waste factor ensures you order enough material."
+          },
+          {
+            "q": "Is the calculator suitable for high‑strength mixes?",
+            "a": "Yes, by increasing the cement mass per cubic meter (input b) you can model higher‑strength designs."
+          },
+          {
+            "q": "Do I need to convert units manually?",
+            "a": "All inputs use metric units (m³, kg, %). The outputs are provided in kilograms, ready for ordering."
+          }
+        ]
+      }
+    },
+    {
+      "id": 683,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Concrete Slab Material Cost Calculator",
+      "slug": "concrete-slab-material-cost-calculator",
+      "spec": {
+        "seo_title": "Concrete Slab Cost Calculator 2026: Estimate Price by Thickness",
+        "meta_description": "Calculate exact concrete slab material costs instantly. Input dimensions, thickness, and mix strength to get a precise 2026 budget estimate.",
+        "subtitle": "Determine the precise material cost for your concrete project by accounting for volume, mix design, and waste factors.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Slab Area (sq ft)",
+            "default": "100",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Slab Thickness (inches)",
+            "default": "4",
+            "unit": "in"
+          },
+          {
+            "id": "c",
+            "label": "Concrete Price (per cubic yard)",
+            "default": "150",
+            "unit": "$"
+          }
+        ],
+        "primary_label": "Total Material Cost",
+        "secondary_label": "Required Volume (cubic yards)",
+        "ratio_label": "Cost per Square Foot",
+        "formula": "Cost = (Area * (Thickness / 12) * 1.05) / 27 * Price",
+        "formula_note": "The formula converts square footage and inches into cubic yards, applying a 5% waste factor for spills and uneven ground. It then multiplies the total volume by the unit price per cubic yard to derive the final material cost.",
+        "key_factors": [
+          "Slab thickness directly impacts volume and cost; 4-inch is standard for driveways, 5-6 inch for heavy loads.",
+          "Concrete mix strength (e.g., 3000 PSI vs 4000 PSI) varies price per cubic yard by 10-20%.",
+          "Waste factor accounts for material lost during pouring, curing, and formwork cleanup.",
+          "Local aggregate availability and fuel costs influence the base price per cubic yard."
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (a <= 0 || b <= 0 || c <= 0) {\n  showError('All values must be greater than zero.');\n  return;\n}\n\nconst wasteFactor = 1.05;\nconst volumeCubicYards = (a * (b / 12) * wasteFactor) / 27;\nconst totalCost = volumeCubicYards * c;\nconst costPerSqFt = totalCost / a;\n\nconst primaryStr = fmtMoney(totalCost);\nconst secondaryStr = volumeCubicYards.toFixed(2) + ' yd³';\nconst ratioStr = fmtMoney(costPerSqFt);\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard 10x10 Driveway (4-inch)",
+            "body": "For a 100 sq ft slab at 4 inches thick, the volume is approximately 1.56 cubic yards including waste. At $150 per cubic yard, the total material cost is $234.00, or $2.34 per square foot."
+          },
+          {
+            "heading": "Heavy-Duty 20x20 Garage (6-inch)",
+            "body": "A 400 sq ft slab at 6 inches thick requires 6.25 cubic yards of concrete. At a higher $180 per cubic yard for 4000 PSI mix, the cost rises to $1,125.00, demonstrating the impact of thickness and mix strength."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is the standard thickness for a residential concrete slab?",
+            "a": "Most residential driveways and patios use a 4-inch thickness. Heavier loads, such as garages or commercial areas, typically require 5 to 6 inches for adequate structural integrity."
+          },
+          {
+            "q": "Why is a 5% waste factor included in the calculation?",
+            "a": "The 5% factor accounts for concrete lost during the pouring process, spills, and uneven ground preparation. It ensures you order enough material to complete the job without running short."
+          },
+          {
+            "q": "Does the calculator include labor costs?",
+            "a": "No, this calculator estimates material costs only. Labor costs vary significantly by region and contractor, typically ranging from $5 to $15 per square foot for pouring and finishing."
+          },
+          {
+            "q": "How does concrete mix strength affect the price?",
+            "a": "Higher PSI ratings, such as 4000 PSI compared to 3000 PSI, cost more per cubic yard due to higher cement content. Choose the strength based on the load requirements of your specific project."
+          }
+        ]
+      }
+    },
+    {
+      "id": 684,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Gravel Driveway Material Calculator",
+      "slug": "gravel-driveway-material-calculator",
+      "spec": {
+        "seo_title": "Calculate Gravel Needed for Driveway – Save $45 per CY",
+        "meta_description": "Quickly estimate the cubic yards of gravel and total cost for your driveway. Enter length, width, depth and get instant, accurate results.",
+        "subtitle": "Accurately compute the volume of gravel and its cost for any driveway size in seconds.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Driveway Length",
+            "default": "500",
+            "unit": "ft"
+          },
+          {
+            "id": "b",
+            "label": "Driveway Width",
+            "default": "12",
+            "unit": "ft"
+          },
+          {
+            "id": "c",
+            "label": "Gravel Depth",
+            "default": "4",
+            "unit": "in"
+          }
+        ],
+        "primary_label": "Total Gravel Needed (cubic yards)",
+        "secondary_label": "Estimated Cost (USD)",
+        "ratio_label": "Cost per Square Foot (USD/ft²)",
+        "formula": "((a * b * (c/12)) / 27) * 45",
+        "formula_note": "The formula converts length (ft) × width (ft) × depth (inches → feet) to cubic feet, divides by 27 to get cubic yards, and multiplies by the average price of $45 per cubic yard. The result is the total gravel volume; cost is volume × price, and cost per square foot is cost ÷ (length × width).",
+        "key_factors": [
+          "Length of the driveway directly scales the required gravel volume.",
+          "Width determines the surface area and thus the total material needed.",
+          "Depth of the gravel layer influences both volume and overall cost."
+        ],
+        "js_body": "function calculate() {\n  var len = parseFloat(inputs.a.value);\n  var wid = parseFloat(inputs.b.value);\n  var depIn = parseFloat(inputs.c.value);\n  if (isNaN(len) || isNaN(wid) || isNaN(depIn) || len<=0 || wid<=0 || depIn<=0) {\n    showError('Please enter positive numbers for all dimensions.');\n    return;\n  }\n  var depFt = depIn / 12; // inches to feet\n  var volumeCubicFeet = len * wid * depFt;\n  var volumeCubicYards = volumeCubicFeet / 27;\n  var pricePerCY = 45; // USD per cubic yard (average market price)\n  var totalCost = volumeCubicYards * pricePerCY;\n  var areaSqFt = len * wid;\n  var costPerSqFt = totalCost / areaSqFt;\n  var primaryStr = volumeCubicYards.toFixed(2) + ' CY';\n  var secondaryStr = fmtMoney(totalCost);\n  var ratioStr = fmtMoney(costPerSqFt) + '/ft²';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 500 ft long, 12 ft wide, 4 in depth",
+            "body": "A 500 ft × 12 ft driveway with a 4‑inch gravel layer requires about 88.89 cubic yards of gravel, costing roughly $4,000. The cost per square foot works out to about $0.45."
+          },
+          {
+            "heading": "Scenario 2 – 300 ft long, 10 ft wide, 6 in depth",
+            "body": "Reducing length and width but increasing depth to 6 in raises the volume to 66.67 cubic yards, costing about $3,000, with a higher cost per square foot of $0.50 due to the deeper layer."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I choose the right gravel depth for my driveway?",
+            "a": "Typical residential driveways use 3–6 in of gravel; deeper layers improve drainage and load‑bearing capacity but increase cost."
+          },
+          {
+            "q": "What price per cubic yard should I use?",
+            "a": "Prices vary by region; $45 per cubic yard is a common average, but check local suppliers for current rates."
+          },
+          {
+            "q": "Do I need to account for compaction?",
+            "a": "Yes, compacted gravel occupies slightly less volume. Adding a 5 % contingency to the calculated volume helps cover compaction losses."
+          },
+          {
+            "q": "Can this calculator handle multiple driveway sections?",
+            "a": "Calculate each section separately and sum the results, or add the lengths and widths together if the depth is uniform."
+          }
+        ]
+      }
+    },
+    {
+      "id": 685,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Mulch Coverage and Volume Calculator",
+      "slug": "mulch-coverage-and-volume-calculator",
+      "spec": {
+        "seo_title": "Calculate Mulch Needed & Cost in Seconds – Save Up to 30% on Your Garden Project",
+        "meta_description": "Instantly compute mulch volume, total cost, and cost per sq ft for any garden area. Accurate, no‑guesswork results that boost your DIY budget.",
+        "subtitle": "Quickly determine how many cubic yards of mulch you need, the exact expense, and the cost per square foot for any landscaping job.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Garden Area (square feet)",
+            "default": "5000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Desired Mulch Depth",
+            "default": "3",
+            "unit": "in"
+          },
+          {
+            "id": "c",
+            "label": "Mulch Cost per Cubic Yard",
+            "default": "30",
+            "unit": "$/yd³"
+          }
+        ],
+        "primary_label": "Total Mulch Volume (yd³)",
+        "secondary_label": "Estimated Mulch Cost",
+        "ratio_label": "Cost per Square Foot",
+        "formula": "volume = (a * b) / 324; cost = volume * c; costPerSqFt = cost / a",
+        "formula_note": "The volume formula converts area (sq ft) and depth (in) to cubic yards: multiply area by depth, divide by 324 (12 in/ft × 27 ft³/yd³). Multiply the volume by the unit cost to get total expense, then divide by the area for a per‑square‑foot figure. This gives a realistic budget and material estimate.",
+        "key_factors": [
+          "Total garden area – larger lawns need exponentially more mulch.",
+          "Chosen mulch depth – deeper layers increase volume and cost linearly.",
+          "Current market price per cubic yard – influences overall budget."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||a===0){\n    showError('Please enter valid numbers and ensure area is not zero.');\n    return;\n  }\n  // volume in cubic yards\n  const volume = (a * b) / 324;\n  if(!isFinite(volume)){\n    showError('Calculation error: check your inputs.');\n    return;\n  }\n  const cost = volume * c;\n  const costPerSqFt = cost / a;\n  const primaryStr = volume.toFixed(2) + ' yd³';\n  const secondaryStr = fmtMoney(cost);\n  const ratioStr = fmtMoney(costPerSqFt) + '/sq ft';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n// attach to input events\n['a','b','c'].forEach(id=>inputs[id].addEventListener('input',calculate));",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5,000 sq ft garden, 3 in depth, $30/yd³ mulch",
+            "body": "Using the calculator, the required mulch volume is (5,000 × 3) / 324 ≈ 46.30 yd³. At $30 per yard, the total cost is 46.30 × 30 ≈ $1,389. The cost per square foot works out to $1,389 / 5,000 ≈ $0.28 per sq ft."
+          },
+          {
+            "heading": "Scenario 2 – 2,200 sq ft patio, 4 in depth, $45/yd³ mulch",
+            "body": "The volume needed is (2,200 × 4) / 324 ≈ 27.16 yd³. Multiplying by $45 gives a cost of about $1,222. This translates to $1,222 / 2,200 ≈ $0.56 per sq ft, nearly double the first scenario because of the deeper layer and higher price."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I convert mulch depth from centimeters to inches?",
+            "a": "Divide the centimeter value by 2.54 to get inches. Enter the resulting inches in the depth field for an accurate volume calculation."
+          },
+          {
+            "q": "Why does the formula use 324 as a divisor?",
+            "a": "324 = 12 in/ft × 27 ft³/yd³. It converts square‑feet × inches to cubic yards in one step, eliminating intermediate cubic‑foot calculations."
+          },
+          {
+            "q": "Can I use the calculator for wood chips or bark mulch?",
+            "a": "Yes, as long as you know the cost per cubic yard. The volume calculation is the same for any loose organic mulch."
+          },
+          {
+            "q": "What if my garden has irregular shapes?",
+            "a": "Measure each distinct area, sum the square‑foot totals, and enter the combined figure. The calculator will handle the aggregated area correctly."
           }
         ]
       }
