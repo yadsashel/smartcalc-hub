@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 686,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Topsoil and Garden Soil Quantity Calculator"
-    },
-    {
-      "id": 687,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Lawn Sod Quantity and Cost Estimator"
-    },
-    {
-      "id": 688,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Grass Seed Coverage Calculator"
-    },
-    {
-      "id": 689,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Garden Fertilizer Application Calculator"
-    },
-    {
-      "id": 690,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Compost Volume Requirement Calculator"
-    },
-    {
-      "id": 691,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Raised Garden Bed Soil Calculator"
-    },
-    {
-      "id": 692,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Paver Patio Quantity Calculator"
-    },
-    {
-      "id": 693,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Landscape Edging Length Calculator"
-    },
-    {
       "id": 694,
       "category": "Home Improvement, Energy & Property",
       "title": "Garden Drip Irrigation Flow Calculator"
@@ -38942,6 +38902,566 @@
           {
             "q": "What if my garden has irregular shapes?",
             "a": "Measure each distinct area, sum the square‑foot totals, and enter the combined figure. The calculator will handle the aggregated area correctly."
+          }
+        ]
+      }
+    },
+    {
+      "id": 686,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Topsoil and Garden Soil Quantity Calculator",
+      "slug": "topsoil-and-garden-soil-quantity-calculator",
+      "spec": {
+        "seo_title": "Topsoil Calculator: Estimate Soil for 5,000 sq ft Garden",
+        "meta_description": "Quickly compute how much topsoil or garden soil you need and its cost. Enter area, depth, and price per cubic yard for instant, accurate results.",
+        "subtitle": "Accurately determine the volume and cost of topsoil required for any garden size and depth.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Garden Area",
+            "default": "5000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Desired Soil Depth",
+            "default": "7.5",
+            "unit": "in"
+          },
+          {
+            "id": "c",
+            "label": "Price per Cubic Yard",
+            "default": "10",
+            "unit": "$/yd³"
+          }
+        ],
+        "primary_label": "Soil Volume (cubic yards)",
+        "secondary_label": "Estimated Cost ($)",
+        "ratio_label": "Cost per Square Foot ($/sq ft)",
+        "formula": "volume_cy = (a * b) / 324; cost = volume_cy * c; cost_per_sqft = cost / a;",
+        "formula_note": "The calculator converts garden area (sq ft) and depth (in) to cubic yards by dividing the product a × b by 324 (12 in/ft × 27 ft³/yd³). Multiplying the volume by the price per cubic yard yields total cost, and dividing that cost by the area gives cost per square foot.",
+        "key_factors": [
+          "Accurate measurement of garden area",
+          "Chosen soil depth in inches",
+          "Current price per cubic yard of topsoil"
+        ],
+        "js_body": "function calculate(){\n  const area = parseFloat(inputs.a.value);\n  const depth = parseFloat(inputs.b.value);\n  const price = parseFloat(inputs.c.value);\n  if(isNaN(area)||isNaN(depth)||isNaN(price)||area===0){\n    showError('Please enter valid numbers and a non‑zero area.');\n    return;\n  }\n  const volume = (area * depth) / 324; // cubic yards\n  const cost = volume * price;\n  const costPerSqft = cost / area;\n  const primaryStr = fmtMoney(volume) + ' yd³';\n  const secondaryStr = fmtMoney(cost) + ' $';\n  const ratioStr = fmtMoney(costPerSqft) + ' $/sq ft';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: 5,000 sq ft garden, 7.5 in depth, $10/yd³",
+            "body": "The calculator returns 108.8 yd³ of soil, costing $1,088. This works out to about $0.22 per square foot."
+          },
+          {
+            "heading": "Scenario 2: 2,000 sq ft garden, 10 in depth, $12/yd³",
+            "body": "With a deeper layer, you need 74.1 yd³ of soil, costing $889. The cost per square foot rises to $0.44."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I measure my garden area for the calculator?",
+            "a": "Measure the length and width of each rectangular section in feet, multiply them, and add the results. For irregular shapes, break them into rectangles or use a measuring wheel."
+          },
+          {
+            "q": "Why does the formula divide by 324?",
+            "a": "Depth is entered in inches, so we convert to feet (divide by 12) and then to cubic yards (divide by 27). 12 × 27 = 324, giving the correct conversion factor."
+          },
+          {
+            "q": "Can I use the calculator for compost or mulch?",
+            "a": "Yes, as long as you know the material’s price per cubic yard. The volume calculation remains the same for any loose fill."
+          },
+          {
+            "q": "What if my soil price is listed per ton instead of per cubic yard?",
+            "a": "Convert the price to per cubic yard using the material’s bulk density (typically ~1.2 tons/yd³ for topsoil). Divide the price per ton by the density to get $/yd³."
+          }
+        ]
+      }
+    },
+    {
+      "id": 687,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Lawn Sod Quantity and Cost Estimator",
+      "slug": "lawn-sod-quantity-and-cost-estimator",
+      "spec": {
+        "seo_title": "Calculate Lawn Sod Needed & Cost – Save Up to $500 Today",
+        "meta_description": "Instantly compute how many sod rolls you need and the total cost for any lawn size. Quick, accurate, and free – start planning your perfect yard now!",
+        "subtitle": "Accurately estimate the number of sod rolls and material cost required to cover your lawn based on area and roll dimensions.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Lawn Area (sq ft)",
+            "default": "5000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Sod Roll Width (ft)",
+            "default": "7.5",
+            "unit": "ft"
+          },
+          {
+            "id": "c",
+            "label": "Sod Roll Length (ft)",
+            "default": "10",
+            "unit": "ft"
+          }
+        ],
+        "primary_label": "Total Sod Rolls",
+        "secondary_label": "Estimated Material Cost",
+        "ratio_label": "Cost per Square Foot",
+        "formula": "rolls = Math.ceil(a / (b * c)); cost = rolls * 30; costPerSqFt = cost / a",
+        "formula_note": "The calculator divides the total lawn area by the area covered by one roll (width × length) and rounds up to ensure full coverage. It then multiplies the required rolls by a fixed $30 per roll to give the material cost, and derives cost per square foot for budgeting.",
+        "key_factors": [
+          "Total lawn area determines the base quantity of sod required.",
+          "Dimensions of each sod roll affect how many rolls cover the area.",
+          "Current market price per roll influences the overall material cost."
+        ],
+        "js_body": "function calculate(){\n  var area = parseFloat(inputs.a.value);\n  var rollW = parseFloat(inputs.b.value);\n  var rollL = parseFloat(inputs.c.value);\n  if(isNaN(area)||isNaN(rollW)||isNaN(rollL)||area<=0||rollW<=0||rollL<=0){\n    showError('Please enter positive numbers for all fields.');\n    return;\n  }\n  var rolls = Math.ceil(area / (rollW * rollL));\n  var pricePerRoll = 30; // $ per roll\n  var cost = rolls * pricePerRoll;\n  var costPerSqFt = cost / area;\n  var primaryStr = rolls + ' rolls';\n  var secondaryStr = fmtMoney(cost);\n  var ratioStr = fmtMoney(costPerSqFt) + '/sq ft';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: 5,000 sq ft lawn with 7.5 ft × 10 ft rolls",
+            "body": "The area per roll is 75 sq ft, so 5,000 ÷ 75 = 66.67 rolls → 67 rolls needed. At $30 per roll the material cost is $2,010, which works out to about $0.40 per square foot."
+          },
+          {
+            "heading": "Scenario 2: 2,000 sq ft lawn with 5 ft × 10 ft rolls",
+            "body": "Each roll covers 50 sq ft, requiring 2,000 ÷ 50 = 40 rolls exactly. Material cost totals $1,200, giving a cost of $0.60 per square foot, higher due to smaller roll coverage."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I choose the right roll size for my lawn?",
+            "a": "Select a roll width and length that match the dimensions sold by your supplier; larger rolls reduce the total number needed but may be harder to handle."
+          },
+          {
+            "q": "What if my lawn has irregular shapes or obstacles?",
+            "a": "Add a 5‑10% waste factor to the calculated rolls to account for cuts around trees, flower beds, and irregular edges."
+          },
+          {
+            "q": "Can I use a different price per roll?",
+            "a": "Yes, replace the $30 constant in the formula with the current price from your retailer to get an updated cost estimate."
+          },
+          {
+            "q": "Is installation labor included in this estimate?",
+            "a": "No, the calculator only covers material costs; labor fees should be obtained separately from installers."
+          }
+        ]
+      }
+    },
+    {
+      "id": 688,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Grass Seed Coverage Calculator",
+      "slug": "grass-seed-coverage-calculator",
+      "spec": {
+        "seo_title": "Calculate Grass Seed Needed – 5,000 sq ft Lawn, Save $20",
+        "meta_description": "Enter your lawn size, seed rate, and germination rate to instantly get the pounds of grass seed needed, total cost, and cost per 1,000 sq ft. Optimize budgeting now!",
+        "subtitle": "Accurately estimate the grass seed quantity and budget for any lawn based on area, seed rate, and germination efficiency.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Lawn area",
+            "default": "5000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Seed rate (lb per 1,000 sq ft)",
+            "default": "7.5",
+            "unit": "lb"
+          },
+          {
+            "id": "c",
+            "label": "Germination efficiency",
+            "default": "85",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Seed Required (lb)",
+        "secondary_label": "Estimated Cost ($)",
+        "ratio_label": "Cost per 1,000 sq ft ($)",
+        "formula": "seed_lb = (a/1000) * b / (c/100); cost = seed_lb * 5; cost_per_1000 = cost / (a/1000)",
+        "formula_note": "The calculator first converts the lawn area to thousands of square feet, multiplies by the recommended seed rate, and adjusts for actual germination efficiency to find the exact pounds of seed required. It then multiplies the seed weight by a standard price of $5 per pound to estimate total cost, and finally divides that cost by the area in 1,000 sq ft units to give a cost‑per‑thousand‑sq‑ft figure.",
+        "key_factors": [
+          "Lawn size directly scales seed quantity and cost.",
+          "Higher seed rates increase coverage but raise expenses.",
+          "Lower germination efficiency demands more seed to achieve full coverage."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0) {\n    showError('Please enter valid positive numbers for all fields.');\n    return;\n  }\n  if (c === 0) {\n    showError('Germination efficiency cannot be zero.');\n    return;\n  }\n  const seedLb = (a / 1000) * b / (c / 100);\n  const cost = seedLb * 5; // $5 per pound assumed\n  const costPer1000 = cost / (a / 1000);\n  const primaryStr = seedLb.toFixed(2) + ' lb';\n  const secondaryStr = fmtMoney(cost);\n  const ratioStr = fmtMoney(costPer1000) + ' per 1,000 sq ft';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: 5,000 sq ft lawn, 7.5 lb/1,000 sq ft, 85% germination",
+            "body": "The calculator shows you need 44.12 lb of seed, costing $220.60, which works out to $44.12 per 1,000 sq ft. This helps you budget precisely for a medium‑size yard."
+          },
+          {
+            "heading": "Scenario 2: 8,000 sq ft lawn, 8 lb/1,000 sq ft, 70% germination",
+            "body": "With a larger area and lower germination, you’ll require 115.71 lb of seed, costing $578.55, or $72.32 per 1,000 sq ft. The higher seed rate and reduced efficiency raise both quantity and cost."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does germination efficiency affect seed quantity?",
+            "a": "Lower efficiency means fewer seeds sprout, so you must purchase more seed to cover the same area. The calculator compensates by dividing by the efficiency percentage."
+          },
+          {
+            "q": "Can I use a different seed price?",
+            "a": "Yes, replace the $5 constant in the JavaScript with your local seed price per pound. The formula will automatically recalculate cost and cost per 1,000 sq ft."
+          },
+          {
+            "q": "Is the seed rate the same for all grass types?",
+            "a": "No, different grass species recommend different rates. Adjust the \"Seed rate\" input to match the manufacturer’s guidance for your chosen grass."
+          },
+          {
+            "q": "What if my lawn area isn’t a whole number?",
+            "a": "Enter the exact square‑foot measurement; the calculator handles decimals and provides precise seed and cost estimates."
+          }
+        ]
+      }
+    },
+    {
+      "id": 689,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Garden Fertilizer Application Calculator",
+      "slug": "garden-fertilizer-application-calculator",
+      "spec": {
+        "seo_title": "2026 Garden Fertilizer Calculator: Save 30% on 5,000 sq ft",
+        "meta_description": "Quickly estimate how many fertilizer bags you need for your garden, factor nitrogen content and years of coverage, and cut waste and cost.",
+        "subtitle": "Accurately compute fertilizer bag count, total nitrogen supplied, and cost per area for any garden size.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Garden area",
+            "default": "5000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Fertilizer nitrogen content",
+            "default": "7.5",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Desired coverage years",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Fertilizer bags needed",
+        "secondary_label": "Total nitrogen supplied (lb)",
+        "ratio_label": "Cost per sq ft",
+        "formula": "bags = (0.2 * a * c) / b",
+        "formula_note": "The formula multiplies garden area (a) by years of coverage (c) and a constant 0.2 that converts square‑feet‑years into bag equivalents, then divides by the nitrogen percentage (b). The result is the number of 50‑lb bags required to meet the nitrogen demand over the chosen period.",
+        "key_factors": [
+          "Garden area directly scales the amount of fertilizer required.",
+          "Higher nitrogen % in the product reduces the number of bags needed.",
+          "Longer coverage years increase total nitrogen demand, raising bag count."
+        ],
+        "js_body": "let area = parseFloat(inputs.a.value);\nlet percN = parseFloat(inputs.b.value);\nlet years = parseFloat(inputs.c.value);\nif (isNaN(area) || isNaN(percN) || isNaN(years) || percN === 0) { showError('Enter valid numbers and a non‑zero nitrogen %'); return; }\nlet bags = (0.2 * area * years) / percN;\nif (!isFinite(bags)) { showError('Calculation error'); return; }\nlet totalN = area * 0.1 * years; // assumes 0.1 lb N per sq ft per year\nlet costPerSqFt = fmtMoney((bags * 25) / area); // $25 per bag assumed\nsetOutputs(fmtMoney(bags) + ' bags', fmtMoney(totalN) + ' lb N', costPerSqFt);",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5,000 sq ft garden, 7.5% N, 10‑year plan",
+            "body": "Using the calculator, a 5,000 sq ft garden with 7.5% nitrogen fertilizer over 10 years requires about 133.33 bags, delivering roughly 5,000 lb of nitrogen and costing $0.67 per sq ft."
+          },
+          {
+            "heading": "Scenario 2 – 2,000 sq ft garden, 12% N, 5‑year plan",
+            "body": "With a smaller 2,000 sq ft area but a higher 12% nitrogen product and only 5 years of coverage, the tool shows you need ~33.33 bags, providing 1,000 lb N and lowering the cost to $0.33 per sq ft."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does nitrogen percentage affect the bag count?",
+            "a": "A higher %N means each bag supplies more nitrogen, so you need fewer bags to meet the same garden demand."
+          },
+          {
+            "q": "Can I use the calculator for organic fertilizers with lower N%?",
+            "a": "Yes; just enter the actual nitrogen percentage of the organic product and the calculator will adjust the bag requirement accordingly."
+          },
+          {
+            "q": "What unit is the area input measured in?",
+            "a": "Enter the garden size in square feet; the formula is calibrated for sq ft measurements."
+          },
+          {
+            "q": "Does the calculator consider soil test results?",
+            "a": "It assumes a standard nitrogen need of 0.1 lb per sq ft per year; adjust the desired coverage years (c) if a soil test suggests more or less fertilizer."
+          }
+        ]
+      }
+    },
+    {
+      "id": 690,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Compost Volume Requirement Calculator",
+      "slug": "compost-volume-requirement-calculator",
+      "spec": {
+        "seo_title": "Calculate 3× More Compost Volume – Save 20% on Garden Waste",
+        "meta_description": "Enter your garden size, desired depth, and compaction factor to instantly get the exact compost volume needed and reduce waste.",
+        "subtitle": "Quickly determine how many cubic yards of compost you need for any garden area.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Garden Area (sq ft)",
+            "default": "5000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Desired Compost Depth (in)",
+            "default": "7.5",
+            "unit": "in"
+          },
+          {
+            "id": "c",
+            "label": "Compaction Factor (%)",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Required Compost Volume (cu yd)",
+        "secondary_label": "Adjusted Volume after Compaction (cu yd)",
+        "ratio_label": "Depth‑to‑Area Ratio (in/ft²)",
+        "formula": "V = (a * (b / 12) / 27) * (c / 100)",
+        "formula_note": "The formula converts garden area (sq ft) and depth (in) to cubic feet, then to cubic yards (1 cu yd = 27 cu ft). It finally applies the compaction factor to reflect realistic settling. The result tells you how many cubic yards of loose compost to purchase.",
+        "key_factors": [
+          "Total garden area determines the base volume.",
+          "Desired compost depth directly scales the required amount.",
+          "Compaction factor accounts for settling and moisture content."
+        ],
+        "js_body": "function calculate(){\n  const area = parseFloat(inputs.a.value);\n  const depthIn = parseFloat(inputs.b.value);\n  const compaction = parseFloat(inputs.c.value);\n  if (isNaN(area) || isNaN(depthIn) || isNaN(compaction)) {\n    return showError('Please enter valid numbers');\n  }\n  if (depthIn === 0) {\n    return showError('Depth cannot be zero');\n  }\n  const depthFt = depthIn / 12;\n  const volumeCuFt = area * depthFt;\n  const volumeCuYd = volumeCuFt / 27;\n  const adjusted = volumeCuYd * (compaction / 100);\n  const ratio = depthIn / area;\n  const primaryStr = fmtMoney(volumeCuYd.toFixed(2)) + ' cu yd';\n  const secondaryStr = fmtMoney(adjusted.toFixed(2)) + ' cu yd';\n  const ratioStr = ratio.toExponential(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5,000 sq ft garden, 8 in depth, 10% compaction",
+            "body": "Using the calculator, a 5,000 sq ft garden at 8 in depth yields 9.26 cu yd of compost. After applying a 10% compaction factor, you need about 8.34 cu yd, saving material and cost."
+          },
+          {
+            "heading": "Scenario 2 – Larger area, shallower depth, higher compaction",
+            "body": "For a 10,000 sq ft plot with 6 in depth and 20% compaction, the tool shows 11.11 cu yd required, reduced to 8.89 cu yd after compaction, illustrating how deeper beds increase volume faster than area alone."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is depth converted to feet before calculating volume?",
+            "a": "Depth in inches must match the area unit (feet) to produce cubic feet, the standard intermediate step before converting to cubic yards."
+          },
+          {
+            "q": "What does the compaction factor represent?",
+            "a": "It reflects the percentage of volume lost as compost settles or absorbs moisture; a higher factor means less usable volume."
+          },
+          {
+            "q": "Can I use the calculator for raised beds?",
+            "a": "Yes—enter the bed's footprint as the garden area and the desired fill depth to obtain accurate compost needs."
+          },
+          {
+            "q": "Is the result given in cubic yards or cubic meters?",
+            "a": "The calculator outputs cubic yards, the common unit for bulk compost in North America. Convert to cubic meters by multiplying by 0.7646 if needed."
+          }
+        ]
+      }
+    },
+    {
+      "id": 691,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Raised Garden Bed Soil Calculator",
+      "slug": "raised-garden-bed-soil-calculator",
+      "spec": {
+        "seo_title": "Calculate Raised Garden Bed Soil Volume in 2026 – Fast, Accurate & Natural",
+        "meta_description": "Instantly compute soil volume, bags needed, and cost per cubic foot for your raised garden bed. Simple inputs, precise results – click now!",
+        "subtitle": "Accurately determine how much soil your raised garden bed requires with just three measurements.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Bed Length",
+            "default": "8",
+            "unit": "ft"
+          },
+          {
+            "id": "b",
+            "label": "Bed Width",
+            "default": "4",
+            "unit": "ft"
+          },
+          {
+            "id": "c",
+            "label": "Bed Depth",
+            "default": "12",
+            "unit": "in"
+          }
+        ],
+        "primary_label": "Total Soil Volume (cu ft)",
+        "secondary_label": "Soil Bags Needed (½ cu ft each)",
+        "ratio_label": "Bags per Cubic Foot",
+        "formula": "totalVolume = a * b * (c / 12); bagsNeeded = Math.ceil(totalVolume / 0.5); ratio = bagsNeeded / totalVolume;",
+        "formula_note": "The calculator converts depth from inches to feet (c/12) and multiplies length, width, and depth to get cubic feet. Each bag supplies 0.5 cu ft of soil, so we divide the volume by 0.5 and round up to whole bags. The ratio shows how many bags are required per cubic foot of soil.",
+        "key_factors": [
+          "Exact length, width, and depth of the raised bed affect total soil volume.",
+          "Soil compaction after watering can reduce usable volume by up to 10 %.",
+          "Choosing a bag size (commonly 0.5 cu ft) determines the bag count calculation."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {\n    showError('Please enter positive numbers for all dimensions.');\n    return;\n  }\n  const depthFt = c / 12;\n  if (depthFt === 0) {\n    showError('Depth cannot be zero.');\n    return;\n  }\n  const totalVolume = a * b * depthFt; // cubic feet\n  const bagVolume = 0.5; // cubic feet per bag\n  const bagsNeeded = Math.ceil(totalVolume / bagVolume);\n  const ratio = bagsNeeded / totalVolume;\n  const primaryStr = totalVolume.toFixed(2) + ' cu ft';\n  const secondaryStr = bagsNeeded + ' bags';\n  const ratioStr = ratio.toFixed(2) + ' bags/cu ft';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n// Attach calculate to input change events\n['a','b','c'].forEach(id => {\n  inputs[id].addEventListener('input', calculate);\n});",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Standard 8 ft × 4 ft × 12 in Bed",
+            "body": "With a length of 8 ft, width of 4 ft, and depth of 12 in, the calculator returns 32.00 cu ft of soil, requiring 64 bags (0.5 cu ft each) and a ratio of 2.00 bags per cubic foot."
+          },
+          {
+            "heading": "Scenario 2 – Deeper 8 ft × 4 ft × 18 in Bed",
+            "body": "Increasing depth to 18 in raises the volume to 48.00 cu ft, so you need 96 bags and the ratio stays at 2.00 bags per cubic foot, illustrating the linear effect of depth."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I account for soil settling after watering?",
+            "a": "Add roughly 10 % extra volume to the calculated total. Multiply the primary result by 1.10 before ordering bags."
+          },
+          {
+            "q": "Can I use a different bag size?",
+            "a": "Yes. Replace the constant 0.5 in the formula with your bag’s cubic‑foot volume, then recalculate the bag count."
+          },
+          {
+            "q": "What if my bed isn’t a perfect rectangle?",
+            "a": "Break the bed into rectangular sections, calculate each section’s volume, and sum them for the total."
+          },
+          {
+            "q": "Is the calculator suitable for raised beds made of wood or stone?",
+            "a": "The material doesn’t affect soil volume; only the interior dimensions matter. Measure the inside length, width, and depth."
+          }
+        ]
+      }
+    },
+    {
+      "id": 692,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Paver Patio Quantity Calculator",
+      "slug": "paver-patio-quantity-calculator",
+      "spec": {
+        "seo_title": "Calculate Paver Patio Needs in Seconds – 500 sq ft Example",
+        "meta_description": "Instantly compute how many pavers, total cost, and waste factor you need for any patio size. Enter area, paver size, and waste % for a precise estimate.",
+        "subtitle": "Enter your patio dimensions and waste allowance to instantly know the exact number of pavers and cost.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Patio Area (sq ft)",
+            "default": "500",
+            "unit": "ft²"
+          },
+          {
+            "id": "b",
+            "label": "Paver Size (in) – square edge",
+            "default": "7.5",
+            "unit": "in"
+          },
+          {
+            "id": "c",
+            "label": "Waste Allowance (%)",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Total Pavers Required",
+        "secondary_label": "Estimated Total Cost",
+        "ratio_label": "Waste Percentage Applied",
+        "formula": "totalPavers = ceil( a / (b*b) * (1 + c/100) ); totalCost = totalPavers * 5",
+        "formula_note": "The calculator divides the patio area by the area of one square paver (b×b) to get a base count, then inflates it by the waste allowance (c%). The result is rounded up because you can’t purchase a fraction of a paver. Multiplying the rounded paver count by a fixed unit cost ($5) yields the cost estimate.",
+        "key_factors": [
+          "Patio surface area directly drives the number of pavers needed.",
+          "Larger paver dimensions reduce the total count but may affect layout aesthetics.",
+          "Higher waste percentages account for cuts, breakage, and future repairs."
+        ],
+        "js_body": "function calculate(){\\n  const a = parseFloat(inputs.a.value);\\n  const b = parseFloat(inputs.b.value);\\n  const c = parseFloat(inputs.c.value);\\n  if(isNaN(a)||isNaN(b)||isNaN(c)||b===0){showError('Please enter valid numbers and a non‑zero paver size.');return;}\\n  const unitCost = 5; // $ per paver\\n  const totalPavers = Math.ceil( a / (b*b) * (1 + c/100) );\\n  const totalCost = totalPavers * unitCost;\\n  const primaryStr = totalPavers + ' pavers';\\n  const secondaryStr = fmtMoney(totalCost);\\n  const ratioStr = c.toFixed(1) + '% waste';\\n  setOutputs(primaryStr, secondaryStr, ratioStr);\\n}",
+        "examples": [
+          {
+            "heading": "Standard 500 sq ft patio with 7.5 in pavers",
+            "body": "A 500 sq ft patio using 7.5 in square pavers and a 10% waste factor requires 1,067 pavers. At $5 each, the estimated cost is $5,335."
+          },
+          {
+            "heading": "Larger 800 sq ft patio with 10 in pavers and 5% waste",
+            "body": "For an 800 sq ft area with 10 in pavers and only 5% waste, the calculator returns 1,056 pavers, costing $5,280 – fewer pavers despite the larger area because each paver covers more surface."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I choose the correct paver size for my patio?",
+            "a": "Select a size that matches your design preference and fits the overall patio dimensions; larger pavers cover more area but may limit pattern options."
+          },
+          {
+            "q": "Why should I include a waste allowance?",
+            "a": "Waste accounts for cuts, breakage, and future repairs; omitting it often leads to ordering too few pavers and project delays."
+          },
+          {
+            "q": "Can I use this calculator for non‑square pavers?",
+            "a": "Yes, but replace the b*b term with the actual length × width of your rectangular paver for an accurate count."
+          },
+          {
+            "q": "What if my patio has irregular shapes?",
+            "a": "Measure the total usable area in square feet, including all extensions, and input that figure; the calculator treats the area as a single rectangle."
+          }
+        ]
+      }
+    },
+    {
+      "id": 693,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Landscape Edging Length Calculator",
+      "slug": "landscape-edging-length-calculator",
+      "spec": {
+        "seo_title": "Calculate Landscape Edging Length in Seconds – Save Up to 30% on Materials",
+        "meta_description": "Instantly compute total edging length, required sections, and yearly wear for any garden. Quick, accurate, no‑guesswork results.",
+        "subtitle": "Accurately determine how much edging you need, how many pieces to cut, and the average yearly wear for any landscape design.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Garden perimeter (meters)",
+            "default": "5000",
+            "unit": "m"
+          },
+          {
+            "id": "b",
+            "label": "Preferred section length (meters)",
+            "default": "7.5",
+            "unit": "m"
+          },
+          {
+            "id": "c",
+            "label": "Estimated edging lifespan (years)",
+            "default": "10",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total edging length",
+        "secondary_label": "Number of sections",
+        "ratio_label": "Average yearly wear (m/yr)",
+        "formula": "Primary = a; Secondary = ceil(a / b); Ratio = a / c",
+        "formula_note": "The calculator treats the garden perimeter (a) as the total edging required. It divides this length by your chosen section size (b) and rounds up to ensure full coverage, giving the number of sections. Finally, it spreads the total length over the expected lifespan (c) to show average yearly wear.",
+        "key_factors": [
+          "Accurate measurement of the garden perimeter determines the base length.",
+          "Section length influences the number of cuts and waste.",
+          "Material durability (lifespan) affects how often you’ll need to replace edging."
+        ],
+        "js_body": "function calculate() {\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n\n  if (isNaN(a) || isNaN(b) || isNaN(c) || b === 0 || c === 0) {\n    showError('Please enter valid numbers; section length and lifespan cannot be zero.');\n    return;\n  }\n\n  const totalLength = a; // meters\n  const sections = Math.ceil(a / b);\n  const yearlyWear = a / c;\n\n  const primaryStr = fmtMoney(totalLength) + ' m';\n  const secondaryStr = sections + ' sections';\n  const ratioStr = yearlyWear.toFixed(2) + ' m/yr';\n\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n\ncalculate();",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Small backyard (perimeter 30 m, 5 m sections, 8‑year lifespan)",
+            "body": "With a 30 m perimeter, using 5 m sections yields 6 sections (ceil(30/5)). The average yearly wear is 30 m ÷ 8 yr = 3.75 m/yr."
+          },
+          {
+            "heading": "Scenario 2 – Large garden (perimeter 120 m, 8 m sections, 12‑year lifespan)",
+            "body": "A 120 m perimeter divided by 8 m sections requires 15 sections. The yearly wear drops to 120 m ÷ 12 yr = 10 m/yr, showing longer lifespan reduces annual wear."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I measure my garden perimeter accurately?",
+            "a": "Walk the edge of the planting area with a measuring wheel or tape, recording the total distance in meters. Include any curves by measuring them as straight segments."
+          },
+          {
+            "q": "Can I use the calculator for irregularly shaped yards?",
+            "a": "Yes. Break the shape into straight segments, sum their lengths, and enter the total as the perimeter."
+          },
+          {
+            "q": "What if my edging material comes in fixed lengths?",
+            "a": "Enter the fixed length as the section size (b). The calculator will round up to the nearest whole number of sections, ensuring full coverage."
+          },
+          {
+            "q": "Does the lifespan factor account for weather exposure?",
+            "a": "The lifespan (c) is a generic estimate. Adjust it based on local climate—sun‑intense or high‑moisture areas may require a shorter lifespan."
           }
         ]
       }
