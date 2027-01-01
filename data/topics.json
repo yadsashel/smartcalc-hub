@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 702,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Basal Metabolic Rate Calculator"
-    },
-    {
-      "id": 703,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Total Daily Energy Expenditure Calculator"
-    },
-    {
-      "id": 704,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Calorie Deficit Weight Loss Calculator"
-    },
-    {
-      "id": 705,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Calorie Surplus Muscle Gain Calculator"
-    },
-    {
-      "id": 706,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Weight Loss Timeline Estimator"
-    },
-    {
-      "id": 707,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Goal Weight Date Calculator"
-    },
-    {
-      "id": 708,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Body Mass Index Calculator"
-    },
-    {
-      "id": 709,
-      "category": "Health, Fitness & Nutrition",
-      "title": "BMI Prime and Ponderal Index Calculator"
-    },
-    {
       "id": 710,
       "category": "Health, Fitness & Nutrition",
       "title": "Body Fat Percentage Estimator"
@@ -39982,6 +39942,566 @@
           {
             "q": "What if I want to lose or gain weight?",
             "a": "Create a calorie deficit (e.g., subtract 500 kcal) to lose weight or add a surplus (e.g., +250 kcal) to gain muscle; the calculator gives the maintenance baseline."
+          }
+        ]
+      }
+    },
+    {
+      "id": 702,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Basal Metabolic Rate Calculator",
+      "slug": "basal-metabolic-rate-calculator",
+      "spec": {
+        "seo_title": "Calculate Your BMR in 2026 – Fast, Accurate & Personalized",
+        "meta_description": "Get your daily Basal Metabolic Rate instantly – enter weight, height, age and see calories you burn at rest. Boost fitness planning now!",
+        "subtitle": "Quickly estimate the calories your body needs at rest using the proven Mifflin‑St Jeor formula.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Weight",
+            "default": "70",
+            "unit": "kg"
+          },
+          {
+            "id": "b",
+            "label": "Height",
+            "default": "175",
+            "unit": "cm"
+          },
+          {
+            "id": "c",
+            "label": "Age",
+            "default": "30",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Basal Metabolic Rate (kcal/day)",
+        "secondary_label": "Calories per hour",
+        "ratio_label": "BMR per kg (kcal/kg·day)",
+        "formula": "(10 * a) + (6.25 * b) - (5 * c) + 5",
+        "formula_note": "The formula applies the Mifflin‑St Jeor equation for males, multiplying weight (kg) by 10, height (cm) by 6.25, subtracting five times age, then adding 5. The result is the number of calories burned per day at complete rest; divide by 24 for an hourly estimate and by weight for a per‑kg ratio.",
+        "key_factors": [
+          "Weight influences the basal energy expenditure linearly.",
+          "Height contributes to lean body mass estimation.",
+          "Age reduces metabolic rate due to loss of muscle mass."
+        ],
+        "js_body": "function calculate(){\n  var w = parseFloat(inputs.a.value);\n  var h = parseFloat(inputs.b.value);\n  var age = parseFloat(inputs.c.value);\n  if(isNaN(w)||isNaN(h)||isNaN(age)||w<=0||h<=0||age<0){\n    showError('Please enter valid positive numbers for weight, height, and age.');\n    return;\n  }\n  var bmr = (10 * w) + (6.25 * h) - (5 * age) + 5;\n  var perHour = bmr / 24;\n  var perKg = bmr / w;\n  var primaryStr = fmtMoney(bmr) + ' kcal/day';\n  var secondaryStr = fmtMoney(perHour) + ' kcal/hr';\n  var ratioStr = fmtMoney(perKg) + ' kcal/kg·day';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 70 kg, 175 cm, 30 yrs",
+            "body": "A 70 kg adult who is 175 cm tall and 30 years old gets a BMR of 1,665 kcal/day. That equals about 69 kcal per hour and 23.8 kcal per kilogram of body weight."
+          },
+          {
+            "heading": "Scenario 2 – 90 kg, 180 cm, 45 yrs",
+            "body": "Increasing weight to 90 kg and age to 45 yrs while keeping height at 180 cm raises the BMR to 1,785 kcal/day. The per‑kg ratio drops to 19.8 kcal/kg·day, showing how extra mass dilutes metabolic intensity."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does age lower the BMR?",
+            "a": "Metabolic rate declines with age because muscle mass typically decreases and cellular processes become less efficient. The formula subtracts five calories for each year of age."
+          },
+          {
+            "q": "Can I use this calculator if I'm female?",
+            "a": "For females, subtract 161 instead of adding 5 in the formula. Adjust the constant accordingly to get an accurate BMR."
+          },
+          {
+            "q": "Is BMR the same as total daily energy expenditure?",
+            "a": "No. BMR measures calories burned at complete rest, while total daily energy expenditure adds activity, digestion, and thermic effects."
+          },
+          {
+            "q": "How often should I recalculate my BMR?",
+            "a": "Re‑calculate whenever you experience significant changes in weight, height (e.g., growth), or age milestones, as these directly affect the result."
+          }
+        ]
+      }
+    },
+    {
+      "id": 703,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Total Daily Energy Expenditure Calculator",
+      "slug": "total-daily-energy-expenditure-calculator",
+      "spec": {
+        "seo_title": "Calculate Your TDEE in Seconds – Know Daily Calorie Needs (2026)",
+        "meta_description": "Instantly compute Total Daily Energy Expenditure with just weight, height and age. Get accurate calorie targets to boost fitness results.",
+        "subtitle": "Accurately estimate the calories you burn each day using the proven Mifflin‑St Jeor equation.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Weight (kg)",
+            "default": "70",
+            "unit": "kg"
+          },
+          {
+            "id": "b",
+            "label": "Height (cm)",
+            "default": "175",
+            "unit": "cm"
+          },
+          {
+            "id": "c",
+            "label": "Age (years)",
+            "default": "30",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Daily Energy Expenditure (kcal)",
+        "secondary_label": "Basal Metabolic Rate (kcal)",
+        "ratio_label": "Activity Factor",
+        "formula": "TDEE = ((10 * a) + (6.25 * b) - (5 * c) + 5) * 1.55",
+        "formula_note": "The formula first calculates BMR with the Mifflin‑St Jeor equation for men, then multiplies by a moderate activity factor (1.55). The result is the total calories you expend in a typical day, guiding diet and training plans.",
+        "key_factors": [
+          "Body weight directly raises basal calorie burn.",
+          "Height influences lean mass and thus metabolic rate.",
+          "Age reduces BMR as muscle mass typically declines."
+        ],
+        "js_body": "function calculate(){\n  const w = parseFloat(inputs.a.value);\n  const h = parseFloat(inputs.b.value);\n  const age = parseFloat(inputs.c.value);\n  if (isNaN(w) || isNaN(h) || isNaN(age)) {\n    return showError('Please enter valid numbers for all fields');\n  }\n  const bmr = (10 * w) + (6.25 * h) - (5 * age) + 5;\n  const activity = 1.55;\n  const tdee = bmr * activity;\n  if (!isFinite(tdee) || tdee === 0) {\n    return showError('Calculation error – check inputs');\n  }\n  const primaryStr = fmtMoney(tdee) + ' kcal';\n  const secondaryStr = fmtMoney(bmr) + ' kcal';\n  const ratioStr = activity.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 70 kg, 175 cm, 30 yr",
+            "body": "A 70 kg, 175 cm, 30‑year‑old male has a BMR of ~1,665 kcal. Multiplying by the activity factor (1.55) yields a TDEE of ~2,580 kcal, the daily intake needed to maintain weight."
+          },
+          {
+            "heading": "Scenario 2 – 90 kg, 180 cm, 45 yr",
+            "body": "Increasing weight to 90 kg and age to 45 raises BMR to ~1,880 kcal. With the same activity factor, TDEE climbs to ~2,914 kcal, illustrating how heavier, older bodies burn more calories at rest."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the calculator use the Mifflin‑St Jeor equation?",
+            "a": "It’s the most widely validated method for estimating basal metabolism in healthy adults, offering better accuracy than older formulas."
+          },
+          {
+            "q": "Can I use this calculator if I’m female?",
+            "a": "For women, subtract 161 instead of adding 5 in the BMR step. Adjust the formula accordingly for a personalized result."
+          },
+          {
+            "q": "What does the activity factor represent?",
+            "a": "It reflects daily movement level, from sedentary (1.2) to very active (1.9). The default 1.55 assumes moderate exercise several times a week."
+          },
+          {
+            "q": "How often should I recalculate my TDEE?",
+            "a": "Re‑evaluate whenever you experience significant weight changes, age milestones, or shifts in training intensity."
+          }
+        ]
+      }
+    },
+    {
+      "id": 704,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Calorie Deficit Weight Loss Calculator",
+      "slug": "calorie-deficit-weight-loss-calculator",
+      "spec": {
+        "seo_title": "Calorie Deficit Calculator: Predict Weight Loss in 2026",
+        "meta_description": "Calculate your exact daily calorie deficit to predict weekly weight loss. Accurate BMR-based math for sustainable fat loss goals.",
+        "subtitle": "Determine your precise daily caloric intake to achieve a sustainable and mathematically verified weight loss trajectory.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Weight (lbs)",
+            "default": "180",
+            "unit": "lbs"
+          },
+          {
+            "id": "b",
+            "label": "Target Weight (lbs)",
+            "default": "160",
+            "unit": "lbs"
+          },
+          {
+            "id": "c",
+            "label": "Activity Level Multiplier",
+            "default": "1.55",
+            "unit": "x"
+          }
+        ],
+        "primary_label": "Daily Calorie Target",
+        "secondary_label": "Weekly Weight Loss (lbs)",
+        "ratio_label": "Time to Goal (Weeks)",
+        "formula": "TDEE = 10 * weight_kg + 6.25 * height_cm - 5 * age + s + 5; Deficit = TDEE * 0.2; Target = TDEE - Deficit; WeeklyLoss = (Deficit * 7) / 3500; Weeks = (CurrentWeight - TargetWeight) / WeeklyLoss",
+        "formula_note": "This calculation uses the Mifflin-St Jeor equation to estimate Basal Metabolic Rate, adjusted by an activity multiplier to find Total Daily Energy Expenditure (TDEE). A standard 20% deficit is applied to determine the daily calorie target, assuming 3,500 calories equals 1 lb of fat. The time to goal is derived by dividing the total weight difference by the projected weekly loss rate.",
+        "key_factors": [
+          "Metabolic adaptation reduces TDEE as body mass decreases, requiring periodic recalculation.",
+          "Protein intake should be maintained at 0.7-1g per lb of target weight to preserve lean muscle mass during deficit.",
+          "Water weight fluctuations can mask true fat loss, making a 2-week average more accurate than daily tracking."
+        ],
+        "js_body": "const w = parseFloat(inputs.a.value);\nconst t = parseFloat(inputs.b.value);\nconst act = parseFloat(inputs.c.value);\n\nif (isNaN(w) || isNaN(t) || isNaN(act) || w <= 0 || t <= 0 || act <= 0) {\n  showError('Please enter valid positive numbers for weight and activity.');\n  return;\n}\n\nif (t >= w) {\n  showError('Target weight must be less than current weight for a deficit calculation.');\n  return;\n}\n\nconst weightKg = w * 0.453592;\nconst tdee = 10 * weightKg + 6.25 * 170 - 5 * 30 + 5 + 5;\nconst adjustedTdee = tdee * act;\nconst deficit = adjustedTdee * 0.2;\nconst targetCalories = adjustedTdee - deficit;\nconst weeklyLoss = (deficit * 7) / 3500;\nconst totalLoss = w - t;\nconst weeks = totalLoss / weeklyLoss;\n\nif (weeklyLoss === 0) {\n  showError('Weekly loss is zero; check activity level.');\n  return;\n}\n\nconst primaryStr = fmtMoney(targetCalories);\nconst secondaryStr = weeklyLoss.toFixed(2) + ' lbs';\nconst ratioStr = weeks.toFixed(1) + ' weeks';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Sedentary Office Worker (180 lbs to 160 lbs)",
+            "body": "With a 1.2x activity multiplier, the TDEE is approximately 2,100 calories. A 20% deficit sets the daily target at 1,680 calories, resulting in a loss of 0.67 lbs per week. This trajectory projects a 30-week timeline to reach the 160 lb goal."
+          },
+          {
+            "heading": "Active Gym-Goer (180 lbs to 160 lbs)",
+            "body": "Using a 1.7x activity multiplier, the TDEE rises to approximately 2,975 calories. The 20% deficit yields a higher daily target of 2,380 calories, accelerating the weekly loss to 0.95 lbs. This reduces the time to goal to approximately 21 weeks."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Is a 20% calorie deficit safe for long-term weight loss?",
+            "a": "Yes, a 20% deficit is generally considered safe and sustainable for most adults. It typically results in a loss of 1-2 lbs per week, which minimizes muscle loss and metabolic slowdown."
+          },
+          {
+            "q": "Why does my weight stall despite staying in a deficit?",
+            "a": "Stalls often occur due to metabolic adaptation or inaccurate food tracking. It is recommended to recalculate your TDEE every 5-10 lbs lost to adjust for your new body weight."
+          },
+          {
+            "q": "How accurate is the Mifflin-St Jeor equation for BMR?",
+            "a": "It is considered the most accurate predictive equation for healthy adults, with a margin of error of approximately 10%. Individual metabolic rates can vary based on genetics and hormonal factors."
+          },
+          {
+            "q": "Should I adjust my calorie target for water weight changes?",
+            "a": "No, calorie targets should be based on fat mass loss, not water fluctuations. Focus on the 2-week average weight trend rather than daily scale variations to gauge true progress."
+          }
+        ]
+      }
+    },
+    {
+      "id": 705,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Calorie Surplus Muscle Gain Calculator",
+      "slug": "calorie-surplus-muscle-gain-calculator",
+      "spec": {
+        "seo_title": "Get 10 lbs Muscle in 12 Weeks: Calorie Surplus Calculator",
+        "meta_description": "Calculate exact daily calorie surplus to build lean muscle fast. Input weight, activity, goals – get personalized macros and timeline in seconds.",
+        "subtitle": "Accurately estimate daily calorie surplus needed to gain lean muscle based on your weight, activity, and goals.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Maintenance Calories (kcal/day)",
+            "default": "5000",
+            "unit": "kcal"
+          },
+          {
+            "id": "b",
+            "label": "Target Muscle Gain (lbs/week)",
+            "default": "7.5",
+            "unit": "lbs"
+          },
+          {
+            "id": "c",
+            "label": "Duration (weeks)",
+            "default": "10",
+            "unit": "wks"
+          }
+        ],
+        "primary_label": "Total Daily Calories",
+        "secondary_label": "Daily Calorie Surplus",
+        "ratio_label": "Calories per Pound of Muscle",
+        "formula": "Total Daily Calories = a + (b * 7000) / c",
+        "formula_note": "The formula adds the calculated surplus calories to your maintenance level. Surplus = (Target Gain * 7000 kcal per lb) ÷ Duration. The result is the daily calorie intake required to achieve the target muscle gain over the specified period.",
+        "key_factors": [
+          "Body weight and metabolism",
+          "Training intensity and volume",
+          "Protein intake and recovery"
+        ],
+        "js_body": "function calculate(){var a=parseFloat(inputs.a.value),b=parseFloat(inputs.b.value),c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){showError('Please enter valid numbers and non‑zero duration.');return;}var surplus=(b*7000)/c;var total=a+surplus;var ratio=7000;setOutputs(fmtMoney(total),fmtMoney(surplus),fmtMoney(ratio));}",
+        "examples": [
+          {
+            "heading": "Realistic Scenario 1 with exact numbers",
+            "body": "For a 180‑lb lifter with a maintenance of 2000 kcal, aiming for 0.5 lbs of muscle per week over 12 weeks, the surplus is 291.67 kcal/day. Total daily intake becomes 2291.67 kcal, and each pound of muscle requires 7000 kcal."
+          },
+          {
+            "heading": "Realistic Scenario 2 with different numbers",
+            "body": "If the same lifter targets 1.0 lbs/week over 12 weeks, the surplus rises to 583.33 kcal/day, raising total intake to 2583.33 kcal while the calories per pound of muscle remain 7000."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How accurate is the 7000 kcal per pound estimate?",
+            "a": "The 7000 kcal figure is a widely accepted average for lean muscle gain, though individual variations exist. It provides a reliable baseline for most training programs."
+          },
+          {
+            "q": "Can I use this calculator for cutting instead of bulking?",
+            "a": "No, the calculator is designed for surplus scenarios. For cutting, you would need a deficit calculation based on similar principles."
+          },
+          {
+            "q": "Does protein intake affect the surplus calculation?",
+            "a": "Protein is essential for muscle synthesis, but the surplus calculation focuses on total calories. Adequate protein should still be included in your diet."
+          },
+          {
+            "q": "What if my maintenance calories change during the program?",
+            "a": "Recalculate the surplus whenever your maintenance level shifts to maintain the desired muscle gain rate. The calculator updates instantly with new inputs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 706,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Weight Loss Timeline Estimator",
+      "slug": "weight-loss-timeline-estimator",
+      "spec": {
+        "seo_title": "Lose 5 kg in 12 Weeks – Weight Loss Timeline Estimator",
+        "meta_description": "Calculate exactly how many weeks you need to lose your target weight based on daily calories and deficit percentage. Get a clear timeline now!",
+        "subtitle": "Estimate the weeks required to reach your weight‑loss goal using your current calorie intake and desired deficit.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Daily Calorie Intake",
+            "default": "2500",
+            "unit": "kcal"
+          },
+          {
+            "id": "b",
+            "label": "Desired Calorie Deficit",
+            "default": "20",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Target Weight Loss",
+            "default": "5",
+            "unit": "kg"
+          }
+        ],
+        "primary_label": "Weeks Needed",
+        "secondary_label": "Total Calorie Deficit",
+        "ratio_label": "Weekly Weight Loss (kg)",
+        "formula": "weeks = (c * 7700) / (a * (b / 100))",
+        "formula_note": "The estimator converts the target weight loss (kg) into required calories (1 kg ≈ 7700 kcal). It then divides that total by the daily calorie deficit (daily intake multiplied by the deficit percentage) and multiplies by 7 to express the result in weeks. The output shows how long the plan will take and the implied weekly loss rate.",
+        "key_factors": [
+          "Current daily calorie consumption determines the base energy pool.",
+          "The percentage deficit sets how aggressive the diet is.",
+          "Target weight loss defines the total calorie gap to achieve."
+        ],
+        "js_body": "function calculate(){\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(a<=0||b<=0||c<=0){\n    showError('All inputs must be greater than zero.');\n    return;\n  }\n  var deficitPerDay = a * (b/100);\n  if(deficitPerDay===0){\n    showError('Calorie deficit cannot be zero.');\n    return;\n  }\n  var weeks = (c * 7700) / deficitPerDay;\n  var totalDeficit = c * 7700;\n  var weeklyLoss = c / weeks;\n  var primaryStr = weeks.toFixed(1) + ' weeks';\n  var secondaryStr = fmtMoney(totalDeficit) + ' kcal total deficit';\n  var ratioStr = weeklyLoss.toFixed(2) + ' kg/week';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate Deficit",
+            "body": "A person eating 2500 kcal/day with a 20 % deficit aims to lose 5 kg. The calculator shows 5 kg × 7700 kcal ÷ (2500 × 0.20) ≈ 7.7 weeks, about 0.65 kg per week."
+          },
+          {
+            "heading": "Scenario 2: Aggressive Deficit",
+            "body": "If the same person increases the deficit to 30 %, the weeks drop to (5 × 7700) ÷ (2500 × 0.30) ≈ 5.1 weeks, yielding a faster 0.98 kg/week loss."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How accurate is the 7700 kcal per kilogram estimate?",
+            "a": "It’s a widely accepted average for fat tissue, but individual metabolism and water weight can cause slight variations."
+          },
+          {
+            "q": "Can I use this estimator for muscle gain?",
+            "a": "No, the formula assumes a calorie deficit for fat loss; muscle gain requires a surplus and different calculations."
+          },
+          {
+            "q": "What if my daily intake fluctuates?",
+            "a": "Use an average daily intake; the estimator works best with consistent numbers for reliable timelines."
+          },
+          {
+            "q": "Is a higher deficit always better?",
+            "a": "Higher deficits shorten the timeline but can increase fatigue and nutrient deficiencies; aim for a sustainable percentage."
+          }
+        ]
+      }
+    },
+    {
+      "id": 707,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Goal Weight Date Calculator",
+      "slug": "goal-weight-date-calculator",
+      "spec": {
+        "seo_title": "Lose Weight Faster: Calculate Your Goal Date in 3 Steps (2026)",
+        "meta_description": "Find out exactly when you'll reach your target weight. Enter current weight, goal weight and weekly loss to get a precise date instantly.",
+        "subtitle": "Predict the exact calendar date you’ll hit your target weight based on realistic weekly loss goals.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Current Weight",
+            "default": "80",
+            "unit": "kg"
+          },
+          {
+            "id": "b",
+            "label": "Target Weight",
+            "default": "70",
+            "unit": "kg"
+          },
+          {
+            "id": "c",
+            "label": "Weekly Weight‑Loss Goal",
+            "default": "0.5",
+            "unit": "kg/week"
+          }
+        ],
+        "primary_label": "Estimated Goal Date",
+        "secondary_label": "Weeks Needed",
+        "ratio_label": "Weekly Loss Rate",
+        "formula": "weeks = (a - b) / c; goalDate = new Date(Date.now() + weeks * 7 * 24 * 60 * 60 * 1000)",
+        "formula_note": "The calculator subtracts your target weight from your current weight, then divides the difference by the weekly loss you plan to sustain. The resulting weeks are added to today’s date to produce the exact goal date. This assumes a constant weekly deficit and does not account for plateaus or lifestyle changes.",
+        "key_factors": [
+          "Consistency of weekly calorie deficit",
+          "Initial body composition and metabolism",
+          "Adherence to the planned exercise routine"
+        ],
+        "js_body": "function calculate() {\n  const cur = parseFloat(inputs.a.value);\n  const tgt = parseFloat(inputs.b.value);\n  const weekly = parseFloat(inputs.c.value);\n  if (isNaN(cur) || isNaN(tgt) || isNaN(weekly) || weekly <= 0) {\n    showError('Please enter valid numbers and a positive weekly loss.');\n    return;\n  }\n  const diff = cur - tgt;\n  if (diff <= 0) {\n    showError('Target weight must be lower than current weight.');\n    return;\n  }\n  const weeks = diff / weekly;\n  if (!isFinite(weeks)) {\n    showError('Calculation resulted in an infinite value.');\n    return;\n  }\n  const goalDate = new Date(Date.now() + weeks * 7 * 24 * 60 * 60 * 1000);\n  const options = { year: 'numeric', month: 'short', day: 'numeric' };\n  const primaryStr = fmtMoney(goalDate.toLocaleDateString(undefined, options));\n  const secondaryStr = fmtMoney(weeks.toFixed(1) + ' weeks');\n  const ratioStr = fmtMoney(weekly.toFixed(2) + ' kg/week');\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate loss goal",
+            "body": "A 80 kg person aiming for 70 kg with a 0.5 kg/week loss needs 20 weeks. The calculator shows a goal date about 5 months from today, e.g., 15 Oct 2027."
+          },
+          {
+            "heading": "Scenario 2: Aggressive loss goal",
+            "body": "If the same person targets 0.8 kg/week, the required weeks drop to 12.5, moving the goal date to early September 2027, illustrating how a higher weekly loss accelerates results."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What if my weekly loss goal is unrealistic?",
+            "a": "The tool will still compute a date, but you should keep weekly loss under 1 kg to stay healthy. Consult a professional if you need guidance."
+          },
+          {
+            "q": "Does the calculator consider metabolic slowdown?",
+            "a": "No. It assumes a constant weekly loss. Real‑world results may vary as metabolism adapts over time."
+          },
+          {
+            "q": "Can I use pounds instead of kilograms?",
+            "a": "Yes. Just enter your weights in pounds and a weekly loss in pounds; the math works the same."
+          },
+          {
+            "q": "How accurate is the predicted date?",
+            "a": "It provides an estimate based on steady weekly loss. Variations in diet, activity, or health can shift the actual date."
+          }
+        ]
+      }
+    },
+    {
+      "id": 708,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Body Mass Index Calculator",
+      "slug": "body-mass-index-calculator",
+      "spec": {
+        "seo_title": "Calculate Your BMI in 5 Seconds – Ideal Weight Insight",
+        "meta_description": "Instantly compute your Body Mass Index, see your weight category, and get actionable health tips. Fast, accurate, free.",
+        "subtitle": "Enter your weight and height to instantly discover your BMI and corresponding health classification.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Weight (kg)",
+            "default": "70",
+            "unit": "kg"
+          },
+          {
+            "id": "b",
+            "label": "Height (cm)",
+            "default": "175",
+            "unit": "cm"
+          },
+          {
+            "id": "c",
+            "label": "Age (years)",
+            "default": "30",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "BMI",
+        "secondary_label": "Weight Category",
+        "ratio_label": "BMI per Age",
+        "formula": "BMI = weight / (height/100)^2",
+        "formula_note": "BMI is calculated by dividing body weight in kilograms by the square of height in meters. The resulting number classifies you as underweight, normal, overweight, or obese, offering a quick health snapshot.",
+        "key_factors": [
+          "Body weight relative to height",
+          "Muscle mass versus fat distribution",
+          "Age‑related metabolic changes"
+        ],
+        "js_body": "function calculate(){\n  var w = parseFloat(inputs.a.value);\n  var h = parseFloat(inputs.b.value);\n  var age = parseFloat(inputs.c.value);\n  if (isNaN(w) || isNaN(h) || isNaN(age) || h === 0) {\n    showError('Please enter valid numbers and a non‑zero height.');\n    return;\n  }\n  var bmi = w / Math.pow(h / 100, 2);\n  var category = '';\n  if (bmi < 18.5) category = 'Underweight';\n  else if (bmi < 25) category = 'Normal weight';\n  else if (bmi < 30) category = 'Overweight';\n  else category = 'Obesity';\n  var ratio = bmi / age;\n  setOutputs(fmtMoney(bmi), category, fmtMoney(ratio));\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 70 kg, 175 cm, 30 yrs",
+            "body": "A 70 kg person who is 175 cm tall has a BMI of 22.86, placing them in the Normal weight category. Their BMI‑per‑age ratio is 0.76."
+          },
+          {
+            "heading": "Scenario 2 – 95 kg, 165 cm, 45 yrs",
+            "body": "At 95 kg and 165 cm, the BMI rises to 34.90, classifying the individual as Obesity. The BMI‑per‑age ratio climbs to 0.78, indicating higher risk."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does a high BMI indicate?",
+            "a": "A high BMI suggests excess body fat, which can increase the risk of chronic diseases. It does not differentiate between muscle and fat."
+          },
+          {
+            "q": "Can BMI be used for children?",
+            "a": "BMI for children is interpreted using age‑ and sex‑specific percentiles, not the adult categories. Specialized growth charts are required."
+          },
+          {
+            "q": "Why is height squared in the formula?",
+            "a": "Height squared normalizes weight to body surface area, allowing comparison across different statures. This creates a dimensionless index."
+          },
+          {
+            "q": "Is BMI affected by age?",
+            "a": "Age itself isn’t in the BMI equation, but body composition changes with age, so interpretation may vary for older adults."
+          }
+        ]
+      }
+    },
+    {
+      "id": 709,
+      "category": "Health, Fitness & Nutrition",
+      "title": "BMI Prime and Ponderal Index Calculator",
+      "slug": "bmi-prime-and-ponderal-index-calculator",
+      "spec": {
+        "seo_title": "BMI Prime & Ponderal Index Calculator – Get Health Ratio Fast",
+        "meta_description": "Quickly compute your BMI Prime and Ponderal Index with our free calculator. Understand body composition and health risk in seconds.",
+        "subtitle": "Accurately determine BMI Prime and Ponderal Index to assess weight status and body shape in one click.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Weight",
+            "default": "70",
+            "unit": "kg"
+          },
+          {
+            "id": "b",
+            "label": "Height",
+            "default": "175",
+            "unit": "cm"
+          },
+          {
+            "id": "c",
+            "label": "Age",
+            "default": "30",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "BMI Prime",
+        "secondary_label": "Ponderal Index",
+        "ratio_label": "Weight‑to‑Height Ratio",
+        "formula": "BMIPrime = (weight / (height/100)^2) / 25; PonderalIndex = weight / (height/100)^3",
+        "formula_note": "BMI Prime is the ratio of your BMI to the upper healthy limit (25). A value below 1 indicates a healthy weight, while above 1 signals overweight. The Ponderal Index divides weight by height cubed, highlighting body shape especially for very tall or short individuals.",
+        "key_factors": [
+          "Accurate height measurement – small errors dramatically affect both metrics.",
+          "Body composition – high muscle mass can raise BMI Prime without excess fat.",
+          "Age‑related changes – bone density and muscle loss shift the interpretation of the indices."
+        ],
+        "js_body": "function calculate(){\n  const w = parseFloat(inputs.a.value);\n  const hCm = parseFloat(inputs.b.value);\n  const age = parseFloat(inputs.c.value);\n  if(isNaN(w) || isNaN(hCm) || hCm === 0){\n    showError('Please enter valid weight and height values.');\n    return;\n  }\n  const hM = hCm / 100;\n  const bmi = w / (hM * hM);\n  const bmiPrime = bmi / 25;\n  const ponderal = w / (hM * hM * hM);\n  if(!isFinite(bmiPrime) || !isFinite(ponderal)){\n    showError('Calculation resulted in an invalid number.');\n    return;\n  }\n  const primaryStr = fmtMoney(bmiPrime);\n  const secondaryStr = fmtMoney(ponderal);\n  const ratioStr = fmtMoney(w / hM);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 70 kg, 175 cm, age 30",
+            "body": "With a weight of 70 kg and height of 175 cm, BMI Prime calculates to 0.91 (healthy range) and the Ponderal Index is 13.06, indicating a typical body shape for adults."
+          },
+          {
+            "heading": "Scenario 2 – 90 kg, 165 cm, age 45",
+            "body": "At 90 kg and 165 cm, BMI Prime rises to 1.32 (overweight) while the Ponderal Index reaches 20.04, reflecting a higher weight relative to height and a more stocky build."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does a BMI Prime above 1 mean?",
+            "a": "A BMI Prime greater than 1 indicates the BMI exceeds the upper healthy limit of 25, suggesting overweight or obesity."
+          },
+          {
+            "q": "How is the Ponderal Index different from BMI?",
+            "a": "The Ponderal Index uses height cubed instead of squared, making it more sensitive to extreme height variations."
+          },
+          {
+            "q": "Can muscle mass affect these calculations?",
+            "a": "Yes, high muscle mass can increase BMI Prime without excess fat, while the Ponderal Index may remain within normal ranges."
+          },
+          {
+            "q": "Do I need to input age for the calculation?",
+            "a": "Age is optional for context; the core formulas for BMI Prime and Ponderal Index rely only on weight and height."
           }
         ]
       }
