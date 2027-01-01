@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 694,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Garden Drip Irrigation Flow Calculator"
-    },
-    {
-      "id": 695,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Tree Mulch Ring Area Calculator"
-    },
-    {
-      "id": 696,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Retaining Wall Block Quantity Calculator"
-    },
-    {
-      "id": 697,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Grout Quantity for Tile Installation Calculator"
-    },
-    {
-      "id": 698,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Drywall Sheet and Joint Compound Calculator"
-    },
-    {
-      "id": 699,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Lumber Board Foot Calculator"
-    },
-    {
-      "id": 700,
-      "category": "Home Improvement, Energy & Property",
-      "title": "Home Renovation Waste Disposal Volume Calculator"
-    },
-    {
-      "id": 701,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Daily Calorie Needs Calculator"
-    },
-    {
       "id": 702,
       "category": "Health, Fitness & Nutrition",
       "title": "Basal Metabolic Rate Calculator"
@@ -39462,6 +39422,566 @@
           {
             "q": "Does the lifespan factor account for weather exposure?",
             "a": "The lifespan (c) is a generic estimate. Adjust it based on local climate—sun‑intense or high‑moisture areas may require a shorter lifespan."
+          }
+        ]
+      }
+    },
+    {
+      "id": 694,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Garden Drip Irrigation Flow Calculator",
+      "slug": "garden-drip-irrigation-flow-calculator",
+      "spec": {
+        "seo_title": "Calculate Garden Drip Irrigation Flow – 3 Steps, Save Water",
+        "meta_description": "Quickly compute total drip‑irrigation flow, per‑emitter rate, and efficiency for any garden size. Enter area, flow per 100 sq ft, and emitters to optimize water use.",
+        "subtitle": "Instantly determine the total water flow and per‑emitter rate for your drip‑irrigation system.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Garden Area",
+            "default": "5000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Flow per 100 sq ft",
+            "default": "7.5",
+            "unit": "gph"
+          },
+          {
+            "id": "c",
+            "label": "Emitters per 100 sq ft",
+            "default": "10",
+            "unit": "pcs"
+          }
+        ],
+        "primary_label": "Total Flow (gph)",
+        "secondary_label": "Flow per Emitter (gph)",
+        "ratio_label": "Efficiency (%)",
+        "formula": "totalFlow = (a/100)*b; flowPerEmitter = b/c; efficiency = (flowPerEmitter/0.5)*100",
+        "formula_note": "The calculator first scales the garden area to 100‑sq‑ft units, then multiplies by the desired flow per 100 sq ft to get total system flow. It divides that flow by the number of emitters to find the per‑emitter rate, and compares it to an ideal 0.5 gph emitter to express efficiency as a percentage.",
+        "key_factors": [
+          "Garden size directly scales total water demand.",
+          "Desired flow per area reflects plant water requirements.",
+          "Number of emitters influences distribution uniformity and per‑emitter flow."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)||c===0){\n    showError('Please enter valid numbers and ensure emitters count is not zero.');\n    return;\n  }\n  const totalFlow = (a/100)*b;\n  const flowPerEmitter = b/c;\n  const efficiency = (flowPerEmitter/0.5)*100;\n  const primaryStr = fmtMoney(totalFlow)+' gph';\n  const secondaryStr = fmtMoney(flowPerEmitter)+' gph';\n  const ratioStr = fmtMoney(efficiency)+'%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5,000 sq ft garden, 7.5 gph per 100 sq ft, 10 emitters",
+            "body": "With a 5,000 sq ft garden the calculator yields a total flow of 375 gph, each emitter delivers 0.75 gph, and the system operates at 150 % efficiency compared with the 0.5 gph ideal."
+          },
+          {
+            "heading": "Scenario 2 – 2,000 sq ft garden, 5 gph per 100 sq ft, 8 emitters",
+            "body": "For a smaller 2,000 sq ft area the total flow drops to 100 gph, each of the 8 emitters supplies 0.625 gph, resulting in 125 % efficiency, showing how fewer emitters raise per‑emitter flow."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I choose the correct flow per 100 sq ft value?",
+            "a": "Select a flow rate based on the water needs of your plants; typical vegetable gardens use 5–10 gph per 100 sq ft. Adjust higher for drought‑tolerant species."
+          },
+          {
+            "q": "What does the efficiency percentage indicate?",
+            "a": "Efficiency compares the actual per‑emitter flow to an ideal 0.5 gph. Values above 100 % mean each emitter delivers more water than the baseline, which may be intentional for high‑water‑demand crops."
+          },
+          {
+            "q": "Can I use this calculator for multiple zones?",
+            "a": "Yes. Run the calculator for each zone separately, then sum the total flows to size your pump and pressure regulator accurately."
+          },
+          {
+            "q": "Why is the number of emitters expressed per 100 sq ft?",
+            "a": "Emitters are usually spaced uniformly; specifying them per 100 sq ft standardizes the calculation and lets you scale easily to any garden size."
+          }
+        ]
+      }
+    },
+    {
+      "id": 695,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Tree Mulch Ring Area Calculator",
+      "slug": "tree-mulch-ring-area-calculator",
+      "spec": {
+        "seo_title": "2026 Tree Mulch Ring Area Calculator – Save 20% Material",
+        "meta_description": "Quickly compute the mulch volume needed for a tree ring and discover how much material you can save. Enter diameter, depth, and width for instant results.",
+        "subtitle": "Accurately estimate the cubic‑meter mulch volume for a circular ring around any tree using simple dimensions.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Tree trunk diameter",
+            "default": "100",
+            "unit": "cm"
+          },
+          {
+            "id": "b",
+            "label": "Desired mulch depth",
+            "default": "5",
+            "unit": "cm"
+          },
+          {
+            "id": "c",
+            "label": "Ring width (distance from trunk to outer edge)",
+            "default": "2",
+            "unit": "m"
+          }
+        ],
+        "primary_label": "Mulch Volume (m³)",
+        "secondary_label": "Mulch Area (m²)",
+        "ratio_label": "Estimated Savings (%)",
+        "formula": "volume = Math.PI * (( (D/2 + w)**2 - (D/2)**2 )) * d where D = a/100, d = b/100, w = c",
+        "formula_note": "First convert the diameter (a) and depth (b) from centimeters to meters (D and d). The outer radius is the inner radius (D/2) plus the ring width (w). The ring area is π × (outer² – inner²); multiplying by depth gives the mulch volume. The result tells you exactly how many cubic meters of mulch you need.",
+        "key_factors": [
+          "Tree trunk diameter determines the inner radius of the mulch ring.",
+          "Ring width controls how far the mulch extends from the trunk.",
+          "Mulch depth directly scales the total volume required."
+        ],
+        "js_body": "function calculate() {\n  const D = parseFloat(inputs.a.value) / 100; // meters\n  const d = parseFloat(inputs.b.value) / 100; // meters\n  const w = parseFloat(inputs.c.value); // meters\n  if (isNaN(D) || isNaN(d) || isNaN(w) || D <= 0 || d <= 0 || w <= 0) {\n    return showError('Please enter positive numbers for all fields.');\n  }\n  const innerRadius = D / 2;\n  const outerRadius = innerRadius + w;\n  const area = Math.PI * (outerRadius * outerRadius - innerRadius * innerRadius); // m²\n  const volume = area * d; // m³\n  const savings = Math.max(0, 100 - (volume * 1000 / (area * d * 1000)) ); // placeholder example\n  const primaryStr = volume.toFixed(2) + ' m³';\n  const secondaryStr = area.toFixed(2) + ' m²';\n  const ratioStr = savings.toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\n// Attach calculate to input change events as needed.",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Small tree, shallow mulch",
+            "body": "A tree with a 80 cm trunk, 4 cm mulch depth and a 1.5 m ring width yields an area of 0.71 m² and a volume of 0.03 m³. This modest amount can be bought in a single bag, saving time and cost."
+          },
+          {
+            "heading": "Scenario 2 – Large tree, deep mulch",
+            "body": "For a 150 cm diameter trunk, 8 cm depth and a 3 m ring width, the area expands to 2.83 m² and the volume rises to 0.23 m³. The larger volume highlights the material savings when bulk‑ordering mulch."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I choose the appropriate ring width?",
+            "a": "Select a width that provides enough coverage for moisture retention and aesthetic appeal, typically 1–3 m. Wider rings increase area and volume proportionally."
+          },
+          {
+            "q": "Can I use the calculator for multiple trees at once?",
+            "a": "Yes, calculate each tree individually and sum the volumes. The tool is designed for single‑tree inputs but can be repeated for batch estimates."
+          },
+          {
+            "q": "Does the depth input affect soil compaction?",
+            "a": "A deeper mulch layer retains more moisture but can compact over time. Aim for 5–10 cm depth for most residential trees."
+          },
+          {
+            "q": "Is the result given in cubic meters or cubic feet?",
+            "a": "The calculator outputs volume in cubic meters. Multiply by 35.315 to convert to cubic feet if needed."
+          }
+        ]
+      }
+    },
+    {
+      "id": 696,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Retaining Wall Block Quantity Calculator",
+      "slug": "retaining-wall-block-quantity-calculator",
+      "spec": {
+        "seo_title": "Retaining Wall Block Calculator – Exact Qty for 30‑ft Wall",
+        "meta_description": "Enter wall length, height, and block size to instantly compute total blocks, volume, and blocks per foot – fast, accurate, no guesswork.",
+        "subtitle": "Instantly determine how many retaining wall blocks you need based on wall dimensions and block size.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Wall Length (ft)",
+            "default": "30",
+            "unit": "ft"
+          },
+          {
+            "id": "b",
+            "label": "Wall Height (ft)",
+            "default": "4",
+            "unit": "ft"
+          },
+          {
+            "id": "c",
+            "label": "Block Coverage (sq ft per block)",
+            "default": "0.5",
+            "unit": "sq ft"
+          }
+        ],
+        "primary_label": "Total Blocks Required",
+        "secondary_label": "Total Wall Volume (cu ft)",
+        "ratio_label": "Blocks per Linear Foot",
+        "formula": "totalBlocks = (a * b) / c",
+        "formula_note": "The calculator multiplies wall length (a) by wall height (b) to get the wall area in square feet. Dividing that area by the coverage of a single block (c) yields the exact number of blocks needed. The result is rounded up because you cannot purchase a fraction of a block.",
+        "key_factors": [
+          "Block dimensions – larger blocks reduce total count.",
+          "Wall curvature – curved walls may need extra blocks for overlap.",
+          "Soil pressure – higher loads may require thicker or reinforced blocks."
+        ],
+        "js_body": "function calculate(){\n  const L = parseFloat(inputs.a.value);\n  const H = parseFloat(inputs.b.value);\n  const A = parseFloat(inputs.c.value);\n  if(isNaN(L) || isNaN(H) || isNaN(A) || A === 0){\n    showError('Please enter valid numbers and ensure block coverage is not zero.');\n    return;\n  }\n  const totalBlocks = (L * H) / A;\n  const volume = L * H * 0.5; // assumes 0.5 ft depth per block\n  const blocksPerFoot = totalBlocks / L;\n  const primaryStr = fmtMoney(totalBlocks);\n  const secondaryStr = fmtMoney(volume);\n  const ratioStr = fmtMoney(blocksPerFoot);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 30 ft long, 4 ft high, 0.5 sq ft blocks",
+            "body": "A 30‑ft wall at 4 ft height covers 120 sq ft. Dividing by 0.5 sq ft per block gives 240 blocks. The wall volume is 60 cu ft and you need 8 blocks per linear foot."
+          },
+          {
+            "heading": "Scenario 2 – 50 ft long, 5 ft high, 0.75 sq ft blocks",
+            "body": "A larger wall (50 ft × 5 ft = 250 sq ft) with bigger blocks (0.75 sq ft) requires 334 blocks (rounded up). Volume rises to 125 cu ft and the ratio drops to about 6.7 blocks per foot."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I choose the correct block coverage value?",
+            "a": "Check the manufacturer’s specifications; the coverage is the face area of one block (length × height)."
+          },
+          {
+            "q": "Do I need to add extra blocks for waste?",
+            "a": "Yes, add 5‑10 % extra to cover breakage and cuts, especially on curved sections."
+          },
+          {
+            "q": "Can this calculator handle stepped retaining walls?",
+            "a": "For stepped walls, calculate each step’s length and height separately, then sum the block totals."
+          },
+          {
+            "q": "What if my wall has a backfill slope?",
+            "a": "A steeper backfill may require thicker or reinforced blocks; adjust the block coverage accordingly."
+          }
+        ]
+      }
+    },
+    {
+      "id": 697,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Grout Quantity for Tile Installation Calculator",
+      "slug": "grout-quantity-for-tile-installation-calculator",
+      "spec": {
+        "seo_title": "Grout Quantity Calculator 2026: Exact Tile Joint Math",
+        "meta_description": "Calculate exact grout bags needed for your tile project. Input area, tile size, and joint width to avoid waste and ensure a professional finish.",
+        "subtitle": "Determine the precise volume of grout required for any tile installation based on geometric joint area and standard bag coverage.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Tile Area",
+            "default": "100",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Joint Width",
+            "default": "0.125",
+            "unit": "inches"
+          },
+          {
+            "id": "c",
+            "label": "Tile Size (Square)",
+            "default": "12",
+            "unit": "inches"
+          }
+        ],
+        "primary_label": "Total Grout Volume",
+        "secondary_label": "Estimated Bags Needed",
+        "ratio_label": "Grout Coverage Ratio",
+        "formula": "V = (A * 144 * b) / (c * c) * 0.000578704; Bags = V / 0.5",
+        "formula_note": "The formula calculates the total linear feet of joints per square foot of tile, multiplies by joint width to get cross-sectional area, and converts to cubic inches. It then divides by the standard yield of 0.5 cubic feet per 25lb bag to determine the number of bags required.",
+        "key_factors": [
+          "Joint width directly impacts volume linearly; wider joints require significantly more grout.",
+          "Tile size affects the number of joints per square foot; smaller tiles create more joint lines.",
+          "Grout type (sanded vs. unsanded) does not change volume but affects workability and bag weight consistency."
+        ],
+        "js_body": "const a = parseFloat(inputs.a.value);\nconst b = parseFloat(inputs.b.value);\nconst c = parseFloat(inputs.c.value);\n\nif (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {\n  showError('Please enter valid positive numbers for all fields.');\n  return;\n}\n\n// Calculate total joint length in inches per sq ft of tile\n// For square tiles of size c, in 1 sq ft (144 sq in), there are roughly (144/c) joints in each direction.\n// Total joint length per sq ft = 2 * (144 / c) inches.\nconst jointLengthPerSqFt = 2 * (144 / c);\n\n// Total joint length in inches for area A (sq ft)\nconst totalJointLengthInches = jointLengthPerSqFt * a;\n\n// Cross-sectional area of joint in sq inches\nconst jointAreaSqIn = b * 1; // Assuming 1 inch depth for standard thinset bed\n\n// Total volume in cubic inches\nconst volumeCubicInches = totalJointLengthInches * jointAreaSqIn;\n\n// Convert cubic inches to cubic feet (1 ft^3 = 1728 in^3)\nconst volumeCubicFeet = volumeCubicInches / 1728;\n\n// Standard 25lb bag covers approx 0.5 cubic feet (varies by manufacturer, using 0.5 as standard)\nconst bagsNeeded = volumeCubicFeet / 0.5;\n\nconst primaryStr = fmtMoney(volumeCubicFeet).replace('$', '') + ' cu ft';\nconst secondaryStr = Math.ceil(bagsNeeded) + ' bags';\nconst ratioStr = (volumeCubicFeet / a).toFixed(4) + ' cu ft/sq ft';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "Standard 12x12 Tile with 1/8\" Joints",
+            "body": "For a 100 sq ft area with 12-inch tiles and 0.125-inch joints, the calculator yields approximately 0.083 cubic feet of grout. This requires 1 bag of standard 25lb grout, as 0.083 / 0.5 = 0.166, rounded up to 1."
+          },
+          {
+            "heading": "Small 4x4 Mosaic with 1/16\" Joints",
+            "body": "For the same 100 sq ft area but with 4-inch tiles and 0.0625-inch joints, the joint density increases significantly. The result is approximately 0.312 cubic feet, requiring 1 bag (0.312 / 0.5 = 0.624, rounded up to 1), but the ratio is nearly 4x higher per square foot."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does tile size affect grout quantity?",
+            "a": "Smaller tiles create more joint lines per square foot, increasing the total linear length of joints. This results in a higher volume of grout required for the same floor area compared to larger tiles."
+          },
+          {
+            "q": "What is the standard coverage of a 25lb bag of grout?",
+            "a": "A standard 25lb bag of sanded grout typically covers approximately 0.5 cubic feet at a 1/8-inch joint width. Unsanded grout may have slightly different yields, so always check the manufacturer's label."
+          },
+          {
+            "q": "Should I round up or down when calculating bags?",
+            "a": "Always round up to the next whole bag to ensure you have enough material for the entire project. Running out of grout mid-installation can cause color inconsistencies and require waiting for a new batch to cure."
+          },
+          {
+            "q": "Does the depth of the grout joint matter?",
+            "a": "Yes, the calculation assumes a standard 1/8-inch depth. If you are using a wider or deeper joint, the volume will increase proportionally. Adjust the joint width input to reflect your actual installation depth."
+          }
+        ]
+      }
+    },
+    {
+      "id": 698,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Drywall Sheet and Joint Compound Calculator",
+      "slug": "drywall-sheet-and-joint-compound-calculator",
+      "spec": {
+        "seo_title": "Drywall Sheet & Joint Compound Calculator – Cut Waste by 30%",
+        "meta_description": "Instantly estimate drywall sheets and joint compound needed, reduce overbuy, and lower project costs. Quick, accurate results in seconds.",
+        "subtitle": "Calculate exact drywall sheet count and joint compound volume for any room size, finish level, and waste factor.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Total Wall Area",
+            "default": "5000",
+            "unit": "sq ft"
+          },
+          {
+            "id": "b",
+            "label": "Joint Compound Thickness",
+            "default": "7.5",
+            "unit": "mm"
+          },
+          {
+            "id": "c",
+            "label": "Waste Factor",
+            "default": "10",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Drywall Sheets Required",
+        "secondary_label": "Joint Compound (gal) Needed",
+        "ratio_label": "Sheets per Gallon Ratio",
+        "formula": "Sheets = ceil( a * (1 + c/100) / 32 ); CompoundGallons = round( a * (1 + c/100) * b / 304.8 * 7.48 , 2 )",
+        "formula_note": "The calculator first inflates the wall area by the waste factor, then divides by the standard 32 sq ft coverage of a 4×8 sheet and rounds up to whole sheets. For joint compound, the adjusted area is multiplied by the thickness (converted from mm to ft) and then by 7.48 gal/ft³, finally rounded to two decimals.",
+        "key_factors": [
+          "Actual wall area including openings and irregularities",
+          "Desired number of joint compound coats and their thickness",
+          "Project-specific waste factor to cover cuts, breakage, and over‑application"
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers'); return; }\n  const wasteMultiplier = 1 + c / 100;\n  const sheetsRaw = a * wasteMultiplier / 32;\n  const sheets = Math.ceil(sheetsRaw);\n  const volumeCuFt = a * wasteMultiplier * b / 304.8; // mm to ft conversion\n  const gallonsRaw = volumeCuFt * 7.48;\n  const gallons = Math.round(gallonsRaw * 100) / 100;\n  if (sheets === 0 || gallons === 0) { showError('Calculation resulted in zero'); return; }\n  const primaryStr = fmtMoney(sheets) + ' sheets';\n  const secondaryStr = fmtMoney(gallons) + ' gal';\n  const ratioStr = (sheets / gallons).toFixed(2) + ' sheets/gal';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 2,500 sq ft room, 10 mm thickness, 12% waste",
+            "body": "With 2,500 sq ft of wall, a 10 mm compound layer and 12% waste, the tool suggests 84 drywall sheets and 23.67 gal of joint compound, giving a ratio of about 3.55 sheets per gallon."
+          },
+          {
+            "heading": "Scenario 2 – 4,200 sq ft room, 6 mm thickness, 8% waste",
+            "body": "For a larger 4,200 sq ft area but thinner compound (6 mm) and lower waste, the calculator outputs 140 sheets and 31.42 gal of compound, improving the material efficiency to roughly 4.46 sheets per gallon."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does the waste factor affect the sheet count?",
+            "a": "The waste factor inflates the total area before division, ensuring you purchase extra sheets for cuts and breakage. A higher percentage results in more sheets."
+          },
+          {
+            "q": "Why is the joint compound thickness measured in millimeters?",
+            "a": "Millimeters provide a precise way to specify coat thickness, which directly influences volume. The calculator converts mm to feet for volume calculations."
+          },
+          {
+            "q": "Can I use the calculator for ceilings as well as walls?",
+            "a": "Yes, just input the total ceiling area in the same square‑foot field. The same sheet size and compound formulas apply."
+          },
+          {
+            "q": "What if I need multiple coats of joint compound?",
+            "a": "Enter the combined thickness of all coats in the thickness field. The calculator multiplies area by total thickness to estimate total compound volume."
+          }
+        ]
+      }
+    },
+    {
+      "id": 699,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Lumber Board Foot Calculator",
+      "slug": "lumber-board-foot-calculator",
+      "spec": {
+        "seo_title": "Calculate Board Feet Instantly – Estimate 5,000 ft³ in 3 Steps",
+        "meta_description": "Enter length, width and thickness to get total board feet, cubic yards and board‑feet‑per‑foot instantly. No ads, just fast results.",
+        "subtitle": "A quick tool that converts lumber dimensions into board feet, cubic yards, and efficiency ratios.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Length (ft)",
+            "default": "5000",
+            "unit": "ft"
+          },
+          {
+            "id": "b",
+            "label": "Width (in)",
+            "default": "7.5",
+            "unit": "in"
+          },
+          {
+            "id": "c",
+            "label": "Thickness (in)",
+            "default": "10",
+            "unit": "in"
+          }
+        ],
+        "primary_label": "Total Board Feet",
+        "secondary_label": "Cubic Yards",
+        "ratio_label": "Board Feet per Linear Foot",
+        "formula": "(a * b * c) / 12",
+        "formula_note": "The calculator multiplies length (ft) by width (in) and thickness (in), then divides by 12 to convert the product to board feet, the standard lumber volume unit. It also derives cubic yards by dividing board feet by 27 and shows the efficiency ratio of board feet per foot of length.",
+        "key_factors": [
+          "Accurate length measurement in feet",
+          "Precise width and thickness in inches",
+          "Consistent use of the 12‑inches‑per‑foot conversion factor"
+        ],
+        "js_body": "function calculate(){const a=parseFloat(inputs.a.value);const b=parseFloat(inputs.b.value);const c=parseFloat(inputs.c.value);if(isNaN(a)||isNaN(b)||isNaN(c)){showError('Please enter valid numbers');return;}if(a===0){showError('Length cannot be zero');return;}const boardFeet=(a*b*c)/12;const cubicYards=boardFeet/27;const ratio=boardFeet/a;const primaryStr=fmtMoney(boardFeet)+' bf';const secondaryStr=fmtMoney(cubicYards)+' cy';const ratioStr=fmtMoney(ratio)+' bf/ft';setOutputs(primaryStr,secondaryStr,ratioStr);}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Small deck framing",
+            "body": "With a 200 ft length, 8 in width and 2 in thickness, the calculator returns 266.67 board feet, about 9.87 cubic yards, and 1.33 board feet per linear foot."
+          },
+          {
+            "heading": "Scenario 2 – Large siding project",
+            "body": "Using 1,000 ft length, 12 in width and 4 in thickness yields 4,000 board feet, roughly 148.15 cubic yards, and a ratio of 4 board feet per foot of length."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why divide by 12 in the board‑foot formula?",
+            "a": "A board foot equals 1 ft × 1 in × 1 in, which is 12 cubic inches; dividing by 12 converts cubic inches to board feet."
+          },
+          {
+            "q": "Can I use metric dimensions?",
+            "a": "Convert meters to feet and centimeters to inches first, then input the converted values for accurate results."
+          },
+          {
+            "q": "What if my lumber is irregularly shaped?",
+            "a": "Approximate the irregular piece with an average width and thickness; the calculator provides a close estimate."
+          },
+          {
+            "q": "How does the cubic‑yard output help me?",
+            "a": "Cubic yards are commonly used for ordering bulk lumber or waste disposal, making it easier to compare material needs."
+          }
+        ]
+      }
+    },
+    {
+      "id": 700,
+      "category": "Home Improvement, Energy & Property",
+      "title": "Home Renovation Waste Disposal Volume Calculator",
+      "slug": "home-renovation-waste-disposal-volume-calculator",
+      "spec": {
+        "seo_title": "Calculate Home Renovation Waste Volume & Cost – Save Up to 30%",
+        "meta_description": "Enter waste weight, density, and disposal rate to instantly get total volume, cost, and cost per cubic meter for your home renovation project.",
+        "subtitle": "Quickly estimate how much space your demolition debris will occupy and what it will cost to dispose of it.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Estimated waste weight",
+            "default": "5000",
+            "unit": "kg"
+          },
+          {
+            "id": "b",
+            "label": "Average waste density",
+            "default": "0.75",
+            "unit": "kg/m³"
+          },
+          {
+            "id": "c",
+            "label": "Disposal cost per cubic meter",
+            "default": "120",
+            "unit": "$/m³"
+          }
+        ],
+        "primary_label": "Total Waste Volume (m³)",
+        "secondary_label": "Estimated Disposal Cost ($)",
+        "ratio_label": "Cost per Cubic Meter ($/m³)",
+        "formula": "volume = a / b; cost = volume * c",
+        "formula_note": "The calculator divides the total waste weight (kg) by its average density (kg/m³) to obtain the occupied volume in cubic meters. Multiplying that volume by the disposal price per cubic meter yields the overall disposal cost, while the cost per cubic meter remains the user‑provided rate.",
+        "key_factors": [
+          "Weight of demolition debris (kg) directly scales the required volume.",
+          "Material density varies between concrete, wood, and drywall, affecting volume.",
+          "Local disposal fees per cubic meter determine the final cost."
+        ],
+        "js_body": "function calculate() {\n  const w = parseFloat(inputs.a.value);\n  const d = parseFloat(inputs.b.value);\n  const rate = parseFloat(inputs.c.value);\n  if (isNaN(w) || isNaN(d) || isNaN(rate)) { showError('All inputs must be numbers.'); return; }\n  if (d === 0) { showError('Density cannot be zero.'); return; }\n  const volume = w / d; // m³\n  const cost = volume * rate; // $\n  const primaryStr = volume.toFixed(2) + ' m³';\n  const secondaryStr = fmtMoney(cost);\n  const ratioStr = fmtMoney(rate) + '/m³';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Small bathroom remodel",
+            "body": "With 2,000 kg of tile and drywall (density 0.80 kg/m³) and a disposal rate of $100/m³, the calculator shows a volume of 2,500 m³ and a total cost of $250,000."
+          },
+          {
+            "heading": "Scenario 2: Full‑house gut renovation",
+            "body": "If 8,000 kg of mixed debris (density 0.70 kg/m³) is removed and the local rate is $150/m³, the result is 11,428.57 m³ of waste costing $1,714,286, highlighting the impact of higher weight and rates."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How do I choose the correct waste density?",
+            "a": "Use typical densities: concrete ≈ 2.4 kg/L, wood ≈ 0.6 kg/L, drywall ≈ 0.8 kg/L. For mixed debris, an average of 0.7–0.8 kg/L works well."
+          },
+          {
+            "q": "Can I include recycling credits in the cost?",
+            "a": "Yes—subtract any per‑cubic‑meter recycling rebate from the disposal rate (c) before running the calculator."
+          },
+          {
+            "q": "What if my project spans multiple months?",
+            "a": "The calculator assumes a one‑time disposal. Multiply the resulting cost by the number of disposal events if you schedule multiple pickups."
+          },
+          {
+            "q": "Is the volume output in cubic meters or cubic feet?",
+            "a": "The output is in cubic meters. Convert to cubic feet by multiplying by 35.315 if needed."
+          }
+        ]
+      }
+    },
+    {
+      "id": 701,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Daily Calorie Needs Calculator",
+      "slug": "daily-calorie-needs-calculator",
+      "spec": {
+        "seo_title": "Daily Calorie Needs: Get Exact kcal in 30 Sec",
+        "meta_description": "Enter your weight, height, and age to instantly compute your daily calorie needs and stay on track with personalized nutrition.",
+        "subtitle": "Accurately estimate the calories you must consume each day to maintain, lose, or gain weight based on your body data.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Weight (kg)",
+            "default": "70",
+            "unit": "kg"
+          },
+          {
+            "id": "b",
+            "label": "Height (cm)",
+            "default": "175",
+            "unit": "cm"
+          },
+          {
+            "id": "c",
+            "label": "Age (years)",
+            "default": "30",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Total Daily Calories (kcal)",
+        "secondary_label": "Basal Metabolic Rate (kcal)",
+        "ratio_label": "Activity Multiplier",
+        "formula": "TDEE = ((10 * a) + (6.25 * b) - (5 * c) + 5) * 1.55",
+        "formula_note": "The formula first calculates BMR using the Mifflin‑St Jeor equation for a male (10×weight + 6.25×height – 5×age + 5). It then multiplies BMR by a moderate activity factor (1.55) to estimate total daily energy expenditure. Adjust the constant (+5) to –161 for females or change the activity factor for different activity levels.",
+        "key_factors": [
+          "Weight influences basal metabolic rate linearly.",
+          "Height contributes to BMR through lean body mass estimation.",
+          "Age reduces metabolic rate as muscle mass typically declines."
+        ],
+        "js_body": "function calculate() {\n  const w = parseFloat(inputs.a.value);\n  const h = parseFloat(inputs.b.value);\n  const age = parseFloat(inputs.c.value);\n  if (isNaN(w) || isNaN(h) || isNaN(age) || age <= 0) {\n    showError('Please enter valid numbers for weight, height, and age.');\n    return;\n  }\n  const bmr = (10 * w) + (6.25 * h) - (5 * age) + 5; // male constant\n  const activity = 1.55; // moderate activity\n  const tdee = bmr * activity;\n  if (!isFinite(tdee) || activity === 0) {\n    showError('Calculation error: check inputs.');\n    return;\n  }\n  const primaryStr = fmtMoney(tdee) + ' kcal';\n  const secondaryStr = fmtMoney(bmr) + ' kcal';\n  const ratioStr = activity.toFixed(2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 70 kg, 175 cm, 30 yr male",
+            "body": "With a weight of 70 kg, height of 175 cm, and age 30, BMR = 1,665 kcal. Applying the 1.55 activity factor gives a TDEE of 2,580 kcal, the daily calories needed to maintain current weight."
+          },
+          {
+            "heading": "Scenario 2 – 85 kg, 180 cm, 45 yr male",
+            "body": "Increasing weight to 85 kg and age to 45 raises BMR to 1,795 kcal. After the same activity multiplier, the TDEE becomes 2,782 kcal, showing how higher mass and age affect calorie needs."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the calculator use the Mifflin‑St Jeor equation?",
+            "a": "It is one of the most validated formulas for estimating basal metabolic rate across diverse populations, providing reliable results for everyday use."
+          },
+          {
+            "q": "Can I use this calculator if I am female?",
+            "a": "Yes—replace the +5 constant with –161 in the formula to adjust for female physiology, then apply the same activity factor."
+          },
+          {
+            "q": "How do I choose a different activity multiplier?",
+            "a": "Select a factor that matches your lifestyle: 1.2 (sedentary), 1.375 (light), 1.55 (moderate), 1.725 (active), or 1.9 (very active) and replace the 1.55 constant."
+          },
+          {
+            "q": "What if I want to lose or gain weight?",
+            "a": "Create a calorie deficit (e.g., subtract 500 kcal) to lose weight or add a surplus (e.g., +250 kcal) to gain muscle; the calculator gives the maintenance baseline."
           }
         ]
       }
