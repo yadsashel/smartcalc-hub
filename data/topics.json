@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 710,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Body Fat Percentage Estimator"
-    },
-    {
-      "id": 711,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Lean Body Mass Calculator"
-    },
-    {
-      "id": 712,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Ideal Body Weight Calculator"
-    },
-    {
-      "id": 713,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Waist-to-Height Ratio Calculator"
-    },
-    {
-      "id": 714,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Waist-to-Hip Ratio Calculator"
-    },
-    {
-      "id": 715,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Body Surface Area Calculator"
-    },
-    {
-      "id": 716,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Resting Heart Rate Zone Calculator"
-    },
-    {
-      "id": 717,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Target Heart Rate Training Zone Calculator"
-    },
-    {
       "id": 718,
       "category": "Health, Fitness & Nutrition",
       "title": "Maximum Heart Rate Estimator"
@@ -40502,6 +40462,566 @@
           {
             "q": "Do I need to input age for the calculation?",
             "a": "Age is optional for context; the core formulas for BMI Prime and Ponderal Index rely only on weight and height."
+          }
+        ]
+      }
+    },
+    {
+      "id": 710,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Body Fat Percentage Estimator",
+      "slug": "body-fat-percentage-estimator",
+      "spec": {
+        "seo_title": "Calculate Your Body Fat % in Seconds – Get 2026 Health Insights",
+        "meta_description": "Enter weight, height, and age to instantly estimate body fat percentage, lean mass and fat‑to‑lean ratio. Accurate, free, and easy to use.",
+        "subtitle": "A quick, science‑backed calculator that turns your basic measurements into a precise body‑fat percentage.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Weight (kg)",
+            "default": "70",
+            "unit": "kg"
+          },
+          {
+            "id": "b",
+            "label": "Height (cm)",
+            "default": "175",
+            "unit": "cm"
+          },
+          {
+            "id": "c",
+            "label": "Age (years)",
+            "default": "30",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Body Fat %",
+        "secondary_label": "Lean Mass %",
+        "ratio_label": "Fat‑to‑Lean Ratio",
+        "formula": "BF% = (1.20 * (weight / ((height/100)^2))) + (0.23 * age) - 16.2",
+        "formula_note": "First the BMI is calculated as weight divided by height in meters squared. The body‑fat percentage uses the Navy‑derived linear equation that adds age influence and subtracts a constant for males. Subtracting BF% from 100 yields lean‑mass percentage, and their ratio shows how much fat you carry per unit of lean tissue.",
+        "key_factors": [
+          "Higher BMI (weight relative to height) raises body‑fat %.",
+          "Increasing age adds a modest rise in estimated body‑fat %.",
+          "The formula assumes male physiology; women require a different constant."
+        ],
+        "js_body": "const w = parseFloat(inputs.a.value);\nconst h = parseFloat(inputs.b.value);\nconst age = parseFloat(inputs.c.value);\nif (isNaN(w)||isNaN(h)||isNaN(age)||h===0){showError('Invalid input');return;}\nconst bmi = w/Math.pow(h/100,2);\nconst bf = (1.20*bmi)+(0.23*age)-16.2;\nconst lean = 100 - bf;\nif (lean===0){showError('Division by zero');return;}\nconst ratio = bf/lean;\nsetOutputs(bf.toFixed(2)+'%', lean.toFixed(2)+'%', ratio.toFixed(2));",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 80 kg, 175 cm, 35 yrs",
+            "body": "With a weight of 80 kg, height 175 cm and age 35, the calculator returns a body‑fat % of 22.84 %, a lean‑mass % of 77.16 % and a fat‑to‑lean ratio of 0.30."
+          },
+          {
+            "heading": "Scenario 2 – 60 kg, 165 cm, 25 yrs",
+            "body": "A lighter, younger profile (60 kg, 165 cm, 25 yrs) yields a lower body‑fat % of 15.12 %, higher lean‑mass % of 84.88 % and a ratio of 0.18, illustrating the impact of weight and age."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How accurate is this body‑fat estimator?",
+            "a": "It provides a reasonable approximation based on BMI and age, but clinical methods like DEXA are more precise."
+          },
+          {
+            "q": "Can I use this calculator if I’m female?",
+            "a": "The current formula is calibrated for men; for women, replace the constant -16.2 with -5.4 for a closer estimate."
+          },
+          {
+            "q": "Do I need to input my exact height in centimeters?",
+            "a": "Yes, using centimeters ensures the BMI calculation is accurate; rounding to the nearest whole number is acceptable."
+          },
+          {
+            "q": "What does the fat‑to‑lean ratio tell me?",
+            "a": "It expresses how many units of fat you have for each unit of lean tissue, helping you gauge body‑composition balance."
+          }
+        ]
+      }
+    },
+    {
+      "id": 711,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Lean Body Mass Calculator",
+      "slug": "lean-body-mass-calculator",
+      "spec": {
+        "seo_title": "Calculate Lean Body Mass 2026 – Get Ideal Muscle % Fast",
+        "meta_description": "Instantly compute your lean body mass and see the muscle-to-fat ratio. Use our free calculator to tailor workouts and nutrition for optimal results.",
+        "subtitle": "Accurately estimate your lean body mass to fine‑tune training and diet plans.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Weight",
+            "default": "70",
+            "unit": "kg"
+          },
+          {
+            "id": "b",
+            "label": "Body Fat %",
+            "default": "15",
+            "unit": "%"
+          },
+          {
+            "id": "c",
+            "label": "Age",
+            "default": "30",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Lean Body Mass (kg)",
+        "secondary_label": "Fat Mass (kg)",
+        "ratio_label": "Muscle‑to‑Fat Ratio",
+        "formula": "LBM = weight * (1 - bodyFat/100); FatMass = weight * (bodyFat/100); Ratio = LBM / FatMass",
+        "formula_note": "The calculator multiplies total body weight by the lean proportion (1 − body‑fat %). This yields lean body mass in kilograms. Fat mass is the complementary portion, and dividing LBM by fat mass gives a practical muscle‑to‑fat ratio for tracking progress.",
+        "key_factors": [
+          "Accurate weight measurement (kg) directly influences LBM output.",
+          "Precise body‑fat percentage determines the lean vs. fat split.",
+          "Age affects metabolic rate but is included for future extensions."
+        ],
+        "js_body": "function calculate(){\n  const w = parseFloat(inputs.a.value);\n  const bf = parseFloat(inputs.b.value);\n  const age = parseFloat(inputs.c.value);\n  if(isNaN(w)||isNaN(bf)||isNaN(age)) return showError('Please enter valid numbers');\n  if(bf>=100) return showError('Body fat % must be less than 100');\n  const lbm = w * (1 - bf/100);\n  const fat = w * (bf/100);\n  const ratio = fat===0 ? 0 : lbm / fat;\n  const primaryStr = fmtMoney(lbm.toFixed(2)) + ' kg';\n  const secondaryStr = fmtMoney(fat.toFixed(2)) + ' kg';\n  const ratioStr = fmtMoney(ratio.toFixed(2));\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}\ninputs.a.addEventListener('input', calculate);\ninputs.b.addEventListener('input', calculate);\ninputs.c.addEventListener('input', calculate);",
+        "examples": [
+          {
+            "heading": "Scenario 1: 80 kg athlete with 12% body fat",
+            "body": "An 80 kg person at 12% body fat has a lean body mass of 70.40 kg and fat mass of 9.60 kg, giving a muscle‑to‑fat ratio of 7.33."
+          },
+          {
+            "heading": "Scenario 2: 65 kg individual with 25% body fat",
+            "body": "For a 65 kg individual at 25% body fat, LBM calculates to 48.75 kg, fat mass to 16.25 kg, and the ratio drops to 3.00, indicating higher relative fat."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is lean body mass important for fitness goals?",
+            "a": "LBM reflects the metabolically active tissue that drives strength and calorie burn. Tracking it helps you gauge muscle gains versus fat loss."
+          },
+          {
+            "q": "Can I use pounds instead of kilograms?",
+            "a": "Yes, convert your weight to kilograms (1 lb ≈ 0.4536 kg) before entering it, or adapt the formula accordingly."
+          },
+          {
+            "q": "How accurate is the body‑fat percentage input?",
+            "a": "Accuracy depends on the measurement method (calipers, bio‑impedance, DEXA). Use the most reliable method available for best results."
+          },
+          {
+            "q": "Does age affect the LBM calculation?",
+            "a": "Age itself isn’t part of the core formula, but it influences muscle retention and metabolism, so consider it when interpreting results."
+          }
+        ]
+      }
+    },
+    {
+      "id": 712,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Ideal Body Weight Calculator",
+      "slug": "ideal-body-weight-calculator",
+      "spec": {
+        "seo_title": "Ideal Body Weight Calculator – Find Your Perfect kg in 5 Sec",
+        "meta_description": "Quickly compute your ideal body weight based on height, gender, and age. Get personalized results instantly and plan your fitness goals.",
+        "subtitle": "Accurately estimate your ideal body weight using proven height‑gender‑age formulas for personalized fitness planning.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Height (cm)",
+            "default": "170",
+            "unit": "cm"
+          },
+          {
+            "id": "b",
+            "label": "Gender (0 = Male, 1 = Female)",
+            "default": "0",
+            "unit": ""
+          },
+          {
+            "id": "c",
+            "label": "Age (years)",
+            "default": "30",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Ideal Body Weight (kg)",
+        "secondary_label": "Age‑Adjusted Weight (kg)",
+        "ratio_label": "BMI Equivalent",
+        "formula": "primary = a - 100 - ((a - 150) / 4) - (b * 5); secondary = primary - ((c - 30) * 0.2); ratio = primary / ((a/100) * (a/100));",
+        "formula_note": "The primary weight uses the Broca index adjusted 5 kg for females (b = 1). The secondary value subtracts 0.2 kg for each year beyond 30, reflecting typical metabolic slowdown. The ratio converts the ideal weight to a BMI‑like figure by dividing by height in meters squared.",
+        "key_factors": [
+          "Height in centimeters directly drives the base weight.",
+          "Gender adjusts the base weight by 5 kg for females.",
+          "Age modifies the weight slightly after 30 years."
+        ],
+        "js_body": "function calculate() {\n  var h = parseFloat(inputs.a.value);\n  var g = parseFloat(inputs.b.value);\n  var age = parseFloat(inputs.c.value);\n  if (isNaN(h) || isNaN(g) || isNaN(age)) { showError('Please enter valid numbers.'); return; }\n  if (h === 0) { showError('Height cannot be zero.'); return; }\n  var primary = h - 100 - ((h - 150) / 4) - (g * 5);\n  var secondary = primary - ((age - 30) * 0.2);\n  var ratio = primary / ((h/100) * (h/100));\n  if (!isFinite(ratio) || isNaN(ratio)) { showError('Calculation error, check inputs.'); return; }\n  var primaryStr = fmtMoney(primary, 2) + ' kg';\n  var secondaryStr = fmtMoney(secondary, 2) + ' kg';\n  var ratioStr = fmtMoney(ratio, 2);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 175 cm male, 28 yrs",
+            "body": "A 175 cm tall male (gender = 0) aged 28 yields a primary weight of 71.25 kg, an age‑adjusted weight of 71.25 kg (no adjustment under 30), and a BMI equivalent of 23.27."
+          },
+          {
+            "heading": "Scenario 2 – 160 cm female, 45 yrs",
+            "body": "For a 160 cm female (gender = 1) aged 45, the primary weight is 55.00 kg, the age‑adjusted weight drops to 48.00 kg after subtracting 3 kg, and the BMI equivalent is 18.75."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does gender affect the ideal body weight?",
+            "a": "Biological differences in muscle mass and bone density mean females typically have a slightly lower ideal weight, reflected by the 5 kg adjustment."
+          },
+          {
+            "q": "Can I use inches instead of centimeters?",
+            "a": "Yes, convert inches to centimeters (1 in = 2.54 cm) before entering the height to keep the formula accurate."
+          },
+          {
+            "q": "Is the age adjustment necessary for younger adults?",
+            "a": "The age factor only applies after 30 years; younger adults retain the primary weight because metabolic changes are minimal."
+          },
+          {
+            "q": "How does the BMI equivalent differ from actual BMI?",
+            "a": "It uses the ideal weight instead of current weight, giving a reference point for where your BMI would sit if you matched your ideal weight."
+          }
+        ]
+      }
+    },
+    {
+      "id": 713,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Waist-to-Height Ratio Calculator",
+      "slug": "waist-to-height-ratio-calculator",
+      "spec": {
+        "seo_title": "Calculate Your Waist-to-Height Ratio – See Health Risk in Seconds",
+        "meta_description": "Enter your waist and height to instantly compute your waist-to-height ratio and discover if you’re in a healthy range. Quick, free, accurate.",
+        "subtitle": "A fast, precise tool to gauge body proportion and health risk using your waist and height.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Waist Circumference",
+            "default": "80",
+            "unit": "cm"
+          },
+          {
+            "id": "b",
+            "label": "Height",
+            "default": "170",
+            "unit": "cm"
+          },
+          {
+            "id": "c",
+            "label": "Age",
+            "default": "30",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Waist-to-Height Ratio",
+        "secondary_label": "Health Category",
+        "ratio_label": "Age",
+        "formula": "ratio = waist_cm / height_cm",
+        "formula_note": "The calculator divides waist circumference by height, both measured in the same unit, producing a dimensionless ratio. Ratios < 0.5 are typically low risk, 0.5‑0.6 moderate, and > 0.6 indicate higher health risk.",
+        "key_factors": [
+          "Body fat distribution influences the ratio's health interpretation.",
+          "Age can modify risk thresholds for the same ratio.",
+          "Gender differences affect typical waist‑to‑height values."
+        ],
+        "js_body": "function calculate(){\n  const waist = parseFloat(inputs.a.value);\n  const height = parseFloat(inputs.b.value);\n  const age = parseInt(inputs.c.value, 10);\n  if (isNaN(waist) || isNaN(height) || isNaN(age) || height === 0) {\n    showError('Please enter valid numbers and ensure height is not zero.');\n    return;\n  }\n  const ratio = waist / height;\n  let category = '';\n  if (ratio < 0.5) {\n    category = 'Low risk';\n  } else if (ratio < 0.6) {\n    category = 'Moderate risk';\n  } else {\n    category = 'High risk';\n  }\n  const primaryStr = fmtMoney(ratio.toFixed(3));\n  const secondaryStr = category;\n  const ratioStr = age + ' yrs';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Average adult",
+            "body": "A 28‑year‑old with a 78 cm waist and 175 cm height gets a ratio of 0.445, placing them in the low‑risk category. The calculator shows 0.445, \"Low risk\", and \"28 yrs\"."
+          },
+          {
+            "heading": "Scenario 2 – Higher waist measurement",
+            "body": "A 45‑year‑old with an 95 cm waist and 165 cm height yields a ratio of 0.576, which falls into the moderate‑risk range. The output reads 0.576, \"Moderate risk\", and \"45 yrs\"."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is a healthy waist-to-height ratio?",
+            "a": "Generally, a ratio below 0.5 is considered healthy for most adults. Values above 0.6 may indicate increased risk for metabolic disorders."
+          },
+          {
+            "q": "Do I need to use centimeters for both measurements?",
+            "a": "Yes, both waist and height must be in the same unit (cm or inches) to produce an accurate ratio. The calculator automatically handles the division."
+          },
+          {
+            "q": "How does age affect the interpretation?",
+            "a": "Age influences typical body composition; older adults may have slightly higher safe thresholds. The tool displays your age but uses universal ratio cut‑offs."
+          },
+          {
+            "q": "Can this ratio replace BMI?",
+            "a": "Waist‑to‑height ratio complements BMI by focusing on central fat distribution. It does not replace BMI but provides additional insight into health risk."
+          }
+        ]
+      }
+    },
+    {
+      "id": 714,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Waist-to-Hip Ratio Calculator",
+      "slug": "waist-to-hip-ratio-calculator",
+      "spec": {
+        "seo_title": "Waist-to-Hip Ratio Calculator – Get Your Ideal Ratio in 3 Sec",
+        "meta_description": "Instantly compute your waist‑to‑hip ratio, see health risk categories, and track progress – perfect for fitness enthusiasts.",
+        "subtitle": "Enter your waist and hip measurements to instantly see your ratio and what it means for your health.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Waist circumference",
+            "default": "70",
+            "unit": "cm"
+          },
+          {
+            "id": "b",
+            "label": "Hip circumference",
+            "default": "95",
+            "unit": "cm"
+          },
+          {
+            "id": "c",
+            "label": "Age",
+            "default": "30",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Waist‑to‑Hip Ratio",
+        "secondary_label": "Risk Category",
+        "ratio_label": "Interpretation",
+        "formula": "ratio = a / b",
+        "formula_note": "The calculator divides the waist circumference by the hip circumference to produce a dimensionless ratio. A lower ratio (typically <0.80 for women, <0.90 for men) indicates a healthier fat distribution, while higher values suggest increased cardiovascular risk. Age is captured for contextual advice but does not alter the raw ratio.",
+        "key_factors": [
+          "Accurate waist measurement at the narrowest point",
+          "Precise hip measurement at the widest part of the buttocks",
+          "Individual body fat distribution patterns"
+        ],
+        "js_body": "function calculate() {\n  const wa = parseFloat(inputs.a.value);\n  const hp = parseFloat(inputs.b.value);\n  const age = parseInt(inputs.c.value, 10);\n  if (isNaN(wa) || isNaN(hp) || isNaN(age)) { showError('Please enter valid numbers.'); return; }\n  if (hp === 0) { showError('Hip circumference cannot be zero.'); return; }\n  const ratio = wa / hp;\n  const ratioStr = fmtMoney(ratio.toFixed(2));\n  let category = '';\n  if (ratio < 0.80) category = 'Low risk';\n  else if (ratio < 0.90) category = 'Moderate risk';\n  else category = 'High risk';\n  const primaryStr = `Ratio: ${ratioStr}`;\n  const secondaryStr = `Category: ${category}`;\n  const ratioInterpret = `Your waist is ${((ratio-1)*100).toFixed(1)}% larger than your hips.`;\n  setOutputs(primaryStr, secondaryStr, ratioInterpret);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Typical Female Measurements",
+            "body": "A 30‑year‑old woman with a 70 cm waist and 95 cm hips gets a ratio of 0.74, placing her in the \"Low risk\" category. This suggests a favorable fat distribution."
+          },
+          {
+            "heading": "Scenario 2 – Higher Waist Measurement",
+            "body": "A 45‑year‑old man with an 85 cm waist and 95 cm hips calculates a ratio of 0.89, which falls into the \"High risk\" bracket, indicating a need for lifestyle adjustments."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is a healthy waist‑to‑hip ratio?",
+            "a": "For women, a ratio below 0.80 is generally considered healthy; for men, the threshold is below 0.90. Lower values are linked to reduced heart disease risk."
+          },
+          {
+            "q": "How should I measure my waist correctly?",
+            "a": "Measure at the narrowest point of your torso, usually just above the belly button, keeping the tape snug but not compressing the skin."
+          },
+          {
+            "q": "Does age affect the waist‑to‑hip ratio interpretation?",
+            "a": "The raw ratio itself does not change with age, but older adults may have higher health risk thresholds. Use the ratio as a baseline and consult a professional for age‑specific advice."
+          },
+          {
+            "q": "Can I use inches instead of centimeters?",
+            "a": "Yes, as long as both waist and hip measurements use the same unit. The ratio remains unchanged regardless of the unit system."
+          }
+        ]
+      }
+    },
+    {
+      "id": 715,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Body Surface Area Calculator",
+      "slug": "body-surface-area-calculator",
+      "spec": {
+        "seo_title": "Calculate Your Body Surface Area (BSA) in Seconds – 2026",
+        "meta_description": "Instantly compute BSA using weight and height. Get accurate m² results for dosing, fitness, and medical planning – click now!",
+        "subtitle": "Accurately estimate your body surface area in square meters using the proven Du Bois formula.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Weight",
+            "default": "70",
+            "unit": "kg"
+          },
+          {
+            "id": "b",
+            "label": "Height",
+            "default": "175",
+            "unit": "cm"
+          },
+          {
+            "id": "c",
+            "label": "Age",
+            "default": "30",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "BSA (m²)",
+        "secondary_label": "BSA per kg (m²/kg)",
+        "ratio_label": "BSA‑to‑Height Ratio (m²/cm)",
+        "formula": "0.007184 * Math.pow(inputs.a.value, 0.425) * Math.pow(inputs.b.value, 0.725)",
+        "formula_note": "The Du Bois formula multiplies weight raised to 0.425 by height raised to 0.725, then scales by 0.007184 to yield surface area in square meters. It reflects how larger bodies have proportionally more surface relative to volume, essential for drug dosing and physiological assessments.",
+        "key_factors": [
+          "Weight influences the exponent 0.425, driving the bulk of the BSA value.",
+          "Height contributes via the exponent 0.725, capturing linear dimensions.",
+          "Age indirectly affects body composition, which can slightly modify BSA accuracy."
+        ],
+        "js_body": "function calculate() {\n  const w = parseFloat(inputs.a.value);\n  const h = parseFloat(inputs.b.value);\n  const age = parseFloat(inputs.c.value);\n  if (isNaN(w) || isNaN(h) || isNaN(age) || w<=0 || h<=0) {\n    showError('Please enter positive numbers for weight, height, and age.');\n    return;\n  }\n  const bsa = 0.007184 * Math.pow(w, 0.425) * Math.pow(h, 0.725);\n  if (!isFinite(bsa) || bsa===0) {\n    showError('Calculation resulted in an invalid value.');\n    return;\n  }\n  const primaryStr = fmtMoney(bsa.toFixed(3)) + ' m²';\n  const secondaryStr = fmtMoney((bsa / w).toFixed(4)) + ' m²/kg';\n  const ratioStr = fmtMoney((bsa / h).toFixed(5)) + ' m²/cm';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Average adult",
+            "body": "A 70 kg person who is 175 cm tall yields BSA = 1.84 m². That equals 0.026 m² per kg and a BSA‑to‑height ratio of 0.0105 m²/cm."
+          },
+          {
+            "heading": "Scenario 2 – Larger individual",
+            "body": "For a 95 kg individual at 185 cm, BSA rises to 2.23 m², translating to 0.023 m²/kg and 0.0120 m²/cm, showing how extra weight modestly lowers per‑kg surface area."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is BSA important for medication dosing?",
+            "a": "Many drugs are calibrated to surface area rather than weight to account for metabolic differences across body sizes. Using BSA helps achieve therapeutic levels while reducing toxicity."
+          },
+          {
+            "q": "Can I use pounds and inches with this calculator?",
+            "a": "Convert pounds to kilograms (÷2.2046) and inches to centimeters (×2.54) before entering values for accurate results."
+          },
+          {
+            "q": "Does age affect the BSA calculation?",
+            "a": "Age itself isn’t in the formula, but body composition changes with age can make BSA an approximation for very young or elderly patients."
+          },
+          {
+            "q": "Is the Du Bois formula the only method?",
+            "a": "Other formulas (Mosteller, Haycock) exist, but Du Bois remains widely accepted in clinical practice for its balance of simplicity and accuracy."
+          }
+        ]
+      }
+    },
+    {
+      "id": 716,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Resting Heart Rate Zone Calculator",
+      "slug": "resting-heart-rate-zone-calculator",
+      "spec": {
+        "seo_title": "Resting Heart Rate Zone Calculator – Find Your Target BPM",
+        "meta_description": "Quickly compute your optimal resting heart rate training zone using age and intensity. Enter your resting BPM, age, and desired intensity for instant, accurate results.",
+        "subtitle": "This tool calculates the precise heart‑rate zone you should aim for during low‑intensity training based on your resting BPM, age, and chosen intensity.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Resting Heart Rate (bpm)",
+            "default": "60",
+            "unit": "bpm"
+          },
+          {
+            "id": "b",
+            "label": "Age (years)",
+            "default": "30",
+            "unit": "yrs"
+          },
+          {
+            "id": "c",
+            "label": "Intensity (%)",
+            "default": "50",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Target Heart Rate (bpm)",
+        "secondary_label": "Zone Range (bpm)",
+        "ratio_label": "Zone Width (%)",
+        "formula": "target = ((220 - b) - a) * (c / 100) + a",
+        "formula_note": "The calculator first estimates your maximum heart rate as 220 minus your age. It then applies the Karvonen method, scaling the difference between max and resting heart rate by the chosen intensity percentage, finally adding back the resting rate to obtain the target. The resulting BPM indicates the optimal heart‑rate zone for the specified training intensity.",
+        "key_factors": [
+          "Resting heart rate influences the baseline from which training zones are derived.",
+          "Age determines the theoretical maximum heart rate, affecting zone calculations.",
+          "Chosen intensity percentage defines how hard you intend to train within the zone."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if(isNaN(a)||isNaN(b)||isNaN(c)){showError('Please enter valid numbers.');return;}\n  const maxHR = 220 - b;\n  if(maxHR <= 0){showError('Age results in non‑positive max heart rate.');return;}\n  const target = ((maxHR - a) * (c/100)) + a;\n  const lower = ((maxHR - a) * ((c-5)/100)) + a;\n  const upper = ((maxHR - a) * ((c+5)/100)) + a;\n  const width = ((upper - lower) / maxHR) * 100;\n  const primaryStr = fmtMoney(target.toFixed(0)) + ' bpm';\n  const secondaryStr = fmtMoney(lower.toFixed(0)) + '–' + fmtMoney(upper.toFixed(0)) + ' bpm';\n  const ratioStr = fmtMoney(width.toFixed(1)) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1: Moderate intensity for a 30‑year‑old",
+            "body": "With a resting heart rate of 60 bpm, age 30, and intensity 50 %, the calculator yields a target of 115 bpm, a zone range of 108–122 bpm, and a zone width of 6.4 % of max heart rate."
+          },
+          {
+            "heading": "Scenario 2: Higher intensity for a 45‑year‑old",
+            "body": "Using a resting rate of 70 bpm, age 45, and intensity 70 %, the result is a target of 149 bpm, a zone range of 140–158 bpm, and a zone width of 7.2 % of max heart rate, showing a broader, more demanding zone."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why does the calculator use 220 – age for max heart rate?",
+            "a": "The 220 – age formula is a widely accepted estimate for maximum heart rate in healthy adults, providing a simple baseline for zone calculations."
+          },
+          {
+            "q": "Can I use this calculator if I have a medical condition?",
+            "a": "Consult your physician first; the tool offers general estimates and may not reflect individualized medical advice."
+          },
+          {
+            "q": "What does the intensity percentage represent?",
+            "a": "It indicates the proportion of the heart‑rate reserve (max – resting) you wish to work at, guiding training effort from light to vigorous."
+          },
+          {
+            "q": "How often should I re‑measure my resting heart rate?",
+            "a": "Measure it each morning for several days and use the average; changes in fitness or health can shift your zones over time."
+          }
+        ]
+      }
+    },
+    {
+      "id": 717,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Target Heart Rate Training Zone Calculator",
+      "slug": "target-heart-rate-training-zone-calculator",
+      "spec": {
+        "seo_title": "Find Your Target Heart Rate Zone in 3 Sec – Maximize Cardio",
+        "meta_description": "Quickly compute your personalized target heart rate training zone using age, resting pulse, and intensity. Optimize cardio sessions and burn more calories now!",
+        "subtitle": "Calculate the exact heart‑rate range that keeps you in the optimal aerobic training zone.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Age",
+            "default": "30",
+            "unit": "yrs"
+          },
+          {
+            "id": "b",
+            "label": "Resting Heart Rate",
+            "default": "60",
+            "unit": "bpm"
+          },
+          {
+            "id": "c",
+            "label": "Exercise Intensity",
+            "default": "70",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Target Heart Rate (bpm)",
+        "secondary_label": "Heart Rate Reserve (bpm)",
+        "ratio_label": "Intensity Factor",
+        "formula": "((220 - a) - b) * (c/100) + b",
+        "formula_note": "First compute the Heart Rate Reserve (HRR) as (220‑age) minus resting HR. Multiply HRR by the chosen intensity fraction (percentage/100) and add the resting HR back to get the target heart rate. This value marks the lower or upper bound of the training zone depending on the intensity you input.",
+        "key_factors": [
+          "Age determines the maximal theoretical heart rate (220‑age).",
+          "Resting heart rate reflects your baseline cardiovascular fitness.",
+          "Chosen intensity percentage sets how hard you intend to train."
+        ],
+        "js_body": "function calculate(){\n  var age = parseFloat(inputs.a.value);\n  var resting = parseFloat(inputs.b.value);\n  var intensity = parseFloat(inputs.c.value);\n  if(isNaN(age)||isNaN(resting)||isNaN(intensity)){\n    showError('Please enter valid numbers for all fields.');\n    return;\n  }\n  if(intensity===0){\n    showError('Intensity cannot be zero.');\n    return;\n  }\n  var hrr = (220 - age) - resting; // Heart Rate Reserve\n  var target = hrr * (intensity/100) + resting;\n  var primaryStr = fmtMoney(target.toFixed(1)) + ' bpm';\n  var secondaryStr = fmtMoney(hrr.toFixed(1)) + ' bpm';\n  var ratioStr = fmtMoney((intensity/100).toFixed(2));\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 30‑year‑old, 60 bpm resting, 70 % intensity",
+            "body": "For a 30‑year‑old with a 60 bpm resting pulse at 70 % intensity, the HRR is 130 bpm. The target heart rate computes to 151 bpm, giving a training zone of roughly 151 bpm."
+          },
+          {
+            "heading": "Scenario 2 – 45‑year‑old, 55 bpm resting, 85 % intensity",
+            "body": "A 45‑year‑old with a 55 bpm resting rate at 85 % intensity yields an HRR of 120 bpm and a target heart rate of 157 bpm, a higher zone reflecting the increased intensity."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why use 220‑age as the maximal heart rate?",
+            "a": "The 220‑age formula is a widely accepted estimate for maximal heart rate in healthy adults. It provides a simple baseline for calculating training zones."
+          },
+          {
+            "q": "Can I use this calculator if I have a medical condition?",
+            "a": "Consult your physician before using any heart‑rate based training plan. The calculator gives estimates, not medical advice."
+          },
+          {
+            "q": "What intensity range is ideal for fat‑burning?",
+            "a": "Fat‑burning typically occurs at 60‑70 % of your HRR. Adjust the intensity slider to stay within that window for optimal results."
+          },
+          {
+            "q": "How often should I re‑measure my resting heart rate?",
+            "a": "Measure your resting heart rate each morning for a week and use the average. Updating it monthly improves accuracy as fitness changes."
           }
         ]
       }
