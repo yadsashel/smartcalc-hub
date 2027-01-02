@@ -1,46 +1,6 @@
 {
   "pending": [
     {
-      "id": 718,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Maximum Heart Rate Estimator"
-    },
-    {
-      "id": 719,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Heart Rate Reserve Calculator"
-    },
-    {
-      "id": 720,
-      "category": "Health, Fitness & Nutrition",
-      "title": "VO2 Max Running Fitness Estimator"
-    },
-    {
-      "id": 721,
-      "category": "Health, Fitness & Nutrition",
-      "title": "VO2 Max Cycling Estimator"
-    },
-    {
-      "id": 722,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Running Pace Calculator"
-    },
-    {
-      "id": 723,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Running Speed and Distance Converter"
-    },
-    {
-      "id": 724,
-      "category": "Health, Fitness & Nutrition",
-      "title": "Race Finish Time Predictor"
-    },
-    {
-      "id": 725,
-      "category": "Health, Fitness & Nutrition",
-      "title": "5K Training Pace Calculator"
-    },
-    {
       "id": 726,
       "category": "Health, Fitness & Nutrition",
       "title": "10K Running Time Predictor"
@@ -41022,6 +40982,566 @@
           {
             "q": "How often should I re‑measure my resting heart rate?",
             "a": "Measure your resting heart rate each morning for a week and use the average. Updating it monthly improves accuracy as fitness changes."
+          }
+        ]
+      }
+    },
+    {
+      "id": 718,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Maximum Heart Rate Estimator",
+      "slug": "maximum-heart-rate-estimator",
+      "spec": {
+        "seo_title": "2026 Max Heart Rate Calculator – Find Safe Training Zones",
+        "meta_description": "Quickly estimate your maximum heart rate and target training zones using age, resting pulse, and intensity. Boost workout safety and performance now!",
+        "subtitle": "Estimate your personal maximum heart rate and optimal training zones in seconds using age, resting pulse, and exercise intensity.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Age",
+            "default": "30",
+            "unit": "yr"
+          },
+          {
+            "id": "b",
+            "label": "Resting Heart Rate",
+            "default": "70",
+            "unit": "bpm"
+          },
+          {
+            "id": "c",
+            "label": "Exercise Intensity",
+            "default": "85",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Maximum Heart Rate (bpm)",
+        "secondary_label": "Target Heart Rate (bpm)",
+        "ratio_label": "Heart Rate Reserve Ratio",
+        "formula": "MaxHR = 220 - a; TargetHR = ((MaxHR - b) * (c/100)) + b; Ratio = (TargetHR - b) / (MaxHR - b)",
+        "formula_note": "First, subtract age from 220 to get the theoretical maximum heart rate. Then apply the Karvonen method: multiply the heart‑rate reserve (MaxHR‑RestHR) by the desired intensity fraction and add back RestHR to obtain the target zone. The ratio expresses the target as a percentage of the available reserve, guiding training intensity.",
+        "key_factors": [
+          "Age reduces the theoretical maximum heart rate.",
+          "Higher resting heart rate lowers the heart‑rate reserve.",
+          "Exercise intensity (% of reserve) determines the target zone."
+        ],
+        "js_body": "function calculate(){\n  const age = parseFloat(inputs.a.value);\n  const rest = parseFloat(inputs.b.value);\n  const intensity = parseFloat(inputs.c.value);\n  if (isNaN(age) || isNaN(rest) || isNaN(intensity)) { showError('Please enter valid numbers'); return; }\n  const maxHR = 220 - age;\n  if (maxHR <= 0) { showError('Age results in non‑positive max heart rate'); return; }\n  const targetHR = ((maxHR - rest) * (intensity / 100)) + rest;\n  const reserve = maxHR - rest;\n  if (reserve === 0) { showError('Resting heart rate equals maximum heart rate'); return; }\n  const ratio = (targetHR - rest) / reserve;\n  const primaryStr = fmtMoney(maxHR) + ' bpm';\n  const secondaryStr = fmtMoney(targetHR.toFixed(1)) + ' bpm';\n  const ratioStr = (ratio * 100).toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 30‑year‑old, 70 bpm resting, 85% intensity",
+            "body": "A 30‑year‑old with a 70 bpm resting pulse yields a MaxHR of 190 bpm. At 85% intensity the target heart rate is about 166.5 bpm, representing a 78.5% reserve utilization."
+          },
+          {
+            "heading": "Scenario 2 – 55‑year‑old, 60 bpm resting, 70% intensity",
+            "body": "For a 55‑year‑old the MaxHR drops to 165 bpm. With a 60 bpm resting rate and 70% intensity, the target heart rate is roughly 132 bpm, using 72% of the heart‑rate reserve."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the formula 220 − age used for maximum heart rate?",
+            "a": "The 220‑age equation is a widely accepted estimate derived from population studies. It provides a quick baseline for most adults, though individual variation exists."
+          },
+          {
+            "q": "What is the Karvonen method?",
+            "a": "The Karvonen method calculates target heart rate by applying a percentage of the heart‑rate reserve (MaxHR − RestHR) to a desired intensity, then adding RestHR back. It tailors zones to personal fitness levels."
+          },
+          {
+            "q": "Can I use this calculator for high‑intensity interval training (HIIT)?",
+            "a": "Yes, set the intensity to 90‑95% for HIIT bursts, but ensure you have medical clearance and monitor recovery periods closely."
+          },
+          {
+            "q": "How accurate is the 220‑age formula for elite athletes?",
+            "a": "Elite athletes often have higher true max heart rates; they may use a measured max HR from a stress test for greater precision. The 220‑age estimate may under‑predict their limits."
+          }
+        ]
+      }
+    },
+    {
+      "id": 719,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Heart Rate Reserve Calculator",
+      "slug": "heart-rate-reserve-calculator",
+      "spec": {
+        "seo_title": "Find Your Target HR 2026 – Boost Cardio by 5%",
+        "meta_description": "Enter your resting and max heart rates plus desired intensity to instantly calculate your target training heart rate and reserve for optimal workouts.",
+        "subtitle": "Accurately compute the training heart rate you need by applying the Heart Rate Reserve method.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Resting Heart Rate",
+            "default": "60",
+            "unit": "bpm"
+          },
+          {
+            "id": "b",
+            "label": "Maximum Heart Rate",
+            "default": "180",
+            "unit": "bpm"
+          },
+          {
+            "id": "c",
+            "label": "Target Intensity",
+            "default": "70",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Target Training Heart Rate",
+        "secondary_label": "Heart Rate Reserve",
+        "ratio_label": "Intensity Fraction",
+        "formula": "((b - a) * (c / 100)) + a",
+        "formula_note": "The formula subtracts resting HR from max HR to get the reserve, multiplies it by the desired intensity fraction, then adds back the resting HR. The result is the heart rate you should aim for during cardio sessions.",
+        "key_factors": [
+          "Age influences the estimated maximum heart rate.",
+          "Fitness level affects how accurately the reserve predicts effort.",
+          "Medications or health conditions can alter heart rate response."
+        ],
+        "js_body": "function calculate(){\n  const a = parseFloat(inputs.a.value);\n  const b = parseFloat(inputs.b.value);\n  const c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c)) { showError('Please enter valid numbers for all fields.'); return; }\n  if (b <= a) { showError('Maximum HR must be greater than Resting HR.'); return; }\n  const intensity = c / 100;\n  if (intensity <= 0 || intensity > 1) { showError('Intensity must be between 0 and 100%.'); return; }\n  const reserve = b - a;\n  const targetHR = (reserve * intensity) + a;\n  const primaryStr = fmtMoney(targetHR.toFixed(0)) + ' bpm';\n  const secondaryStr = fmtMoney(reserve.toFixed(0)) + ' bpm';\n  const ratioStr = (intensity * 100).toFixed(1) + '%';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate Intensity",
+            "body": "With a resting HR of 60 bpm, max HR of 180 bpm and a 70% intensity, the reserve is 120 bpm and the target training HR calculates to 144 bpm."
+          },
+          {
+            "heading": "Scenario 2 – High Intensity",
+            "body": "If the same person trains at 85% intensity, the target HR rises to 162 bpm, showing how a higher fraction directly lifts the training zone."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How is Maximum Heart Rate estimated?",
+            "a": "A common method is 220 minus your age, though formulas like 207‑(0.7 × age) can be more accurate for athletes."
+          },
+          {
+            "q": "Can I use this calculator if I take beta‑blockers?",
+            "a": "Beta‑blockers lower heart rate response, so the calculated target may be higher than what your body actually reaches; consult a physician."
+          },
+          {
+            "q": "Why is Resting Heart Rate important?",
+            "a": "Resting HR reflects baseline cardiovascular fitness; a lower value usually indicates better aerobic conditioning."
+          },
+          {
+            "q": "What intensity percentage should I choose?",
+            "a": "For general fitness aim for 50‑70%, while interval training often uses 80‑90% of your heart‑rate reserve."
+          }
+        ]
+      }
+    },
+    {
+      "id": 720,
+      "category": "Health, Fitness & Nutrition",
+      "title": "VO2 Max Running Fitness Estimator",
+      "slug": "vo2-max-running-fitness-estimator",
+      "spec": {
+        "seo_title": "Calculate VO2 Max Fast – Gain Up to 15% Better Running",
+        "meta_description": "Enter your 12‑minute run distance, age, and resting heart rate to instantly estimate VO2 Max, see your optimal speed, and plan training that improves endurance.",
+        "subtitle": "This estimator converts your 12‑minute run data, age, and resting heart rate into a precise VO2 Max value and suggested running speed.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Distance covered in 12‑min run (meters)",
+            "default": "2500",
+            "unit": "m"
+          },
+          {
+            "id": "b",
+            "label": "Age (years)",
+            "default": "30",
+            "unit": "yrs"
+          },
+          {
+            "id": "c",
+            "label": "Resting heart rate (bpm)",
+            "default": "60",
+            "unit": "bpm"
+          }
+        ],
+        "primary_label": "Estimated VO2 Max (ml·kg⁻¹·min⁻¹)",
+        "secondary_label": "Suggested Running Speed (km/h)",
+        "ratio_label": "Efficiency Ratio (VO2 Max / HRrest)",
+        "formula": "((a - 504.9) / 44.73) - (0.2 * b) + (0.1 * (70 - c))",
+        "formula_note": "The formula starts with the classic Cooper test conversion ((distance‑504.9)/44.73) to get a base VO2 Max. It then subtracts 0.2 ml·kg⁻¹·min⁻¹ for each year of age and adds a small boost for a lower resting heart rate (70‑HRrest) multiplied by 0.1. The result is a personalized VO2 Max estimate reflecting fitness and age.",
+        "key_factors": [
+          "12‑minute run distance – longer distance directly raises VO2 Max.",
+          "Chronological age – VO2 Max typically declines about 0.2 units per year.",
+          "Resting heart rate – a lower HRrest indicates higher cardiovascular efficiency."
+        ],
+        "js_body": "function calculate() {\n  var d = parseFloat(inputs.a.value);\n  var age = parseFloat(inputs.b.value);\n  var hr = parseFloat(inputs.c.value);\n  if (isNaN(d) || isNaN(age) || isNaN(hr)) { showError('All fields must be numeric.'); return; }\n  if (d <= 0) { showError('Distance must be greater than zero.'); return; }\n  var vo2 = ((d - 504.9) / 44.73) - (0.2 * age) + (0.1 * (70 - hr));\n  if (!isFinite(vo2)) { showError('Calculation resulted in an invalid number.'); return; }\n  var speed = (d / 1000) / (12/60); // km/h based on 12‑min run\n  var ratio = vo2 / hr;\n  var primaryStr = fmtMoney(vo2.toFixed(2)) + ' ml/kg·min';\n  var secondaryStr = fmtMoney(speed.toFixed(2)) + ' km/h';\n  var ratioStr = fmtMoney(ratio.toFixed(3));\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Average Runner",
+            "body": "A 30‑year‑old runner covers 2,500 m in 12 minutes with a resting HR of 60 bpm. The calculator returns a VO2 Max of ~45.3 ml·kg⁻¹·min⁻¹, a suggested speed of 12.5 km/h, and an efficiency ratio of 0.755."
+          },
+          {
+            "heading": "Scenario 2 – Highly Trained Athlete",
+            "body": "A 25‑year‑old athlete runs 3,200 m in 12 minutes and rests at 48 bpm. The estimator yields a VO2 Max of ~61.8 ml·kg⁻¹·min⁻¹, a speed of 16.0 km/h, and an efficiency ratio of 1.288, indicating superior aerobic capacity."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How accurate is the Cooper‑based VO2 Max formula?",
+            "a": "It provides a reliable estimate for most recreational runners, with typical error margins of ±5 %. Lab testing remains the gold standard."
+          },
+          {
+            "q": "Can I use the calculator for walking tests?",
+            "a": "The formula is calibrated for a 12‑minute running test; walking distances will underestimate true VO2 Max."
+          },
+          {
+            "q": "Why does resting heart rate affect VO2 Max?",
+            "a": "A lower resting HR reflects a more efficient heart, allowing a higher VO2 Max for the same age and distance."
+          },
+          {
+            "q": "Should I repeat the test to track progress?",
+            "a": "Yes, retesting every 4–6 weeks under similar conditions gives a clear picture of fitness gains or losses."
+          }
+        ]
+      }
+    },
+    {
+      "id": 721,
+      "category": "Health, Fitness & Nutrition",
+      "title": "VO2 Max Cycling Estimator",
+      "slug": "vo2-max-cycling-estimator",
+      "spec": {
+        "seo_title": "Calculate Your VO2 Max Cycling Power – Get Results in Seconds",
+        "meta_description": "Enter your average power, weight, and ride time to instantly estimate VO2 max, relative power, and efficiency index for cycling performance.",
+        "subtitle": "This estimator converts your cycling power, weight, and ride duration into a scientifically‑based VO2 max value and performance ratios.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Average Power Output",
+            "default": "250",
+            "unit": "W"
+          },
+          {
+            "id": "b",
+            "label": "Body Weight",
+            "default": "70",
+            "unit": "kg"
+          },
+          {
+            "id": "c",
+            "label": "Ride Duration",
+            "default": "30",
+            "unit": "min"
+          }
+        ],
+        "primary_label": "Estimated VO2 Max (ml·kg⁻¹·min⁻¹)",
+        "secondary_label": "Relative Power (W/kg)",
+        "ratio_label": "Efficiency Index (VO2max ÷ W/kg)",
+        "formula": "((a * 10.8) / b) + (c / 10)",
+        "formula_note": "The formula multiplies average power by 10.8 to approximate oxygen consumption, divides by body weight to normalize, and adds a duration correction (minutes/10). The result yields an estimated VO2 max in ml·kg⁻¹·min⁻¹, which can be compared against fitness standards. Higher power, lower weight, or longer rides increase the estimated VO2 max.",
+        "key_factors": [
+          "Higher average power directly raises estimated VO2 max.",
+          "Greater body weight reduces the VO2 max per kilogram.",
+          "Longer ride duration adds a modest boost to the estimate."
+        ],
+        "js_body": "function calculate(){\n  var p=parseFloat(inputs.a.value);\n  var w=parseFloat(inputs.b.value);\n  var t=parseFloat(inputs.c.value);\n  if(isNaN(p)||isNaN(w)||isNaN(t)||w===0){\n    showError(\"Please enter valid numbers and ensure weight is not zero.\");\n    return;\n  }\n  var vo2=((p*10.8)/w)+(t/10);\n  var relPower=p/w;\n  var efficiency=vo2/relPower;\n  var primaryStr=fmtMoney(vo2.toFixed(2));\n  var secondaryStr=fmtMoney(relPower.toFixed(2));\n  var ratioStr=fmtMoney(efficiency.toFixed(2));\n  setOutputs(primaryStr,secondaryStr,ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 250 W rider, 70 kg, 30 min ride",
+            "body": "Plugging 250 W, 70 kg and 30 min gives VO2 max ≈ 45.14 ml·kg⁻¹·min⁻¹, relative power 3.57 W/kg, and an efficiency index of 12.65. This places the cyclist in the “good” fitness category."
+          },
+          {
+            "heading": "Scenario 2 – 350 W rider, 80 kg, 45 min ride",
+            "body": "With 350 W, 80 kg and 45 min the estimator returns VO2 max ≈ 58.38 ml·kg⁻¹·min⁻¹, relative power 4.38 W/kg, and efficiency index 13.33, indicating a markedly higher aerobic capacity."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How accurate is the VO2 Max Cycling Estimator?",
+            "a": "It provides a reasonable approximation for recreational cyclists but is not a substitute for laboratory gas analysis. Accuracy improves with consistent power and weight measurements."
+          },
+          {
+            "q": "Can I use this calculator for indoor trainers?",
+            "a": "Yes, as long as your trainer reports reliable average power in watts. Indoor data often yields more consistent results than outdoor estimates."
+          },
+          {
+            "q": "Why does ride duration affect VO2 max?",
+            "a": "Longer rides reflect sustained aerobic effort, so the formula adds a small duration factor (minutes/10) to capture endurance benefits."
+          },
+          {
+            "q": "Should I input my bike weight in the calculation?",
+            "a": "The estimator assumes power is measured at the crank, so bike weight is already accounted for in the power reading. No separate bike weight entry is needed."
+          }
+        ]
+      }
+    },
+    {
+      "id": 722,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Running Pace Calculator",
+      "slug": "running-pace-calculator",
+      "spec": {
+        "seo_title": "Running Pace Calculator: Convert Time & Distance to Min/Km (2026)",
+        "meta_description": "Instantly calculate your running pace in min/km or min/mile. Input distance and time to get accurate splits, speed, and training insights.",
+        "subtitle": "Precisely convert your run distance and total time into per-unit pace metrics for effective training analysis.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Distance Run",
+            "default": "5",
+            "unit": "km"
+          },
+          {
+            "id": "b",
+            "label": "Total Time (Minutes)",
+            "default": "30",
+            "unit": "min"
+          },
+          {
+            "id": "c",
+            "label": "Total Time (Seconds)",
+            "default": "0",
+            "unit": "sec"
+          }
+        ],
+        "primary_label": "Pace (min/km)",
+        "secondary_label": "Speed (km/h)",
+        "ratio_label": "Pace (min/mile)",
+        "formula": "Pace_kmh = (Time_min + Time_sec/60) / Distance_km; Speed_kmh = Distance_km / (Time_min + Time_sec/60) * 60; Pace_mile = Pace_kmh * 1.60934",
+        "formula_note": "The primary pace is calculated by dividing total elapsed time in minutes by the distance in kilometers. Speed is derived by inverting this ratio and scaling to hours. The mile pace is a direct conversion of the kilometer pace using the standard 1.60934 km/mile factor.",
+        "key_factors": [
+          "Terrain gradient significantly alters effective pace compared to flat ground",
+          "Heart rate zones dictate sustainable pace for aerobic vs. anaerobic efforts",
+          "Weather conditions like heat and humidity increase physiological cost of running"
+        ],
+        "js_body": "const d = parseFloat(inputs.a.value);\nconst tMin = parseFloat(inputs.b.value);\nconst tSec = parseFloat(inputs.c.value);\n\nif (isNaN(d) || isNaN(tMin) || isNaN(tSec)) {\n  showError('Please enter valid numeric values for all fields.');\n  return;\n}\n\nif (d <= 0) {\n  showError('Distance must be greater than zero.');\n  return;\n}\n\nconst totalMinutes = tMin + tSec / 60;\nif (totalMinutes <= 0) {\n  showError('Total time must be greater than zero.');\n  return;\n}\n\nconst paceKm = totalMinutes / d;\nconst speedKmh = (d / totalMinutes) * 60;\nconst paceMile = paceKm * 1.60934;\n\nconst primaryStr = paceKm.toFixed(2) + ' min/km';\nconst secondaryStr = speedKmh.toFixed(2) + ' km/h';\nconst ratioStr = paceMile.toFixed(2) + ' min/mile';\n\nsetOutputs(primaryStr, secondaryStr, ratioStr);",
+        "examples": [
+          {
+            "heading": "5K Run in 25 Minutes",
+            "body": "Running 5 km in 25 minutes results in a pace of 5.00 min/km. This translates to a speed of 12.00 km/h and a mile pace of 8.05 min/mile."
+          },
+          {
+            "heading": "10K Run in 55 Minutes",
+            "body": "Completing 10 km in 55 minutes yields a pace of 5.50 min/km. The corresponding speed is 10.91 km/h, with a mile pace of 8.85 min/mile."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What is a good running pace for beginners?",
+            "a": "A typical beginner pace ranges from 8 to 10 minutes per kilometer. This allows for sustainable aerobic development without excessive strain."
+          },
+          {
+            "q": "How do I convert pace to speed?",
+            "a": "Divide 60 by your pace in minutes per kilometer to get your speed in km/h. For example, a 5 min/km pace equals 12 km/h."
+          },
+          {
+            "q": "Does running pace change with distance?",
+            "a": "Yes, pace typically slows down as distance increases due to fatigue. Marathon paces are usually 1-2 minutes per km slower than 5K paces."
+          },
+          {
+            "q": "Is min/km or min/mile more accurate?",
+            "a": "Min/km is more precise for metric users due to smaller unit increments. Min/mile is standard in the US but offers less granularity for short distances."
+          }
+        ]
+      }
+    },
+    {
+      "id": 723,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Running Speed and Distance Converter",
+      "slug": "running-speed-and-distance-converter",
+      "spec": {
+        "seo_title": "Convert Running Speed & Distance – Fast Pace Calculator (2026)",
+        "meta_description": "Instantly convert run distance and time into average speed and pace, adjust for elevation, and plan optimal training sessions.",
+        "subtitle": "Accurately transform distance, time, and elevation into speed, pace, and elevation‑adjusted speed for any run.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Distance (km)",
+            "default": "5",
+            "unit": "km"
+          },
+          {
+            "id": "b",
+            "label": "Time (minutes)",
+            "default": "30",
+            "unit": "min"
+          },
+          {
+            "id": "c",
+            "label": "Elevation Gain (%)",
+            "default": "5",
+            "unit": "%"
+          }
+        ],
+        "primary_label": "Average Speed (km/h)",
+        "secondary_label": "Pace (min/km)",
+        "ratio_label": "Elevation‑Adjusted Speed (km/h)",
+        "formula": "speed = a / (b/60); pace = b / a; adjustedSpeed = speed * (1 - c/100)",
+        "formula_note": "The calculator divides distance (km) by time in hours to get average speed, then divides time by distance for pace. Elevation‑adjusted speed reduces the raw speed proportionally to the percent climb, reflecting the extra effort of uphill running.",
+        "key_factors": [
+          "Distance covered influences total energy output.",
+          "Running time determines average speed and pace.",
+          "Elevation gain slows the effective speed due to added resistance."
+        ],
+        "js_body": "function calculate(){\n  const d = parseFloat(inputs.a.value);\n  const t = parseFloat(inputs.b.value);\n  const e = parseFloat(inputs.c.value);\n  if(isNaN(d)||isNaN(t)||isNaN(e)||t===0){\n    showError('Please enter valid numbers and ensure time is not zero.');\n    return;\n  }\n  const speed = d / (t/60);\n  const pace = t / d;\n  const adjustedSpeed = speed * (1 - e/100);\n  const primaryStr = fmtMoney(speed.toFixed(2)) + ' km/h';\n  const secondaryStr = fmtMoney(pace.toFixed(2)) + ' min/km';\n  const ratioStr = fmtMoney(adjustedSpeed.toFixed(2)) + ' km/h';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 10 km in 50 min on flat terrain",
+            "body": "With a 10 km distance and 50 min time, the calculator yields 12.00 km/h average speed and a 5.00 min/km pace. With 0 % elevation, the adjusted speed remains 12.00 km/h."
+          },
+          {
+            "heading": "Scenario 2 – 5 km in 35 min with 8 % climb",
+            "body": "A 5 km run completed in 35 min produces 8.57 km/h speed and a 7.00 min/km pace. Accounting for an 8 % grade reduces the speed to 7.88 km/h, reflecting the uphill effort."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does elevation affect my running speed?",
+            "a": "Elevation is applied as a percentage reduction to raw speed, approximating the extra effort required to climb. Higher grades lower the elevation‑adjusted speed."
+          },
+          {
+            "q": "Can I use the calculator for treadmill workouts?",
+            "a": "Yes, enter the treadmill distance and elapsed time; set elevation to 0 % unless you simulate an incline. The results match outdoor pacing."
+          },
+          {
+            "q": "Why is pace expressed in minutes per kilometer?",
+            "a": "Pace (min/km) is the standard metric for runners to gauge effort per unit distance, making it easy to compare runs of different lengths."
+          },
+          {
+            "q": "Is the speed calculation based on hours or minutes?",
+            "a": "The formula converts minutes to hours (t/60) before dividing distance, ensuring speed is reported in kilometers per hour."
+          }
+        ]
+      }
+    },
+    {
+      "id": 724,
+      "category": "Health, Fitness & Nutrition",
+      "title": "Race Finish Time Predictor",
+      "slug": "race-finish-time-predictor",
+      "spec": {
+        "seo_title": "Predict Your 5K Finish Time in 30 Seconds – See Exact Pace",
+        "meta_description": "Enter distance, current pace, and age to instantly calculate your race finish time, optimal pace, and speed index. Get results in seconds.",
+        "subtitle": "Accurately forecasts your race completion time based on distance, current pace, and age.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Race distance (meters)",
+            "default": "5000",
+            "unit": "m"
+          },
+          {
+            "id": "b",
+            "label": "Current average pace (min/km)",
+            "default": "5.5",
+            "unit": "min/km"
+          },
+          {
+            "id": "c",
+            "label": "Runner age (years)",
+            "default": "30",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Predicted Finish Time",
+        "secondary_label": "Adjusted Average Pace",
+        "ratio_label": "Speed Index",
+        "formula": "T = (a * b / 1000) * (1 + 0.005 * (c - 30))",
+        "formula_note": "The base time is distance multiplied by pace, then divided by 1,000 to convert meters to kilometers. An age‑adjustment factor (0.5% per year away from 30) inflates or deflates the time, reflecting typical performance changes with age.",
+        "key_factors": [
+          "Distance: longer races increase total time linearly.",
+          "Current pace: faster per‑kilometer speed reduces finish time.",
+          "Age: physiological changes are modeled as a 0.5% time shift per year from age 30."
+        ],
+        "js_body": "function calculate() {\n  var d = parseFloat(inputs.a.value);\n  var p = parseFloat(inputs.b.value);\n  var age = parseFloat(inputs.c.value);\n  if (isNaN(d) || isNaN(p) || isNaN(age) || d <= 0 || p <= 0) {\n    showError('Please enter positive numbers for distance, pace and age.');\n    return;\n  }\n  var ageFactor = 1 + 0.005 * (age - 30);\n  var timeMin = (d * p / 1000) * ageFactor; // total minutes\n  var adjustedPace = timeMin / (d / 1000); // min per km\n  var speedKmh = (d / 1000) / (timeMin / 60); // km/h\n  var primaryStr = fmtMoney(timeMin) + ' min';\n  var secondaryStr = fmtMoney(adjustedPace) + ' min/km';\n  var ratioStr = fmtMoney(speedKmh) + ' km/h';\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – 5 km runner at 5.5 min/km, age 30",
+            "body": "With a 5,000 m distance, a 5.5 min/km pace and age 30, the calculator returns a finish time of 27.5 min, an adjusted pace of 5.5 min/km and a speed index of 10.9 km/h."
+          },
+          {
+            "heading": "Scenario 2 – 10 km runner at 6 min/km, age 45",
+            "body": "For a 10,000 m race, 6 min/km pace and age 45, the predicted finish time rises to 64.5 min, the adjusted pace to 6.45 min/km, and the speed index drops to 9.3 km/h."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does age affect the predicted finish time?",
+            "a": "Each year away from age 30 adds or subtracts 0.5% of the base time, reflecting typical endurance changes."
+          },
+          {
+            "q": "Can I use miles instead of meters?",
+            "a": "Convert miles to meters (1 mile ≈ 1,609 m) before entering the distance; the formula works with any metric distance."
+          },
+          {
+            "q": "What if my current pace is in seconds per kilometer?",
+            "a": "Convert seconds to minutes (divide by 60) before input; the calculator expects minutes per kilometer."
+          },
+          {
+            "q": "Is the speed index the same as average speed?",
+            "a": "Yes, it shows the average km/h you will maintain over the race, derived from the predicted finish time."
+          }
+        ]
+      }
+    },
+    {
+      "id": 725,
+      "category": "Health, Fitness & Nutrition",
+      "title": "5K Training Pace Calculator",
+      "slug": "5k-training-pace-calculator",
+      "spec": {
+        "seo_title": "Calculate Your 5K Pace in Minutes – Faster Runs, Better Times",
+        "meta_description": "Enter your goal 5K time, weekly mileage, and experience level to instantly get the optimal training pace, split times, and intensity factor.",
+        "subtitle": "Instantly compute the ideal training pace for your 5K based on goal time, weekly mileage, and experience.",
+        "inputs": [
+          {
+            "id": "a",
+            "label": "Goal 5K Time (minutes)",
+            "default": "25",
+            "unit": "min"
+          },
+          {
+            "id": "b",
+            "label": "Weekly Mileage (km)",
+            "default": "30",
+            "unit": "km"
+          },
+          {
+            "id": "c",
+            "label": "Running Experience (years)",
+            "default": "2",
+            "unit": "yrs"
+          }
+        ],
+        "primary_label": "Target Pace (min/km)",
+        "secondary_label": "Average 1K Split (min)",
+        "ratio_label": "Intensity Factor (Goal Time ÷ Weekly Mileage)",
+        "formula": "primary = a / 5; secondary = a / 5; ratio = a / b",
+        "formula_note": "The calculator divides the goal 5K time (a) by the 5 km distance to give the target pace in minutes per kilometre. The same value serves as the average 1 km split. The intensity factor compares the goal time to weekly mileage, highlighting how aggressive the training plan is.",
+        "key_factors": [
+          "Goal 5K time determines the baseline speed requirement.",
+          "Weekly mileage influences endurance and pacing adjustments.",
+          "Running experience modifies how quickly you can sustain the target pace."
+        ],
+        "js_body": "function calculate() {\n  var a = parseFloat(inputs.a.value);\n  var b = parseFloat(inputs.b.value);\n  var c = parseFloat(inputs.c.value);\n  if (isNaN(a) || isNaN(b) || isNaN(c) || b === 0) {\n    showError('Please enter valid numbers and ensure mileage is not zero.');\n    return;\n  }\n  // Primary: target pace (min per km)\n  var primary = a / 5;\n  // Secondary: average 1K split (same as primary)\n  var secondary = primary;\n  // Ratio: intensity factor (goal time divided by weekly mileage)\n  var ratio = a / b;\n  // Format outputs (using fmtMoney as a generic formatter for minutes)\n  var primaryStr = fmtMoney(primary) + ' min/km';\n  var secondaryStr = fmtMoney(secondary) + ' min/1K';\n  var ratioStr = fmtMoney(ratio);\n  setOutputs(primaryStr, secondaryStr, ratioStr);\n}",
+        "examples": [
+          {
+            "heading": "Scenario 1 – Moderate Goal",
+            "body": "A runner targeting a 25‑minute 5K, logging 30 km weekly and with 2 years experience gets a target pace of 5.0 min/km, an average 1K split of 5.0 min, and an intensity factor of 0.83."
+          },
+          {
+            "heading": "Scenario 2 – Aggressive Goal",
+            "body": "If the same runner aims for a 20‑minute 5K while keeping 30 km weekly mileage, the calculator shows a faster pace of 4.0 min/km, a 1K split of 4.0 min, and a higher intensity factor of 0.67, indicating a tougher training load."
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How does weekly mileage affect the recommended pace?",
+            "a": "Higher mileage builds endurance, allowing you to sustain a slightly faster pace. The calculator keeps the pace formula simple but assumes mileage supports the goal."
+          },
+          {
+            "q": "Can I use the calculator for distances other than 5K?",
+            "a": "The current formula is calibrated for a 5 km race. For other distances, adjust the divisor in the primary calculation accordingly."
+          },
+          {
+            "q": "What does the intensity factor tell me?",
+            "a": "It compares your goal time to weekly mileage; a lower value means a more aggressive plan, while a higher value suggests a more relaxed approach."
+          },
+          {
+            "q": "Do I need to input my experience level?",
+            "a": "Experience is captured for future enhancements but does not change the current output. It helps personalize future versions of the tool."
           }
         ]
       }
